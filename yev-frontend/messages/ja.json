@@ -36,7 +36,10 @@
     "selectedCount": "{count}件選択中",
     "clearSelection": "選択解除",
     "clearAllSelection": "すべて選択解除",
-    "removeItem": "{label}を外す"
+    "removeItem": "{label}を外す",
+    "noResults": "該当なし",
+    "shownOfTotal": "{total}件中{shown}件を表示（入力で絞り込み）",
+    "resultCount": "{count}件"
   },
   "Login": {
     "title": "ログイン",

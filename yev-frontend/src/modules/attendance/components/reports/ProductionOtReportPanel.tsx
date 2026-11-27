@@ -409,6 +409,17 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
         label: localName(dept.departmentNameVn, dept.departmentNameJp),
         searchText: `${dept.departmentNameVn} ${dept.departmentNameJp ?? ""} ${dept.departmentCode}`.toLowerCase(),
     }));
+    // Several groups share a name (e.g. "CNM" on different lines), so repeated names carry their code.
+    const groupNameCounts = new Map<string, number>();
+    for (const g of groups) groupNameCounts.set(g.nameVn ?? g.code, (groupNameCounts.get(g.nameVn ?? g.code) ?? 0) + 1);
+    const groupOptions = groups.map((g) => {
+        const name = g.nameVn ?? g.code;
+        return {
+            value: g.id,
+            label: (groupNameCounts.get(name) ?? 0) > 1 ? `${name} · ${g.code}` : name,
+            searchText: `${g.nameVn ?? ""} ${g.code}`.toLowerCase(),
+        };
+    });
 
     const isBusy = isExporting || isExportingTickets;
     const exportProgress = isExportingTickets
@@ -443,9 +454,8 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
     const numberCellClassName = `${cellClassName} text-right tabular-nums text-[#5e3f3a]`;
 
     return (
-        <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-            {/* Top-aligned because the group picker grows with its chips. */}
-            <div className="flex flex-wrap items-start gap-2 border-b border-[#e0e3e5] px-3 py-2.5">
+        <section className="rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#e0e3e5] px-3 py-2.5">
                 <div role="radiogroup" aria-label={t("fieldDateLabel")} className="inline-flex h-9 shrink-0 rounded-lg border border-[#e0e3e5] bg-[#f2f4f6] p-0.5">
                     {(["day", "month"] as const).map((value) => (
                         <button
@@ -469,7 +479,7 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
                     {isDay ? (
                         <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label={t("fieldDateLabel")} className={`${fieldClassName} w-36`} />
                     ) : (
-                        <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} aria-label={t("periodMonth")} className={`${fieldClassName} w-36`} />
+                        <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} aria-label={t("periodMonth")} className={`${fieldClassName} w-44`} />
                     )}
                     <InfoTooltip text={t("searchHint")} />
                 </div>
@@ -499,11 +509,13 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
                 </div>
                 <div className="w-64">
                     <MultiSelect
-                        options={groups.map((g) => ({ value: g.id, label: g.nameVn ?? g.code, searchText: `${g.nameVn ?? ""} ${g.code}`.toLowerCase() }))}
+                        options={groupOptions}
                         values={groupIds}
                         onChange={setGroupIds}
                         placeholder={t("filterAllGroup")}
                         ariaLabel={t("fieldGroupLabel")}
+                        triggerClassName={`${fieldClassName} w-full pr-8`}
+                        compact
                     />
                 </div>
                 <div className="flex items-center gap-1.5 sm:ml-auto">
@@ -520,7 +532,7 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
             </div>
 
             {isDay && (report || isLoading) && (
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto rounded-b-xl">
                     <table className="min-w-full border-collapse text-left text-sm">
                         <thead>
                             <tr className={theadRowClassName}>

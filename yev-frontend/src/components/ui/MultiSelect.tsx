@@ -24,6 +24,8 @@ interface MultiSelectProps {
     disabled?: boolean;
     // Caps rendered rows for lists of thousands; typing narrows the rest.
     maxVisible?: number;
+    /** Toolbar mode: selected labels go in the trigger (full list in title) instead of chips below. */
+    compact?: boolean;
 }
 
 interface PanelPosition {
@@ -38,7 +40,7 @@ const defaultTriggerClassName =
 
 // Searchable multi-select: ticking an option keeps the panel open, and every selected option is
 // shown as a removable chip under the trigger (same look as the IP chips in DeviceForm).
-export function MultiSelect({ options, values, onChange, placeholder = "", ariaLabel, triggerClassName, disabled, maxVisible }: MultiSelectProps) {
+export function MultiSelect({ options, values, onChange, placeholder = "", ariaLabel, triggerClassName, disabled, maxVisible, compact }: MultiSelectProps) {
     const t = useTranslations("Common");
     const [query, setQuery] = useState("");
     const [isOpen, setIsOpen] = useState(false);
@@ -129,7 +131,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                     aria-expanded={isOpen}
                     aria-controls={listboxId}
                     aria-label={ariaLabel}
-                    title={ariaLabel}
+                    title={compact && selectedOptions.length > 0 ? selectedOptions.map((opt) => opt.label).join(", ") : ariaLabel}
                     className={`${triggerClassName ?? defaultTriggerClassName} flex cursor-pointer items-center ${disabled ? "cursor-not-allowed opacity-50" : ""}`}
                     onClick={open}
                     onKeyDown={(e) => {
@@ -138,7 +140,11 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                     tabIndex={disabled ? -1 : 0}
                 >
                     <span className={`flex-1 truncate ${values.length === 0 ? "text-[#8a8f94]" : ""}`}>
-                        {values.length === 0 ? placeholder : t("selectedCount", { count: values.length })}
+                        {values.length === 0
+                            ? placeholder
+                            : compact
+                              ? selectedOptions.map((opt) => opt.label).join(", ")
+                              : t("selectedCount", { count: values.length })}
                     </span>
                     <ChevronDown
                         className={`pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8f94] transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
@@ -188,7 +194,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
 
                             <ul id={listboxId} role="listbox" aria-multiselectable="true" className="flex-1 overflow-y-auto">
                                 {filtered.length === 0 ? (
-                                    <li className="px-3 py-4 text-center text-sm text-[#8a8f94]">Không tìm thấy kết quả</li>
+                                    <li className="px-3 py-4 text-center text-sm text-[#8a8f94]">{t("noResults")}</li>
                                 ) : (
                                     filtered.slice(0, maxVisible).map((opt) => {
                                         const isSelected = values.includes(opt.value);
@@ -222,8 +228,8 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                             {(normalizedQuery !== "" || (maxVisible !== undefined && filtered.length > maxVisible)) && (
                                 <div className="shrink-0 border-t border-[#f1f5f9] px-3 py-1.5 text-right text-xs text-[#8a8f94]">
                                     {maxVisible !== undefined && filtered.length > maxVisible
-                                        ? `Hiện ${maxVisible} / ${filtered.length}, gõ để lọc`
-                                        : `${filtered.length} kết quả`}
+                                        ? t("shownOfTotal", { shown: maxVisible, total: filtered.length })
+                                        : t("resultCount", { count: filtered.length })}
                                 </div>
                             )}
                         </div>,
@@ -231,7 +237,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                     )}
             </div>
 
-            {selectedOptions.length > 0 && (
+            {!compact && selectedOptions.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-2">
                     {selectedOptions.map((opt) => (
                         <span

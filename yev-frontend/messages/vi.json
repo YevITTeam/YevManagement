@@ -36,7 +36,10 @@
     "selectedCount": "Đã chọn {count} mục",
     "clearSelection": "Bỏ chọn",
     "clearAllSelection": "Bỏ chọn tất cả",
-    "removeItem": "Bỏ {label}"
+    "removeItem": "Bỏ {label}",
+    "noResults": "Không tìm thấy kết quả",
+    "shownOfTotal": "Hiện {shown} / {total}, gõ để lọc",
+    "resultCount": "{count} kết quả"
   },
   "Login": {
     "title": "Đăng nhập",

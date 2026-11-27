@@ -31,7 +31,7 @@ function fromTimeInputValue(value: string): string {
     return value.length === 5 ? `${value}:00` : value;
 }
 
-const fieldLabelClassName = "mb-1 block whitespace-nowrap text-[11px]! font-semibold! uppercase tracking-[0.06em] text-[#5e3f3a]";
+const fieldLabelClassName = "whitespace-nowrap text-sm text-[#5e3f3a]";
 const buttonBaseClassName =
     "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-xs! font-semibold! transition disabled:cursor-not-allowed disabled:opacity-50";
 const secondaryButtonClassName = `${buttonBaseClassName} border-[#e0e3e5] bg-white text-[#191c1e] hover:bg-[#f8fafc]`;
@@ -41,7 +41,6 @@ type TimeKey = "earlyMealWindowStartTime" | "earlyMealWindowEndTime" | "batchAut
 // even-split grid, which stretches a 1-digit value across the whole column.
 const fieldClassName =
     "h-9 rounded-md border border-[#e0e3e5] bg-white px-2.5 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
-const numberFieldClassName = `${fieldClassName} w-20`;
 const unitSuffixClassName = "text-xs text-[#8a8f94]";
 
 // No permission check: the whole settings tab is already Admin-only. Implements ListHandle only so
@@ -206,8 +205,8 @@ const AttendanceSettingPanel = forwardRef<ListHandle, ListToolbarProps>(function
                     <Field label={t("fieldMealBreakDeductionHours")} hint={t("fieldMealBreakDeductionHoursHint")}>
                         <HourInput step="0.25" min={0} max={4} value={values.mealBreakDeductionHours} onChange={setNumber("mealBreakDeductionHours")} disabled={isSaving} unit={t("unitHour")} />
                     </Field>
-                    {/* One label over both bounds — two separate labels read as unrelated fields. */}
-                    <div className="block">
+                    {/* One label for both bounds — two separate labels read as unrelated fields. */}
+                    <div className="flex items-center gap-2">
                         <span className={`${fieldLabelClassName} cursor-help`} title={t("fieldEarlyMealWindowHint")}>
                             {t("fieldEarlyMealWindow")}
                         </span>
@@ -259,7 +258,7 @@ const AttendanceSettingPanel = forwardRef<ListHandle, ListToolbarProps>(function
                     <Field label={t("fieldGeneralAffairsSendTime")}>
                         <TimePicker24h value={toTimeInputValue(values.generalAffairsSendTime)} onChange={setTime("generalAffairsSendTime")} disabled={isSaving} />
                     </Field>
-                    <div className="block">
+                    <div className="flex items-center gap-2">
                         <span className={fieldLabelClassName}>{t("fieldGeneralAffairsWorkshop")}</span>
                         <StyledSelect
                             value={selectedGaWorkshopId}
@@ -282,12 +281,12 @@ const AttendanceSettingPanel = forwardRef<ListHandle, ListToolbarProps>(function
                         {isSendingGeneralAffairs ? t("runNowRunning") : t("runNowButton")}
                     </button>
                     {/* Two columns of "department | emails" rows: one per line made the section twice as tall. */}
-                    <div className="grid w-full gap-x-6 gap-y-2 md:grid-cols-2">
+                    <div className="grid w-full max-w-5xl gap-x-6 gap-y-1.5 md:grid-cols-2">
                         {values.generalAffairsRecipients
                             .filter((item) => item.workshopId === selectedGaWorkshopId)
                             .map((recipient) => (
                                 <label key={recipient.departmentId} className="flex items-center gap-3">
-                                    <span className="w-40 shrink-0 text-sm leading-tight text-[#191c1e]">{recipient.departmentName}</span>
+                                    <span className="w-40 shrink-0 text-sm leading-tight text-[#5e3f3a]">{recipient.departmentName}</span>
                                     <input
                                         value={recipient.emails ?? ""}
                                         onChange={(event) =>
@@ -409,7 +408,7 @@ function WorkCalendarRow({ workshops }: { workshops: { workshopId: number; works
 
     return (
         <SettingRow title={t("calendarSectionTitle")} desc={t("calendarSectionDesc")}>
-            <div className="block">
+            <div className="flex items-center gap-2">
                 <span className={fieldLabelClassName}>{t("calendarWorkshop")}</span>
                 <StyledSelect
                     value={workshopId}
@@ -471,14 +470,14 @@ function WorkCalendarRow({ workshops }: { workshops: { workshopId: number; works
 // Section title on the left, its fields on the right; `desc` rides the title as a tooltip (DESIGN_SYSTEM.md §4.10).
 function SettingRow({ title, desc, children }: { title: string; desc?: string; children: React.ReactNode }) {
     return (
-        <section className="grid gap-x-6 gap-y-2 px-4 py-3 lg:grid-cols-[9rem_minmax(0,1fr)]">
+        <section className="grid gap-x-6 gap-y-2 px-4 py-2.5 lg:grid-cols-[9rem_minmax(0,1fr)]">
             <h2
-                className={`text-sm font-semibold text-[#191c1e] lg:pt-6 ${desc ? "cursor-help decoration-dotted underline-offset-4 hover:underline" : ""}`}
+                className={`text-sm font-semibold text-[#191c1e] lg:leading-9 ${desc ? "cursor-help decoration-dotted underline-offset-4 hover:underline" : ""}`}
                 title={desc}
             >
                 {title}
             </h2>
-            <div className="flex flex-wrap items-end gap-x-4 gap-y-2.5">{children}</div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">{children}</div>
         </section>
     );
 }
@@ -502,8 +501,17 @@ function HourInput({
     max?: number;
 }) {
     return (
-        <div className="flex items-center gap-1.5">
-            <input type="number" step={step} min={min} max={max} value={value} onChange={onChange} disabled={disabled} className={numberFieldClassName} />
+        <div className="flex h-9 w-24 items-center rounded-md border border-[#e0e3e5] bg-white pr-2.5 transition focus-within:border-[#e3000f] focus-within:ring-2 focus-within:ring-[#ffe0e3]">
+            <input
+                type="number"
+                step={step}
+                min={min}
+                max={max}
+                value={value}
+                onChange={onChange}
+                disabled={disabled}
+                className="h-full w-full min-w-0 rounded-md bg-transparent px-2.5 text-sm text-[#191c1e] outline-none disabled:cursor-not-allowed"
+            />
             <span className={unitSuffixClassName}>{unit}</span>
         </div>
     );
@@ -511,7 +519,7 @@ function HourInput({
 
 function Field({ label, hint, className = "", children }: { label: string; hint?: string; className?: string; children: React.ReactNode }) {
     return (
-        <label className={`block ${className}`}>
+        <label className={`flex items-center gap-2 ${className}`}>
             <span className={`${fieldLabelClassName} ${hint ? "cursor-help" : ""}`} title={hint}>
                 {label}
             </span>
