@@ -101,9 +101,8 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
         normalizedQuery === ""
             ? sorted
             : sorted.filter((o) => (o.searchText ?? o.label.toLowerCase()).includes(normalizedQuery));
-    const selectedOptions = values
-        .map((value) => options.find((o) => o.value === value))
-        .filter((o): o is MultiSelectOption => o !== undefined);
+    const selectedOptions = sorted.filter((o) => values.includes(o.value));
+    const allSelected = options.length > 1 && selectedOptions.length === options.length;
 
     function open() {
         if (disabled) return;
@@ -140,7 +139,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                     tabIndex={disabled ? -1 : 0}
                 >
                     <span className={`flex-1 truncate ${values.length === 0 ? "text-[#8a8f94]" : ""}`}>
-                        {values.length === 0
+                        {values.length === 0 || (compact && allSelected)
                             ? placeholder
                             : compact
                               ? selectedOptions.map((opt) => opt.label).join(", ")
@@ -207,9 +206,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                                                     e.preventDefault();
                                                     toggle(opt.value);
                                                 }}
-                                                className={`flex cursor-pointer items-center gap-2 px-3 py-2.5 text-sm transition-colors hover:bg-[#fff4f2] hover:text-[#e3000f] ${
-                                                    isSelected ? "bg-[#fff4f2] font-semibold text-[#e3000f]" : "text-[#191c1e]"
-                                                }`}
+                                                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm text-[#191c1e] transition-colors hover:bg-[#f2f4f6]"
                                             >
                                                 <span
                                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${

@@ -348,16 +348,22 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
         openCreate: () => {},
     }));
 
-    const handleExportPdf = () => {
-        if (!report || report.rows.length === 0) {
-            toast.error(t("exportPdfNoDataError"));
-            return;
-        }
+    // Fetches with the current filter so it works without a prior search and never prints stale rows.
+    const handleExportPdf = async () => {
+        setIsExporting(true);
         try {
-            buildTicketReportPdf(report).save(`BaoCaoPhieuTangCa_${date.replace(/-/g, "")}.pdf`);
+            const data = await ProductionOtReportApi.getTicketReport(filter);
+            setReport(data);
+            if (data.rows.length === 0) {
+                toast.error(t("exportPdfNoDataError"));
+                return;
+            }
+            buildTicketReportPdf(data).save(`BaoCaoPhieuTangCa_${date.replace(/-/g, "")}.pdf`);
         } catch (err) {
             console.error("Export PDF failed:", err);
-            toast.error(t("exportPdfFailedError"));
+            toast.error(getApiErrorMessage(err, t("exportPdfFailedError")));
+        } finally {
+            setIsExporting(false);
         }
     };
 
@@ -409,14 +415,15 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
         label: localName(dept.departmentNameVn, dept.departmentNameJp),
         searchText: `${dept.departmentNameVn} ${dept.departmentNameJp ?? ""} ${dept.departmentCode}`.toLowerCase(),
     }));
-    // Several groups share a name (e.g. "CNM" on different lines), so repeated names carry their code.
+    // Several groups share a name (e.g. "CNM" per line); the code's last token ("AP1-HC" = Line-Ca) tells them apart.
     const groupNameCounts = new Map<string, number>();
     for (const g of groups) groupNameCounts.set(g.nameVn ?? g.code, (groupNameCounts.get(g.nameVn ?? g.code) ?? 0) + 1);
     const groupOptions = groups.map((g) => {
         const name = g.nameVn ?? g.code;
+        const suffix = g.code.trim().split(/\s+/).pop();
         return {
             value: g.id,
-            label: (groupNameCounts.get(name) ?? 0) > 1 ? `${name} · ${g.code}` : name,
+            label: (groupNameCounts.get(name) ?? 0) > 1 && suffix && suffix !== name ? `${name} (${suffix})` : name,
             searchText: `${g.nameVn ?? ""} ${g.code}`.toLowerCase(),
         };
     });
@@ -444,8 +451,7 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
         { label: t("exportDetailButton"), onClick: () => exportExcel(ProductionOtReportApi.exportQryExportExcel, "Qry_EXPORT_EXCEL", "exportDetailError"), icon: excelIcon },
         { label: t("exportSummaryButton"), onClick: () => exportExcel(ProductionOtReportApi.exportSumExportData, "SUM_EXPORT_DATA", "exportSummaryError"), icon: excelIcon },
         { label: t("exportTicketZipButton"), onClick: handleExportTicketZip, icon: pdfIcon, disabled: !isDay, title: dayOnlyTitle },
-        // Drawn from the report on screen, so it needs a day search first.
-        { label: t("exportPdfButton"), onClick: handleExportPdf, icon: pdfIcon, disabled: !isDay || !report?.rows.length, title: dayOnlyTitle },
+        { label: t("exportPdfButton"), onClick: handleExportPdf, icon: pdfIcon, disabled: !isDay, title: dayOnlyTitle },
     ];
 
     // Old rows are hidden while a new search runs so the skeleton shows instead of stale data.
