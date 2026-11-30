@@ -50,7 +50,9 @@ try {
         Agent   = @{ ServerUrl = $ServerUrl; ApiKey = $ApiKey }
         Logging = @{ EventLog = @{ LogLevel = @{ Default = 'Information' } } }
     } | ConvertTo-Json -Depth 5 |
-        Set-Content "$InstallDir\appsettings.json" -Encoding UTF8
+        Set-Content "$InstallDir\appsettings.json.new" -Encoding UTF8
+    # Swap in one step: a write that fails halfway once left a 0-byte config, losing the key and crashing the service.
+    Move-Item "$InstallDir\appsettings.json.new" "$InstallDir\appsettings.json" -Force
     # Defence in depth on top of DPAPI: only SYSTEM (the service) and Administrators may read it.
     & "$sys\icacls.exe" "$InstallDir\appsettings.json" /inheritance:r /grant:r '*S-1-5-18:(R)' '*S-1-5-32-544:(F)' | Out-Null
 
