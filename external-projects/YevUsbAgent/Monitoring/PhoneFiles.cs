@@ -26,7 +26,8 @@ internal sealed class PhoneFiles : IDisposable
         {
             foreach (var device in MediaDevice.GetDevices())
             {
-                if (match == null && nodes.Contains(InstanceId(device.PnPDeviceID), StringComparer.OrdinalIgnoreCase)) match = device;
+                // DeviceId is the interface path and readable before Connect; PnPDeviceID throws "Not connected".
+                if (match == null && nodes.Contains(InstanceId(device.DeviceId), StringComparer.OrdinalIgnoreCase)) match = device;
                 else device.Dispose();
             }
             if (match == null) return null;
