@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Ban, FileWarning, Plug, Radio, ShieldCheck, ShieldX, Unplug, Usb, type LucideIcon } from "lucide-react";
+import { Ban, FileWarning, MonitorX, Plug, Radio, ShieldCheck, ShieldX, Unplug, Usb, type LucideIcon } from "lucide-react";
 
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
@@ -19,6 +19,7 @@ export default function UsbStatsBar() {
         ? [
               { icon: Radio, label: t("stats.agentOnline"), value: `${stats.agentOnlineCount}/${stats.agentCount}`, title: t("stats.agentOnlineTitle") },
               { icon: Unplug, label: t("common.stale"), value: stats.agentStaleCount, title: t("stats.staleTitle"), alert: stats.agentStaleCount > 0 },
+              { icon: MonitorX, label: t("machines.noAgent"), value: stats.noAgentCount, title: t("machines.noAgentTitle"), alert: stats.noAgentCount > 0 },
               { icon: Plug, label: t("stats.machinesConnectedNow"), value: stats.machinesConnectedNow },
               { icon: ShieldX, label: t("stats.blockedNow"), value: stats.blockedNow, title: t("stats.blockedNowTitle"), alert: stats.blockedNow > 0 },
               { icon: Usb, label: t("stats.sessionsToday"), value: stats.sessionsToday },
@@ -29,9 +30,9 @@ export default function UsbStatsBar() {
         : [];
 
     return (
-        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#e0e3e5] bg-[#e0e3e5] shadow-sm sm:grid-cols-4 xl:grid-cols-8">
+        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#e0e3e5] bg-[#e0e3e5] shadow-sm sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9">
             {stats === null
-                ? Array.from({ length: 8 }).map((_, index) => (
+                ? Array.from({ length: 9 }).map((_, index) => (
                       <div key={index} className="bg-white px-3 py-2.5">
                           <Skeleton className="h-10 w-full" />
                       </div>

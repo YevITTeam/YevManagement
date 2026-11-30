@@ -524,6 +524,7 @@ namespace Asset.Application.Services
                 AgentCount = await _unitOfWork.UsbAgents.CountAsync(agents),
                 AgentOnlineCount = await _unitOfWork.UsbAgents.CountAsync(agents, a => a.LastSeenAt >= liveAfter),
                 AgentStaleCount = await _unitOfWork.UsbAgents.CountAsync(agents, a => a.LastSeenAt < staleBefore),
+                NoAgentCount = (await UsbLogService.LoadUncoveredPcsAsync(_unitOfWork)).Count,
                 MachinesConnectedNow = (await _unitOfWork.UsbSessions.GroupCountAsync(openNow, s => s.MachineName, g => g.Key)).Count,
                 BlockedNow = await _unitOfWork.UsbSessions.CountAsync(openNow, s => s.PolicyResult == blocked),
                 SessionsToday = await _unitOfWork.UsbSessions.CountAsync(todaySessions),

@@ -179,6 +179,7 @@ export interface UsbStatsDto {
     agentCount: number;
     agentOnlineCount: number;
     agentStaleCount: number;
+    noAgentCount: number;
     machinesConnectedNow: number;
     blockedNow: number;
     sessionsToday: number;

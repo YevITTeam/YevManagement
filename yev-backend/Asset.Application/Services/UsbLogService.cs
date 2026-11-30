@@ -297,6 +297,17 @@ namespace Asset.Application.Services
                     }))
                 .ToDictionary(e => e.MachineName, StringComparer.OrdinalIgnoreCase);
 
+            if (filter.NoAgentOnly && !usbFilter)
+            {
+                var linkedIds = byName.Values.Where(m => m.DeviceId != null).Select(m => m.DeviceId!.Value).ToHashSet();
+                foreach (var pc in await LoadUncoveredPcsAsync(_unitOfWork, filter.BranchId, filter.DepartmentId))
+                {
+                    var name = NormalizeMachineName(pc.DeviceName);
+                    if (linkedIds.Contains(pc.Id) || byName.ContainsKey(name)) continue;
+                    byName[name] = new UsbMachineDto { MachineName = name, DeviceId = pc.Id, LastWindowsUser = pc.ManagerAccount };
+                }
+            }
+
             var live = await GetLiveMachinesAsync();
             foreach (var m in byName.Values)
             {
@@ -320,6 +331,7 @@ namespace Asset.Application.Services
             }
             if (filter.ConnectedNowOnly) rows = rows.Where(m => m.IsConnectedNow);
             if (filter.StaleOnly) rows = rows.Where(m => m.IsStale);
+            if (filter.NoAgentOnly) rows = rows.Where(m => m.AgentId == null);
 
             return SortMachines(rows, filter.SortBy, filter.SortDesc);
         }
@@ -420,6 +432,9 @@ namespace Asset.Application.Services
                 var toExclusive = filter.ToDate.Value.Date.AddDays(1);
                 query = query.Where(e => e.OccurredAt < toExclusive);
             }
+
+            if (filter.SizeBytes.HasValue)
+                query = query.Where(e => e.SizeBytes == filter.SizeBytes.Value);
 
             query = filter.Direction?.ToLowerInvariant() switch
             {
@@ -690,6 +705,24 @@ namespace Asset.Application.Services
             return d => !d.IsDeleted && ((deviceCode != null && d.DeviceCode == deviceCode)
                 || d.DeviceName == machineName || d.DeviceName == machineName + DomainSuffix);
         }
+
+        internal sealed record UncoveredPc(int Id, string DeviceCode, string DeviceName, int BranchId, int? DepartmentId, string? ManagerAccount);
+
+        // PCs in use whose name an agent would report but no agent is linked to: nothing is logged or blocked there.
+        internal static async Task<List<UncoveredPc>> LoadUncoveredPcsAsync(IAssetUnitOfWork unitOfWork, int? branchId = null, int? departmentId = null)
+        {
+            var linked = unitOfWork.UsbAgents.GetQueryable(false).Where(a => a.DeviceId != null).Select(a => a.DeviceId);
+            var query = unitOfWork.Devices.GetQueryable(false).Where(d => !d.IsDeleted && d.Status == InUseStatus && !linked.Contains(d.Id));
+            if (branchId.HasValue) query = query.Where(d => d.BranchId == branchId.Value);
+            if (departmentId.HasValue) query = query.Where(d => d.DepartmentId == departmentId.Value);
+
+            var devices = await unitOfWork.Devices.ToListAsync(query,
+                d => new UncoveredPc(d.Id, d.DeviceCode, d.DeviceName, d.BranchId, d.DepartmentId, d.ManagerDomainAccount));
+            return devices.Where(d => ComputerNameParser.Parse(d.DeviceName) != null || ComputerNameParser.Parse(d.DeviceCode) != null).ToList();
+        }
+
+        // Device.Status "Đang sử dụng"; spare, liquidated and in-repair PCs are not expected to run an agent.
+        private const int InUseStatus = 1;
 
         public static string NormalizeMachineName(string machineName)
         {

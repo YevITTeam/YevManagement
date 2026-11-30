@@ -152,6 +152,7 @@ namespace Asset.Application.Dtos.UsbLogs
         public int AgentCount { get; set; }
         public int AgentOnlineCount { get; set; }
         public int AgentStaleCount { get; set; }
+        public int NoAgentCount { get; set; }
         public int MachinesConnectedNow { get; set; }
         public int BlockedNow { get; set; }
         public int SessionsToday { get; set; }

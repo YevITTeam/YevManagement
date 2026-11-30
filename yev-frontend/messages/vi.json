@@ -2798,7 +2798,8 @@
       "writeBlockedTitle": "Đang cắm USB bị chặn ghi",
       "exportMachines": "Danh sách máy",
       "lastConnected": "Cắm gần nhất",
-      "noAgent": "Chưa có agent"
+      "noAgent": "Chưa có agent",
+      "noAgentTitle": "Máy tính đang sử dụng (theo Quản lý thiết bị) chưa cài agent: không ghi log, không chặn USB"
     },
     "machineDetail": {
       "back": "Quay lại",
@@ -2965,6 +2966,8 @@
     "fileSearch": {
       "searchPlaceholder": "Tên hoặc đường dẫn file",
       "extension": "Đuôi file",
+      "size": "Kích thước (byte)",
+      "sizeTitle": "Kích thước chính xác tính bằng byte, xem ở Properties của file (dòng Size). Tìm ra file kể cả khi đã bị đổi tên",
       "dateRange": "Khoảng ngày thao tác",
       "allDirections": "Tất cả thao tác",
       "out": "Ghi ra USB",

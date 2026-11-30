@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plug, ShieldAlert, ShieldX, TriangleAlert, Unplug } from "lucide-react";
+import { MonitorX, Plug, ShieldAlert, ShieldX, TriangleAlert, Unplug } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
@@ -26,7 +26,7 @@ import { TableScroll } from "@/components/ui/TableScroll";
 const PAGE_SIZE = 20;
 const COLUMNS = 10;
 
-const emptyFilters = { keyword: "", fromDate: "", toDate: "", connectedNowOnly: false, sensitiveOnly: false, staleOnly: false, branchId: 0, departmentId: 0 };
+const emptyFilters = { keyword: "", fromDate: "", toDate: "", connectedNowOnly: false, sensitiveOnly: false, staleOnly: false, noAgentOnly: false, branchId: 0, departmentId: 0 };
 
 // Every PC with an agent plus PCs that only have USB history: agent health and USB use on one row.
 export default function UsbMachineList() {
@@ -55,6 +55,7 @@ export default function UsbMachineList() {
         connectedNowOnly: applied.connectedNowOnly,
         sensitiveOnly: applied.sensitiveOnly,
         staleOnly: applied.staleOnly,
+        noAgentOnly: applied.noAgentOnly,
         branchId: applied.branchId || undefined,
         departmentId: applied.departmentId || undefined,
     });
@@ -135,6 +136,14 @@ export default function UsbMachineList() {
                     compact
                 />
                 <ToggleChip checked={draft.staleOnly} onChange={(staleOnly) => setDraft({ ...draft, staleOnly })} icon={Unplug} label={t("common.stale")} title={t("agents.staleTitle")} compact />
+                <ToggleChip
+                    checked={draft.noAgentOnly}
+                    onChange={(noAgentOnly) => setDraft({ ...draft, noAgentOnly })}
+                    icon={MonitorX}
+                    label={t("machines.noAgent")}
+                    title={t("machines.noAgentTitle")}
+                    compact
+                />
                 <FilterActions onSearch={handleSearch} onReset={handleReset} onRefresh={() => refetch()} disabled={isLoading} />
             </ListToolbar>
 

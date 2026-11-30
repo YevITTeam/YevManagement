@@ -49,6 +49,7 @@ public sealed partial class UsbMonitor : BackgroundService
         public UsbDrive? Drive { get; init; }
         public Phone? Phone { get; init; }
         public DriveSession? Watcher { get; set; }
+        public PhoneFiles? Files { get; set; }
         public int? PolicyResult { get; set; }
         // Set while a block waits for open files to close; after BlockGrace the volume is locked anyway.
         public DateTime? BlockDeferredSince { get; set; }
@@ -200,6 +201,10 @@ public sealed partial class UsbMonitor : BackgroundService
 
         if (_policy.Revision != _appliedRevision || _reevaluationPending) Reevaluate(drives.Values);
         RetryFullBlocks(drives.Values);
+
+        if (phones != null)
+            foreach (var t in _sessions.Values.Where(t => t.Phone is { BlockNodes.Count: > 0 } && t.Files == null && t.PolicyResult != PolicyResults.Blocked))
+                t.Files = PhoneFiles.Attach(t.Phone!.BlockNodes, t.SessionId, _queue, _logger);
 
         var readable = _policy.Current.TrackCopyIn
             ? _sessions.Values.Where(t => t.Watcher != null).Select(t => new CopyInMonitor.UsbRoot(t.Drive!.Letter + "\\", t.SessionId)).ToList()
@@ -447,6 +452,11 @@ public sealed partial class UsbMonitor : BackgroundService
             if (decision == tracked.PolicyResult) continue;
 
             tracked.PolicyResult = EnforcePhone(phone, decision);
+            if (tracked.PolicyResult == PolicyResults.Blocked)
+            {
+                tracked.Files?.Dispose();
+                tracked.Files = null;
+            }
             _queue.Enqueue(new AgentEvent { Type = EventTypes.Policy, SessionId = tracked.SessionId, PolicyResult = tracked.PolicyResult });
             _logger.LogInformation("Device {Name} policy is now {Result}", phone.Name, tracked.PolicyResult);
             NotifyPhone(phone, tracked.PolicyResult);
@@ -544,6 +554,7 @@ public sealed partial class UsbMonitor : BackgroundService
         var tracked = _sessions[key];
         _sessions.Remove(key);
         tracked.Watcher?.Dispose();
+        tracked.Files?.Dispose();
 
         _queue.Enqueue(new AgentEvent { Type = EventTypes.Disconnected, SessionId = tracked.SessionId });
         SaveActiveSessions();
@@ -616,8 +627,9 @@ public sealed partial class UsbMonitor : BackgroundService
         var result = new Dictionary<string, Phone>();
 
         using var searcher = new ManagementObjectSearcher(
-            "SELECT PNPDeviceID, Name, PNPClass, Service FROM Win32_PnPEntity WHERE PNPClass = 'WPD' OR PNPClass = 'Image' "
-            + "OR PNPClass = 'AndroidUsbDeviceClass' OR Service = 'WUDFWpdMtp' OR Service = 'WUDFWpdPtp' OR Service = 'WUDFWpdFs'");
+            "SELECT PNPDeviceID, Name, PNPClass, Service, CompatibleID FROM Win32_PnPEntity WHERE PNPClass = 'WPD' OR PNPClass = 'Image' "
+            + "OR PNPClass = 'AndroidUsbDeviceClass' OR Service = 'WUDFWpdMtp' OR Service = 'WUDFWpdPtp' OR Service = 'WUDFWpdFs' "
+            + "OR Service = 'WINUSB'");
         foreach (ManagementObject entity in searcher.Get())
         {
             using (entity)
@@ -625,13 +637,17 @@ public sealed partial class UsbMonitor : BackgroundService
                 var pnpId = entity["PNPDeviceID"] as string ?? "";
                 if (!pnpId.StartsWith(@"USB\", StringComparison.OrdinalIgnoreCase)) continue;
 
+                // Vendor ADB drivers often bind plain WinUSB; only the Android interface class (FF/42) marks the node as a phone.
+                var adb = (entity["CompatibleID"] as string[])?.Any(id => id.StartsWith(@"USB\Class_ff&SubClass_42", StringComparison.OrdinalIgnoreCase)) == true;
+                if (!adb && string.Equals(entity["Service"] as string, "WINUSB", StringComparison.OrdinalIgnoreCase)) continue;
+
                 // A composite phone exposes interface nodes ("&MI_xx"); its serial lives on the parent USB node.
                 var usbId = pnpId.Contains("&MI_", StringComparison.OrdinalIgnoreCase) ? UsbTopology.FindUsbAncestor(pnpId) : pnpId;
                 var identity = usbId == null ? null : ParseUsbId(usbId);
                 if (identity == null) continue;
 
                 var pnpClass = entity["PNPClass"] as string ?? "";
-                var transfer = pnpClass is "WPD" or "AndroidUsbDeviceClass"
+                var transfer = adb || pnpClass is "WPD" or "AndroidUsbDeviceClass"
                                || TransferServices.Contains(entity["Service"] as string ?? "", StringComparer.OrdinalIgnoreCase);
                 var name = entity["Name"] as string;
                 var key = PhonePrefix + usbId;

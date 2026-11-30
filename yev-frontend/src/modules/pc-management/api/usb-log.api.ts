@@ -97,6 +97,7 @@ export interface GetUsbMachinesParams {
     connectedNowOnly?: boolean;
     sensitiveOnly?: boolean;
     staleOnly?: boolean;
+    noAgentOnly?: boolean;
     branchId?: number;
     departmentId?: number;
     sortBy?: string;
@@ -112,6 +113,7 @@ export interface SearchUsbFilesParams {
     toDate?: string;
     // "out" = written to the USB, "in" = copied onto the PC, "deleted".
     direction?: string;
+    sizeBytes?: number;
     sensitiveOnly?: boolean;
     branchId?: number;
     departmentId?: number;

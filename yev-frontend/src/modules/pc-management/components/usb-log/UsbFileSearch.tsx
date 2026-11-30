@@ -23,7 +23,7 @@ import { TableScroll } from "@/components/ui/TableScroll";
 const PAGE_SIZE = 20;
 const COLUMNS = 8;
 
-const emptyFilters = { keyword: "", extension: "", fromDate: "", toDate: "", direction: "", sensitiveOnly: false, branchId: 0, departmentId: 0 };
+const emptyFilters = { keyword: "", extension: "", fromDate: "", toDate: "", direction: "", sizeBytes: "", sensitiveOnly: false, branchId: 0, departmentId: 0 };
 
 // Leak investigation starts from the file: every operation on it across all PCs, with the machine, user and USB.
 export default function UsbFileSearch() {
@@ -49,6 +49,7 @@ export default function UsbFileSearch() {
         fromDate: applied.fromDate || undefined,
         toDate: applied.toDate || undefined,
         direction: applied.direction || undefined,
+        sizeBytes: toBytes(applied.sizeBytes),
         sensitiveOnly: applied.sensitiveOnly,
         branchId: applied.branchId || undefined,
         departmentId: applied.departmentId || undefined,
@@ -112,6 +113,16 @@ export default function UsbFileSearch() {
                     aria-label={t("fileSearch.extension")}
                     title={t("fileSearch.extension")}
                     className={`${fieldClassName} w-24`}
+                />
+                <input
+                    value={draft.sizeBytes}
+                    onChange={(event) => setDraft({ ...draft, sizeBytes: event.target.value })}
+                    onKeyDown={(event) => event.key === "Enter" && handleSearch()}
+                    inputMode="numeric"
+                    placeholder={t("fileSearch.size")}
+                    aria-label={t("fileSearch.size")}
+                    title={t("fileSearch.sizeTitle")}
+                    className={`${fieldClassName} w-32`}
                 />
                 <DateRange from={draft.fromDate} to={draft.toDate} onChange={(range) => setDraft({ ...draft, ...range })} title={t("fileSearch.dateRange")} />
                 <div className="w-[calc(50%-0.25rem)] sm:w-36">
@@ -184,4 +195,10 @@ export default function UsbFileSearch() {
             <Pagination pageSize={pageSize} onPageSizeChange={setPageSize} pageIndex={pageIndex} totalPages={totalPages} onPageChange={setPageIndex} disabled={isLoading} summary={summary} compactSummary={summary} />
         </section>
     );
+}
+
+// Accepts the size as Windows Properties shows it ("1.234.567" or "1,234,567"); anything else means no filter.
+function toBytes(value: string) {
+    const digits = value.replace(/[\s.,]/g, "");
+    return /^\d+$/.test(digits) ? Number(digits) : undefined;
 }

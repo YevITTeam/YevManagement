@@ -57,6 +57,8 @@ namespace Asset.Application.Dtos.UsbLogs
         public bool SensitiveOnly { get; set; }
         // Agents silent for 24h; PCs without an agent row never match.
         public bool StaleOnly { get; set; }
+        // PCs without an agent, including in-use PCs from asset Devices that never had one.
+        public bool NoAgentOnly { get; set; }
         public int? BranchId { get; set; }
         public int? DepartmentId { get; set; }
         public string? SortBy { get; set; }
@@ -144,6 +146,8 @@ namespace Asset.Application.Dtos.UsbLogs
         public DateTime? ToDate { get; set; }
         // "out" = written to the USB (create/modify/rename), "in" = copied onto the PC, "deleted".
         public string? Direction { get; set; }
+        // Exact size in bytes: finds a leaked file even after it was renamed.
+        public long? SizeBytes { get; set; }
         public bool SensitiveOnly { get; set; }
         public int? BranchId { get; set; }
         public int? DepartmentId { get; set; }

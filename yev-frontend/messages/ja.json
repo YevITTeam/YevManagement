@@ -2798,7 +2798,8 @@
       "writeBlockedTitle": "書き込みがブロックされたUSBが接続中のPC",
       "exportMachines": "PC一覧",
       "lastConnected": "最終USB接続",
-      "noAgent": "エージェントなし"
+      "noAgent": "エージェントなし",
+      "noAgentTitle": "使用中のPC（デバイス管理）でエージェント未導入：ログもUSBブロックもなし"
     },
     "machineDetail": {
       "back": "戻る",
@@ -2964,6 +2965,8 @@
     },
     "fileSearch": {
       "searchPlaceholder": "ファイル名・パス",
+      "size": "サイズ（バイト）",
+      "sizeTitle": "ファイルのプロパティの「サイズ」に表示されるバイト数。名前を変えたファイルも検索できます",
       "extension": "拡張子",
       "dateRange": "操作期間",
       "allDirections": "すべての操作",
