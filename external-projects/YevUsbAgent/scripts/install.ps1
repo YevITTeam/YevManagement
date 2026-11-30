@@ -46,19 +46,33 @@ try {
         $ApiKey = 'dpapi:' + [Convert]::ToBase64String($bytes)
     }
     # The Windows event log provider ignores Information unless asked, and the USB connect/disconnect lines are Information.
-    @{
+    $config = @{
         Agent   = @{ ServerUrl = $ServerUrl; ApiKey = $ApiKey }
         Logging = @{ EventLog = @{ LogLevel = @{ Default = 'Information' } } }
-    } | ConvertTo-Json -Depth 5 |
-        Set-Content "$InstallDir\appsettings.json.new" -Encoding UTF8
-    # Swap in one step: a write that fails halfway once left a 0-byte config, losing the key and crashing the service.
-    Move-Item "$InstallDir\appsettings.json.new" "$InstallDir\appsettings.json" -Force
+    } | ConvertTo-Json -Depth 5
+    # Swap in one step: a write that failed halfway once left a 0-byte config. Security software briefly locks
+    # freshly written files ("Stream was not readable"), so retry before giving up.
+    for ($try = 1; ; $try++) {
+        try {
+            Set-Content "$InstallDir\appsettings.json.new" $config -Encoding UTF8
+            Move-Item "$InstallDir\appsettings.json.new" "$InstallDir\appsettings.json" -Force
+            break
+        }
+        catch {
+            if ($try -ge 5) { throw }
+            Write-Warning "Ghi appsettings.json lan $try loi: $($_.Exception.Message); thu lai."
+            Start-Sleep -Seconds 2
+        }
+    }
     # Defence in depth on top of DPAPI: only SYSTEM (the service) and Administrators may read it.
     & "$sys\icacls.exe" "$InstallDir\appsettings.json" /inheritance:r /grant:r '*S-1-5-18:(R)' '*S-1-5-32-544:(F)' | Out-Null
 
-    # The service reports this as its "installed" event on start.
-    @{ By = [Security.Principal.WindowsIdentity]::GetCurrent().Name; Reason = $Reason } | ConvertTo-Json |
-        Set-Content "$dataDir\installed.json" -Encoding UTF8
+    # The service reports this as its "installed" event on start; losing it only loses that one log line.
+    try {
+        @{ By = [Security.Principal.WindowsIdentity]::GetCurrent().Name; Reason = $Reason } | ConvertTo-Json |
+            Set-Content "$dataDir\installed.json" -Encoding UTF8
+    }
+    catch { Write-Warning "Khong ghi duoc installed.json: $($_.Exception.Message)" }
 
     if (-not (Get-Service $name -ErrorAction SilentlyContinue)) {
         New-Service -Name $name -BinaryPathName "`"$InstallDir\YevUsbAgent.exe`"" `
@@ -69,5 +83,7 @@ try {
     Write-Host "Da cai va khoi dong dich vu $name (server: $ServerUrl)."
 }
 finally {
+    # The service was stopped above; a failed step must not leave the PC unprotected until the next reboot.
+    if ((Get-Service $name -ErrorAction SilentlyContinue).Status -eq 'Stopped') { Start-Service $name -ErrorAction SilentlyContinue }
     Stop-Transcript | Out-Null
 }

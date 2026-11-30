@@ -38,7 +38,7 @@ Bản tự cập nhật do **BE ký** khi upload, bằng khoá riêng ở `App_D
 1. Tăng `<Version>` trong `YevUsbAgent.csproj`, chạy `build.ps1` (không cần `-ApiKey`: bản tự cập nhật giữ `ServerUrl`/`ApiKey` của bản đang cài).
 2. Web → Quản lý USB → tab Agent → "Bản agent" → tải `dist\YevUsbAgent.exe` lên (BE tự ký, phiên bản lấy từ exe).
 3. Chọn "Tự cập nhật lên" = bản mới, "Máy nhận trước" = vài máy thử → Lưu. Xem cột Sự kiện/nhật ký các máy đó ("Cài đặt … (tự cập nhật)" rồi "Khởi động"), ổn thì xoá "Máy nhận trước" cho mọi máy cập nhật. Chọn lại bản cũ = rollback.
-4. Agent tải bản đó, kiểm SHA-256 + chữ ký, chạy `exe --install --silent --self-update`; lỗi thì có sự kiện "Cập nhật lỗi" và 6 giờ sau mới thử lại.
+4. Agent (≥1.6.4) chờ ngẫu nhiên 0–30 phút để cả đội máy không tải exe ~38 MB cùng lúc, rồi tải bản đó, kiểm SHA-256 + chữ ký, chạy `exe --install --silent --self-update`; lỗi thì có sự kiện "Cập nhật lỗi" và 6 giờ sau mới thử lại. Bộ cài ghi `appsettings.json` ra file tạm rồi thay một bước (thử lại 5 lần nếu phần mềm bảo mật đang khoá file) và luôn khởi động lại dịch vụ dù có bước lỗi. Vẫn nên mở theo đợt bằng "Máy nhận trước".
 
 ## Cài đặt
 | Cách | Lệnh |

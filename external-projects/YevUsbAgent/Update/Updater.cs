@@ -12,6 +12,11 @@ public sealed class Updater
     // A version that failed is not retried for a while, so a bad release cannot loop a download every minute.
     private static readonly TimeSpan RetryAfter = TimeSpan.FromHours(6);
 
+    // Spreads a fleet-wide rollout: ~2000 PCs fetching a 38 MB exe in the same minute would saturate the server's link.
+    private static readonly TimeSpan MaxSpread = TimeSpan.FromMinutes(30);
+    private string? _waitVersion;
+    private DateTime _waitUntil;
+
     private readonly EventQueue _queue;
     private readonly ILogger<Updater> _logger;
     private readonly HttpClient _http;
@@ -31,6 +36,13 @@ public sealed class Updater
     public async Task InstallAsync(UpdateInfo update, CancellationToken ct)
     {
         if (update.Version == PolicySync.AgentVersion || RecentlyAttempted(update.Version)) return;
+        if (_waitVersion != update.Version)
+        {
+            _waitVersion = update.Version;
+            _waitUntil = DateTime.UtcNow + MaxSpread * Random.Shared.NextDouble();
+            _logger.LogInformation("Agent {Version} available; installing after {Time:HH:mm} UTC.", update.Version, _waitUntil);
+        }
+        if (DateTime.UtcNow < _waitUntil) return;
         File.WriteAllText(_attemptPath, $"{update.Version}|{DateTime.UtcNow.Ticks}");
 
         var exe = Path.Combine(_dir, "YevUsbAgent.exe");
