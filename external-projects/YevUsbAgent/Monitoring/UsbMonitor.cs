@@ -214,8 +214,18 @@ public sealed partial class UsbMonitor : BackgroundService
 
     private int? Decide(UsbIdentity identity) => _policy.Current.Decide(identity.Key, identity.Serial);
 
-    // Phones and cameras have no read-only mode: anything short of a block lets them through.
-    private int? DecidePhone(UsbIdentity identity) => Decide(identity) is PolicyResults.ReadOnly ? PolicyResults.Approved : Decide(identity);
+    // Phones and cameras have no read-only mode: anything short of a block lets them through. A phone reports another PID per
+    // USB mode, so an approval under any PID with the same VID + serial covers it.
+    private int? DecidePhone(UsbIdentity identity)
+    {
+        var policy = _policy.Current;
+        var prefix = identity.VendorId + "|";
+        var suffix = "|" + identity.Serial.ToUpperInvariant();
+        var key = policy.Approved.Concat(policy.ReadOnly).FirstOrDefault(k => k.StartsWith(prefix, StringComparison.Ordinal) && k.EndsWith(suffix, StringComparison.Ordinal))
+                  ?? identity.Key;
+        var decision = policy.Decide(key, identity.Serial);
+        return decision is PolicyResults.ReadOnly ? PolicyResults.Approved : decision;
+    }
 
     private static bool IsCard(UsbDrive drive) => drive.Identity.VendorId == "SD";
 
@@ -435,7 +445,8 @@ public sealed partial class UsbMonitor : BackgroundService
         // Disks disabled earlier and now allowed, plugged in or not: Windows would otherwise keep them off forever.
         foreach (var blocked in _blocked.Values.ToList())
         {
-            if (Decide(new UsbIdentity(blocked.VendorId, blocked.ProductId, blocked.Serial)) == PolicyResults.Blocked) continue;
+            var identity = new UsbIdentity(blocked.VendorId, blocked.ProductId, blocked.Serial);
+            if ((blocked.Phone ? DecidePhone(identity) : Decide(identity)) == PolicyResults.Blocked) continue;
 
             DeviceBlock.Enable(blocked.PnpId, _logger);
             _blocked.Remove(blocked.PnpId);

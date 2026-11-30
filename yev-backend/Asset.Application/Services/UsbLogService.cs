@@ -104,11 +104,16 @@ namespace Asset.Application.Services
             var deviceClass = Trunc(ev.DeviceClass?.Trim(), 50) ?? UsbDeviceClasses.DiskDrive;
             var isDisk = deviceClass == UsbDeviceClasses.DiskDrive;
 
-            var key = $"{vendorId}|{productId}|{serial}";
+            // A phone reports another PID per USB mode (file transfer, charging + debugging); keep it one device by VID + serial.
+            var isPhone = deviceClass == UsbDeviceClasses.Wpd && serial.Length > 0;
+            var key = isPhone ? $"{vendorId}|*|{serial}" : $"{vendorId}|{productId}|{serial}";
             if (!usbDevices.TryGetValue(key, out var usbDevice))
             {
-                usbDevice = await _unitOfWork.UsbDevices.FirstOrDefaultAsync(
-                    u => u.VendorId == vendorId && u.ProductId == productId && u.SerialNumber == serial);
+                usbDevice = isPhone
+                    ? (await _unitOfWork.UsbDevices.FindAsync(u => u.VendorId == vendorId && u.SerialNumber == serial && u.DeviceClass == deviceClass))
+                        .OrderBy(u => u.Id).FirstOrDefault()
+                    : await _unitOfWork.UsbDevices.FirstOrDefaultAsync(
+                        u => u.VendorId == vendorId && u.ProductId == productId && u.SerialNumber == serial);
 
                 if (usbDevice == null)
                 {
