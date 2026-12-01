@@ -650,7 +650,8 @@
       "filterAll": "すべて",
       "productionFilters": "ライン情報",
       "filterStatusAll": "すべての状態",
-      "accumulationModeYearHint": "1ファイルにT1〜T12列"
+      "accumulationModeYearHint": "1ファイルにT1〜T12列",
+      "teamFollowsLineHint": "チームはラインに従います（カタログ > ラインで変更）"
     },
     "ProductionEmployeeList": {
       "filterBlockPlaceholder": "Line",
@@ -892,13 +893,6 @@
       "filterGroupLabel": "グループ",
       "filterAllGroup": "すべてのグループ",
       "officeFilterLoadError": "部署/グループの一覧を読み込めませんでした。",
-      "filterProductionTeamLabel": "Team",
-      "filterAllProductionTeam": "すべてのTeam",
-      "filterProductionLineLabel": "Line",
-      "filterAllProductionLine": "すべてのLine",
-      "filterProductionShiftTeamLabel": "シフトグループ",
-      "filterAllProductionShiftTeam": "すべてのシフトグループ",
-      "productionFilterLoadError": "Team/Line/シフトグループの一覧を読み込めませんでした。",
       "calendarTitle": "未承認の申請がある日",
       "calendarPrevMonth": "前の月",
       "calendarNextMonth": "次の月",
@@ -907,10 +901,6 @@
       "calendarLoadError": "未承認カレンダーを読み込めませんでした。",
       "filterWorkshopLabel": "工場",
       "filterAllWorkshop": "すべての工場",
-      "filterTypeLabel": "申請の種類",
-      "filterAllType": "すべての種類",
-      "typeOffice": "オフィス",
-      "typeProduction": "生産ライン",
       "statusPendingShort": "承認待ち",
       "approveConfirmButton": "承認",
       "editInNewTab": "編集（新しいタブ）"

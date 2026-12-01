@@ -42,6 +42,7 @@ namespace Attendance.Application.Services
                         ProductionLineId = l.ProductionLineId,
                         ShiftTeamId = l.ShiftTeamId,
                         LineCode = l.ProductionLine.LineCode,
+                        TeamCode = l.ProductionLine.Team != null ? l.ProductionLine.Team.Code : null,
                         ShiftTeamCode = l.ShiftTeam.Code
                     }).ToList()
                 }
@@ -68,6 +69,7 @@ namespace Attendance.Application.Services
                         ProductionLineId = l.ProductionLineId,
                         ShiftTeamId = l.ShiftTeamId,
                         LineCode = l.ProductionLine.LineCode,
+                        TeamCode = l.ProductionLine.Team != null ? l.ProductionLine.Team.Code : null,
                         ShiftTeamCode = l.ShiftTeam.Code
                     }).ToList()
                 }
@@ -95,6 +97,7 @@ namespace Attendance.Application.Services
                         ProductionLineId = l.ProductionLineId,
                         ShiftTeamId = l.ShiftTeamId,
                         LineCode = l.ProductionLine.LineCode,
+                        TeamCode = l.ProductionLine.Team != null ? l.ProductionLine.Team.Code : null,
                         ShiftTeamCode = l.ShiftTeam.Code
                     }).ToList()
                 }
@@ -120,6 +123,7 @@ namespace Attendance.Application.Services
                     ProductionLineId = l.ProductionLineId,
                     ShiftTeamId = l.ShiftTeamId,
                     LineCode = l.ProductionLine.LineCode,
+                    TeamCode = l.ProductionLine.Team != null ? l.ProductionLine.Team.Code : null,
                     ShiftTeamCode = l.ShiftTeam.Code
                 }).ToList()
             })).FirstOrDefault();

@@ -186,6 +186,7 @@ const EmployeeList = forwardRef<ListHandle, ListToolbarProps>(function EmployeeL
         setWorkshopId(nextId);
         setGroupId("");
         setPageIndex(1);
+        if (nextId !== "" && teamId !== "" && teamOptions.find((o) => o.id === teamId)?.workshopId !== nextId) handleSelectTeam("");
     };
 
     const handleSelectGroup = (nextId: number | "") => {
@@ -257,6 +258,14 @@ const EmployeeList = forwardRef<ListHandle, ListToolbarProps>(function EmployeeL
         label: localeName(locale, w.workshopNameVn, w.workshopNameJp)[0],
         searchText: `${w.workshopNameVn} ${w.workshopNameJp ?? ""}`.toLowerCase(),
     }));
+    // Each workshop has its own teams ("1" exists in several), so a repeated code carries its workshop name.
+    const visibleTeams = teamOptions.filter((o) => workshopId === "" || o.workshopId === workshopId);
+    const teamSelectOptions: SelectOption[] = toProductionOptions(visibleTeams).map((option, i) => {
+        const team = visibleTeams[i];
+        const workshop = workshops.find((w) => w.id === team.workshopId);
+        const repeated = visibleTeams.some((o) => o.id !== team.id && o.code === team.code);
+        return repeated && workshop ? { ...option, label: `${option.label} (${localeName(locale, workshop.workshopNameVn, workshop.workshopNameJp)[0]})` } : option;
+    });
     const groupOptions: SelectOption[] = groups
         .filter((g) => workshopId === "" || g.workshopId === workshopId)
         .map((g) => ({
@@ -524,7 +533,7 @@ const EmployeeList = forwardRef<ListHandle, ListToolbarProps>(function EmployeeL
                     />
                     <FilterPopover icon={Factory} label={t("productionFilters")} count={productionFilterCount}>
                         <SearchableSelect
-                            options={toProductionOptions(teamOptions)}
+                            options={teamSelectOptions}
                             value={teamId}
                             onChange={handleSelectTeam}
                             placeholder={tProduction("filterTeamPlaceholder")}

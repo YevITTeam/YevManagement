@@ -650,7 +650,8 @@
       "filterAll": "Tất cả",
       "productionFilters": "Dưới chuyền",
       "filterStatusAll": "Tất cả trạng thái",
-      "accumulationModeYearHint": "Một file gồm các cột T1–T12"
+      "accumulationModeYearHint": "Một file gồm các cột T1–T12",
+      "teamFollowsLineHint": "Team theo Line, đổi ở Danh mục > Line"
     },
     "ProductionEmployeeList": {
       "filterBlockPlaceholder": "Line",
@@ -892,13 +893,6 @@
       "filterGroupLabel": "Nhóm",
       "filterAllGroup": "Tất cả Nhóm",
       "officeFilterLoadError": "Không thể tải danh sách Bộ phận/Nhóm.",
-      "filterProductionTeamLabel": "Team",
-      "filterAllProductionTeam": "Tất cả Team",
-      "filterProductionLineLabel": "Line",
-      "filterAllProductionLine": "Tất cả Line",
-      "filterProductionShiftTeamLabel": "Nhóm ca",
-      "filterAllProductionShiftTeam": "Tất cả Nhóm ca",
-      "productionFilterLoadError": "Không thể tải danh sách Team/Line/Nhóm ca.",
       "calendarTitle": "Ngày có đơn chưa duyệt",
       "calendarPrevMonth": "Tháng trước",
       "calendarNextMonth": "Tháng sau",
@@ -907,10 +901,6 @@
       "calendarLoadError": "Không thể tải lịch đơn chưa duyệt.",
       "filterWorkshopLabel": "Xưởng",
       "filterAllWorkshop": "Tất cả xưởng",
-      "filterTypeLabel": "Loại đơn",
-      "filterAllType": "Tất cả loại đơn",
-      "typeOffice": "Văn phòng",
-      "typeProduction": "Xưởng",
       "statusPendingShort": "Chờ duyệt",
       "approveConfirmButton": "Phê duyệt",
       "editInNewTab": "Sửa (tab mới)"

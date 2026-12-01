@@ -8,8 +8,6 @@ import { getPathname, useRouter } from "@/navigation";
 
 import { OtFormApi } from "@/modules/attendance/api/ot-form.api";
 import type { OtFormApprovalSummaryItemDto, OtFormListItemDto, PendingApprovalDateCountDto } from "@/modules/attendance/types/ot-form.dto";
-import { ProductionEmployeeApi } from "@/modules/attendance/api/production-employee.api";
-import type { ProductionOptionDto } from "@/modules/attendance/types/production-employee.dto";
 import { DepartmentApi } from "@/modules/attendance/api/department.api";
 import { WorkshopApi } from "@/modules/attendance/api/workshop.api";
 import type { DepartmentDto } from "@/modules/attendance/types/department.dto";
@@ -111,19 +109,13 @@ function ApprovalSummaryCell({
     );
 }
 
-type FormTypeFilter = "" | "office" | "production";
-
 const emptyAppliedFilters = {
     fromDate: "",
     toDate: "",
     status: "",
-    formType: "" as FormTypeFilter,
     workshopId: "" as number | "",
     departmentId: "" as number | "",
     groupId: "" as number | "",
-    productionTeamId: "" as number | "",
-    productionLineId: "" as number | "",
-    productionShiftTeamId: "" as number | "",
 };
 
 // What a tab keeps across opening a form and coming back.
@@ -133,13 +125,9 @@ type ListSnapshot = {
     fromDateInput: string;
     toDateInput: string;
     statusInput: string;
-    formTypeInput: FormTypeFilter;
     workshopId: number | "";
     departmentId: number | "";
     groupId: number | "";
-    productionTeamId: number | "";
-    productionLineId: number | "";
-    productionShiftTeamId: number | "";
     appliedFilters: typeof emptyAppliedFilters;
 };
 
@@ -177,14 +165,9 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
     const [toDateInput, setToDateInput] = useState(saved?.toDateInput ?? "");
     const [statusInput, setStatusInput] = useState(saved?.statusInput ?? "");
     // BE supports these filters on every list endpoint, so they show on all tabs.
-    // "" = all; "production" = floor forms (by line), "office" = office forms (by group).
-    const [formTypeInput, setFormTypeInput] = useState<FormTypeFilter>(saved?.formTypeInput ?? "");
     const [workshopId, setWorkshopId] = useState<number | "">(saved?.workshopId ?? "");
     const [departmentId, setDepartmentId] = useState<number | "">(saved?.departmentId ?? "");
     const [groupId, setGroupId] = useState<number | "">(saved?.groupId ?? "");
-    const [productionTeamId, setProductionTeamId] = useState<number | "">(saved?.productionTeamId ?? "");
-    const [productionLineId, setProductionLineId] = useState<number | "">(saved?.productionLineId ?? "");
-    const [productionShiftTeamId, setProductionShiftTeamId] = useState<number | "">(saved?.productionShiftTeamId ?? "");
     const [appliedFilters, setAppliedFilters] = useState(saved?.appliedFilters ?? emptyAppliedFilters);
     usePersistOnChange(listKey, {
         pageIndex,
@@ -192,28 +175,11 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
         fromDateInput,
         toDateInput,
         statusInput,
-        formTypeInput,
         workshopId,
         departmentId,
         groupId,
-        productionTeamId,
-        productionLineId,
-        productionShiftTeamId,
         appliedFilters,
     } satisfies ListSnapshot);
-
-    // Switching type drops the filters that no longer apply (snapshot compare in render, frontend-conventions.md §3).
-    const [prevFormTypeInput, setPrevFormTypeInput] = useState(formTypeInput);
-    if (prevFormTypeInput !== formTypeInput) {
-        setPrevFormTypeInput(formTypeInput);
-        if (formTypeInput === "production") {
-            setGroupId("");
-        } else {
-            setProductionTeamId("");
-            setProductionLineId("");
-            setProductionShiftTeamId("");
-        }
-    }
 
     // Mode change resets page and filters via render-time snapshot compare instead of an effect.
     const [prevMode, setPrevMode] = useState(mode);
@@ -223,13 +189,9 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
         setFromDateInput("");
         setToDateInput("");
         setStatusInput("");
-        setFormTypeInput("");
         setWorkshopId("");
         setDepartmentId("");
         setGroupId("");
-        setProductionTeamId("");
-        setProductionLineId("");
-        setProductionShiftTeamId("");
         setAppliedFilters(emptyAppliedFilters);
     }
 
@@ -240,13 +202,9 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
         toDate: appliedFilters.toDate || undefined,
         // Every pending form is InApproval, so the tab has no status filter (and ignores a stale persisted one).
         status: !isPendingTab && appliedFilters.status !== "" ? Number(appliedFilters.status) : undefined,
-        isProductionForm: appliedFilters.formType === "" ? undefined : appliedFilters.formType === "production",
         workshopId: appliedFilters.workshopId !== "" ? appliedFilters.workshopId : undefined,
         departmentId: appliedFilters.departmentId !== "" ? appliedFilters.departmentId : undefined,
         groupId: appliedFilters.groupId !== "" ? appliedFilters.groupId : undefined,
-        productionTeamId: appliedFilters.productionTeamId !== "" ? appliedFilters.productionTeamId : undefined,
-        productionLineId: appliedFilters.productionLineId !== "" ? appliedFilters.productionLineId : undefined,
-        productionShiftTeamId: appliedFilters.productionShiftTeamId !== "" ? appliedFilters.productionShiftTeamId : undefined,
     };
 
     // Department change may orphan the selected group; reset via render-time snapshot (frontend-conventions.md §3).
@@ -270,54 +228,6 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
         [departmentId, workshopId],
         setGroupOptions,
         t("officeFilterLoadError")
-    );
-
-    // Team change may orphan the selected Line; reset via render-time snapshot.
-    const [teamOptions, setTeamOptions] = useState<ProductionOptionDto[]>([]);
-    const [lineOptions, setLineOptions] = useState<ProductionOptionDto[]>([]);
-    const [shiftTeamOptions, setShiftTeamOptions] = useState<ProductionOptionDto[]>([]);
-    // Team/Line/shift only apply to floor forms; other types don't show or load them.
-    const showProductionFilter = formTypeInput === "production";
-    const showOfficeGroupFilter = formTypeInput !== "production";
-
-    useFetchEffect(
-        () => (showProductionFilter ? ProductionEmployeeApi.getTeamOptions() : Promise.resolve([])),
-        [showProductionFilter],
-        setTeamOptions,
-        t("productionFilterLoadError")
-    );
-
-    const [prevFilterTeamId, setPrevFilterTeamId] = useState(productionTeamId);
-    if (prevFilterTeamId !== productionTeamId) {
-        setPrevFilterTeamId(productionTeamId);
-        setProductionLineId("");
-    }
-
-    useFetchEffect(
-        () => (showProductionFilter ? ProductionEmployeeApi.getLineOptions(productionTeamId === "" ? undefined : productionTeamId) : Promise.resolve([])),
-        [showProductionFilter, productionTeamId],
-        setLineOptions,
-        t("productionFilterLoadError")
-    );
-
-    const filterShiftTeamKey = `${productionLineId}|${productionTeamId}`;
-    const [prevFilterShiftTeamKey, setPrevFilterShiftTeamKey] = useState(filterShiftTeamKey);
-    if (prevFilterShiftTeamKey !== filterShiftTeamKey) {
-        setPrevFilterShiftTeamKey(filterShiftTeamKey);
-        setProductionShiftTeamId("");
-    }
-
-    useFetchEffect(
-        () =>
-            showProductionFilter
-                ? ProductionEmployeeApi.getShiftTeamOptions(
-                      productionLineId === "" ? undefined : productionLineId,
-                      productionTeamId === "" ? undefined : productionTeamId
-                  )
-                : Promise.resolve([]),
-        [showProductionFilter, productionLineId, productionTeamId],
-        setShiftTeamOptions,
-        t("productionFilterLoadError")
     );
 
     // Mini calendar of dates with pending forms (pending-approvals tab only).
@@ -390,13 +300,9 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
             fromDate: fromDateInput,
             toDate: toDateInput,
             status: statusInput,
-            formType: formTypeInput,
             workshopId,
             departmentId,
             groupId,
-            productionTeamId,
-            productionLineId,
-            productionShiftTeamId,
         });
     };
 
@@ -404,13 +310,9 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
         setFromDateInput("");
         setToDateInput("");
         setStatusInput("");
-        setFormTypeInput("");
         setWorkshopId("");
         setDepartmentId("");
         setGroupId("");
-        setProductionTeamId("");
-        setProductionLineId("");
-        setProductionShiftTeamId("");
         setPageIndex(1);
         setAppliedFilters(emptyAppliedFilters);
     };
@@ -486,14 +388,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
         }
     };
 
-    const advancedFilterCount = [
-        appliedFilters.workshopId,
-        appliedFilters.departmentId,
-        appliedFilters.groupId,
-        appliedFilters.productionTeamId,
-        appliedFilters.productionLineId,
-        appliedFilters.productionShiftTeamId,
-    ].filter((value) => value !== "").length;
+    const advancedFilterCount = [appliedFilters.workshopId, appliedFilters.departmentId, appliedFilters.groupId].filter((value) => value !== "").length;
     // Columns that would repeat one value on every row of this tab are hidden.
     const showCreator = mode !== "my-forms";
     const showActions = mode === "my-forms";
@@ -600,17 +495,6 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                             ]}
                         />
                     )}
-                    <StyledSelect
-                        value={formTypeInput}
-                        onChange={setFormTypeInput}
-                        ariaLabel={t("filterTypeLabel")}
-                        triggerClassName={`${fieldClassName} w-40 pr-8`}
-                        options={[
-                            { value: "", label: t("filterAllType") },
-                            { value: "office", label: t("typeOffice") },
-                            { value: "production", label: t("typeProduction") },
-                        ]}
-                    />
                     <button
                         type="button"
                         onClick={() => setShowAdvancedFilter((current) => !current)}
@@ -657,61 +541,19 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                 searchText: `${option.departmentNameVn} ${option.departmentNameJp ?? ""}`.toLowerCase(),
                             }))}
                         />
-                        {showOfficeGroupFilter && (
-                            <SearchableSelect
-                                value={groupId}
-                                onChange={setGroupId}
-                                disabled={departmentId === ""}
-                                ariaLabel={t("filterGroupLabel")}
-                                placeholder={t("filterAllGroup")}
-                                triggerClassName={advancedTriggerClassName}
-                                options={groupOptions.map((option) => ({
-                                    value: option.id,
-                                    label: localeName(locale, option.groupNameVn, option.groupNameJp)[0],
-                                    searchText: `${option.groupNameVn} ${option.groupNameJp ?? ""}`.toLowerCase(),
-                                }))}
-                            />
-                        )}
-                        {showProductionFilter && (
-                            <>
-                                <SearchableSelect
-                                    value={productionTeamId}
-                                    onChange={setProductionTeamId}
-                                    ariaLabel={t("filterProductionTeamLabel")}
-                                    placeholder={t("filterAllProductionTeam")}
-                                    triggerClassName={advancedTriggerClassName}
-                                    options={teamOptions.map((option) => ({
-                                        value: option.id,
-                                        label: option.nameVn || option.code,
-                                        searchText: (option.nameVn || option.code).toLowerCase(),
-                                    }))}
-                                />
-                                <SearchableSelect
-                                    value={productionLineId}
-                                    onChange={setProductionLineId}
-                                    ariaLabel={t("filterProductionLineLabel")}
-                                    placeholder={t("filterAllProductionLine")}
-                                    triggerClassName={advancedTriggerClassName}
-                                    options={lineOptions.map((option) => ({
-                                        value: option.id,
-                                        label: option.nameVn || option.code,
-                                        searchText: (option.nameVn || option.code).toLowerCase(),
-                                    }))}
-                                />
-                                <SearchableSelect
-                                    value={productionShiftTeamId}
-                                    onChange={setProductionShiftTeamId}
-                                    ariaLabel={t("filterProductionShiftTeamLabel")}
-                                    placeholder={t("filterAllProductionShiftTeam")}
-                                    triggerClassName={advancedTriggerClassName}
-                                    options={shiftTeamOptions.map((option) => ({
-                                        value: option.id,
-                                        label: option.nameVn || option.code,
-                                        searchText: (option.nameVn || option.code).toLowerCase(),
-                                    }))}
-                                />
-                            </>
-                        )}
+                        <SearchableSelect
+                            value={groupId}
+                            onChange={setGroupId}
+                            disabled={departmentId === ""}
+                            ariaLabel={t("filterGroupLabel")}
+                            placeholder={t("filterAllGroup")}
+                            triggerClassName={advancedTriggerClassName}
+                            options={groupOptions.map((option) => ({
+                                value: option.id,
+                                label: localeName(locale, option.groupNameVn, option.groupNameJp)[0],
+                                searchText: `${option.groupNameVn} ${option.groupNameJp ?? ""}`.toLowerCase(),
+                            }))}
+                        />
                     </ListToolbar>
                 )}
 

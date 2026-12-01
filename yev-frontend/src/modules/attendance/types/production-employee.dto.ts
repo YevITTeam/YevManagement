@@ -24,5 +24,6 @@ export interface ProductionOptionDto {
     nameVn: string | null;
     // Task options only.
     staffKind?: string | null;
+    // Task and team options: team codes repeat across workshops.
     workshopId?: number | null;
 }

@@ -7,6 +7,7 @@ namespace Attendance.Application.Dtos.ProductionEmployees
         public string? NameVn { get; set; }
         // Task options only.
         public string? StaffKind { get; set; }
+        // Task and team options: team codes repeat across workshops.
         public int? WorkshopId { get; set; }
     }
 }

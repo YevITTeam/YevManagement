@@ -120,7 +120,7 @@ namespace Attendance.Application.Services
         {
             var items = await _unitOfWork.ProductionTeams.SelectAsync(
                 predicate: x => !x.IsDeleted,
-                selector: x => new ProductionOptionDto { Id = x.Id, Code = x.Code, NameVn = x.NameVn });
+                selector: x => new ProductionOptionDto { Id = x.Id, Code = x.Code, NameVn = x.NameVn, WorkshopId = x.WorkshopId });
             return items.OrderBy(x => x.Code.Length).ThenBy(x => x.Code).ToList();
         }
 

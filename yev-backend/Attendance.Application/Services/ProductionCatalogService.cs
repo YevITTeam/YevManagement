@@ -112,8 +112,13 @@ namespace Attendance.Application.Services
                     if (line.WorkshopId != request.WorkshopId && await _unitOfWork.Employees.FirstOrDefaultAsync(x => x.ProductionLineId == id && !x.IsDeleted) != null)
                         throw new DomainException("Line còn nhân viên đang gán, không thể đổi Xưởng.");
                     var lineRenamed = line.LineCode != code;
+                    var teamChanged = line.TeamId != request.TeamId;
                     line.LineCode = code;
                     ApplyLine(line, request);
+                    // An employee's team always follows their line, so a new line team carries over to them.
+                    if (teamChanged)
+                        foreach (var member in await _unitOfWork.Employees.FindAsync(x => x.ProductionLineId == id && !x.IsDeleted))
+                            member.TeamId = line.TeamId;
                     _unitOfWork.ProductionLines.Update(line);
                     if (lineRenamed)
                     {

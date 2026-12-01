@@ -3,6 +3,7 @@ export interface GroupLineDto {
     productionLineId: number;
     shiftTeamId: number;
     lineCode?: string | null;
+    teamCode?: string | null;
     shiftTeamCode?: string | null;
 }
 

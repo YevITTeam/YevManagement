@@ -86,6 +86,7 @@ interface LinePair {
     productionLineId: number;
     shiftTeamId: number;
     lineCode: string;
+    teamCode: string | null;
     shiftTeamCode: string;
 }
 
@@ -208,12 +209,13 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
     const linePairs: LinePair[] = selectedGroup
         ? effectiveGroups
               .filter((g) => g.departmentId === selectedGroup.departmentId && g.workshopId === selectedGroup.workshopId)
-              .flatMap((g) => (g.lines ?? []).map((l) => ({ ...l, groupId: g.id, lineCode: l.lineCode ?? "", shiftTeamCode: l.shiftTeamCode ?? "" })))
+              .flatMap((g) => (g.lines ?? []).map((l) => ({ ...l, groupId: g.id, lineCode: l.lineCode ?? "", teamCode: l.teamCode ?? null, shiftTeamCode: l.shiftTeamCode ?? "" })))
         : [];
     const uniqueBy = <T,>(items: T[], key: (item: T) => string | number) => items.filter((item, i) => items.findIndex((x) => key(x) === key(item)) === i);
     const lineOptions: SelectOption[] = uniqueBy(linePairs, (p) => p.productionLineId)
         .sort((a, b) => a.lineCode.localeCompare(b.lineCode))
         .map((p) => ({ value: p.productionLineId, label: p.lineCode, searchText: p.lineCode.toLowerCase() }));
+    const selectedPair = linePairs.find((p) => p.productionLineId === values.productionLineId);
     const shiftOptions = uniqueBy(linePairs.filter((p) => p.productionLineId === values.productionLineId), (p) => p.shiftTeamId)
         .map((p) => ({ value: p.shiftTeamId, label: shiftTeamNames[p.shiftTeamCode] ?? p.shiftTeamCode }));
 
@@ -518,8 +520,8 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
 
                         {needsGroup && selectedGroup && (
                             <FormSection title={t("productionFilters")}>
-                                {/* A single-pair group already fixes Line × Ca. */}
-                                {(selectedGroup.lines?.length ?? 0) > 1 && (
+                                {/* Any Line × Ca of the department's groups can be picked; the group follows it. */}
+                                {lineOptions.length > 0 && (
                                     <label className="block">
                                         <span className={fieldLabelClassName}>{tProduction("fieldLine")}</span>
                                         <SearchableSelect
@@ -531,7 +533,7 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                                         />
                                     </label>
                                 )}
-                                {(selectedGroup.lines?.length ?? 0) > 1 && (
+                                {lineOptions.length > 0 && (
                                     <div>
                                         <span className={fieldLabelClassName}>{tProduction("fieldShiftTeam")}</span>
                                         <StyledSelect
@@ -542,6 +544,15 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                                             triggerClassName={`${selectTriggerClassName} text-left`}
                                             ariaLabel={tProduction("fieldShiftTeam")}
                                         />
+                                    </div>
+                                )}
+                                {lineOptions.length > 0 && (
+                                    <div>
+                                        <span className={fieldLabelClassName}>{tProduction("colTeam")}</span>
+                                        {/* Set by the line's team in Danh mục, never typed per person. */}
+                                        <div title={t("teamFollowsLineHint")} className={`${fieldClassName} flex items-center bg-[#f8fafc] text-[#5e3f3a]`}>
+                                            {selectedPair?.teamCode ?? "-"}
+                                        </div>
                                     </div>
                                 )}
                                 <label className="block">
