@@ -16,9 +16,9 @@ import PasswordGeneratorCard from "./PasswordGeneratorCard";
 type SettingValues = Pick<AssetSettingDto, "liquidationAfterMonths" | "serverCheckBranchId">;
 
 const fieldClassName =
-    "h-9 rounded-md border border-[#e0e3e5] bg-white px-2.5 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-9 rounded-md border border-line bg-card px-2.5 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 const secondaryButtonClassName =
-    "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-[#e0e3e5] bg-white px-3 text-xs! font-semibold! text-[#191c1e] transition hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-card px-3 text-xs! font-semibold! text-fg transition hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-50";
 
 // Liquidation soft-delete job checks daily at 00:30 but only runs after the configured month interval.
 // The branch only scopes the network ping; daily QR scans follow Device.RequiresDailyCheck instead.
@@ -73,23 +73,23 @@ export default function AssetSettingPanel() {
 
     return (
         <div className="space-y-4">
-            <h1 className="text-lg font-semibold text-[#191c1e]">Cài đặt hệ thống</h1>
+            <h1 className="text-lg font-semibold text-fg">Cài đặt hệ thống</h1>
 
             <div className="grid items-start gap-4 xl:grid-cols-2">
-                <form onSubmit={handleSubmit} className="rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+                <form onSubmit={handleSubmit} className="rounded-xl border border-line bg-card shadow-sm">
                     {isLoading || !values ? (
                         <div className="space-y-3 p-4">
-                            <div className="h-9 animate-pulse rounded-md bg-[#eceef0]" />
-                            <div className="h-9 animate-pulse rounded-md bg-[#eceef0]" />
+                            <div className="h-9 animate-pulse rounded-md bg-fill-strong" />
+                            <div className="h-9 animate-pulse rounded-md bg-fill-strong" />
                         </div>
                     ) : (
-                        <div className="divide-y divide-[#f1f5f9]">
+                        <div className="divide-y divide-line-soft">
                             <SettingRow
                                 title="Tự động xóa thiết bị đã thanh lý"
                                 desc='Xóa mềm thiết bị "Đã thanh lý" (kèm gỡ IP, ẩn email — giống thao tác xóa thủ công). Job kiểm tra mỗi ngày lúc 00:30 nhưng chỉ chạy khi đã đủ số tháng cấu hình kể từ lần chạy gần nhất.'
                             >
                                 <div className="flex items-center gap-1.5">
-                                    <span className="text-xs text-[#8a8f94]">Mỗi</span>
+                                    <span className="text-xs text-fg-subtle">Mỗi</span>
                                     <input
                                         type="number"
                                         min={1}
@@ -101,7 +101,7 @@ export default function AssetSettingPanel() {
                                         aria-label="Số tháng giữa 2 lần tự động xóa"
                                         className={`${fieldClassName} w-20`}
                                     />
-                                    <span className="text-xs text-[#8a8f94]">tháng</span>
+                                    <span className="text-xs text-fg-subtle">tháng</span>
                                 </div>
                             </SettingRow>
                             <SettingRow
@@ -122,10 +122,10 @@ export default function AssetSettingPanel() {
                         </div>
                     )}
 
-                    <div className="flex items-center justify-end gap-3 rounded-b-xl border-t border-[#e0e3e5] px-4 py-2.5">
+                    <div className="flex items-center justify-end gap-3 rounded-b-xl border-t border-line px-4 py-2.5">
                         {isDirty && (
                             <>
-                                <span className="text-xs text-[#9a5b00]">Chưa lưu</span>
+                                <span className="text-xs text-warn">Chưa lưu</span>
                                 <button type="button" onClick={() => setValues(saved)} disabled={isSaving} className={secondaryButtonClassName}>
                                     <Undo2 className="h-3.5 w-3.5" />
                                     Hoàn tác
@@ -153,7 +153,7 @@ export default function AssetSettingPanel() {
 function SettingRow({ title, desc, children }: { title: string; desc: string; children: React.ReactNode }) {
     return (
         <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
-            <h2 className="cursor-help text-sm font-semibold text-[#191c1e] decoration-dotted underline-offset-4 hover:underline" title={desc}>
+            <h2 className="cursor-help text-sm font-semibold text-fg decoration-dotted underline-offset-4 hover:underline" title={desc}>
                 {title}
             </h2>
             {children}

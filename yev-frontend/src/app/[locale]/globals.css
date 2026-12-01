@@ -1,5 +1,163 @@
 @import "tailwindcss";
 
+/* Dark styles are screen-only so printing always comes out light; `.light` keeps paper-like islands (previews, QR) light. */
+@custom-variant dark {
+  @media screen {
+    &:where(.dark, .dark *):not(:where(.light, .light *)) {
+      @slot;
+    }
+  }
+}
+
+:root,
+.light {
+  color-scheme: light;
+  --page: #f7f9fb;
+  --card: #ffffff;
+  --sunken: #f8fafc;
+  --fill: #f2f4f6;
+  --fill-alt: #f2f4f7;
+  --fill-strong: #eceef0;
+  --fill-deep: #e6e9ec;
+  --hover: #e8ecf1;
+  --line: #e0e3e5;
+  --line-soft: #f1f5f9;
+  --fg: #191c1e;
+  --fg-muted: #5e3f3a;
+  --fg-soft: #6b7075;
+  --fg-subtle: #8a8f94;
+  --fg-faint: #c9cdd1;
+  --brand: #e3000f;
+  --brand-tint: #fff4f2;
+  --brand-ring: #ffe0e3;
+  --brand-line: #e9bcb6;
+  --danger: #930006;
+  --warn: #9a5b00;
+  --warn-tint: #fff4e5;
+  --warn-line: #f5d0a9;
+  --ok: #1a7f37;
+  --ok-tint: #e6f4ea;
+}
+
+/* Tailwind defaults again, so `.light` islands undo the palette flip below. */
+.light {
+  --color-emerald-50: oklch(97.9% 0.021 166.113);
+  --color-emerald-100: oklch(95% 0.052 163.051);
+  --color-emerald-200: oklch(90.5% 0.093 164.15);
+  --color-emerald-600: oklch(59.6% 0.145 163.225);
+  --color-emerald-700: oklch(50.8% 0.118 165.612);
+  --color-amber-50: oklch(98.7% 0.022 95.277);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-amber-700: oklch(55.5% 0.163 48.998);
+}
+
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --page: #121416;
+    --card: #1b1e21;
+    --sunken: #141619;
+    --fill: #262a2e;
+    --fill-alt: #1f2225;
+    --fill-strong: #2a2e33;
+    --fill-deep: #30353a;
+    --hover: #2b3035;
+    --line: #33383d;
+    --line-soft: #272b2f;
+    --fg: #e4e6e8;
+    --fg-muted: #bcb0ae;
+    --fg-soft: #a6acb2;
+    --fg-subtle: #8f959b;
+    --fg-faint: #4d5359;
+    --brand: #ff4d57;
+    --brand-tint: #3a1719;
+    --brand-ring: #5c1d22;
+    --brand-line: #6e3033;
+    --danger: #ff8a80;
+    --warn: #f2b75e;
+    --warn-tint: #33270f;
+    --warn-line: #6b4b1f;
+    --ok: #4fd17a;
+    --ok-tint: #12301d;
+    /* Status palettes used as tints/text flip so `bg-emerald-50` etc. stay readable. */
+    --color-emerald-50: #0f2a1d;
+    --color-emerald-100: #133524;
+    --color-emerald-200: #1d5236;
+    --color-emerald-600: #4fd17a;
+    --color-emerald-700: #6ee7a0;
+    --color-amber-50: #33270f;
+    --color-amber-200: #6b4b1f;
+    --color-amber-700: #f2b75e;
+  }
+
+  /* react-toastify injects its own :root vars at runtime, so this needs higher specificity. */
+  :root.dark {
+    --toastify-color-light: var(--card);
+    --toastify-text-color-light: var(--fg);
+  }
+}
+
+@theme {
+  --animate-page-in: page-in 0.2s ease-out;
+  --animate-pop-in: pop-in 0.12s ease-out;
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+}
+
+@keyframes dialog-pop {
+  from {
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+/* Goes on the dialog's fixed full-screen wrapper: it fades as a whole, the box (non-fixed child) also rises; the backdrop is `fixed` so it only fades. */
+@utility dialog-in {
+  animation: page-in 0.16s ease-out;
+
+  & > :not(.fixed) {
+    animation: dialog-pop 0.16s ease-out;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-sunken: var(--sunken);
+  --color-fill: var(--fill);
+  --color-fill-alt: var(--fill-alt);
+  --color-fill-strong: var(--fill-strong);
+  --color-fill-deep: var(--fill-deep);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-soft: var(--fg-soft);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-faint: var(--fg-faint);
+  --color-brand: var(--brand);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-ring: var(--brand-ring);
+  --color-brand-line: var(--brand-line);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-warn-line: var(--warn-line);
+  --color-ok: var(--ok);
+  --color-ok-tint: var(--ok-tint);
+}
+
 :root {
   --sidebar-w: 13.75rem;
 }
@@ -13,8 +171,8 @@
 
 body {
   margin: 0;
-  background-color: #f7f9fb;
-  color: #191c1e;
+  background-color: var(--page);
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-family: "Hanken Grotesk", Arial, Helvetica, sans-serif;
@@ -26,10 +184,27 @@ body {
 
 /* Kept in the base layer so text-* / font-* utilities on controls still win. */
 @layer base {
+  .light {
+    color: var(--fg);
+  }
+
   button,
   input,
   select {
     font: inherit;
+  }
+
+  /* App-wide press feedback; `scale` (not transform) keeps translate/rotate utilities working and lets scale-* utilities win.
+     Full-width rows and menu items are skipped: shrinking a wide row reads as a jitter, not a press. */
+  @media (prefers-reduced-motion: no-preference) {
+    button:not(:disabled, .w-full, [role="menuitem"], [role="option"]):active {
+      scale: 0.97;
+    }
+
+    /* Rows fade in when they mount, i.e. a new page/filter or skeleton → data; keyed rows that stay mounted (refresh, sort) don't replay. */
+    tbody > tr:not(.workflow-document-canvas tr) {
+      animation: page-in 0.2s ease-out;
+    }
   }
 }
 

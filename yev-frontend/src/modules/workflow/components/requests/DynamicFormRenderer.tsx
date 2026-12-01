@@ -8,6 +8,7 @@ import type { FormFieldConditionDto } from "@/modules/workflow/types/form-field-
 import { ConditionOperator, ConditionEffect } from "@/modules/workflow/types/form-field-condition.dto";
 import type { JsonValue } from "@/modules/workflow/types/workflow-request.dto";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 
 interface DynamicFormRendererProps {
     fields: FormFieldDto[];
@@ -44,7 +45,7 @@ export const COLUMN_SPAN_CLASS: Record<number, string> = {
 };
 
 export const inputClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc] disabled:text-[#8a8f94]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken disabled:text-fg-subtle";
 
 export function toDateTimeLocalValue(iso: string | null | undefined): string {
     if (!iso) return "";
@@ -163,8 +164,8 @@ export default function DynamicFormRenderer({ fields, conditions, value, onChang
                 if (field.dataType === FieldDataType.Label) {
                     return (
                         <div key={field.fieldKey} className={COLUMN_SPAN_CLASS[field.columnSpan] ?? COLUMN_SPAN_CLASS[1]}>
-                            <p className="text-sm font-semibold text-[#191c1e]">{field.labelVn}</p>
-                            {field.helpTextVn && <p className="mt-0.5 text-xs text-[#8a8f94]">{field.helpTextVn}</p>}
+                            <p className="text-sm font-semibold text-fg">{field.labelVn}</p>
+                            {field.helpTextVn && <p className="mt-0.5 text-xs text-fg-subtle">{field.helpTextVn}</p>}
                         </div>
                     );
                 }
@@ -174,9 +175,9 @@ export default function DynamicFormRenderer({ fields, conditions, value, onChang
 
                 return (
                     <label key={field.fieldKey} className={COLUMN_SPAN_CLASS[field.columnSpan] ?? COLUMN_SPAN_CLASS[1]}>
-                        <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase text-[#8a8f94]">
+                        <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase text-fg-subtle">
                             {field.labelVn}
-                            {flag.required && <span className="text-[#e3000f]">*</span>}
+                            {flag.required && <span className="text-brand">*</span>}
                         </span>
 
                         {field.dataType === FieldDataType.Text && (
@@ -251,33 +252,27 @@ export default function DynamicFormRenderer({ fields, conditions, value, onChang
                             (() => {
                                 const options = parseOptions(field.optionsJson);
                                 if (options.length === 0 && field.formDataSourceId) {
-                                    return <p className="py-2 text-xs italic text-[#8a8f94]">{t("dynamicSourceNotSupported")}</p>;
+                                    return <p className="py-2 text-xs italic text-fg-subtle">{t("dynamicSourceNotSupported")}</p>;
                                 }
                                 return (
-                                    <select
+                                    <StyledSelect
+                                        options={[{ value: "", label: t("selectPlaceholder") }, ...options]}
                                         value={typeof raw === "string" ? raw : ""}
-                                        onChange={(e) => setValue(field.fieldKey, e.target.value === "" ? null : e.target.value)}
+                                        onChange={(v) => setValue(field.fieldKey, v === "" ? null : v)}
                                         disabled={isDisabled}
-                                        className={inputClassName}
-                                    >
-                                        <option value="">{t("selectPlaceholder")}</option>
-                                        {options.map((o) => (
-                                            <option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </option>
-                                        ))}
-                                    </select>
+                                        ariaLabel={field.labelVn}
+                                    />
                                 );
                             })()}
 
                         {field.dataType === FieldDataType.Radio &&
                             (() => {
                                 const options = parseOptions(field.optionsJson);
-                                if (options.length === 0) return <p className="py-2 text-xs italic text-[#8a8f94]">{t("dynamicSourceNotSupported")}</p>;
+                                if (options.length === 0) return <p className="py-2 text-xs italic text-fg-subtle">{t("dynamicSourceNotSupported")}</p>;
                                 return (
                                     <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-1.5">
                                         {options.map((o) => (
-                                            <label key={o.value} className="flex cursor-pointer items-center gap-1.5 text-sm text-[#191c1e]">
+                                            <label key={o.value} className="flex cursor-pointer items-center gap-1.5 text-sm text-fg">
                                                 <input
                                                     type="radio"
                                                     name={field.fieldKey}
@@ -296,11 +291,11 @@ export default function DynamicFormRenderer({ fields, conditions, value, onChang
                             (() => {
                                 const options = parseOptions(field.optionsJson);
                                 const selected = Array.isArray(raw) ? (raw as JsonValue[]).map(String) : [];
-                                if (options.length === 0) return <p className="py-2 text-xs italic text-[#8a8f94]">{t("dynamicSourceNotSupported")}</p>;
+                                if (options.length === 0) return <p className="py-2 text-xs italic text-fg-subtle">{t("dynamicSourceNotSupported")}</p>;
                                 return (
                                     <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-1.5">
                                         {options.map((o) => (
-                                            <label key={o.value} className="flex cursor-pointer items-center gap-1.5 text-sm text-[#191c1e]">
+                                            <label key={o.value} className="flex cursor-pointer items-center gap-1.5 text-sm text-fg">
                                                 <input
                                                     type="checkbox"
                                                     checked={selected.includes(o.value)}
@@ -351,7 +346,7 @@ export default function DynamicFormRenderer({ fields, conditions, value, onChang
                             />
                         )}
 
-                        {field.helpTextVn && <p className="mt-1 text-xs text-[#8a8f94]">{field.helpTextVn}</p>}
+                        {field.helpTextVn && <p className="mt-1 text-xs text-fg-subtle">{field.helpTextVn}</p>}
                     </label>
                 );
             })}

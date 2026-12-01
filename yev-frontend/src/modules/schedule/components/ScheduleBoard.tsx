@@ -189,15 +189,15 @@ export default function ScheduleBoard() {
   };
 
   return (
-    <div className="min-h-[80vh] bg-[#f8fafc] px-6 py-10">
+    <div className="min-h-[80vh] bg-sunken px-6 py-10">
       <div className="mx-auto flex max-w-5xl flex-col gap-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
-            <h1 className="flex items-center gap-2 text-2xl font-semibold text-[#191c1e]">
-              <CalendarClock className="h-7 w-7 text-[#e3000f]" />
+            <h1 className="flex items-center gap-2 text-2xl font-semibold text-fg">
+              <CalendarClock className="h-7 w-7 text-brand" />
               Lịch trình phát triển phần mềm
             </h1>
-            <p className="mt-1 text-[15px] text-[#5e3f3a]">
+            <p className="mt-1 text-[15px] text-fg-muted">
               Quản lý dự án: giao task cho thành viên, theo dõi trạng thái và tiến độ so với kế hoạch. Lưu vào file{" "}
               <span className="font-mono text-[13px]">LichTrinh.txt</span>.
             </p>
@@ -207,14 +207,14 @@ export default function ScheduleBoard() {
             <button
               onClick={fetchBoard}
               disabled={isLoading || isSaving}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
             >
               <RotateCw className="h-3.5 w-3.5" /> Làm mới
             </button>
             <button
               onClick={openCreateForm}
               disabled={isSaving}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" /> Thêm kế hoạch
             </button>
@@ -229,17 +229,17 @@ export default function ScheduleBoard() {
         </div>
 
         {dirty && (
-          <div className="rounded-lg border border-[#f2c94c] bg-[#fffbeb] px-4 py-2.5 text-sm text-[#8a6d0b]">
+          <div className="rounded-lg border border-[#f2c94c] bg-[#fffbeb] px-4 py-2.5 text-sm text-[#8a6d0b] dark:border-warn-line dark:bg-warn-tint dark:text-warn">
             Bạn có thay đổi chưa lưu. Nhấn <strong>Lưu vào file</strong> để ghi vào LichTrinh.txt.
           </div>
         )}
 
         {error && (
-          <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+          <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
         )}
 
         {isLoading ? (
-          <div className="rounded-xl border border-[#e0e3e5] bg-white p-10 text-center text-sm text-[#5e3f3a]">
+          <div className="rounded-xl border border-line bg-card p-10 text-center text-sm text-fg-muted">
             Đang tải lịch trình...
           </div>
         ) : (
@@ -247,17 +247,17 @@ export default function ScheduleBoard() {
             <MembersBar members={members} onAdd={addMember} onRemove={removeMember} />
 
             {plans.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#e0e3e5] bg-white p-10 text-center">
-                <p className="text-sm text-[#5e3f3a]">Chưa có kế hoạch nào. Bấm “Thêm kế hoạch” để bắt đầu.</p>
+              <div className="rounded-xl border border-dashed border-line bg-card p-10 text-center">
+                <p className="text-sm text-fg-muted">Chưa có kế hoạch nào. Bấm “Thêm kế hoạch” để bắt đầu.</p>
               </div>
             ) : (
               <>
                 {/* Quick stats */}
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <StatCard label="Tổng task" value={stats.total} />
-                  <StatCard label="Hoàn thành" value={stats.done} tone="text-[#047857]" />
-                  <StatCard label="Đang làm" value={stats.inProgress} tone="text-[#b45309]" />
-                  <StatCard label="Trễ hạn" value={stats.overdue} tone="text-[#930006]" />
+                  <StatCard label="Hoàn thành" value={stats.done} tone="text-[#047857] dark:text-ok" />
+                  <StatCard label="Đang làm" value={stats.inProgress} tone="text-[#b45309] dark:text-warn" />
+                  <StatCard label="Trễ hạn" value={stats.overdue} tone="text-danger" />
                 </div>
 
                 <ScheduleGantt plans={plans} onChangeDates={handleChangeDates} />
@@ -311,10 +311,10 @@ export default function ScheduleBoard() {
   );
 }
 
-function StatCard({ label, value, tone = "text-[#191c1e]" }: { label: string; value: number; tone?: string }) {
+function StatCard({ label, value, tone = "text-fg" }: { label: string; value: number; tone?: string }) {
   return (
-    <div className="rounded-xl border border-[#e0e3e5] bg-white px-4 py-3 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5e3f3a]">{label}</p>
+    <div className="rounded-xl border border-line bg-card px-4 py-3 shadow-sm">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fg-muted">{label}</p>
       <p className={`mt-1 text-2xl font-semibold ${tone}`}>{value}</p>
     </div>
   );
@@ -346,13 +346,13 @@ function PlanCard({ plan, members, onEdit, onDelete, onUpdateTask, onAddTask, on
   const planVariance = allDone && plan.endDate ? varianceMeta(getVariance(plan.endDate, latestCompleted)) : null;
 
   return (
-    <div className="rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-sm transition hover:shadow-md">
-      <div className="flex flex-col gap-3 border-b border-[#f1f5f9] pb-4 sm:flex-row sm:items-start sm:justify-between">
+    <div className="rounded-xl border border-line bg-card p-6 shadow-sm transition hover:shadow-md">
+      <div className="flex flex-col gap-3 border-b border-line-soft pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-[#191c1e]">{plan.name}</h3>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-[#5e3f3a]">
+          <h3 className="text-lg font-semibold text-fg">{plan.name}</h3>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
             {start && end && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#fff4f2] px-2.5 py-0.5 text-xs font-semibold text-[#e3000f]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-tint px-2.5 py-0.5 text-xs font-semibold text-brand">
                 <CalendarClock className="h-3.5 w-3.5" /> {formatVN(start)} → {formatVN(end)}
               </span>
             )}
@@ -370,7 +370,7 @@ function PlanCard({ plan, members, onEdit, onDelete, onUpdateTask, onAddTask, on
           </div>
 
           {plan.tasks.length > 0 && (
-            <div className="mt-2 h-1.5 w-48 max-w-full overflow-hidden rounded-full bg-[#f1f5f9]">
+            <div className="mt-2 h-1.5 w-48 max-w-full overflow-hidden rounded-full bg-line-soft">
               <div className="h-full rounded-full bg-[#e3000f]" style={{ width: `${progress}%` }} />
             </div>
           )}
@@ -379,13 +379,13 @@ function PlanCard({ plan, members, onEdit, onDelete, onUpdateTask, onAddTask, on
         <div className="flex shrink-0 items-center gap-2">
           <button
             onClick={onEdit}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#e0e3e5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
           >
             <Pencil className="h-3.5 w-3.5" /> Sửa
           </button>
           <button
             onClick={onDelete}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#e0e3e5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#930006] transition hover:bg-[#fff4f2]"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-semibold text-danger transition hover:bg-brand-tint"
           >
             <Trash2 className="h-3.5 w-3.5" /> Xoá
           </button>

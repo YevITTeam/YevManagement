@@ -26,13 +26,13 @@ const RISK_PAGE_SIZE = 10;
 
 function KpiCard({ icon, label, value, sub, tone = "default" }: { icon: React.ReactNode; label: string; value: React.ReactNode; sub?: React.ReactNode; tone?: "default" | "danger" }) {
     return (
-        <div className={`rounded-xl border p-4 shadow-sm ${tone === "danger" ? "border-[#e9bcb6] bg-[#fff4f2]" : "border-[#e0e3e5] bg-white"}`}>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+        <div className={`rounded-xl border p-4 shadow-sm ${tone === "danger" ? "border-brand-line bg-brand-tint" : "border-line bg-card"}`}>
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted">
                 {icon}
                 {label}
             </div>
-            <div className={`mt-2 text-2xl font-semibold ${tone === "danger" ? "text-[#930006]" : "text-[#191c1e]"}`}>{value}</div>
-            {sub && <div className="mt-1 text-xs text-[#5e3f3a]">{sub}</div>}
+            <div className={`mt-2 text-2xl font-semibold ${tone === "danger" ? "text-danger" : "text-fg"}`}>{value}</div>
+            {sub && <div className="mt-1 text-xs text-fg-muted">{sub}</div>}
         </div>
     );
 }
@@ -41,10 +41,10 @@ function LimitBar({ value, limit, over }: { value: number; limit: number; over: 
     const pct = limit > 0 ? Math.min(100, (value / limit) * 100) : 0;
     return (
         <div className="min-w-28">
-            <div className={`text-xs font-semibold ${over ? "text-[#930006]" : "text-[#191c1e]"}`}>
+            <div className={`text-xs font-semibold ${over ? "text-danger" : "text-fg"}`}>
                 {formatHours(value)} / {formatHours(limit)}
             </div>
-            <div className="mt-1 h-1.5 rounded-full bg-[#f2f4f6]">
+            <div className="mt-1 h-1.5 rounded-full bg-fill">
                 <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: over ? "#e3000f" : pct >= 80 ? "#f59e0b" : "#16a34a" }} />
             </div>
         </div>
@@ -85,12 +85,12 @@ export default function OtOverviewPage() {
     const riskRows = riskEmployees.slice((currentRiskPage - 1) * riskPageSize, currentRiskPage * riskPageSize);
 
     const renderRiskRow = (row: OtOverviewEmployeeRowDto) => (
-        <tr key={row.employeeId} className="border-b border-[#f1f5f9] last:border-0">
+        <tr key={row.employeeId} className="border-b border-line-soft last:border-0">
             <td className="px-3 py-2 text-sm">
-                <div className="font-medium text-[#191c1e]">{row.fullName}</div>
-                <div className="text-xs text-[#8a8f94]">{row.code}</div>
+                <div className="font-medium text-fg">{row.fullName}</div>
+                <div className="text-xs text-fg-subtle">{row.code}</div>
             </td>
-            <td className="px-3 py-2 text-sm text-[#5e3f3a]">{row.departmentNameVn ? pick(row.departmentNameVn, row.departmentNameJp) : "-"}</td>
+            <td className="px-3 py-2 text-sm text-fg-muted">{row.departmentNameVn ? pick(row.departmentNameVn, row.departmentNameJp) : "-"}</td>
             <td className="px-3 py-2">
                 <LimitBar value={row.monthHours} limit={row.monthlyLimit} over={row.isOverMonthly} />
             </td>
@@ -103,7 +103,7 @@ export default function OtOverviewPage() {
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("pageTitle")}</h1>
+                <h1 className="text-xl font-semibold text-fg">{t("pageTitle")}</h1>
                 <div className="flex flex-wrap items-center gap-2">
                     {workshops.length > 1 && (
                         <div className="w-44">
@@ -121,12 +121,12 @@ export default function OtOverviewPage() {
                         max={CURRENT_PERIOD}
                         onChange={(event) => event.target.value && setPeriod(event.target.value)}
                         aria-label={t("filterMonth")}
-                        className="h-9 rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                        className="h-9 rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                     />
                 </div>
             </div>
 
-            {error && <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>}
+            {error && <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>}
             {isLoading && !data && (
                 <div className="space-y-4">
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -160,7 +160,7 @@ export default function OtOverviewPage() {
                                     {(
                                         [
                                             [enumLabels.otFormStatus[1], data.formsCompleted, "bg-emerald-500"],
-                                            [enumLabels.otFormStatus[0], data.formsInApproval, "bg-[#9a5b00]"],
+                                            [enumLabels.otFormStatus[0], data.formsInApproval, "bg-[#9a5b00] dark:bg-warn"],
                                             [enumLabels.otFormStatus[2], data.formsRejected, "bg-[#e3000f]"],
                                         ] as const
                                     ).map(([label, count, dot]) => (
@@ -221,8 +221,8 @@ export default function OtOverviewPage() {
                         )}
                     </div>
 
-                    <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                        <div className="border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-sm font-semibold text-[#191c1e]">
+                    <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                        <div className="border-b border-line bg-sunken px-4 py-3 text-sm font-semibold text-fg">
                             {t("riskTitle", { count: data.riskEmployees.length })}
                         </div>
                         {data.riskEmployees.length === 0 ? (

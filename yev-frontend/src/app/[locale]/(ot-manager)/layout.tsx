@@ -1,3 +1,4 @@
+import PageFade from "@/components/PageFade";
 import type { ReactNode } from "react";
 import Sidebar from "./OtManagerSidebar";
 import OtAccessGuard from "./OtAccessGuard";
@@ -10,15 +11,15 @@ export const metadata = {
 export default function OtManagerLayout({ children }: { children: ReactNode }) {
   return (
     <OtAccessGuard>
-      <div className="min-h-full bg-[#f7f9fb] text-[#191c1e]">
+      <div className="min-h-full bg-page text-fg">
         <Sidebar />
 
         <div
           className="min-h-full transition-[margin-left] duration-200 print:ml-0!"
           style={{ marginLeft: "var(--sidebar-w, 13.75rem)" }}
         >
-          <div className="min-h-full bg-[#f8fafc] px-4 pb-4 pt-3 md:px-5 md:pb-5 md:pt-3 lg:px-6 lg:pb-6 lg:pt-4 print:p-0">
-            {children}
+          <div className="min-h-full bg-sunken px-4 pb-4 pt-3 md:px-5 md:pb-5 md:pt-3 lg:px-6 lg:pb-6 lg:pt-4 print:p-0">
+            <PageFade>{children}</PageFade>
           </div>
         </div>
       </div>

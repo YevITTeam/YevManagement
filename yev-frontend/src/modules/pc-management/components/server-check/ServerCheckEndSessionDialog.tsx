@@ -99,14 +99,14 @@ export default function ServerCheckEndSessionDialog({ isOpen, session, onClose, 
     const renderManualItemCard = (manual: ServerCheckManualResultDto) => {
         const status = manualStatus[manual.manualItemId] ?? OK;
         return (
-            <div key={manual.manualItemId} className="rounded-lg border border-[#e0e3e5] p-3">
+            <div key={manual.manualItemId} className="rounded-lg border border-line p-3">
                 <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold text-[#191c1e]">{manual.manualItemName}</span>
+                    <span className="text-sm font-semibold text-fg">{manual.manualItemName}</span>
                     <div className="flex shrink-0 gap-1.5">
                         <button
                             type="button"
                             onClick={() => setManualStatus((current) => ({ ...current, [manual.manualItemId]: OK }))}
-                            className={`cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition ${status === OK ? "bg-[#1a7f37] text-white" : "bg-[#f1f5f9] text-[#5e3f3a]"
+                            className={`cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition ${status === OK ? "bg-[#1a7f37] text-white" : "bg-line-soft text-fg-muted"
                                 }`}
                         >
                             OK
@@ -114,7 +114,7 @@ export default function ServerCheckEndSessionDialog({ isOpen, session, onClose, 
                         <button
                             type="button"
                             onClick={() => setManualStatus((current) => ({ ...current, [manual.manualItemId]: NG }))}
-                            className={`cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition ${status === NG ? "bg-[#930006] text-white" : "bg-[#f1f5f9] text-[#5e3f3a]"
+                            className={`cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition ${status === NG ? "bg-[#930006] text-white" : "bg-line-soft text-fg-muted"
                                 }`}
                         >
                             NG
@@ -128,7 +128,7 @@ export default function ServerCheckEndSessionDialog({ isOpen, session, onClose, 
                             setManualNotes((current) => ({ ...current, [manual.manualItemId]: event.target.value }))
                         }
                         placeholder={t("issueNotePlaceholder")}
-                        className="mt-2 h-9 w-full rounded-md border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                        className="mt-2 h-9 w-full rounded-md border border-line bg-card px-3 text-sm text-fg outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
                     />
                 )}
             </div>
@@ -136,20 +136,20 @@ export default function ServerCheckEndSessionDialog({ isOpen, session, onClose, 
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !submitting && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-2xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-2xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-6 py-4">
-                    <h3 className="text-lg font-semibold text-[#191c1e]">{t("endDialogTitle")}</h3>
+                <div className="flex items-center justify-between border-b border-line px-6 py-4">
+                    <h3 className="text-lg font-semibold text-fg">{t("endDialogTitle")}</h3>
                     <button
                         type="button"
                         onClick={() => !submitting && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -160,20 +160,20 @@ export default function ServerCheckEndSessionDialog({ isOpen, session, onClose, 
                     <div className="flex-1 space-y-6 overflow-y-auto px-6 py-4">
                         {pendingItems.length > 0 && (
                             <div>
-                                <h4 className="mb-2 text-sm font-semibold text-[#930006]">
+                                <h4 className="mb-2 text-sm font-semibold text-danger">
                                     {t("pendingItemsTitle", { count: pendingItems.length })}
                                 </h4>
                                 <div className="space-y-3">
                                     {pendingItems.map((item) => (
-                                        <div key={item.id} className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] p-3">
-                                            <div className="text-sm font-semibold text-[#191c1e]">
+                                        <div key={item.id} className="rounded-lg border border-brand-line bg-brand-tint p-3">
+                                            <div className="text-sm font-semibold text-fg">
                                                 {item.deviceCode} - {item.deviceName} ({item.categoryText})
                                             </div>
                                             <input
                                                 value={itemNotes[item.id] ?? ""}
                                                 onChange={(event) => setItemNotes((current) => ({ ...current, [item.id]: event.target.value }))}
                                                 placeholder={t("issueNotePlaceholder")}
-                                                className="mt-2 h-9 w-full rounded-md border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                                className="mt-2 h-9 w-full rounded-md border border-line bg-card px-3 text-sm text-fg outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                             />
                                         </div>
                                     ))}
@@ -182,7 +182,7 @@ export default function ServerCheckEndSessionDialog({ isOpen, session, onClose, 
                         )}
 
                         {autoItemCount > 0 && (
-                            <div className="rounded-lg border border-[#e0e3e5] bg-[#f8fafc] p-3 text-sm text-[#5e3f3a]">
+                            <div className="rounded-lg border border-line bg-sunken p-3 text-sm text-fg-muted">
                                 {t("autoCheckNotice", { count: autoItemCount })}
                             </div>
                         )}
@@ -190,12 +190,12 @@ export default function ServerCheckEndSessionDialog({ isOpen, session, onClose, 
                         {networkPingItems.length > 0 && (
                             <div>
                                 <div className="mb-2 flex items-center justify-between gap-3">
-                                    <h4 className="text-sm font-semibold text-[#191c1e]">{t("networkPingSectionTitle")}</h4>
+                                    <h4 className="text-sm font-semibold text-fg">{t("networkPingSectionTitle")}</h4>
                                     <button
                                         type="button"
                                         onClick={handlePingNetwork}
                                         disabled={pinging}
-                                        className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-[#191c1e] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-[#191c1e] dark:bg-fill-deep px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         {pinging ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wifi className="h-3.5 w-3.5" />}
                                         {pinging ? t("pinging") : pingResult ? t("pingAgainButton") : t("pingNetworkButton")}
@@ -203,14 +203,14 @@ export default function ServerCheckEndSessionDialog({ isOpen, session, onClose, 
                                 </div>
 
                                 {pingResult && (
-                                    <div className="mb-3 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] p-3 text-sm">
-                                        <div className={`font-semibold ${pingResult.allReachable ? "text-[#1a7f37]" : "text-[#930006]"}`}>
+                                    <div className="mb-3 rounded-lg border border-line bg-sunken p-3 text-sm">
+                                        <div className={`font-semibold ${pingResult.allReachable ? "text-ok" : "text-danger"}`}>
                                             {t("pingSummary", { reachable: pingResult.reachableCount, total: pingResult.totalCount })}
                                         </div>
                                         {!pingResult.allReachable && (
                                             <ul className="mt-2 space-y-1">
                                                 {pingResult.items.filter((i) => !i.reachable).map((i) => (
-                                                    <li key={i.ipAddress} className="flex items-center gap-1.5 text-[#930006]">
+                                                    <li key={i.ipAddress} className="flex items-center gap-1.5 text-danger">
                                                         <XCircle className="h-3.5 w-3.5 shrink-0" />
                                                         {i.deviceCode} - {i.deviceName} ({i.ipAddress})
                                                     </li>
@@ -226,18 +226,18 @@ export default function ServerCheckEndSessionDialog({ isOpen, session, onClose, 
 
                         {regularManualItems.length > 0 && (
                             <div>
-                                <h4 className="mb-2 text-sm font-semibold text-[#191c1e]">{t("manualItemsTitle")}</h4>
+                                <h4 className="mb-2 text-sm font-semibold text-fg">{t("manualItemsTitle")}</h4>
                                 <div className="space-y-3">{regularManualItems.map(renderManualItemCard)}</div>
                             </div>
                         )}
                     </div>
 
-                    <div className="flex justify-end gap-3 border-t border-[#e0e3e5] px-6 py-4">
+                    <div className="flex justify-end gap-3 border-t border-line px-6 py-4">
                         <button
                             type="button"
                             onClick={onClose}
                             disabled={submitting}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {tCommon("cancel")}
                         </button>

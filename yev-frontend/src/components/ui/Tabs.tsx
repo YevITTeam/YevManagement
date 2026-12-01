@@ -14,7 +14,7 @@ interface TabsProps<T extends string> {
 // FormDefinitionDetail.tsx.
 export function Tabs<T extends string>({ tabs, activeKey, onChange }: TabsProps<T>) {
     return (
-        <div role="tablist" className="inline-flex gap-1 rounded-lg bg-[#f8fafc] p-1">
+        <div role="tablist" className="inline-flex gap-1 rounded-lg bg-sunken p-1">
             {tabs.map((tab) => (
                 <button
                     key={tab.key}
@@ -23,7 +23,7 @@ export function Tabs<T extends string>({ tabs, activeKey, onChange }: TabsProps<
                     aria-selected={activeKey === tab.key}
                     onClick={() => onChange(tab.key)}
                     className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-semibold transition ${
-                        activeKey === tab.key ? "bg-white text-[#191c1e] shadow-sm" : "text-[#5e3f3a] hover:text-[#191c1e]"
+                        activeKey === tab.key ? "bg-card text-fg shadow-sm dark:bg-fill-deep" : "text-fg-muted hover:text-fg"
                     }`}
                 >
                     {tab.label}

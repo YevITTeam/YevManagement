@@ -1,3 +1,4 @@
+import PageFade from "@/components/PageFade";
 import type { ReactNode } from "react";
 import Sidebar from "./PcManagerSidebar";
 import PcAccessGuard from "./PcAccessGuard";
@@ -12,15 +13,15 @@ export default function PcManagerLayout({ children }: { children: ReactNode }) {
     <PcAccessGuard>
       {/* margin-left is an inline style, so Tailwind print: can't override it; without this the print keeps a blank sidebar gap. */}
       <style>{`@media print { .pc-content-offset { margin-left: 0 !important; } }`}</style>
-      <div className="min-h-full bg-[#f7f9fb] text-[#191c1e]">
+      <div className="min-h-full bg-page text-fg">
         <Sidebar />
 
         <div
           className="pc-content-offset min-h-full transition-[margin-left] duration-200"
           style={{ marginLeft: "var(--sidebar-w, 13.75rem)" }}
         >
-          <div className="min-h-full bg-[#f8fafc] px-3 pb-4 pt-3 md:px-4 lg:px-5">
-            {children}
+          <div className="min-h-full bg-sunken px-3 pb-4 pt-3 md:px-4 lg:px-5">
+            <PageFade>{children}</PageFade>
           </div>
         </div>
       </div>

@@ -20,9 +20,9 @@ interface SchedulePlanFormProps {
   onSubmit: (values: SchedulePlanFormValues) => void;
 }
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-  "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+  "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 export default function SchedulePlanForm({ isOpen, mode, initial, onClose, onSubmit }: SchedulePlanFormProps) {
   const [name, setName] = useState("");
@@ -46,23 +46,23 @@ export default function SchedulePlanForm({ isOpen, mode, initial, onClose, onSub
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="fixed inset-0 bg-black/40" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
+      <div className="fixed inset-0 bg-black/40 dark:bg-black/60" onClick={onClose} />
 
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="schedule-form-title"
-        className="z-60 mx-4 w-full max-w-md rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+        className="z-60 mx-4 w-full max-w-md rounded-xl border border-line bg-card p-6 shadow-xl"
       >
-        <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-          <h3 id="schedule-form-title" className="text-lg font-semibold text-[#191c1e]">
+        <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+          <h3 id="schedule-form-title" className="text-lg font-semibold text-fg">
             {mode === "create" ? "Thêm kế hoạch" : "Cập nhật kế hoạch"}
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+            className="cursor-pointer text-fg-muted transition hover:text-fg"
             aria-label="Đóng"
           >
             <X className="h-5 w-5" />
@@ -104,13 +104,13 @@ export default function SchedulePlanForm({ isOpen, mode, initial, onClose, onSub
               />
             </label>
           </div>
-          {dateError && <p className="text-xs font-medium text-[#930006]">{dateError}</p>}
+          {dateError && <p className="text-xs font-medium text-danger">{dateError}</p>}
 
           <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+              className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
             >
               Huỷ
             </button>

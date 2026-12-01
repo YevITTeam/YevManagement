@@ -8,6 +8,7 @@ import { RouteConditionType } from "@/modules/workflow/types/form-definition.dto
 import type { FormCategoryDto } from "@/modules/workflow/types/form-category.dto";
 import { useDialogReset } from "@/modules/common/hooks/useDialogReset";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 
 // routeConditionType is immutable after creation: sent on Create only, stripped by the list before Update.
 export interface FormDefinitionFormValues {
@@ -48,9 +49,9 @@ const emptyValues: FormDefinitionFormValues = {
     routeClassFieldKey: "",
 };
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 export default function FormDefinitionForm({ isOpen, mode, initial, formCategories, loading = false, onClose, onSubmit }: FormDefinitionFormProps) {
     const t = useTranslations("Workflow.FormDefinition");
@@ -104,23 +105,23 @@ export default function FormDefinitionForm({ isOpen, mode, initial, formCategori
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="form-definition-form-title"
-                className="z-60 flex max-h-full w-full max-w-lg flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 flex max-h-full w-full max-w-lg flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-4 py-4 sm:px-6">
-                    <h3 id="form-definition-form-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="flex items-center justify-between border-b border-line px-4 py-4 sm:px-6">
+                    <h3 id="form-definition-form-title" className="text-lg font-semibold text-fg">
                         {mode === "create" ? t("createTitle") : t("editTitle")}
                     </h3>
                     <button
                         type="button"
                         onClick={() => !loading && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -198,12 +199,12 @@ export default function FormDefinitionForm({ isOpen, mode, initial, formCategori
                                 placeholder={t("fieldDescriptionPlaceholder")}
                                 disabled={loading}
                                 rows={2}
-                                className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                                className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                             />
                         </label>
     
                         <div className="flex flex-wrap gap-x-6 gap-y-2">
-                            <label className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                            <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                                 <input
                                     type="checkbox"
                                     checked={values.allowAttachment}
@@ -215,17 +216,17 @@ export default function FormDefinitionForm({ isOpen, mode, initial, formCategori
                                         }))
                                     }
                                     disabled={loading}
-                                    className="h-4 w-4 rounded border-[#e0e3e5] text-[#e3000f] focus:ring-[#e3000f]"
+                                    className="h-4 w-4 rounded border-line text-brand focus:ring-[#e3000f]"
                                 />
                                 {t("fieldAllowAttachment")}
                             </label>
-                            <label className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                            <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                                 <input
                                     type="checkbox"
                                     checked={values.requireAttachment}
                                     onChange={(event) => setValues((current) => ({ ...current, requireAttachment: event.target.checked }))}
                                     disabled={loading || !values.allowAttachment}
-                                    className="h-4 w-4 rounded border-[#e0e3e5] text-[#e3000f] focus:ring-[#e3000f] disabled:opacity-50"
+                                    className="h-4 w-4 rounded border-line text-brand focus:ring-[#e3000f] disabled:opacity-50"
                                 />
                                 {t("fieldRequireAttachment")}
                             </label>
@@ -233,20 +234,19 @@ export default function FormDefinitionForm({ isOpen, mode, initial, formCategori
     
                         <label className="block">
                             <span className={fieldLabelClassName}>{t("fieldRouteConditionType")}</span>
-                            <select
+                            <StyledSelect<RouteConditionType>
+                                options={[
+                                    { value: RouteConditionType.None, label: t("routeConditionNone") },
+                                    { value: RouteConditionType.NumericRange, label: t("routeConditionNumericRange") },
+                                    { value: RouteConditionType.ClassValue, label: t("routeConditionClassValue") },
+                                    { value: RouteConditionType.Both, label: t("routeConditionBoth") },
+                                ]}
                                 value={values.routeConditionType}
-                                onChange={(event) =>
-                                    setValues((current) => ({ ...current, routeConditionType: Number(event.target.value) as RouteConditionType }))
-                                }
+                                onChange={(routeConditionType) => setValues((current) => ({ ...current, routeConditionType }))}
                                 disabled={loading || mode === "edit"}
-                                className={fieldClassName}
-                            >
-                                <option value={RouteConditionType.None}>{t("routeConditionNone")}</option>
-                                <option value={RouteConditionType.NumericRange}>{t("routeConditionNumericRange")}</option>
-                                <option value={RouteConditionType.ClassValue}>{t("routeConditionClassValue")}</option>
-                                <option value={RouteConditionType.Both}>{t("routeConditionBoth")}</option>
-                            </select>
-                            {mode === "edit" && <p className="mt-1 text-xs text-[#8a8f94]">{t("routeConditionImmutableNote")}</p>}
+                                ariaLabel={t("fieldRouteConditionType")}
+                            />
+                            {mode === "edit" && <p className="mt-1 text-xs text-fg-subtle">{t("routeConditionImmutableNote")}</p>}
                         </label>
     
                         {needsNumericKey && (
@@ -278,12 +278,12 @@ export default function FormDefinitionForm({ isOpen, mode, initial, formCategori
                         )}
                     </div>
 
-                    <div className="flex justify-end gap-3 border-t border-[#e0e3e5] px-4 py-3 sm:px-6">
+                    <div className="flex justify-end gap-3 border-t border-line px-4 py-3 sm:px-6">
                         <button
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {tCommon("cancel")}
                         </button>

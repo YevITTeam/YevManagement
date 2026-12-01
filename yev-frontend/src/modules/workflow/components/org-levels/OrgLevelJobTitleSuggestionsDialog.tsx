@@ -87,26 +87,26 @@ export default function OrgLevelJobTitleSuggestionsDialog({ orgLevel, onClose }:
     const availableJobTitles = jobTitles.filter((jt) => !selectedIds.includes(jt.id));
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !isSaving && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="org-level-job-title-suggestions-title"
-                className="z-60 flex max-h-full w-full max-w-lg flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 flex max-h-full w-full max-w-lg flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between gap-3 border-b border-[#e0e3e5] px-6 py-4">
+                <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-4">
                     <div className="min-w-0">
-                        <h3 id="org-level-job-title-suggestions-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="org-level-job-title-suggestions-title" className="text-lg font-semibold text-fg">
                             {t("jobTitleSuggestionsTitle")}
                         </h3>
-                        <p className="mt-1 text-sm text-[#5e3f3a]">{orgLevel.nameVn}</p>
+                        <p className="mt-1 text-sm text-fg-muted">{orgLevel.nameVn}</p>
                     </div>
                     <button
                         type="button"
                         onClick={() => !isSaving && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -114,15 +114,15 @@ export default function OrgLevelJobTitleSuggestionsDialog({ orgLevel, onClose }:
                 </div>
 
                 {isLoading ? (
-                    <div className="px-6 py-10 text-center text-sm text-[#5e3f3a]">{tCommon("loading")}</div>
+                    <div className="px-6 py-10 text-center text-sm text-fg-muted">{tCommon("loading")}</div>
                 ) : error ? (
-                    <div className="m-6 rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="m-6 rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 ) : (
                     <>
                         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 py-4">
                             <div className="space-y-1.5">
                                 {selectedIds.length === 0 && (
-                                    <p className="rounded-lg border border-dashed border-[#e0e3e5] px-3 py-4 text-center text-sm text-[#5e3f3a]">
+                                    <p className="rounded-lg border border-dashed border-line px-3 py-4 text-center text-sm text-fg-muted">
                                         {t("jobTitleSuggestionsEmpty")}
                                     </p>
                                 )}
@@ -132,17 +132,17 @@ export default function OrgLevelJobTitleSuggestionsDialog({ orgLevel, onClose }:
                                     return (
                                         <div
                                             key={jobTitleId}
-                                            className="flex items-center gap-2 rounded-lg border border-[#e0e3e5] px-3 py-2"
+                                            className="flex items-center gap-2 rounded-lg border border-line px-3 py-2"
                                         >
-                                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f2f4f6] text-[11px] font-semibold text-[#5e3f3a]">
+                                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-fill text-[11px] font-semibold text-fg-muted">
                                                 {index + 1}
                                             </span>
-                                            <span className="flex-1 text-sm text-[#191c1e]">{jt.nameVn}</span>
+                                            <span className="flex-1 text-sm text-fg">{jt.nameVn}</span>
                                             <button
                                                 type="button"
                                                 onClick={() => moveUp(index)}
                                                 disabled={isSaving || index === 0}
-                                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-[#5e3f3a] hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-30"
+                                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-fill disabled:cursor-not-allowed disabled:opacity-30"
                                                 aria-label={t("jobTitleSuggestionsMoveUp")}
                                             >
                                                 <ArrowUp className="h-3.5 w-3.5" />
@@ -151,7 +151,7 @@ export default function OrgLevelJobTitleSuggestionsDialog({ orgLevel, onClose }:
                                                 type="button"
                                                 onClick={() => moveDown(index)}
                                                 disabled={isSaving || index === selectedIds.length - 1}
-                                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-[#5e3f3a] hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-30"
+                                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-fill disabled:cursor-not-allowed disabled:opacity-30"
                                                 aria-label={t("jobTitleSuggestionsMoveDown")}
                                             >
                                                 <ArrowDown className="h-3.5 w-3.5" />
@@ -162,7 +162,7 @@ export default function OrgLevelJobTitleSuggestionsDialog({ orgLevel, onClose }:
                                                 disabled={isSaving}
                                                 title={tCommon("delete")}
                                                 aria-label={tCommon("delete")}
-                                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-[#930006] hover:bg-[#fff4f2] disabled:opacity-50"
+                                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-danger hover:bg-brand-tint disabled:opacity-50"
                                             >
                                                 <Trash2 className="h-3.5 w-3.5" />
                                             </button>
@@ -172,8 +172,8 @@ export default function OrgLevelJobTitleSuggestionsDialog({ orgLevel, onClose }:
                             </div>
 
                             {availableJobTitles.length > 0 && (
-                                <div className="space-y-1.5 border-t border-[#e0e3e5] pt-3">
-                                    <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                                <div className="space-y-1.5 border-t border-line pt-3">
+                                    <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                         {t("jobTitleSuggestionsAddLabel")}
                                     </p>
                                     <div className="flex flex-wrap gap-2">
@@ -183,7 +183,7 @@ export default function OrgLevelJobTitleSuggestionsDialog({ orgLevel, onClose }:
                                                 type="button"
                                                 onClick={() => addJobTitle(jt.id)}
                                                 disabled={isSaving}
-                                                className="flex cursor-pointer items-center gap-1 rounded-full border border-[#e0e3e5] bg-white px-3 py-1 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                                                className="flex cursor-pointer items-center gap-1 rounded-full border border-line bg-card px-3 py-1 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                                             >
                                                 <Plus className="h-3 w-3" /> {jt.nameVn}
                                             </button>
@@ -193,12 +193,12 @@ export default function OrgLevelJobTitleSuggestionsDialog({ orgLevel, onClose }:
                             )}
                         </div>
 
-                        <div className="flex justify-end gap-3 border-t border-[#e0e3e5] px-6 py-4">
+                        <div className="flex justify-end gap-3 border-t border-line px-6 py-4">
                             <button
                                 type="button"
                                 onClick={onClose}
                                 disabled={isSaving}
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {tCommon("cancel")}
                             </button>

@@ -18,9 +18,9 @@ import { TableScroll } from "@/components/ui/TableScroll";
 
 const PAGE_SIZE = 20;
 
-const fieldLabelClassName = "mb-1 block text-xs font-semibold text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1 block text-xs font-semibold text-fg-muted";
 const fieldClassName =
-    "h-9 w-full rounded-md border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-9 w-full rounded-md border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 function formatDateTime(value: string) {
     if (!value) return "-";
@@ -125,19 +125,19 @@ export default function AuditTrailList({
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between gap-3">
-                {header ?? <h1 className="text-lg font-semibold text-[#191c1e]">{t("title")}</h1>}
+                {header ?? <h1 className="text-lg font-semibold text-fg">{t("title")}</h1>}
                 <button
                     onClick={() => fetchRows()}
                     disabled={isLoading}
                     title={tCommon("refresh")}
                     aria-label={tCommon("refresh")}
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#e0e3e5] bg-white text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-line bg-card text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <RefreshCw className="h-3.5 w-3.5" />
                 </button>
             </div>
 
-            <section className="rounded-lg border border-[#e0e3e5] bg-white p-2.5 shadow-sm">
+            <section className="rounded-lg border border-line bg-card p-2.5 shadow-sm">
                 <div className="flex flex-wrap items-end gap-x-2 gap-y-2 [&>label]:w-[calc(50%-0.25rem)] sm:[&>label]:w-36">
                     <label className="block">
                         <span className={fieldLabelClassName}>{t("fieldTable")}</span>
@@ -212,7 +212,7 @@ export default function AuditTrailList({
                             disabled={isLoading}
                             title={tCommon("clearFilter")}
                             aria-label={tCommon("clearFilter")}
-                            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#e0e3e5] bg-white text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-line bg-card text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <FilterX className="h-4 w-4" />
                         </button>
@@ -220,14 +220,14 @@ export default function AuditTrailList({
                 </div>
             </section>
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
 
-                {error && <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>}
+                {error && <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>}
 
                 <TableScroll>
                     <table className="min-w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.2em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted">
                                 <th className="hidden lg:table-cell px-3 py-2">{t("colTable")}</th>
                                 <th className="px-3 py-2">{t("fieldRecord")}</th>
                                 <th className="px-3 py-2">{t("fieldAction")}</th>
@@ -239,46 +239,46 @@ export default function AuditTrailList({
                         <tbody>
                             {!isLoading && rows.length === 0 && (
                                 <tr>
-                                    <td colSpan={6} className="px-6 py-8 text-center text-sm text-[#5e3f3a]">
+                                    <td colSpan={6} className="px-6 py-8 text-center text-sm text-fg-muted">
                                         {tCommon("noData")}
                                     </td>
                                 </tr>
                             )}
                             {rows.map((row) => (
                                 <Fragment key={row.id}>
-                                    <tr className="border-b border-[#f1f5f9]">
-                                        <td className="hidden lg:table-cell px-3 py-2 text-sm font-semibold text-[#191c1e]">{row.tableName}</td>
-                                        <td className="px-3 py-2 text-sm text-[#191c1e]">
+                                    <tr className="border-b border-line-soft">
+                                        <td className="hidden lg:table-cell px-3 py-2 text-sm font-semibold text-fg">{row.tableName}</td>
+                                        <td className="px-3 py-2 text-sm text-fg">
                                             <div className="flex items-center gap-2">
                                                 <span>{row.recordName || "-"}</span>
                                                 {row.affectedCount > 1 && (
-                                                    <span className="shrink-0 rounded-full border border-[#cfe0fb] bg-[#eef4ff] px-2 py-0.5 text-[10px] font-semibold text-[#1d4ed8]">
+                                                    <span className="shrink-0 rounded-full border border-[#cfe0fb] dark:border-line bg-[#eef4ff] dark:bg-fill px-2 py-0.5 text-[10px] font-semibold text-[#1d4ed8] dark:text-blue-300">
                                                         ×{row.affectedCount}
                                                     </span>
                                                 )}
                                             </div>
-                                            <div className="text-xs text-[#5e3f3a]">#{row.recordId}</div>
+                                            <div className="text-xs text-fg-muted">#{row.recordId}</div>
                                         </td>
                                         <td className="px-3 py-2">
                                             <span
-                                                className={`inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${auditActionClasses[row.action] ?? "border border-[#e0e3e5] bg-[#f8fafc] text-[#5e3f3a]"}`}
+                                                className={`inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${auditActionClasses[row.action] ?? "border border-line bg-sunken text-fg-muted"}`}
                                             >
                                                 {auditActionLabel(t, row.action)}
                                             </span>
                                         </td>
-                                        <td className="px-3 py-2 text-sm text-[#5e3f3a]">{row.changedBy}</td>
-                                        <td className="px-3 py-2 text-sm text-[#5e3f3a]">{formatDateTime(row.changedAt)}</td>
+                                        <td className="px-3 py-2 text-sm text-fg-muted">{row.changedBy}</td>
+                                        <td className="px-3 py-2 text-sm text-fg-muted">{formatDateTime(row.changedAt)}</td>
                                         <td className="px-3 py-2 text-right">
                                             <button
                                                 onClick={() => setExpandedId((current) => (current === row.id ? null : row.id))}
-                                                className="cursor-pointer font-semibold text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                                className="cursor-pointer font-semibold text-fg-muted transition hover:text-fg"
                                             >
                                                 {expandedId === row.id ? t("hide") : t("view")}
                                             </button>
                                         </td>
                                     </tr>
                                     {expandedId === row.id && (
-                                        <tr className="border-b border-[#f1f5f9] bg-[#f8fafc]">
+                                        <tr className="border-b border-line-soft bg-sunken">
                                             <td colSpan={6} className="px-3 py-2">
                                                 <AuditTrailDiffView
                                                     oldValues={row.oldValues}

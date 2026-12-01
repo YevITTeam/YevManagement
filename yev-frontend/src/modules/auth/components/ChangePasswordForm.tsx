@@ -52,10 +52,10 @@ export default function ChangePasswordForm() {
     if (!user || isDomainUser) return null;
 
     return (
-        <div className="flex min-h-full items-center justify-center bg-[#f8fafc] px-4 py-12">
-            <div className="w-full max-w-sm rounded-xl border border-[#e0e3e5] bg-white p-8 shadow-sm">
-                <h1 className="text-lg font-semibold text-[#191c1e]">{t("title")}</h1>
-                {user.mustChangePassword && <p className="mt-1 text-sm text-[#5e3f3a]">{t("required")}</p>}
+        <div className="flex min-h-full items-center justify-center bg-sunken px-4 py-12">
+            <div className="w-full max-w-sm rounded-xl border border-line bg-card p-8 shadow-sm">
+                <h1 className="text-lg font-semibold text-fg">{t("title")}</h1>
+                {user.mustChangePassword && <p className="mt-1 text-sm text-fg-muted">{t("required")}</p>}
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                     <label className="block">

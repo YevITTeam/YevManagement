@@ -34,14 +34,14 @@ function fromTimeInputValue(value: string): string {
 
 const buttonBaseClassName =
     "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-xs! font-semibold! transition disabled:cursor-not-allowed disabled:opacity-50";
-const secondaryButtonClassName = `${buttonBaseClassName} border-[#e0e3e5] bg-white text-[#191c1e] hover:bg-[#f8fafc]`;
+const secondaryButtonClassName = `${buttonBaseClassName} border-line bg-card text-fg hover:bg-sunken`;
 type NumberKey = "noMealTicketMaxHours" | "mainMealTicketMinHours" | "mealBreakDeductionHours" | "dailyOtHourLimit" | "monthlyOtHourLimit" | "yearlyOtHourLimit" | "dailyOtHourLimitHoliday" | "resubmitWindowDays" | "backdateDays";
 type TimeKey = "earlyMealWindowStartTime" | "earlyMealWindowEndTime" | "batchAutoSendTime" | "generalAffairsSendTime";
 // Width is per-field, matched to the data it holds (DESIGN_SYSTEM.md §4.3) — never w-full in an
 // even-split grid, which stretches a 1-digit value across the whole column.
 const fieldClassName =
-    "h-9 rounded-md border border-[#e0e3e5] bg-white px-2.5 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
-const unitSuffixClassName = "text-xs text-[#8a8f94]";
+    "h-9 rounded-md border border-line bg-card px-2.5 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
+const unitSuffixClassName = "text-xs text-fg-subtle";
 
 // No permission check: the whole settings tab is already Admin-only. Implements ListHandle only so
 // CategoryManagement can drive the shared refresh button; openCreate() is a no-op.
@@ -166,7 +166,7 @@ const AttendanceSettingPanel = forwardRef<ListHandle, ListToolbarProps>(function
         return (
             <div className="grid items-start gap-4 xl:grid-cols-2">
                 {Array.from({ length: 4 }, (_, index) => (
-                    <div key={index} className="space-y-3 rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm">
+                    <div key={index} className="space-y-3 rounded-xl border border-line bg-card p-4 shadow-sm">
                         <Skeleton className="h-5 w-32" />
                         <Skeleton className="h-9 w-full" />
                         <Skeleton className="h-9 w-full" />
@@ -328,8 +328,8 @@ const AttendanceSettingPanel = forwardRef<ListHandle, ListToolbarProps>(function
 
             {/* Shown only with pending edits, so an idle screen carries no disabled button. */}
             {isDirty && (
-                <div className="sticky bottom-0 z-10 flex items-center justify-end gap-3 rounded-xl border border-[#e0e3e5] bg-white px-4 py-2.5 shadow-sm">
-                    <span className="mr-auto text-xs text-[#9a5b00]">{t("unsavedChanges")}</span>
+                <div className="sticky bottom-0 z-10 flex items-center justify-end gap-3 rounded-xl border border-line bg-card px-4 py-2.5 shadow-sm">
+                    <span className="mr-auto text-xs text-warn">{t("unsavedChanges")}</span>
                     <button type="button" onClick={() => setValues(saved)} disabled={isSaving} className={secondaryButtonClassName}>
                         <Undo2 className="h-3.5 w-3.5" />
                         {t("discardChanges")}
@@ -448,7 +448,7 @@ function WorkCalendarPanel({ workshops }: { workshops: { workshopId: number; wor
                     onClick={() => setIsViewOpen(true)}
                     disabled={!workshopId}
                     title={days.length ? undefined : t("calendarEmpty", { year })}
-                    className={days.length ? secondaryButtonClassName : `${buttonBaseClassName} border-[#f5d0a9] bg-[#fff4e5] text-[#9a5b00]`}
+                    className={days.length ? secondaryButtonClassName : `${buttonBaseClassName} border-warn-line bg-warn-tint text-warn`}
                 >
                     {days.length ? <CalendarDays className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
                     {days.length ? t("calendarDayCount", { count: days.length }) : t("calendarEmptyShort")}
@@ -490,16 +490,16 @@ function Panel({
     children: React.ReactNode;
 }) {
     return (
-        <section className="rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-            <header className="flex items-center gap-2 border-b border-[#e0e3e5] px-4 py-2">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#fff4f2] text-[#e3000f]">
+        <section className="rounded-xl border border-line bg-card shadow-sm">
+            <header className="flex items-center gap-2 border-b border-line px-4 py-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand">
                     <Icon className="h-4 w-4" />
                 </span>
-                <h2 className="text-sm font-semibold text-[#191c1e]">{title}</h2>
+                <h2 className="text-sm font-semibold text-fg">{title}</h2>
                 {hint && <InfoTooltip text={hint} />}
                 {actions && <div className="ml-auto flex items-center gap-1">{actions}</div>}
             </header>
-            <div className="divide-y divide-[#f1f5f9]">{children}</div>
+            <div className="divide-y divide-line-soft">{children}</div>
         </section>
     );
 }
@@ -510,7 +510,7 @@ function Row({ label, hint, muted, children }: { label: string; hint?: string; m
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2">
             <span
                 title={hint}
-                className={`text-sm ${muted ? "text-[#5e3f3a]" : "text-[#191c1e]"} ${hint ? "cursor-help decoration-[#c4c9cd] decoration-dotted underline-offset-4 hover:underline" : ""}`}
+                className={`text-sm ${muted ? "text-fg-muted" : "text-fg"} ${hint ? "cursor-help decoration-[#c4c9cd] dark:decoration-fg-faint decoration-dotted underline-offset-4 hover:underline" : ""}`}
             >
                 {label}
             </span>
@@ -540,7 +540,7 @@ function HourInput({
     max?: number;
 }) {
     return (
-        <div className="flex h-9 w-24 items-center rounded-md border border-[#e0e3e5] bg-white pr-2.5 transition focus-within:border-[#e3000f] focus-within:ring-2 focus-within:ring-[#ffe0e3]">
+        <div className="flex h-9 w-24 items-center rounded-md border border-line bg-card pr-2.5 transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring">
             <input
                 type="number"
                 step={step}
@@ -550,7 +550,7 @@ function HourInput({
                 onChange={onChange}
                 disabled={disabled}
                 aria-label={label}
-                className="h-full w-full min-w-0 rounded-md bg-transparent px-2.5 text-right text-sm tabular-nums text-[#191c1e] outline-none disabled:cursor-not-allowed"
+                className="h-full w-full min-w-0 rounded-md bg-transparent px-2.5 text-right text-sm tabular-nums text-fg outline-none disabled:cursor-not-allowed"
             />
             <span className={`${unitSuffixClassName} pl-1`}>{unit}</span>
         </div>

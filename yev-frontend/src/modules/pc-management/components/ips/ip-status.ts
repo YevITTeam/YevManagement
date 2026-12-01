@@ -7,8 +7,8 @@ export const ipStatusLabels: Record<number, string> = {
 
 // Same badge palette as the device table statusClasses for UI consistency.
 export const ipStatusClasses: Record<number, string> = {
-    0: "border border-[#cbd5e1] bg-[#eef2f6] text-[#475569]",
-    1: "border border-[#6366f1] bg-[#eef2ff] text-[#4338ca]",
+    0: "border border-[#cbd5e1] dark:border-line bg-[#eef2f6] dark:bg-fill text-[#475569] dark:text-fg-soft",
+    1: "border border-[#6366f1] bg-[#eef2ff] dark:bg-fill text-[#4338ca] dark:text-indigo-300",
     2: "border border-[#16a34a] bg-[#16a34a] text-white",
 };
 

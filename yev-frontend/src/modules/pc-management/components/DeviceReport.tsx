@@ -52,14 +52,14 @@ function DistributionCard({
     const maxCount = rows.reduce((max, row) => Math.max(max, row.count), 0);
 
     return (
-        <div className="rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-line bg-card p-6 shadow-sm">
             <div className="mb-5">
-                <h3 className="text-base font-semibold text-[#191c1e]">{title}</h3>
-                <p className="mt-1 text-xs text-[#5e3f3a]">{caption}</p>
+                <h3 className="text-base font-semibold text-fg">{title}</h3>
+                <p className="mt-1 text-xs text-fg-muted">{caption}</p>
             </div>
 
             {rows.length === 0 ? (
-                <p className="py-6 text-center text-sm text-[#5e3f3a]">{emptyText}</p>
+                <p className="py-6 text-center text-sm text-fg-muted">{emptyText}</p>
             ) : (
                 <div className="space-y-4">
                     {rows.map((row) => {
@@ -68,14 +68,14 @@ function DistributionCard({
                         return (
                             <div key={row.label}>
                                 <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
-                                    <span className="truncate text-[#191c1e]" title={row.label}>
+                                    <span className="truncate text-fg" title={row.label}>
                                         {row.label}
                                     </span>
-                                    <span className="shrink-0 text-[#5e3f3a]">
+                                    <span className="shrink-0 text-fg-muted">
                                         {row.count} · {percentOfTotal}%
                                     </span>
                                 </div>
-                                <div className="h-2 w-full rounded-full bg-[#f1f5f9]">
+                                <div className="h-2 w-full rounded-full bg-line-soft">
                                     <div className="h-2 rounded-full bg-[#e3000f]" style={{ width: `${width}%` }} />
                                 </div>
                             </div>
@@ -107,7 +107,7 @@ function StatusDonutChart({ rows, total }: { rows: StatusDonutRow[]; total: numb
         <div className="flex flex-col items-center gap-5 py-2">
             <div className="relative shrink-0" style={{ width: size, height: size }}>
                 <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-                    <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#f1f5f9" strokeWidth={strokeWidth} />
+                    <circle cx={size / 2} cy={size / 2} r={radius} fill="none" className="stroke-line-soft" strokeWidth={strokeWidth} />
                     {total > 0 &&
                         rows
                             .filter((row) => row.count > 0)
@@ -132,8 +132,8 @@ function StatusDonutChart({ rows, total }: { rows: StatusDonutRow[]; total: numb
                             })}
                 </svg>
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-2xl font-semibold text-[#191c1e]">{total}</span>
-                    <span className="text-[11px] text-[#5e3f3a]">thiết bị</span>
+                    <span className="text-2xl font-semibold text-fg">{total}</span>
+                    <span className="text-[11px] text-fg-muted">thiết bị</span>
                 </div>
             </div>
 
@@ -142,9 +142,9 @@ function StatusDonutChart({ rows, total }: { rows: StatusDonutRow[]; total: numb
                     <div key={row.label} className="flex items-center justify-between gap-3 text-sm">
                         <span className="flex min-w-0 items-center gap-2">
                             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: row.color }} />
-                            <span className="truncate text-[#191c1e]">{row.label}</span>
+                            <span className="truncate text-fg">{row.label}</span>
                         </span>
-                        <span className="shrink-0 whitespace-nowrap text-[#5e3f3a]">
+                        <span className="shrink-0 whitespace-nowrap text-fg-muted">
                             {row.count} · {total ? Math.round((row.count / total) * 100) : 0}%
                         </span>
                     </div>
@@ -209,20 +209,20 @@ export default function DeviceReport() {
         <div className="space-y-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                    <h1 className="text-lg font-semibold text-[#191c1e]">Báo cáo thiết bị</h1>
+                    <h1 className="text-lg font-semibold text-fg">Báo cáo thiết bị</h1>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                     <button
                         onClick={() => fetchSummary()}
                         disabled={isLoading}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                     >
                         <RefreshCw className="h-3.5 w-3.5" /> Làm mới
                     </button>
                     <button
                         onClick={() => setIsPrintOpen(true)}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
                     >
                         <Download className="h-3.5 w-3.5" /> Xuất báo cáo
                     </button>
@@ -230,7 +230,7 @@ export default function DeviceReport() {
                         href="/pc"
                         // No prefetch: with static export + [locale], RSC payload URLs don't match the files in out/ and 404.
                         prefetch={false}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
                     >
                         <ArrowLeft className="h-3.5 w-3.5" /> Quay lại danh sách
                     </Link>
@@ -238,20 +238,20 @@ export default function DeviceReport() {
             </div>
 
             {error && (
-                <div className="rounded-xl border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                <div className="rounded-xl border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
             )}
 
             <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
                 {kpis.map((kpi) => (
-                    <div key={kpi.label} className="rounded-xl border border-[#e0e3e5] bg-white p-3 shadow-sm md:p-5">
+                    <div key={kpi.label} className="rounded-xl border border-line bg-card p-3 shadow-sm md:p-5">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-[#5e3f3a]">{kpi.label}</p>
-                                <h2 className="mt-1 text-2xl font-semibold text-[#191c1e]">
+                                <p className="text-sm text-fg-muted">{kpi.label}</p>
+                                <h2 className="mt-1 text-2xl font-semibold text-fg">
                                     {isLoading ? "—" : kpi.value}
                                 </h2>
                             </div>
-                            <div className="hidden rounded-md bg-[#fff4f2] p-3 text-[#e3000f] sm:block">
+                            <div className="hidden rounded-md bg-brand-tint p-3 text-brand sm:block">
                                 <kpi.icon size={20} />
                             </div>
                         </div>
@@ -260,13 +260,13 @@ export default function DeviceReport() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                <div className="rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-sm">
+                <div className="rounded-xl border border-line bg-card p-6 shadow-sm">
                     <div className="mb-2">
-                        <h3 className="text-base font-semibold text-[#191c1e]">Phân bổ theo trạng thái</h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">Số lượng thiết bị theo từng trạng thái sử dụng.</p>
+                        <h3 className="text-base font-semibold text-fg">Phân bổ theo trạng thái</h3>
+                        <p className="mt-1 text-xs text-fg-muted">Số lượng thiết bị theo từng trạng thái sử dụng.</p>
                     </div>
                     {summary.totalCount === 0 ? (
-                        <p className="py-6 text-center text-sm text-[#5e3f3a]">Chưa có dữ liệu.</p>
+                        <p className="py-6 text-center text-sm text-fg-muted">Chưa có dữ liệu.</p>
                     ) : (
                         <StatusDonutChart rows={statusRows} total={summary.totalCount} />
                     )}
@@ -287,15 +287,15 @@ export default function DeviceReport() {
                 />
             </div>
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] bg-[#f8fafc] p-4">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                <div className="flex items-center justify-between border-b border-line bg-sunken p-4">
                     <div>
-                        <h3 className="text-base font-semibold text-[#191c1e]">Thiết bị sắp / đã hết hạn</h3>
-                        <p className="mt-0.5 text-xs text-[#5e3f3a]">
+                        <h3 className="text-base font-semibold text-fg">Thiết bị sắp / đã hết hạn</h3>
+                        <p className="mt-0.5 text-xs text-fg-muted">
                             Các thiết bị còn hạn sử dụng dưới {EXPIRY_WINDOW_DAYS} ngày hoặc đã quá hạn.
                         </p>
                     </div>
-                    <span className="rounded-full border border-[#e0e3e5] bg-white px-3 py-1 text-xs font-medium text-[#5e3f3a]">
+                    <span className="rounded-full border border-line bg-card px-3 py-1 text-xs font-medium text-fg-muted">
                         {summary.expiringDevices.length} thiết bị
                     </span>
                 </div>
@@ -303,7 +303,7 @@ export default function DeviceReport() {
                 <div className="overflow-x-auto">
                     <table className="min-w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                 <th className="whitespace-nowrap px-3 py-2">Thiết bị</th>
                                 <th className="whitespace-nowrap px-3 py-2">Chi nhánh</th>
                                 <th className="whitespace-nowrap px-3 py-2">Người quản lý</th>
@@ -314,7 +314,7 @@ export default function DeviceReport() {
                         <tbody>
                             {!isLoading && summary.expiringDevices.length === 0 && (
                                 <tr>
-                                    <td colSpan={5} className="px-6 py-8 text-center text-sm text-[#5e3f3a]">
+                                    <td colSpan={5} className="px-6 py-8 text-center text-sm text-fg-muted">
                                         Không có thiết bị nào sắp hết hạn.
                                     </td>
                                 </tr>
@@ -324,20 +324,20 @@ export default function DeviceReport() {
                                 const expired = days < 0;
                                 const urgent = days >= 0 && days <= 30;
                                 const badgeClass = expired || urgent
-                                    ? "border border-[#e9bcb6] bg-[#fff4f2] text-[#930006]"
-                                    : "border border-[#e0e3e5] bg-[#f8fafc] text-[#5e3f3a]";
+                                    ? "border border-brand-line bg-brand-tint text-danger"
+                                    : "border border-line bg-sunken text-fg-muted";
                                 const badgeText = expired ? `Quá hạn ${Math.abs(days)} ngày` : `Còn ${days} ngày`;
                                 return (
-                                    <tr key={device.id} className="border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
+                                    <tr key={device.id} className="border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover">
                                         <td className="px-3 py-2">
-                                            <div className="text-sm font-semibold text-[#191c1e]">{device.deviceCode}</div>
-                                            <div className="max-w-[220px] truncate text-xs text-[#5e3f3a]" title={device.deviceName}>
+                                            <div className="text-sm font-semibold text-fg">{device.deviceCode}</div>
+                                            <div className="max-w-[220px] truncate text-xs text-fg-muted" title={device.deviceName}>
                                                 {device.deviceName}
                                             </div>
                                         </td>
-                                        <td className="px-3 py-2 text-sm text-[#5e3f3a]">{device.branchName}</td>
-                                        <td className="px-3 py-2 text-sm text-[#5e3f3a]">{device.manager}</td>
-                                        <td className="whitespace-nowrap px-3 py-2 text-sm text-[#5e3f3a]">
+                                        <td className="px-3 py-2 text-sm text-fg-muted">{device.branchName}</td>
+                                        <td className="px-3 py-2 text-sm text-fg-muted">{device.manager}</td>
+                                        <td className="whitespace-nowrap px-3 py-2 text-sm text-fg-muted">
                                             {formatDate(device.expirationDate)}
                                         </td>
                                         <td className="whitespace-nowrap px-3 py-2 text-right">

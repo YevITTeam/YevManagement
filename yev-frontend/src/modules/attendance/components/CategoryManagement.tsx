@@ -218,7 +218,7 @@ export default function CategoryManagement() {
     return (
         <div className="space-y-3">
             <h1 className="sr-only">{t("title")}</h1>
-            <div className="flex flex-col-reverse gap-2 border-b border-[#e0e3e5] md:flex-row md:items-end md:gap-3">
+            <div className="flex flex-col-reverse gap-2 border-b border-line md:flex-row md:items-end md:gap-3">
                 <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
                     {topTabs.map((tab) => {
                         const isActive = tab.group ? activeGroup === tab.group : activeTab === tab.key;
@@ -228,8 +228,8 @@ export default function CategoryManagement() {
                                 onClick={() => selectTab(tab.key)}
                                 className={`shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 py-2 text-sm font-semibold transition ${
                                     isActive
-                                        ? "border-[#e3000f] text-[#191c1e]"
-                                        : "border-transparent text-[#5e3f3a] hover:text-[#191c1e]"
+                                        ? "border-brand text-fg"
+                                        : "border-transparent text-fg-muted hover:text-fg"
                                 }`}
                             >
                                 {tab.group ? groupLabels[tab.group] : tab.label}
@@ -258,56 +258,58 @@ export default function CategoryManagement() {
 
             {/* Lazy mount, then keep mounted (hidden) so switching back is instant without refetching. */}
             {isMounted("workshops") && (
-                <div className={activeTab === "workshops" ? "" : "hidden"}>
+                <div className={activeTab === "workshops" ? "motion-safe:animate-page-in" : "hidden"}>
                     <WorkshopList ref={workshopRef} onLoadingChange={handleWorkshopLoadingChange} />
                 </div>
             )}
             {isMounted("departments") && (
-                <div className={activeTab === "departments" ? "" : "hidden"}>
+                <div className={activeTab === "departments" ? "motion-safe:animate-page-in" : "hidden"}>
                     <DepartmentList ref={departmentRef} onLoadingChange={handleDepartmentLoadingChange} />
                 </div>
             )}
             {isMounted("groups") && (
-                <div className={activeTab === "groups" ? "" : "hidden"}>
+                <div className={activeTab === "groups" ? "motion-safe:animate-page-in" : "hidden"}>
                     <GroupList ref={groupRef} onLoadingChange={handleGroupLoadingChange} />
                 </div>
             )}
             {/* Not kept mounted: the Line form must see Teams added a moment ago in the Team sub-tab. */}
             {productionKind && (
-                <ProductionCatalogList key={productionKind} ref={productionCatalogRef} kind={productionKind} onLoadingChange={handleProductionCatalogLoadingChange} />
+                <div key={productionKind} className="motion-safe:animate-page-in">
+                    <ProductionCatalogList key={productionKind} ref={productionCatalogRef} kind={productionKind} onLoadingChange={handleProductionCatalogLoadingChange} />
+                </div>
             )}
             {isMounted("reasons") && (
-                <div className={activeTab === "reasons" ? "" : "hidden"}>
+                <div className={activeTab === "reasons" ? "motion-safe:animate-page-in" : "hidden"}>
                     <ReasonList ref={reasonRef} onLoadingChange={handleReasonLoadingChange} />
                 </div>
             )}
             {isMounted("ot-cases") && (
-                <div className={activeTab === "ot-cases" ? "" : "hidden"}>
+                <div className={activeTab === "ot-cases" ? "motion-safe:animate-page-in" : "hidden"}>
                     <OtCaseList ref={otCaseRef} onLoadingChange={handleOtCaseLoadingChange} />
                 </div>
             )}
             {isMounted("job-titles") && (
-                <div className={activeTab === "job-titles" ? "" : "hidden"}>
+                <div className={activeTab === "job-titles" ? "motion-safe:animate-page-in" : "hidden"}>
                     <JobTitleList ref={jobTitleRef} onLoadingChange={handleJobTitleLoadingChange} />
                 </div>
             )}
             {isMounted("approval-steps") && (
-                <div className={activeTab === "approval-steps" ? "" : "hidden"}>
+                <div className={activeTab === "approval-steps" ? "motion-safe:animate-page-in" : "hidden"}>
                     <ApprovalStepManager ref={approvalStepRef} onLoadingChange={handleApprovalStepLoadingChange} />
                 </div>
             )}
             {isMounted("employees") && (
-                <div className={activeTab === "employees" ? "" : "hidden"}>
+                <div className={activeTab === "employees" ? "motion-safe:animate-page-in" : "hidden"}>
                     <EmployeeList ref={employeeRef} onLoadingChange={handleEmployeeLoadingChange} />
                 </div>
             )}
             {isMounted("reports") && (
-                <div className={activeTab === "reports" ? "" : "hidden"}>
+                <div className={activeTab === "reports" ? "motion-safe:animate-page-in" : "hidden"}>
                     <ProductionOtReportPanel ref={reportsRef} onLoadingChange={handleReportsLoadingChange} />
                 </div>
             )}
             {isMounted("settings") && (
-                <div className={activeTab === "settings" ? "" : "hidden"}>
+                <div className={activeTab === "settings" ? "motion-safe:animate-page-in" : "hidden"}>
                     <AttendanceSettingPanel ref={settingRef} onLoadingChange={handleSettingLoadingChange} />
                 </div>
             )}

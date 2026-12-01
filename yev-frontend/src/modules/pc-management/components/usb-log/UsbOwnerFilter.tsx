@@ -71,11 +71,11 @@ export function UsbOwnerFilterFields({
 
 // Workshop on top, department below; used by the USB, machine and agent tables.
 export function UsbOwnerCell({ branchName, departmentName }: { branchName: string | null; departmentName: string | null }) {
-    if (!branchName && !departmentName) return <span className="text-[#8a8f94]">-</span>;
+    if (!branchName && !departmentName) return <span className="text-fg-subtle">-</span>;
     return (
         <>
             {branchName && <div className="whitespace-nowrap">{branchName}</div>}
-            {departmentName && <div className="text-xs text-[#5e3f3a]">{departmentName}</div>}
+            {departmentName && <div className="text-xs text-fg-muted">{departmentName}</div>}
         </>
     );
 }

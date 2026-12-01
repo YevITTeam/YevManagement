@@ -33,37 +33,37 @@ export default function DeviceAuditHistoryPanel({ deviceId }: DeviceAuditHistory
     );
 
     if (isLoading) {
-        return <div className="rounded-xl border border-[#e0e3e5] bg-white p-6 text-sm text-[#5e3f3a]">{t("historyLoading")}</div>;
+        return <div className="rounded-xl border border-line bg-card p-6 text-sm text-fg-muted">{t("historyLoading")}</div>;
     }
 
     if (error) {
-        return <div className="rounded-xl border border-[#e9bcb6] bg-[#fff4f2] p-4 text-sm text-[#930006]">{error}</div>;
+        return <div className="rounded-xl border border-brand-line bg-brand-tint p-4 text-sm text-danger">{error}</div>;
     }
 
     if (rows.length === 0) {
-        return <div className="rounded-xl border border-[#e0e3e5] bg-white p-6 text-sm text-[#5e3f3a]">{t("historyEmpty")}</div>;
+        return <div className="rounded-xl border border-line bg-card p-6 text-sm text-fg-muted">{t("historyEmpty")}</div>;
     }
 
     return (
         <div className="space-y-3">
             {rows.map((row) => (
-                <section key={row.id} className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm">
+                <section key={row.id} className="rounded-xl border border-line bg-card p-4 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-3">
                             <span
-                                className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${auditActionClasses[row.action] ?? "border border-[#e0e3e5] bg-[#f8fafc] text-[#5e3f3a]"}`}
+                                className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${auditActionClasses[row.action] ?? "border border-line bg-sunken text-fg-muted"}`}
                             >
                                 {auditActionLabel(t, row.action)}
                             </span>
-                            <span className="text-sm font-semibold text-[#191c1e]">{row.recordName}</span>
+                            <span className="text-sm font-semibold text-fg">{row.recordName}</span>
                             {row.affectedCount > 1 && (
-                                <span className="rounded-full border border-[#cfe0fb] bg-[#eef4ff] px-2 py-0.5 text-[10px] font-semibold text-[#1d4ed8]">
+                                <span className="rounded-full border border-[#cfe0fb] dark:border-line bg-[#eef4ff] dark:bg-fill px-2 py-0.5 text-[10px] font-semibold text-[#1d4ed8] dark:text-blue-300">
                                     ×{row.affectedCount}
                                 </span>
                             )}
-                            <span className="text-sm text-[#5e3f3a]">{row.changedBy}</span>
+                            <span className="text-sm text-fg-muted">{row.changedBy}</span>
                         </div>
-                        <span className="text-xs text-[#5e3f3a]">{formatDateTime(row.changedAt)}</span>
+                        <span className="text-xs text-fg-muted">{formatDateTime(row.changedAt)}</span>
                     </div>
                     <div className="mt-3">
                         <AuditTrailDiffView oldValues={row.oldValues} newValues={row.newValues} affectedCount={row.affectedCount} />

@@ -28,8 +28,8 @@ interface RouteCardProps {
 }
 
 const fieldClassName =
-    "h-9 w-full rounded-lg border border-[#e0e3e5] bg-white px-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
-const labelClassName = "mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]";
+    "h-9 w-full rounded-lg border border-line bg-card px-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
+const labelClassName = "mb-1 block text-[11px] font-semibold uppercase text-fg-subtle";
 
 export default function RouteCard({
     route,
@@ -122,9 +122,9 @@ export default function RouteCard({
     };
 
     return (
-        <div className="rounded-xl border border-[#e0e3e5] bg-white p-3 shadow-sm sm:p-4">
+        <div className="rounded-xl border border-line bg-card p-3 shadow-sm sm:p-4">
             <div className="flex items-center justify-between gap-2">
-                <span className="shrink-0 rounded-full bg-[#f2f4f6] px-2.5 py-1 text-xs font-semibold text-[#191c1e]">
+                <span className="shrink-0 rounded-full bg-fill px-2.5 py-1 text-xs font-semibold text-fg">
                     {t("routeOrderLabel", { order: index + 1 })}
                 </span>
                 <div className="flex shrink-0 items-center gap-1">
@@ -134,7 +134,7 @@ export default function RouteCard({
                         disabled={index === 0}
                         aria-label={t("moveUp")}
                         title={t("moveUp")}
-                        className="cursor-pointer p-1 text-[#5e3f3a] hover:text-[#191c1e] disabled:opacity-30"
+                        className="cursor-pointer p-1 text-fg-muted hover:text-fg disabled:opacity-30"
                     >
                         <ArrowUp className="h-4 w-4" />
                     </button>
@@ -144,11 +144,11 @@ export default function RouteCard({
                         disabled={index === totalRoutes - 1}
                         aria-label={t("moveDown")}
                         title={t("moveDown")}
-                        className="cursor-pointer p-1 text-[#5e3f3a] hover:text-[#191c1e] disabled:opacity-30"
+                        className="cursor-pointer p-1 text-fg-muted hover:text-fg disabled:opacity-30"
                     >
                         <ArrowDown className="h-4 w-4" />
                     </button>
-                    <button type="button" onClick={onRemove} className="flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[#e0e3e5] px-2 py-1 text-xs font-semibold text-[#930006] hover:bg-[#fff4f2]">
+                    <button type="button" onClick={onRemove} className="flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-line px-2 py-1 text-xs font-semibold text-danger hover:bg-brand-tint">
                         <Trash2 className="h-3.5 w-3.5" /> {t("removeRoute")}
                     </button>
                 </div>
@@ -194,20 +194,20 @@ export default function RouteCard({
                 )}
 
                 <label className="col-span-2 flex h-9 cursor-pointer items-center gap-1.5">
-                    <input type="checkbox" checked={route.isDefault} onChange={(e) => onChange({ isDefault: e.target.checked })} className="h-4 w-4 rounded border-[#e0e3e5] text-[#e3000f]" />
-                    <span className="text-xs font-semibold text-[#5e3f3a]">{t("routeIsDefault")}</span>
+                    <input type="checkbox" checked={route.isDefault} onChange={(e) => onChange({ isDefault: e.target.checked })} className="h-4 w-4 rounded border-line text-brand" />
+                    <span className="text-xs font-semibold text-fg-muted">{t("routeIsDefault")}</span>
                 </label>
             </div>
 
-            <div className="mt-3 border-t border-[#e0e3e5] pt-3">
+            <div className="mt-3 border-t border-line pt-3">
                 <div className="mb-2 flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase text-[#8a8f94]">{t("stepsTitle")}</span>
-                    <button type="button" onClick={addStep} className="flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-2.5 py-1 text-xs font-semibold text-[#191c1e] hover:bg-[#f2f4f6]">
+                    <span className="text-xs font-semibold uppercase text-fg-subtle">{t("stepsTitle")}</span>
+                    <button type="button" onClick={addStep} className="flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-line bg-card px-2.5 py-1 text-xs font-semibold text-fg hover:bg-fill">
                         <Plus className="h-3.5 w-3.5" /> {t("addStep")}
                     </button>
                 </div>
 
-                <div className="mb-3 flex flex-wrap items-end gap-2 rounded-lg border border-dashed border-[#e0e3e5] bg-[#f8fafc] p-2.5">
+                <div className="mb-3 flex flex-wrap items-end gap-2 rounded-lg border border-dashed border-line bg-sunken p-2.5">
                     <div className="w-full min-w-0 sm:w-72">
                         <span className={labelClassName}>{t("autoFillChainFromLabel")}</span>
                         <SearchableSelect
@@ -232,14 +232,14 @@ export default function RouteCard({
                         type="button"
                         onClick={autoFillChain}
                         disabled={autoFillFromId === "" || autoFillToId === "" || isAutoFilling}
-                        className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 text-xs font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <ListTree className="h-3.5 w-3.5" /> {isAutoFilling ? t("saving") : t("autoFillChainButton")}
                     </button>
                 </div>
 
                 {route.steps.length === 0 ? (
-                    <div className="rounded-lg border border-dashed border-[#e0e3e5] px-4 py-6 text-center text-sm text-[#8a8f94]">{t("noSteps")}</div>
+                    <div className="rounded-lg border border-dashed border-line px-4 py-6 text-center text-sm text-fg-subtle">{t("noSteps")}</div>
                 ) : (
                     <div className="space-y-2">
                         {route.steps.map((step, stepIndex) => (

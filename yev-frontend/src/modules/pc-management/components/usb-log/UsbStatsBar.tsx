@@ -30,20 +30,20 @@ export default function UsbStatsBar() {
         : [];
 
     return (
-        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#e0e3e5] bg-[#e0e3e5] shadow-sm sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9">
+        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line shadow-sm sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9">
             {stats === null
                 ? Array.from({ length: 9 }).map((_, index) => (
-                      <div key={index} className="bg-white px-3 py-2.5">
+                      <div key={index} className="bg-card px-3 py-2.5">
                           <Skeleton className="h-10 w-full" />
                       </div>
                   ))
                 : items.map(({ icon: Icon, ...item }) => (
-                      <div key={item.label} title={item.title} className="min-w-0 bg-white px-3 py-2">
-                          <div className={`flex items-center gap-1.5 ${item.alert ? "text-[#e3000f]" : "text-[#191c1e]"}`}>
-                              <Icon className={`h-4 w-4 shrink-0 ${item.alert ? "" : "text-[#8a8f94]"}`} />
+                      <div key={item.label} title={item.title} className="min-w-0 bg-card px-3 py-2">
+                          <div className={`flex items-center gap-1.5 ${item.alert ? "text-brand" : "text-fg"}`}>
+                              <Icon className={`h-4 w-4 shrink-0 ${item.alert ? "" : "text-fg-subtle"}`} />
                               <span className="text-lg font-semibold leading-tight tabular-nums">{item.value}</span>
                           </div>
-                          <div className="mt-0.5 text-xs leading-tight text-[#5e3f3a]">{item.label}</div>
+                          <div className="mt-0.5 text-xs leading-tight text-fg-muted">{item.label}</div>
                       </div>
                   ))}
         </section>

@@ -18,13 +18,13 @@ const checkboxClassName = "h-4 w-4 shrink-0 cursor-pointer accent-[#e3000f] disa
 function CountBar({ granted, total }: { granted: number; total: number }) {
     return (
         <span className="flex shrink-0 items-center gap-2">
-            <span className="h-1.5 w-14 overflow-hidden rounded-full bg-[#e0e3e5]">
+            <span className="h-1.5 w-14 overflow-hidden rounded-full bg-line">
                 <span
                     className="block h-full rounded-full bg-[#e3000f] transition-all"
                     style={{ width: total === 0 ? "0%" : `${(granted / total) * 100}%` }}
                 />
             </span>
-            <span className="min-w-10 text-right text-xs font-medium tabular-nums text-[#5e3f3a]">
+            <span className="min-w-10 text-right text-xs font-medium tabular-nums text-fg-muted">
                 {granted}/{total}
             </span>
         </span>
@@ -76,21 +76,21 @@ export default function PermissionTree({ moduleGroups, isChecked, onToggle, disa
 
     return (
         <div>
-            <div className="flex flex-wrap items-center gap-2 border-b border-[#e0e3e5] px-4 py-2.5">
+            <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5">
                 <div className="relative min-w-48 flex-1">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8f94]" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle" />
                     <input
                         value={searchTerm}
                         onChange={(event) => setSearchTerm(event.target.value)}
                         placeholder="Tìm quyền..."
-                        className="h-9 w-full rounded-lg border border-[#e0e3e5] bg-white pl-9 pr-8 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                        className="h-9 w-full rounded-lg border border-line bg-card pl-9 pr-8 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                     />
                     {isSearching && (
                         <button
                             type="button"
                             onClick={() => setSearchTerm("")}
                             aria-label="Xoá tìm kiếm"
-                            className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-[#8a8f94] transition hover:text-[#191c1e]"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-fg-subtle transition hover:text-fg"
                         >
                             <X className="h-4 w-4" />
                         </button>
@@ -99,22 +99,22 @@ export default function PermissionTree({ moduleGroups, isChecked, onToggle, disa
                 <button
                     type="button"
                     onClick={expandAll}
-                    className="h-9 cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-3 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                    className="h-9 cursor-pointer rounded-lg border border-line bg-card px-3 text-xs font-semibold text-fg transition hover:bg-fill"
                 >
                     Mở hết
                 </button>
                 <button
                     type="button"
                     onClick={collapseAll}
-                    className="h-9 cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-3 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                    className="h-9 cursor-pointer rounded-lg border border-line bg-card px-3 text-xs font-semibold text-fg transition hover:bg-fill"
                 >
                     Thu gọn
                 </button>
             </div>
 
-            <div className="max-h-[60vh] space-y-3 overflow-y-auto bg-[#f8fafc] p-3">
+            <div className="max-h-[60vh] space-y-3 overflow-y-auto bg-sunken p-3">
                 {visibleGroups.length === 0 && (
-                    <div className="px-4 py-8 text-center text-sm text-[#5e3f3a]">Không tìm thấy quyền nào.</div>
+                    <div className="px-4 py-8 text-center text-sm text-fg-muted">Không tìm thấy quyền nào.</div>
                 )}
 
                 {visibleGroups.map((moduleGroup) => {
@@ -125,17 +125,17 @@ export default function PermissionTree({ moduleGroups, isChecked, onToggle, disa
                     const isModuleOpen = isSearching || expandedModules.has(moduleGroup.module);
 
                     return (
-                        <section key={moduleGroup.module} className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+                        <section key={moduleGroup.module} className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                             <div className="flex items-center gap-3 px-3 py-2.5">
                                 <button
                                     type="button"
                                     onClick={() => toggleInSet(setExpandedModules, moduleGroup.module)}
                                     aria-label={isModuleOpen ? "Thu gọn" : "Mở rộng"}
-                                    className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                    className="cursor-pointer text-fg-muted transition hover:text-fg"
                                 >
                                     {isModuleOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                                 </button>
-                                <label className="flex flex-1 cursor-pointer items-center gap-2.5 text-sm font-semibold text-[#191c1e]">
+                                <label className="flex flex-1 cursor-pointer items-center gap-2.5 text-sm font-semibold text-fg">
                                     <input
                                         type="checkbox"
                                         checked={moduleAll}
@@ -152,7 +152,7 @@ export default function PermissionTree({ moduleGroups, isChecked, onToggle, disa
                             </div>
 
                             {isModuleOpen && (
-                                <div className="divide-y divide-[#f1f5f9] border-t border-[#f1f5f9]">
+                                <div className="motion-safe:animate-pop-in divide-y divide-line-soft border-t border-line-soft">
                                     {moduleGroup.entities.map((entityGroup) => {
                                         const entityGranted = entityGroup.permissions.filter((p) => isChecked(p.id)).length;
                                         const entityAll = entityGranted === entityGroup.permissions.length;
@@ -167,11 +167,11 @@ export default function PermissionTree({ moduleGroups, isChecked, onToggle, disa
                                                         type="button"
                                                         onClick={() => toggleInSet(setExpandedEntities, entityKey)}
                                                         aria-label={isEntityOpen ? "Thu gọn" : "Mở rộng"}
-                                                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                                                     >
                                                         {isEntityOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                                                     </button>
-                                                    <label className="flex flex-1 cursor-pointer items-center gap-2.5 py-1 text-sm font-semibold text-[#191c1e]">
+                                                    <label className="flex flex-1 cursor-pointer items-center gap-2.5 py-1 text-sm font-semibold text-fg">
                                                         <input
                                                             type="checkbox"
                                                             checked={entityAll}
@@ -184,21 +184,21 @@ export default function PermissionTree({ moduleGroups, isChecked, onToggle, disa
                                                         />
                                                         {entityGroup.entity}
                                                     </label>
-                                                    <span className="rounded-full bg-[#f2f4f6] px-2 py-0.5 text-xs font-medium tabular-nums text-[#5e3f3a]">
+                                                    <span className="rounded-full bg-fill px-2 py-0.5 text-xs font-medium tabular-nums text-fg-muted">
                                                         {entityGranted}/{entityGroup.permissions.length}
                                                     </span>
                                                 </div>
 
                                                 {isEntityOpen && (
-                                                    <div className="mt-0.5 space-y-0.5 pl-[4.25rem] pr-3">
+                                                    <div className="motion-safe:animate-pop-in mt-0.5 space-y-0.5 pl-[4.25rem] pr-3">
                                                         {entityGroup.permissions.map((permission) => {
                                                             const checked = isChecked(permission.id);
                                                             return (
                                                                 <label
                                                                     key={permission.id}
                                                                     title={permission.code}
-                                                                    className={`flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition hover:bg-[#f8fafc] ${
-                                                                        checked ? "text-[#191c1e]" : "text-[#5e3f3a]"
+                                                                    className={`flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition hover:bg-sunken ${
+                                                                        checked ? "text-fg" : "text-fg-muted"
                                                                     }`}
                                                                 >
                                                                     <input

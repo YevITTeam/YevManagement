@@ -98,12 +98,12 @@ const advancedFields: (keyof DeviceFilters)[] = [
 
 // Filled filters take the accent tint of an "on" chip so the applied ones stand out from the empty grid.
 const fieldClass = (active: boolean, withIcon = true) =>
-    `h-9 w-full rounded-md border px-2.5 text-sm! text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] ${
+    `h-9 w-full rounded-md border px-2.5 text-sm! text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring ${
         withIcon ? "pl-8" : ""
-    } ${active ? "border-[#e9bcb6] bg-[#fff4f2]" : "border-[#e0e3e5] bg-white"}`;
+    } ${active ? "border-brand-line bg-brand-tint" : "border-line bg-card"}`;
 
 const iconClass = (active: boolean) =>
-    `pointer-events-none absolute left-2.5 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 ${active ? "text-[#e3000f]" : "text-[#8a8f94]"}`;
+    `pointer-events-none absolute left-2.5 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 ${active ? "text-brand" : "text-fg-subtle"}`;
 
 // Chip labels only; the API value is 0-4 or the "outsourced" sentinel (filters IsOutsourced).
 const statusChipLabels: Record<string, string> = {
@@ -269,7 +269,7 @@ export default function DeviceFilterBar({ onFilter, initialFilters = defaultFilt
                             onClick={() => setIsAdvancedOpen((current) => !current)}
                             aria-expanded={isAdvancedOpen}
                             className={`flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border px-3 text-sm! font-semibold! transition max-sm:px-2.5 ${
-                                isAdvancedOpen ? "border-[#e9bcb6] bg-[#fff4f2] text-[#e3000f]" : "border-[#e0e3e5] bg-white text-[#191c1e] hover:bg-[#f8fafc]"
+                                isAdvancedOpen ? "border-brand-line bg-brand-tint text-brand" : "border-line bg-card text-fg hover:bg-sunken"
                             }`}
                         >
                             <Filter className="h-3.5 w-3.5" />
@@ -286,7 +286,7 @@ export default function DeviceFilterBar({ onFilter, initialFilters = defaultFilt
                             disabled={activeEntries.length === 0}
                             title="Xóa bộ lọc"
                             aria-label="Xóa bộ lọc"
-                            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#e0e3e5] bg-white text-[#5e3f3a] transition hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-line bg-card text-fg-muted transition hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             <X className="h-4 w-4" />
                         </button>
@@ -295,7 +295,7 @@ export default function DeviceFilterBar({ onFilter, initialFilters = defaultFilt
 
                 {isAdvancedOpen && (
                     // White panel over the grey toolbar; -mx-2 px-2 keeps its columns aligned with the main row. 11 fields = 6 + 5 on 2xl, 4 + 4 + 3 on lg.
-                    <div className={`${gridClassName} -mx-2 grid-cols-2 rounded-lg border border-[#e0e3e5] bg-white px-2 py-2 shadow-sm`}>
+                    <div className={`${gridClassName} -mx-2 grid-cols-2 rounded-lg border border-line bg-card px-2 py-2 shadow-sm`}>
                         <IconInput icon={User} value={filters.manager} onChange={(value) => handleChange("manager", value)} placeholder="Người quản lý" />
                         <IconInput
                             icon={AtSign}
@@ -350,14 +350,14 @@ export default function DeviceFilterBar({ onFilter, initialFilters = defaultFilt
                 )}
 
                 {activeEntries.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5 border-t border-[#e0e3e5] pt-2">
-                        <span className="text-xs font-semibold text-[#5e3f3a]">Đang lọc:</span>
+                    <div className="flex flex-wrap items-center gap-1.5 border-t border-line pt-2">
+                        <span className="text-xs font-semibold text-fg-muted">Đang lọc:</span>
                         {activeEntries.map(([field, value]) => (
                             <span
                                 key={field}
-                                className="flex items-center gap-1 rounded-full border border-[#e0e3e5] bg-[#f8fafc] px-2.5 py-0.5 text-xs text-[#5e3f3a]"
+                                className="flex items-center gap-1 rounded-full border border-line bg-sunken px-2.5 py-0.5 text-xs text-fg-muted"
                             >
-                                <span className="font-semibold text-[#191c1e]">{filterLabels[field]}:</span>
+                                <span className="font-semibold text-fg">{filterLabels[field]}:</span>
                                 {field === "isUseUsb" || field === "requiresDailyCheck"
                                     ? value === "true"
                                         ? "Có"
@@ -376,7 +376,7 @@ export default function DeviceFilterBar({ onFilter, initialFilters = defaultFilt
                                 <button
                                     type="button"
                                     onClick={() => handleRemoveChip(field)}
-                                    className="text-[#5e3f3a] transition hover:text-[#e3000f]"
+                                    className="text-fg-muted transition hover:text-brand"
                                     aria-label={`Xóa bộ lọc ${filterLabels[field]}`}
                                 >
                                     <X className="h-3 w-3" />
@@ -402,9 +402,9 @@ function IconDate({ icon: Icon, placeholder, value, onChange }: { icon: LucideIc
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
                 aria-label={placeholder}
-                className={`peer ${fieldClass(!!value)} ${value ? "" : "text-transparent! focus:text-[#191c1e]!"}`}
+                className={`peer ${fieldClass(!!value)} ${value ? "" : "text-transparent! focus:text-fg!"}`}
             />
-            {!value && <span className="pointer-events-none absolute left-8 top-1/2 -translate-y-1/2 text-sm text-[#8a8f94] peer-focus:hidden">{placeholder}</span>}
+            {!value && <span className="pointer-events-none absolute left-8 top-1/2 -translate-y-1/2 text-sm text-fg-subtle peer-focus:hidden">{placeholder}</span>}
         </div>
     );
 }
@@ -486,7 +486,7 @@ function IconStyledSelect({
     // A picked status shows its colour dot instead of the icon, leaving room for the label.
     const showIcon = !options.find((option) => option.value === value)?.dotClassName;
     const baseClassName = fieldClass(!!value, showIcon);
-    const triggerClassName = value ? baseClassName : baseClassName.replace("text-[#191c1e]", "text-[#8a8f94]");
+    const triggerClassName = value ? baseClassName : baseClassName.replace("text-fg", "text-fg-subtle");
     return (
         <div className={`relative ${className}`}>
             {showIcon && <Icon className={iconClass(!!value)} />}

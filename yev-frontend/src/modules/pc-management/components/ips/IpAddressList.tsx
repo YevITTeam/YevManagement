@@ -171,20 +171,20 @@ const IpAddressList = forwardRef<ListHandle, ListToolbarProps>(function IpAddres
 
     return (
         <div className="space-y-4">
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                <div className="flex flex-col gap-3 border-b border-[#e0e3e5] bg-[#f8fafc] p-4 md:flex-row md:items-center md:justify-between">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                <div className="flex flex-col gap-3 border-b border-line bg-sunken p-4 md:flex-row md:items-center md:justify-between">
                     <div className="flex flex-wrap items-center gap-2">
                         <input
                             value={keyword}
                             onChange={(event) => setKeyword(event.target.value)}
                             onKeyDown={(event) => event.key === "Enter" && handleSearch()}
                             placeholder="Tìm theo địa chỉ IP, thiết bị..."
-                            className="h-9 w-64 rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                            className="h-9 w-64 rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                         />
                         <button
                             onClick={handleSearch}
                             disabled={isLoading}
-                            className="cursor-pointer h-9 rounded-lg border border-[#e0e3e5] bg-white px-4 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                            className="cursor-pointer h-9 rounded-lg border border-line bg-card px-4 text-sm font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                         >
                             Tìm kiếm
                         </button>
@@ -194,7 +194,7 @@ const IpAddressList = forwardRef<ListHandle, ListToolbarProps>(function IpAddres
                                 setStatusFilter(value);
                                 setPageIndex(1);
                             }}
-                            triggerClassName="h-9 w-44 rounded-lg border border-[#e0e3e5] bg-white px-3 pr-9 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                            triggerClassName="h-9 w-44 rounded-lg border border-line bg-card px-3 pr-9 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                             options={[
                                 { value: "", label: "Tất cả trạng thái" },
                                 ...ipStatusOptions.map((status) => ({
@@ -216,16 +216,16 @@ const IpAddressList = forwardRef<ListHandle, ListToolbarProps>(function IpAddres
                 </div>
 
                 {error && (
-                    <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 )}
 
                 {skippedResult && (
-                    <div className="border-b border-[#fde68a] bg-[#fffbeb] px-4 py-3 text-sm text-[#92400e]">
+                    <div className="border-b border-[#fde68a] dark:border-warn-line bg-[#fffbeb] dark:bg-warn-tint px-4 py-3 text-sm text-[#92400e] dark:text-warn">
                         <div className="mb-2 flex items-center justify-between">
                             <span className="font-semibold">Đã bỏ qua {skippedResult.length} địa chỉ IP:</span>
                             <button
                                 onClick={() => setSkippedResult(null)}
-                                className="cursor-pointer font-semibold text-[#92400e] transition hover:text-[#78350f]"
+                                className="cursor-pointer font-semibold text-[#92400e] dark:text-warn transition hover:text-[#78350f] dark:hover:text-fg"
                                 aria-label="Đóng"
                             >
                                 <X className="h-4 w-4" />
@@ -244,7 +244,7 @@ const IpAddressList = forwardRef<ListHandle, ListToolbarProps>(function IpAddres
                 <div className="overflow-x-auto overflow-y-auto" style={{ maxHeight: VISIBLE_ROWS * ROW_HEIGHT_PX }}>
                     <table className="min-w-full border-collapse text-left">
                         <thead className="sticky top-0 z-10">
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                 {canBulkSelect && (
                                     <th className="whitespace-nowrap px-4 py-3">
                                         <input
@@ -252,7 +252,7 @@ const IpAddressList = forwardRef<ListHandle, ListToolbarProps>(function IpAddres
                                             checked={allOnPageSelected}
                                             onChange={toggleSelectAllOnPage}
                                             aria-label="Chọn tất cả"
-                                            className="cursor-pointer h-4 w-4 rounded border-[#e0e3e5]"
+                                            className="cursor-pointer h-4 w-4 rounded border-line"
                                         />
                                     </th>
                                 )}
@@ -267,13 +267,13 @@ const IpAddressList = forwardRef<ListHandle, ListToolbarProps>(function IpAddres
                         <tbody>
                             {!isLoading && ipAddresses.length === 0 && (
                                 <tr>
-                                    <td colSpan={canBulkSelect ? 7 : 6} className="px-6 py-8 text-center text-sm text-[#5e3f3a]">
+                                    <td colSpan={canBulkSelect ? 7 : 6} className="px-6 py-8 text-center text-sm text-fg-muted">
                                         Không có dữ liệu địa chỉ IP.
                                     </td>
                                 </tr>
                             )}
                             {ipAddresses.map((ip) => (
-                                <tr key={ip.id} className="border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
+                                <tr key={ip.id} className="border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover">
                                     {canBulkSelect && (
                                         <td className="whitespace-nowrap px-4 py-4">
                                             <input
@@ -281,30 +281,30 @@ const IpAddressList = forwardRef<ListHandle, ListToolbarProps>(function IpAddres
                                                 checked={selectedIds.has(ip.id)}
                                                 onChange={() => toggleSelected(ip.id)}
                                                 aria-label={`Chọn ${ip.ipAddress}`}
-                                                className="cursor-pointer h-4 w-4 rounded border-[#e0e3e5]"
+                                                className="cursor-pointer h-4 w-4 rounded border-line"
                                             />
                                         </td>
                                     )}
-                                    <td className="whitespace-nowrap px-3 py-2 text-sm font-semibold text-[#191c1e]">{ip.ipAddress}</td>
-                                    <td className="hidden whitespace-nowrap px-3 py-2 text-sm text-[#5e3f3a] lg:table-cell">{ip.prefix ?? "—"}</td>
-                                    <td className="whitespace-nowrap px-3 py-2 text-sm text-[#5e3f3a]">{ip.deviceCode ?? "—"}</td>
+                                    <td className="whitespace-nowrap px-3 py-2 text-sm font-semibold text-fg">{ip.ipAddress}</td>
+                                    <td className="hidden whitespace-nowrap px-3 py-2 text-sm text-fg-muted lg:table-cell">{ip.prefix ?? "—"}</td>
+                                    <td className="whitespace-nowrap px-3 py-2 text-sm text-fg-muted">{ip.deviceCode ?? "—"}</td>
                                     <td className="whitespace-nowrap px-3 py-2">
                                         <span
                                             className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${
-                                                ipStatusClasses[ip.status] ?? "border border-[#e0e3e5] bg-[#f8fafc] text-[#5e3f3a]"
+                                                ipStatusClasses[ip.status] ?? "border border-line bg-sunken text-fg-muted"
                                             }`}
                                         >
                                             <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
                                             {ip.statusText || "Không xác định"}
                                         </span>
                                     </td>
-                                    <td className="hidden max-w-[220px] truncate px-3 py-2 text-sm text-[#5e3f3a] lg:table-cell" title={ip.note ?? undefined}>
+                                    <td className="hidden max-w-[220px] truncate px-3 py-2 text-sm text-fg-muted lg:table-cell" title={ip.note ?? undefined}>
                                         {ip.note ?? "—"}
                                     </td>
                                     <td className="whitespace-nowrap px-3 py-2 text-right text-sm">
                                         <button
                                             onClick={() => openEditForm(ip)}
-                                            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-[#e0e3e5] text-[#5e3f3a] hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-line text-fg-muted hover:bg-fill hover:text-fg"
                                             title="Sửa"
                                             aria-label="Sửa"
                                         >

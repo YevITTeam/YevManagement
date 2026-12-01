@@ -31,7 +31,7 @@ function formatDate(value: string | null) {
     return new Date(value).toLocaleDateString("vi-VN");
 }
 
-const infoLabelClassName = "text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const infoLabelClassName = "text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 
 export default function DeviceDetail({ deviceId }: DeviceDetailProps) {
     const { user } = useAuth();
@@ -79,17 +79,17 @@ export default function DeviceDetail({ deviceId }: DeviceDetailProps) {
     };
 
     if (isLoading && !detail) {
-        return <div className="p-8 text-center text-sm text-[#5e3f3a]">Đang tải chi tiết thiết bị...</div>;
+        return <div className="p-8 text-center text-sm text-fg-muted">Đang tải chi tiết thiết bị...</div>;
     }
 
     if (error && !detail) {
         return (
             <div className="space-y-4">
                 {/* No prefetch: with static export + [locale], RSC payload URLs don't match the files in out/ and 404. */}
-                <Link href="/pc" prefetch={false} className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-[#5e3f3a] hover:text-[#191c1e]">
+                <Link href="/pc" prefetch={false} className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-fg-muted hover:text-fg">
                     <ArrowLeft className="h-4 w-4" /> Quay lại danh sách
 </Link>
-                <div className="rounded-xl border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                <div className="rounded-xl border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
             </div>
         );
     }
@@ -103,25 +103,25 @@ export default function DeviceDetail({ deviceId }: DeviceDetailProps) {
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div>
                     {/* No prefetch: with static export + [locale], RSC payload URLs don't match the files in out/ and 404. */}
-                    <Link href="/pc" prefetch={false} className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-[#5e3f3a] hover:text-[#191c1e]">
+                    <Link href="/pc" prefetch={false} className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-fg-muted hover:text-fg">
                         <ArrowLeft className="h-4 w-4" /> Quay lại danh sách
                     </Link>
-                    <h1 className="mt-2 text-2xl font-semibold text-[#191c1e]">{device.deviceCode}</h1>
-                    <p className="mt-1 text-[15px] text-[#5e3f3a]">{device.deviceName}</p>
+                    <h1 className="mt-2 text-2xl font-semibold text-fg">{device.deviceCode}</h1>
+                    <p className="mt-1 text-[15px] text-fg-muted">{device.deviceName}</p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                     <button
                         onClick={() => fetchDetail()}
                         disabled={isLoading}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                     >
                         <RefreshCw className="h-3.5 w-3.5" /> Làm mới
                     </button>
                     <button
                         onClick={() => setTransferOpen(true)}
                         disabled={device.status === 3}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         Chuyển máy
                     </button>
@@ -134,49 +134,49 @@ export default function DeviceDetail({ deviceId }: DeviceDetailProps) {
                 </div>
             </div>
 
-            <section className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm md:p-6">
+            <section className="rounded-xl border border-line bg-card p-4 shadow-sm md:p-6">
                 <div className="grid grid-cols-2 gap-4 [&>div]:min-w-0 [&>div]:break-words lg:grid-cols-4 xl:grid-cols-6">
                     <div>
                         <div className={infoLabelClassName}>Loại thiết bị</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.deviceTypeName}</div>
+                        <div className="mt-1 text-sm text-fg">{device.deviceTypeName}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Nhà cung cấp</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.supplierName}</div>
+                        <div className="mt-1 text-sm text-fg">{device.supplierName}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Chi nhánh</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.branchName}</div>
+                        <div className="mt-1 text-sm text-fg">{device.branchName}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Nhóm</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.groupName || "-"}</div>
+                        <div className="mt-1 text-sm text-fg">{device.groupName || "-"}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Bộ phận</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.departmentName || "-"}</div>
+                        <div className="mt-1 text-sm text-fg">{device.departmentName || "-"}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Trạng thái</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.statusText}</div>
+                        <div className="mt-1 text-sm text-fg">{device.statusText}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Người quản lý</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.manager || "-"}</div>
+                        <div className="mt-1 text-sm text-fg">{device.manager || "-"}</div>
                         {device.managerDomainAccount && (
-                            <div className="text-xs text-[#8a8f94]" title="Tài khoản domain của người dùng máy">
+                            <div className="text-xs text-fg-subtle" title="Tài khoản domain của người dùng máy">
                                 {device.managerDomainAccount}
                             </div>
                         )}
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Email</div>
-                        <div className="mt-1 space-y-0.5 text-sm text-[#191c1e]">
+                        <div className="mt-1 space-y-0.5 text-sm text-fg">
                             {device.emails.length > 0
                                 ? device.emails.map((item) => (
                                       <div key={item.id}>
                                           {item.email}
-                                          {item.note && <span className="text-xs text-[#5e3f3a]"> ({item.note})</span>}
+                                          {item.note && <span className="text-xs text-fg-muted"> ({item.note})</span>}
                                       </div>
                                   ))
                                 : "-"}
@@ -184,52 +184,52 @@ export default function DeviceDetail({ deviceId }: DeviceDetailProps) {
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Địa chỉ IP</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">
+                        <div className="mt-1 text-sm text-fg">
                             {device.ipAddresses.length > 0 ? device.ipAddresses.map((ip) => ip.ipAddress).join(", ") : "-"}
                         </div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Thuê ngoài</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.isOutsourced ? "Có" : "Không"}</div>
+                        <div className="mt-1 text-sm text-fg">{device.isOutsourced ? "Có" : "Không"}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Số Serial</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.serialNumber || "-"}</div>
+                        <div className="mt-1 text-sm text-fg">{device.serialNumber || "-"}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Sử dụng USB</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.isUseUsb ? "Có" : "Không"}</div>
+                        <div className="mt-1 text-sm text-fg">{device.isUseUsb ? "Có" : "Không"}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Kiểm tra hằng ngày (QR)</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.requiresDailyCheck ? "Có" : "Không"}</div>
+                        <div className="mt-1 text-sm text-fg">{device.requiresDailyCheck ? "Có" : "Không"}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Ngày mua</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{formatDate(device.purchaseDate)}</div>
+                        <div className="mt-1 text-sm text-fg">{formatDate(device.purchaseDate)}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Khấu hao</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.depreciationMonths} tháng</div>
+                        <div className="mt-1 text-sm text-fg">{device.depreciationMonths} tháng</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Hết hạn</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{formatDate(device.expirationDate)}</div>
+                        <div className="mt-1 text-sm text-fg">{formatDate(device.expirationDate)}</div>
                     </div>
                     <div>
                         <div className={infoLabelClassName}>Ghi chú</div>
-                        <div className="mt-1 text-sm text-[#191c1e]">{device.note || "-"}</div>
+                        <div className="mt-1 text-sm text-fg">{device.note || "-"}</div>
                     </div>
                     {device.suggestedNewDeviceCode && (
                         <div>
                             <div className={infoLabelClassName}>Gợi ý máy mới thay thế</div>
-                            <div className="mt-1 text-sm text-[#191c1e]">{device.suggestedNewDeviceCode}</div>
+                            <div className="mt-1 text-sm text-fg">{device.suggestedNewDeviceCode}</div>
                         </div>
                     )}
                 </div>
             </section>
 
-            <div className="flex gap-1 border-b border-[#e0e3e5]">
+            <div className="flex gap-1 border-b border-line">
                 {[
                     { key: "configuration" as const, label: "Cấu hình phần cứng" },
                     { key: "software" as const, label: "Phần mềm" },
@@ -242,8 +242,8 @@ export default function DeviceDetail({ deviceId }: DeviceDetailProps) {
                         onClick={() => setActiveTab(tab.key)}
                         className={`cursor-pointer border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
                             activeTab === tab.key
-                                ? "border-[#e3000f] text-[#191c1e]"
-                                : "border-transparent text-[#5e3f3a] hover:text-[#191c1e]"
+                                ? "border-brand text-fg"
+                                : "border-transparent text-fg-muted hover:text-fg"
                         }`}
                     >
                         {tab.label}

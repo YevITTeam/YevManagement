@@ -161,9 +161,9 @@ export default function AttendanceAiChatBox() {
 
     return (
         // Desktop height is the space left in <main>; phones keep page scrolling with a fixed-height box.
-        <div ref={rootRef} style={{ height: fitHeight }} className="flex h-[75svh] flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-            <div className="flex items-center justify-between gap-2 border-b border-[#e0e3e5] px-4 py-2.5">
-                <h1 className="text-sm font-semibold text-[#191c1e]">{t("title")}</h1>
+        <div ref={rootRef} style={{ height: fitHeight }} className="flex h-[75svh] flex-col rounded-xl border border-line bg-card shadow-sm">
+            <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
+                <h1 className="text-sm font-semibold text-fg">{t("title")}</h1>
                 <div className="flex items-center gap-1.5">
                     <ToggleChip checked={thinkEnabled} onChange={setThinkEnabled} disabled={isStreaming} icon={Brain} label={t("thinkLabel")} title={t("thinkHint")} compact />
                     <IconButton icon={SquarePen} label={t("newChat")} onClick={handleReset} disabled={isEmpty} />
@@ -171,7 +171,7 @@ export default function AttendanceAiChatBox() {
             </div>
 
             {/* Not a preview: confirming really creates a record and sends an email, even while the form is Draft. */}
-            <div className="flex items-start gap-2 border-b border-[#f5d0a9] bg-[#fff4e5] px-4 py-1.5 text-xs text-[#9a5b00]">
+            <div className="flex items-start gap-2 border-b border-warn-line bg-warn-tint px-4 py-1.5 text-xs text-warn">
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 <span>{t("realFormWarning")}</span>
             </div>
@@ -179,17 +179,17 @@ export default function AttendanceAiChatBox() {
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
                 {isEmpty ? (
                     <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
-                        <Bot className="h-8 w-8 text-[#e3000f]" />
-                        <p className="max-w-md text-sm text-[#5e3f3a]">{t("emptyHint")}</p>
+                        <Bot className="h-8 w-8 text-brand" />
+                        <p className="max-w-md text-sm text-fg-muted">{t("emptyHint")}</p>
                         <div className="grid w-full max-w-lg grid-cols-1 gap-2 sm:grid-cols-2">
                             {SUGGESTION_KEYS.map((key) => t(key)).map((suggestion) => (
                                 <button
                                     key={suggestion}
                                     type="button"
                                     onClick={() => void send(suggestion)}
-                                    className="flex items-start gap-2 rounded-xl border border-[#e0e3e5] bg-white px-3 py-2.5 text-left text-xs text-[#5e3f3a] shadow-sm transition hover:border-[#e3000f] hover:text-[#e3000f]"
+                                    className="flex items-start gap-2 rounded-xl border border-line bg-card px-3 py-2.5 text-left text-xs text-fg-muted shadow-sm transition hover:border-brand hover:text-brand"
                                 >
-                                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#e3000f]" />
+                                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
                                     {suggestion}
                                 </button>
                             ))}
@@ -202,8 +202,8 @@ export default function AttendanceAiChatBox() {
                 )}
 
                 {activeTools.length > 0 && (
-                    <div className="flex items-center gap-2 text-xs text-[#5e3f3a]">
-                        <Search className="h-3.5 w-3.5 animate-pulse text-[#e3000f]" />
+                    <div className="flex items-center gap-2 text-xs text-fg-muted">
+                        <Search className="h-3.5 w-3.5 animate-pulse text-brand" />
                         {t("processing", { tools: activeTools.map(toolLabel).join(", ") })}
                     </div>
                 )}
@@ -217,7 +217,7 @@ export default function AttendanceAiChatBox() {
                 )}
 
                 {isStreaming && !streamingText && activeTools.length === 0 && (
-                    <p className="flex items-center gap-1.5 text-xs text-[#8a8f94]">
+                    <p className="flex items-center gap-1.5 text-xs text-fg-subtle">
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
                         {t("composing")}
                     </p>
@@ -226,7 +226,7 @@ export default function AttendanceAiChatBox() {
                 <div ref={bottomRef} />
             </div>
 
-            <form onSubmit={handleSubmit} className="border-t border-[#e0e3e5] px-4 py-2.5">
+            <form onSubmit={handleSubmit} className="border-t border-line px-4 py-2.5">
                 <div className="flex items-end gap-2">
                     <textarea
                         value={input}
@@ -241,7 +241,7 @@ export default function AttendanceAiChatBox() {
                         placeholder={t("inputPlaceholder")}
                         title={t("inputHint")}
                         aria-label={t("inputPlaceholder")}
-                        className="flex-1 resize-none rounded-lg border border-[#e0e3e5] px-3 py-2 text-sm text-[#191c1e] outline-none focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                        className="flex-1 resize-none rounded-lg border border-line px-3 py-2 text-sm text-fg outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
                     />
 
                     {isStreaming ? (
@@ -291,7 +291,7 @@ function MessageRow({
     return (
         <div className={`flex gap-3 ${isUser ? "flex-row-reverse" : ""}`}>
             <div
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${isUser ? "bg-[#eceef0] text-[#5e3f3a]" : "bg-[#e3000f] text-white"
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${isUser ? "bg-fill-strong text-fg-muted" : "bg-[#e3000f] text-white"
                     }`}
             >
                 {isUser ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
@@ -301,22 +301,22 @@ function MessageRow({
                 {/* AI replies are markdown; user text stays plain so their input isn't mangled. `min-w-0` lets tables scroll. */}
                 <div
                     className={`min-w-0 rounded-2xl px-3.5 py-2.5 text-sm shadow-sm ${isUser
-                        ? "whitespace-pre-wrap bg-[#fff4f2] text-[#191c1e]"
-                        : "border border-[#e0e3e5] bg-white text-[#191c1e]"
+                        ? "whitespace-pre-wrap bg-brand-tint text-fg"
+                        : "border border-line bg-card text-fg"
                         }`}
                 >
                     {isUser ? message.content : <MarkdownMessage content={message.content} />}
                 </div>
 
                 {!isLive && message.content && (
-                    <div className="flex items-center gap-2 px-1 text-[11px] text-[#8a8f94]">
+                    <div className="flex items-center gap-2 px-1 text-[11px] text-fg-subtle">
                         {!isUser && (
                             <button
                                 type="button"
                                 onClick={() => void handleCopy()}
                                 title={copied ? t("copied") : t("copy")}
                                 aria-label={copied ? t("copied") : t("copy")}
-                                className="flex cursor-pointer items-center rounded p-0.5 transition hover:text-[#5e3f3a]"
+                                className="flex cursor-pointer items-center rounded p-0.5 transition hover:text-fg-muted"
                             >
                                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                             </button>
@@ -335,7 +335,7 @@ function MessageRow({
                                     router.push({ pathname: "/ot/forms/edit", query: { id: String(ref.otFormId) } })
                                 }
                                 title={t("openFormHint")}
-                                className="flex cursor-pointer items-center gap-1 rounded-full border border-[#e0e3e5] bg-[#f8fafc] px-2.5 py-1 text-[11px] font-medium text-[#5e3f3a] transition hover:border-[#e3000f] hover:text-[#e3000f]"
+                                className="flex cursor-pointer items-center gap-1 rounded-full border border-line bg-sunken px-2.5 py-1 text-[11px] font-medium text-fg-muted transition hover:border-brand hover:text-brand"
                             >
                                 <ExternalLink className="h-3 w-3" />
                                 {t("openForm", { id: ref.otFormId })}

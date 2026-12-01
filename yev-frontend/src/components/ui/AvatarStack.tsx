@@ -21,13 +21,13 @@ export default function AvatarStack({ people, max = 4 }: { people: AvatarStackPe
                 <div
                     key={p.id}
                     title={`${p.name} (${p.code})`}
-                    className="flex h-6 w-6 items-center justify-center rounded-full bg-[#fff4f2] text-[10px] font-semibold text-[#e3000f] ring-2 ring-white"
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-tint text-[10px] font-semibold text-brand ring-2 ring-card"
                 >
                     {initials(p.name)}
                 </div>
             ))}
             {rest > 0 && (
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f2f4f6] text-[10px] font-semibold text-[#5e3f3a] ring-2 ring-white">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-fill text-[10px] font-semibold text-fg-muted ring-2 ring-card">
                     +{rest}
                 </div>
             )}

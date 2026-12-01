@@ -33,16 +33,16 @@ export default function NewWorkflowRequestPicker() {
     return (
         <div className="space-y-6">
             <div>
-                <Link href="/workflow/requests" className="flex items-center gap-1.5 text-sm font-semibold text-[#5e3f3a] hover:text-[#191c1e]">
+                <Link href="/workflow/requests" className="flex items-center gap-1.5 text-sm font-semibold text-fg-muted hover:text-fg">
                     <ArrowLeft className="h-3.5 w-3.5" /> {t("backToList")}
                 </Link>
-                <h1 className="mt-2 text-2xl font-semibold text-[#191c1e]">{t("pickFormTitle")}</h1>
+                <h1 className="mt-2 text-2xl font-semibold text-fg">{t("pickFormTitle")}</h1>
             </div>
 
-            {error && <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>}
+            {error && <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>}
 
             {!isLoading && !error && forms.length === 0 && (
-                <div className="rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+                <div className="rounded-xl border border-line bg-card shadow-sm">
                     <EmptyState icon={Inbox} title={t("noAvailableForms")} />
                 </div>
             )}
@@ -53,14 +53,14 @@ export default function NewWorkflowRequestPicker() {
                     <button
                         key={form.id}
                         onClick={() => handlePick(form)}
-                        className="flex cursor-pointer items-center gap-3 rounded-xl border border-[#e0e3e5] bg-white p-4 text-left shadow-sm transition hover:border-[#e3000f] hover:shadow-md"
+                        className="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-card p-4 text-left shadow-sm transition motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] hover:border-brand hover:shadow-md"
                     >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#fff4f2] text-[#e3000f]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand">
                             <FileText className="h-5 w-5" />
                         </div>
                         <div className="min-w-0">
-                            <p className="text-sm font-semibold text-[#191c1e]">{form.nameVn}</p>
-                            {form.formCategoryNameVn && <p className="text-xs text-[#8a8f94]">{form.formCategoryNameVn}</p>}
+                            <p className="text-sm font-semibold text-fg">{form.nameVn}</p>
+                            {form.formCategoryNameVn && <p className="text-xs text-fg-subtle">{form.formCategoryNameVn}</p>}
                         </div>
                     </button>
                 ))}

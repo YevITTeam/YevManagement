@@ -28,22 +28,22 @@ export default function DeviceTransferHistoryPanel({ deviceId }: DeviceTransferH
     );
 
     return (
-        <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-            <div className="border-b border-[#e0e3e5] bg-[#f8fafc] p-4">
-                <h3 className="text-base font-semibold text-[#191c1e]">Lịch sử chuyển máy</h3>
-                <p className="mt-0.5 text-xs text-[#5e3f3a]">
+        <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+            <div className="border-b border-line bg-sunken p-4">
+                <h3 className="text-base font-semibold text-fg">Lịch sử chuyển máy</h3>
+                <p className="mt-0.5 text-xs text-fg-muted">
                     Toàn bộ lượt chuyển máy liên quan đến thiết bị này, dù đóng vai trò máy cũ hay máy mới.
                 </p>
             </div>
 
             {error && (
-                <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
             )}
 
             <div className="overflow-x-auto">
                 <table className="min-w-full border-collapse text-left">
                     <thead>
-                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                        <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                             <th className="whitespace-nowrap px-4 py-3">Thời gian</th>
                             <th className="whitespace-nowrap px-4 py-3">Máy cũ</th>
                             <th className="whitespace-nowrap px-4 py-3">Máy mới</th>
@@ -53,35 +53,35 @@ export default function DeviceTransferHistoryPanel({ deviceId }: DeviceTransferH
                     <tbody>
                         {isLoading && (
                             <tr>
-                                <td colSpan={4} className="px-4 py-8 text-center text-sm text-[#5e3f3a]">
+                                <td colSpan={4} className="px-4 py-8 text-center text-sm text-fg-muted">
                                     Đang tải...
                                 </td>
                             </tr>
                         )}
                         {!isLoading && history.length === 0 && (
                             <tr>
-                                <td colSpan={4} className="px-4 py-8 text-center text-sm text-[#5e3f3a]">
+                                <td colSpan={4} className="px-4 py-8 text-center text-sm text-fg-muted">
                                     Thiết bị chưa có lịch sử chuyển máy nào.
                                 </td>
                             </tr>
                         )}
                         {history.map((item) => (
-                            <tr key={item.id} className="border-b border-[#f1f5f9] bg-white even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
-                                <td className="whitespace-nowrap px-4 py-3 text-sm text-[#5e3f3a]">{formatDateTime(item.transferDate)}</td>
+                            <tr key={item.id} className="border-b border-line-soft bg-card even:bg-fill-alt hover:bg-hover">
+                                <td className="whitespace-nowrap px-4 py-3 text-sm text-fg-muted">{formatDateTime(item.transferDate)}</td>
                                 <td className="whitespace-nowrap px-4 py-3">
-                                    <div className="text-sm font-semibold text-[#191c1e]">{item.oldDeviceCode}</div>
-                                    <div className="max-w-[200px] truncate text-xs text-[#5e3f3a]" title={item.oldDeviceName}>
+                                    <div className="text-sm font-semibold text-fg">{item.oldDeviceCode}</div>
+                                    <div className="max-w-[200px] truncate text-xs text-fg-muted" title={item.oldDeviceName}>
                                         {item.oldDeviceName}
                                     </div>
                                 </td>
                                 <td className="whitespace-nowrap px-4 py-3">
-                                    <div className="text-sm font-semibold text-[#191c1e]">{item.newDeviceCode}</div>
-                                    <div className="max-w-[200px] truncate text-xs text-[#5e3f3a]" title={item.newDeviceName}>
+                                    <div className="text-sm font-semibold text-fg">{item.newDeviceCode}</div>
+                                    <div className="max-w-[200px] truncate text-xs text-fg-muted" title={item.newDeviceName}>
                                         {item.newDeviceName}
                                     </div>
                                 </td>
                                 <td className="px-4 py-3">
-                                    <div className="line-clamp-2 max-w-[300px] text-xs text-[#5e3f3a]" title={item.note ?? undefined}>
+                                    <div className="line-clamp-2 max-w-[300px] text-xs text-fg-muted" title={item.note ?? undefined}>
                                         {item.note || "-"}
                                     </div>
                                 </td>

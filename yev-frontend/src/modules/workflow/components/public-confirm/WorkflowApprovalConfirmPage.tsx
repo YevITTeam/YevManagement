@@ -90,38 +90,38 @@ export default function WorkflowApprovalConfirmPage() {
 
     return (
         <div className="mx-auto max-w-2xl px-4 py-6 sm:py-12">
-            <div className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-6">
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("title")}</h1>
+            <div className="rounded-xl border border-line bg-card p-4 shadow-sm sm:p-6">
+                <h1 className="text-xl font-semibold text-fg">{t("title")}</h1>
 
-                {isLoading && <p className="mt-4 text-sm text-[#5e3f3a]">{t("loading")}</p>}
+                {isLoading && <p className="mt-4 text-sm text-fg-muted">{t("loading")}</p>}
 
                 {!isLoading && loadError && (
-                    <p className="mt-4 rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{loadError}</p>
+                    <p className="mt-4 rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{loadError}</p>
                 )}
 
                 {!isLoading && !loadError && request && (
                     <div className="mt-4 space-y-5">
                         <div>
                             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                                <h2 className="text-lg font-semibold text-[#191c1e]">{request.requestCode ?? "—"}</h2>
-                                <span className="rounded-full bg-[#f2f4f6] px-2.5 py-1 text-xs font-semibold text-[#5e3f3a]">
+                                <h2 className="text-lg font-semibold text-fg">{request.requestCode ?? "—"}</h2>
+                                <span className="rounded-full bg-fill px-2.5 py-1 text-xs font-semibold text-fg-muted">
                                     {t(STATUS_KEY[request.status] ?? "statusDraft")}
                                 </span>
                             </div>
-                            <p className="mt-1 text-sm text-[#5e3f3a]">{request.formDefinitionNameVn}</p>
-                            <p className="mt-0.5 text-xs text-[#8a8f94]">{t("createdByLabel", { name: request.createdByEmployeeName })}</p>
+                            <p className="mt-1 text-sm text-fg-muted">{request.formDefinitionNameVn}</p>
+                            <p className="mt-0.5 text-xs text-fg-subtle">{t("createdByLabel", { name: request.createdByEmployeeName })}</p>
                         </div>
 
                         {request.formSchemaJson && (
-                            <div className="rounded-lg border border-[#e0e3e5] p-3 sm:p-4">
+                            <div className="rounded-lg border border-line p-3 sm:p-4">
                                 <WorkflowRequestDataView schema={request.formSchemaJson} data={request.dataJson ?? {}} />
                             </div>
                         )}
 
                         {request.attachments.length > 0 && (
                             <div>
-                                <p className="mb-1.5 text-[11px] font-semibold uppercase text-[#8a8f94]">{t("attachmentsLabel")}</p>
-                                <ul className="list-inside list-disc text-sm text-[#191c1e]">
+                                <p className="mb-1.5 text-[11px] font-semibold uppercase text-fg-subtle">{t("attachmentsLabel")}</p>
+                                <ul className="list-inside list-disc text-sm text-fg">
                                     {request.attachments.map((a) => (
                                         <li key={a.id}>{a.originalFileName}</li>
                                     ))}
@@ -131,15 +131,15 @@ export default function WorkflowApprovalConfirmPage() {
 
                         {request.steps.length > 0 && (
                             <div>
-                                <p className="mb-1.5 text-[11px] font-semibold uppercase text-[#8a8f94]">{t("stepsLabel")}</p>
+                                <p className="mb-1.5 text-[11px] font-semibold uppercase text-fg-subtle">{t("stepsLabel")}</p>
                                 <div className="space-y-1.5">
                                     {request.steps
                                         .slice()
                                         .sort((a, b) => a.stepOrder - b.stepOrder)
                                         .map((s) => (
-                                            <div key={s.id} className="flex items-center justify-between gap-3 rounded-lg border border-[#e0e3e5] px-3 py-1.5 text-sm">
-                                                <span className="min-w-0 text-[#191c1e]">{s.stepNameSnapshot}</span>
-                                                <span className="shrink-0 text-xs text-[#8a8f94]">{t(STEP_STATUS_KEY[s.status] ?? "stepWaiting")}</span>
+                                            <div key={s.id} className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-1.5 text-sm">
+                                                <span className="min-w-0 text-fg">{s.stepNameSnapshot}</span>
+                                                <span className="shrink-0 text-xs text-fg-subtle">{t(STEP_STATUS_KEY[s.status] ?? "stepWaiting")}</span>
                                             </div>
                                         ))}
                                 </div>
@@ -147,28 +147,28 @@ export default function WorkflowApprovalConfirmPage() {
                         )}
 
                         {actionResult === null && !canAct && (
-                            <p className="rounded-lg border border-[#f5d0a9] bg-[#fff8ee] px-4 py-3 text-sm text-[#8a5a00]">{t("notActionableNotice")}</p>
+                            <p className="rounded-lg border border-warn-line bg-[#fff8ee] px-4 py-3 text-sm text-[#8a5a00] dark:bg-warn-tint dark:text-warn">{t("notActionableNotice")}</p>
                         )}
 
                         {canAct && (
-                            <div className="space-y-3 border-t border-[#e0e3e5] pt-4">
+                            <div className="space-y-3 border-t border-line pt-4">
                                 {currentStep?.requireSignatureSnapshot && (
-                                    <p className="rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-3 py-2 text-xs text-[#5e3f3a]">
+                                    <p className="rounded-lg border border-line bg-sunken px-3 py-2 text-xs text-fg-muted">
                                         {t("signatureAutoNotice")}
                                     </p>
                                 )}
                                 <label className="block">
-                                    <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("commentLabel")}</span>
+                                    <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("commentLabel")}</span>
                                     <textarea
                                         value={comment}
                                         onChange={(e) => setComment(e.target.value)}
                                         rows={3}
-                                        className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                        className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                     />
                                 </label>
 
                                 {actionError && (
-                                    <p className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{actionError}</p>
+                                    <p className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{actionError}</p>
                                 )}
 
                                 <div className="flex gap-2">
@@ -196,7 +196,7 @@ export default function WorkflowApprovalConfirmPage() {
                             </div>
                         )}
                         {actionResult === "rejected" && (
-                            <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">
+                            <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">
                                 {t("rejectSuccessMessage")}
                             </div>
                         )}

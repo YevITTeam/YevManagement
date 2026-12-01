@@ -46,13 +46,13 @@ export default function TimePicker24h({
 
     // Numbers sit borderless inside one frame so the pair reads as a single time field; the border and
     // focus ring belong to the frame (focus-within).
-    const segmentClassName = `bg-transparent text-center font-medium tabular-nums text-[#191c1e] outline-none placeholder:text-[#c7ccd1] disabled:cursor-not-allowed ${
+    const segmentClassName = `bg-transparent text-center font-medium tabular-nums text-fg outline-none placeholder:text-[#c7ccd1] dark:placeholder:text-fg-faint disabled:cursor-not-allowed ${
         compact ? "w-8 text-xs" : "w-10 text-sm"
     }`;
 
     return (
         <div
-            className={`inline-flex items-center rounded-md border border-[#e0e3e5] bg-white transition focus-within:border-[#e3000f] focus-within:ring-2 focus-within:ring-[#ffe0e3] has-[:disabled]:bg-[#f8fafc] ${
+            className={`inline-flex items-center rounded-md border border-line bg-card transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring has-[:disabled]:bg-sunken ${
                 compact ? "h-7 gap-0.5 px-1.5" : "h-9 gap-1 rounded-lg px-2.5"
             }`}
         >
@@ -87,7 +87,7 @@ export default function TimePicker24h({
                 aria-label={hourText}
                 className={segmentClassName}
             />
-            <span className="text-xs font-semibold text-[#8a8f94]">:</span>
+            <span className="text-xs font-semibold text-fg-subtle">:</span>
             <input
                 ref={minuteRef}
                 type="text"

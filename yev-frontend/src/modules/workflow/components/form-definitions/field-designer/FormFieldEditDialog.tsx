@@ -9,6 +9,7 @@ import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 import { FormDataSourceApi } from "@/modules/workflow/api/form-data-source.api";
 import type { FormDataSourceDto } from "@/modules/workflow/types/form-data-source.dto";
 import { toast } from "react-toastify";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 
 interface OptionRow {
     value: string;
@@ -26,9 +27,9 @@ interface FormFieldEditDialogProps {
     hideColumnSpan?: boolean;
 }
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 function parseOptions(json: string | null): OptionRow[] {
     if (!json) return [];
@@ -100,23 +101,23 @@ export default function FormFieldEditDialog({ field, existingFieldKeys, onClose,
     };
 
     return (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={onClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="form-field-edit-title"
-                className="z-[61] flex max-h-full w-full max-w-lg flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-[61] flex max-h-full w-full max-w-lg flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-4 py-4 sm:px-6">
-                    <h3 id="form-field-edit-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="flex items-center justify-between border-b border-line px-4 py-4 sm:px-6">
+                    <h3 id="form-field-edit-title" className="text-lg font-semibold text-fg">
                         {t("editFieldTitle")}
                     </h3>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -141,15 +142,16 @@ export default function FormFieldEditDialog({ field, existingFieldKeys, onClose,
                             {!hideColumnSpan && (
                                 <label className="block">
                                     <span className={fieldLabelClassName}>{t("fieldColumnSpan")}</span>
-                                    <select
+                                    <StyledSelect<number>
+                                        options={[
+                                            { value: 1, label: t("columnSpan1") },
+                                            { value: 2, label: t("columnSpan2") },
+                                            { value: 3, label: t("columnSpan3") },
+                                        ]}
                                         value={values.columnSpan}
-                                        onChange={(event) => setValues((current) => ({ ...current, columnSpan: Number(event.target.value) }))}
-                                        className={fieldClassName}
-                                    >
-                                        <option value={1}>{t("columnSpan1")}</option>
-                                        <option value={2}>{t("columnSpan2")}</option>
-                                        <option value={3}>{t("columnSpan3")}</option>
-                                    </select>
+                                        onChange={(columnSpan) => setValues((current) => ({ ...current, columnSpan }))}
+                                        ariaLabel={t("fieldColumnSpan")}
+                                    />
                                 </label>
                             )}
                         </div>
@@ -176,30 +178,30 @@ export default function FormFieldEditDialog({ field, existingFieldKeys, onClose,
                         </label>
     
                         <div className="flex flex-wrap gap-x-6 gap-y-2">
-                            <label className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                            <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                                 <input
                                     type="checkbox"
                                     checked={values.isRequired}
                                     onChange={(event) => setValues((current) => ({ ...current, isRequired: event.target.checked }))}
-                                    className="h-4 w-4 rounded border-[#e0e3e5] text-[#e3000f] focus:ring-[#e3000f]"
+                                    className="h-4 w-4 rounded border-line text-brand focus:ring-[#e3000f]"
                                 />
                                 {t("fieldIsRequired")}
                             </label>
-                            <label className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                            <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                                 <input
                                     type="checkbox"
                                     checked={values.defaultVisible}
                                     onChange={(event) => setValues((current) => ({ ...current, defaultVisible: event.target.checked }))}
-                                    className="h-4 w-4 rounded border-[#e0e3e5] text-[#e3000f] focus:ring-[#e3000f]"
+                                    className="h-4 w-4 rounded border-line text-brand focus:ring-[#e3000f]"
                                 />
                                 {t("fieldDefaultVisible")}
                             </label>
-                            <label className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                            <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                                 <input
                                     type="checkbox"
                                     checked={values.isReadOnly}
                                     onChange={(event) => setValues((current) => ({ ...current, isReadOnly: event.target.checked }))}
-                                    className="h-4 w-4 rounded border-[#e0e3e5] text-[#e3000f] focus:ring-[#e3000f]"
+                                    className="h-4 w-4 rounded border-line text-brand focus:ring-[#e3000f]"
                                 />
                                 {t("fieldIsReadOnly")}
                             </label>
@@ -274,36 +276,36 @@ export default function FormFieldEditDialog({ field, existingFieldKeys, onClose,
                         )}
     
                         {hasOptions && (
-                            <div className="space-y-2 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] p-3">
+                            <div className="space-y-2 rounded-lg border border-line bg-sunken p-3">
                                 <div className="flex items-center justify-between">
                                     <span className={fieldLabelClassName}>{t("fieldOptions")}</span>
                                     <button
                                         type="button"
                                         onClick={addOptionRow}
-                                        className="flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#5e3f3a] hover:text-[#191c1e]"
+                                        className="flex cursor-pointer items-center gap-1 text-xs font-semibold text-fg-muted hover:text-fg"
                                     >
                                         <Plus className="h-3 w-3" /> {t("addOption")}
                                     </button>
                                 </div>
-                                {options.length === 0 && <p className="text-xs text-[#8a8f94]">{t("noOptions")}</p>}
+                                {options.length === 0 && <p className="text-xs text-fg-subtle">{t("noOptions")}</p>}
                                 {options.map((option, index) => (
                                     <div key={index} className="flex items-center gap-2">
                                         <input
                                             value={option.value}
                                             onChange={(event) => updateOptionRow(index, { value: event.target.value })}
                                             placeholder={t("optionValuePlaceholder")}
-                                            className="h-9 w-1/3 rounded-lg border border-[#e0e3e5] bg-white px-2 text-sm outline-none focus:border-[#e3000f]"
+                                            className="h-9 w-1/3 rounded-lg border border-line bg-card px-2 text-sm outline-none focus:border-brand"
                                         />
                                         <input
                                             value={option.label}
                                             onChange={(event) => updateOptionRow(index, { label: event.target.value })}
                                             placeholder={t("optionLabelPlaceholder")}
-                                            className="h-9 flex-1 rounded-lg border border-[#e0e3e5] bg-white px-2 text-sm outline-none focus:border-[#e3000f]"
+                                            className="h-9 flex-1 rounded-lg border border-line bg-card px-2 text-sm outline-none focus:border-brand"
                                         />
                                         <button
                                             type="button"
                                             onClick={() => removeOptionRow(index)}
-                                            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#930006] hover:bg-[#fff4f2]"
+                                            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-danger hover:bg-brand-tint"
                                             aria-label={tCommon("delete")}
                                             title={tCommon("delete")}
                                         >
@@ -314,24 +316,16 @@ export default function FormFieldEditDialog({ field, existingFieldKeys, onClose,
     
                                 <label className="block pt-2">
                                     <span className={fieldLabelClassName}>{t("fieldFormDataSource")}</span>
-                                    <select
+                                    <StyledSelect<number>
+                                        options={[
+                                            { value: 0, label: t("fieldFormDataSourceNone") },
+                                            ...usableDataSources.map((ds) => ({ value: ds.id, label: ds.nameVn })),
+                                        ]}
                                         value={values.formDataSourceId ?? 0}
-                                        onChange={(event) =>
-                                            setValues((current) => ({
-                                                ...current,
-                                                formDataSourceId: Number(event.target.value) === 0 ? null : Number(event.target.value),
-                                            }))
-                                        }
-                                        className={fieldClassName}
-                                    >
-                                        <option value={0}>{t("fieldFormDataSourceNone")}</option>
-                                        {usableDataSources.map((ds) => (
-                                            <option key={ds.id} value={ds.id}>
-                                                {ds.nameVn}
-                                            </option>
-                                        ))}
-                                    </select>
-                                    <p className="mt-1 text-xs text-[#8a8f94]">{t("fieldFormDataSourceNote")}</p>
+                                        onChange={(id) => setValues((current) => ({ ...current, formDataSourceId: id === 0 ? null : id }))}
+                                        ariaLabel={t("fieldFormDataSource")}
+                                    />
+                                    <p className="mt-1 text-xs text-fg-subtle">{t("fieldFormDataSourceNote")}</p>
                                 </label>
                             </div>
                         )}
@@ -347,11 +341,11 @@ export default function FormFieldEditDialog({ field, existingFieldKeys, onClose,
                         </label>
                     </div>
 
-                    <div className="flex justify-end gap-3 border-t border-[#e0e3e5] px-4 py-3 sm:px-6">
+                    <div className="flex justify-end gap-3 border-t border-line px-4 py-3 sm:px-6">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                         >
                             {tCommon("cancel")}
                         </button>

@@ -23,16 +23,16 @@ export default function MembersBar({ members, onAdd, onRemove }: MembersBarProps
   };
 
   return (
-    <div className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm">
+    <div className="rounded-xl border border-line bg-card p-4 shadow-sm">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-sm font-semibold text-[#191c1e]">Thành viên dự án</h2>
+        <h2 className="text-sm font-semibold text-fg">Thành viên dự án</h2>
         <div className="flex gap-2">
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
             onKeyDown={(event) => event.key === "Enter" && handleAdd()}
             placeholder="Tên thành viên..."
-            className="h-9 w-52 rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+            className="h-9 w-52 rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
           />
           <button
             onClick={handleAdd}
@@ -44,13 +44,13 @@ export default function MembersBar({ members, onAdd, onRemove }: MembersBarProps
       </div>
 
       {members.length === 0 ? (
-        <p className="mt-3 text-sm text-[#5e3f3a]">Chưa có thành viên. Thêm thành viên để giao task cho họ.</p>
+        <p className="mt-3 text-sm text-fg-muted">Chưa có thành viên. Thêm thành viên để giao task cho họ.</p>
       ) : (
         <div className="mt-3 flex flex-wrap gap-2">
           {members.map((member, index) => (
             <span
               key={member.id}
-              className="inline-flex items-center gap-2 rounded-full border border-[#e0e3e5] bg-[#f8fafc] py-1 pl-1 pr-2 text-sm text-[#191c1e]"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-sunken py-1 pl-1 pr-2 text-sm text-fg"
             >
               <span
                 className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold text-white"
@@ -61,7 +61,7 @@ export default function MembersBar({ members, onAdd, onRemove }: MembersBarProps
               {member.name}
               <button
                 onClick={() => onRemove(member.id)}
-                className="cursor-pointer text-[#9aa0a6] transition hover:text-[#930006]"
+                className="cursor-pointer text-[#9aa0a6] dark:text-fg-subtle transition hover:text-danger"
                 aria-label={`Xoá ${member.name}`}
                 title="Xoá thành viên"
               >

@@ -20,7 +20,7 @@ export default function OtHomePage() {
 
     return (
         <div className="space-y-6">
-            <h1 className="text-2xl font-semibold text-[#191c1e]">{t("title")}</h1>
+            <h1 className="text-2xl font-semibold text-fg">{t("title")}</h1>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {visibleTiles.map((tile) => (
@@ -29,12 +29,12 @@ export default function OtHomePage() {
                         href={tile.link}
                         // Do not enable prefetch — see PcManagerSidebar.tsx.
                         prefetch={false}
-                        className="group flex items-center gap-4 rounded-xl border border-[#e0e3e5] bg-white p-5 shadow-sm transition hover:border-[#e3000f] hover:shadow-md"
+                        className="group flex items-center gap-4 rounded-xl border border-line bg-card p-5 shadow-sm transition motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] hover:border-brand hover:shadow-md"
                     >
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#fff4f2] text-[#e3000f] transition-colors group-hover:bg-[#ffe0e3]">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand transition duration-200 motion-safe:group-hover:scale-110 group-hover:bg-brand-ring">
                             {tile.icon}
                         </div>
-                        <h3 className="text-base font-semibold text-[#191c1e] transition-colors group-hover:text-[#e3000f]">{tile.title}</h3>
+                        <h3 className="text-base font-semibold text-fg transition-colors group-hover:text-brand">{tile.title}</h3>
                     </Link>
                 ))}
             </div>

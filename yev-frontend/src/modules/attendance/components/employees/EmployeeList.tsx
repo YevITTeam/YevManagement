@@ -478,7 +478,7 @@ const EmployeeList = forwardRef<ListHandle, ListToolbarProps>(function EmployeeL
 
     return (
         <div className="space-y-3">
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <ListToolbar
                     actions={
                         <>
@@ -486,7 +486,7 @@ const EmployeeList = forwardRef<ListHandle, ListToolbarProps>(function EmployeeL
                                 <button
                                     type="button"
                                     onClick={() => setBulkAction("restore")}
-                                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-[#e0e3e5] bg-white px-3 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-card px-3 text-sm font-semibold text-fg transition hover:bg-fill"
                                 >
                                     <UserCheck className="h-4 w-4" /> {t("restoreResignedBulk", { count: selectedIds.length })}
                                 </button>
@@ -588,7 +588,7 @@ const EmployeeList = forwardRef<ListHandle, ListToolbarProps>(function EmployeeL
                 >
                     <table className="min-w-full border-collapse text-left">
                         <thead>
-                            <tr className="whitespace-nowrap border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                            <tr className="whitespace-nowrap border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                 {canSelect && (
                                     <th className="w-8 py-1.5 pl-3">
                                         <input
@@ -613,7 +613,7 @@ const EmployeeList = forwardRef<ListHandle, ListToolbarProps>(function EmployeeL
                                 <th className="px-2 py-1.5">{tProduction("colTaskName")}</th>
                                 <th className="px-2 py-1.5 text-right">{t("colMonthToDate")}</th>
                                 <th className="px-2 py-1.5 text-right">{t("colYearToDate")}</th>
-                                <th className="sticky right-0 z-10 w-10 bg-[#f8fafc] px-2 py-1.5 text-right shadow-[-8px_0_8px_-8px_rgba(0,0,0,0.08)]">
+                                <th className="sticky right-0 z-10 w-10 bg-sunken px-2 py-1.5 text-right shadow-[-8px_0_8px_-8px_rgba(0,0,0,0.08)]">
                                     <span className="sr-only">{tCommon("actions")}</span>
                                 </th>
                             </tr>
@@ -624,7 +624,7 @@ const EmployeeList = forwardRef<ListHandle, ListToolbarProps>(function EmployeeL
                                 const monthLimit = employee.customMonthlyOtHourLimit ?? setting.monthlyOtHourLimit;
                                 const yearLimit = employee.customYearlyOtHourLimit ?? setting.yearlyOtHourLimit;
                                 return (
-                                <tr key={employee.id} className="whitespace-nowrap border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
+                                <tr key={employee.id} className="whitespace-nowrap border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover">
                                     {canSelect && (
                                         <td className="w-8 py-1.5 pl-3">
                                             <input
@@ -636,46 +636,46 @@ const EmployeeList = forwardRef<ListHandle, ListToolbarProps>(function EmployeeL
                                             />
                                         </td>
                                     )}
-                                    <td className="py-1.5 pl-3 pr-2 text-sm font-semibold text-[#191c1e]">{employee.code}</td>
-                                    <td className="px-2 py-1.5 text-sm text-[#5e3f3a]">
+                                    <td className="py-1.5 pl-3 pr-2 text-sm font-semibold text-fg">{employee.code}</td>
+                                    <td className="px-2 py-1.5 text-sm text-fg-muted">
                                         <span className="inline-flex items-center gap-1.5">
                                             {employee.lastName} {employee.firstName}
                                             {employee.resignedAt && <IconFlag icon={UserX} label={t("statusResigned")} tone="warning" />}
                                         </span>
                                     </td>
-                                    <td className="px-2 py-1.5 text-sm text-[#5e3f3a]">{employee.userName ?? "-"}</td>
-                                    <td className="px-2 py-1.5 text-sm text-[#5e3f3a]">
+                                    <td className="px-2 py-1.5 text-sm text-fg-muted">{employee.userName ?? "-"}</td>
+                                    <td className="px-2 py-1.5 text-sm text-fg-muted">
                                         {(employee.workshopNameVn && localeName(locale, employee.workshopNameVn, employee.workshopNameJp)[0]) ??
                                             (employee.approvalScopes.length > 0
                                                 ? [...new Set(employee.approvalScopes.map((s) => s.workshopNameVn))].join(", ")
                                                 : "-")}
                                     </td>
-                                    <td className="px-2 py-1 text-sm leading-4 text-[#191c1e]">
+                                    <td className="px-2 py-1 text-sm leading-4 text-fg">
                                         {(!employee.groupNameVn && employee.approvalScopes.length > 0
                                             ? employee.approvalScopes.map((s) => `${s.departmentNameVn} (${s.workshopNameVn})`).join(", ")
                                             : employee.departmentNameVn && localeName(locale, employee.departmentNameVn, employee.departmentNameJp)[0]) || (
-                                            <span className="text-xs italic text-[#8a8f94]">{t("orgUnitCompanyWide")}</span>
+                                            <span className="text-xs italic text-fg-subtle">{t("orgUnitCompanyWide")}</span>
                                         )}
                                         {employee.groupNameVn && (
-                                            <div className="text-xs text-[#5e3f3a]" title={localeName(locale, employee.groupNameVn, employee.groupNameJp)[1]}>
+                                            <div className="text-xs text-fg-muted" title={localeName(locale, employee.groupNameVn, employee.groupNameJp)[1]}>
                                                 {localeName(locale, employee.groupNameVn, employee.groupNameJp)[0]}
                                             </div>
                                         )}
                                     </td>
-                                    <td className="px-2 py-1.5 text-sm text-[#191c1e]">
+                                    <td className="px-2 py-1.5 text-sm text-fg">
                                         {employee.jobTitleName ?? (
-                                            <span className="text-[#8a8f94]" title={t("noJobTitle")}>
+                                            <span className="text-fg-subtle" title={t("noJobTitle")}>
                                                 -
                                             </span>
                                         )}
                                     </td>
-                                    {showLine && <td className="px-2 py-1.5 text-sm text-[#5e3f3a]">{employee.lineCode ?? "-"}</td>}
-                                    {showTeam && <td className="px-2 py-1.5 text-sm text-[#5e3f3a]">{employee.teamCode ?? "-"}</td>}
-                                    {showShift && <td className="px-2 py-1.5 text-sm text-[#5e3f3a]">{employee.shiftTeamCode ?? "-"}</td>}
-                                    {showCongDoan && <td className="px-2 py-1.5 text-sm text-[#5e3f3a]">{employee.congDoan ?? "-"}</td>}
-                                    <td className="px-2 py-1.5 text-sm text-[#5e3f3a]">
+                                    {showLine && <td className="px-2 py-1.5 text-sm text-fg-muted">{employee.lineCode ?? "-"}</td>}
+                                    {showTeam && <td className="px-2 py-1.5 text-sm text-fg-muted">{employee.teamCode ?? "-"}</td>}
+                                    {showShift && <td className="px-2 py-1.5 text-sm text-fg-muted">{employee.shiftTeamCode ?? "-"}</td>}
+                                    {showCongDoan && <td className="px-2 py-1.5 text-sm text-fg-muted">{employee.congDoan ?? "-"}</td>}
+                                    <td className="px-2 py-1.5 text-sm text-fg-muted">
                                         {employee.taskName ?? "-"}
-                                        {employee.staffKind && <span className="ml-1 text-xs text-[#8a8f94]">{employee.staffKind}</span>}
+                                        {employee.staffKind && <span className="ml-1 text-xs text-fg-subtle">{employee.staffKind}</span>}
                                     </td>
                                     <HoursCell hours={employee.monthToDate} limit={monthLimit} isCustom={employee.customMonthlyOtHourLimit !== null} />
                                     <HoursCell hours={employee.yearToDate} limit={yearLimit} isCustom={employee.customYearlyOtHourLimit !== null} />
@@ -801,13 +801,13 @@ function HoursCell({ hours, limit, isCustom }: { hours: number; limit: number; i
     const t = useTranslations("Attendance.Employee");
     const isOver = hours > limit;
     return (
-        <td className={`px-2 py-1.5 text-right text-sm tabular-nums ${isOver ? "font-semibold text-[#930006]" : "text-[#191c1e]"}`}>
+        <td className={`px-2 py-1.5 text-right text-sm tabular-nums ${isOver ? "font-semibold text-danger" : "text-fg"}`}>
             <span className="inline-flex items-center gap-1" title={isOver ? t("overLimitTitle", { limit }) : undefined}>
                 {isOver && <AlertTriangle className="h-3.5 w-3.5" role="img" aria-label={t("overLimitTitle", { limit })} />}
                 {hours}h
                 {isCustom && (
                     <span role="img" aria-label={t("customLimitTitle", { limit })} title={t("customLimitTitle", { limit })}>
-                        <SlidersHorizontal className="h-3 w-3 text-[#8a8f94]" aria-hidden />
+                        <SlidersHorizontal className="h-3 w-3 text-fg-subtle" aria-hidden />
                     </span>
                 )}
             </span>
@@ -844,7 +844,7 @@ function FilterPopover({ icon: Icon, label, count, children }: { icon: LucideIco
                 onClick={() => setOpen((current) => !current)}
                 aria-expanded={open}
                 className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 text-sm font-medium transition ${
-                    active ? "border-[#e9bcb6] bg-[#fff4f2] text-[#e3000f]" : "border-[#e0e3e5] bg-white text-[#5e3f3a] hover:bg-[#f2f4f6]"
+                    active ? "border-brand-line bg-brand-tint text-brand" : "border-line bg-card text-fg-muted hover:bg-fill"
                 }`}
             >
                 <Icon className="h-4 w-4" />
@@ -852,7 +852,7 @@ function FilterPopover({ icon: Icon, label, count, children }: { icon: LucideIco
                 {count > 0 && <span className="rounded-full bg-[#e3000f] px-1.5 text-xs font-semibold leading-5 text-white">{count}</span>}
             </button>
             {open && (
-                <div className="absolute left-0 top-full z-30 mt-1 grid w-max grid-cols-2 gap-2 rounded-lg border border-[#e0e3e5] bg-white p-2 shadow-lg">
+                <div className="motion-safe:animate-pop-in absolute left-0 top-full z-30 mt-1 grid w-max grid-cols-2 gap-2 rounded-lg border border-line bg-card p-2 shadow-lg">
                     {children}
                 </div>
             )}

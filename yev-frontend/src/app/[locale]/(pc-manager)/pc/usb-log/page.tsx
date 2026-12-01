@@ -36,7 +36,7 @@ function UsbLogContent() {
     return (
         <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-lg font-semibold text-[#191c1e]">{t("title")}</h1>
+                <h1 className="text-lg font-semibold text-fg">{t("title")}</h1>
                 <Tabs
                     tabs={TABS.map((key) => ({ key, label: t(`tabs.${key}`) }))}
                     activeKey={tab}
@@ -44,7 +44,9 @@ function UsbLogContent() {
                 />
             </div>
             <UsbStatsBar />
-            {tab === "devices" ? <UsbDeviceList /> : tab === "files" ? <UsbFileSearch /> : <UsbMachineList />}
+            <div key={tab} className="motion-safe:animate-page-in">
+                {tab === "devices" ? <UsbDeviceList /> : tab === "files" ? <UsbFileSearch /> : <UsbMachineList />}
+            </div>
         </div>
     );
 }

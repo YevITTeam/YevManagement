@@ -43,9 +43,9 @@ const emptyValues: GroupFormValues = {
     lines: [],
 };
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 // Every group must belong to a department.
 export default function GroupForm({ isOpen, mode, initial, loading = false, onClose, onSubmit }: GroupFormProps) {
@@ -142,23 +142,23 @@ export default function GroupForm({ isOpen, mode, initial, loading = false, onCl
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="group-form-title"
-                className="z-60 mx-4 w-full max-w-xl rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 w-full max-w-xl rounded-xl border border-line bg-card p-6 shadow-xl"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                    <h3 id="group-form-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                    <h3 id="group-form-title" className="text-lg font-semibold text-fg">
                         {mode === "create" ? t("createTitle") : t("editTitle")}
                     </h3>
                     <button
                         type="button"
                         onClick={() => !loading && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -241,7 +241,7 @@ export default function GroupForm({ isOpen, mode, initial, loading = false, onCl
                                 disabled={loading || newLineId === "" || newShiftId === ""}
                                 title={t("addLinePair")}
                                 aria-label={t("addLinePair")}
-                                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#e0e3e5] bg-white text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-line bg-card text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <Plus className="h-4 w-4" />
                             </button>
@@ -252,7 +252,7 @@ export default function GroupForm({ isOpen, mode, initial, loading = false, onCl
                                 {values.lines.map((pair) => (
                                     <span
                                         key={`${pair.productionLineId}-${pair.shiftTeamId}`}
-                                        className="inline-flex items-center gap-1 rounded-md border border-[#e0e3e5] bg-[#f8fafc] py-0.5 pl-2 pr-1 text-sm text-[#191c1e]"
+                                        className="inline-flex items-center gap-1 rounded-md border border-line bg-sunken py-0.5 pl-2 pr-1 text-sm text-fg"
                                     >
                                         {pairLabel(pair)}
                                         <button
@@ -261,7 +261,7 @@ export default function GroupForm({ isOpen, mode, initial, loading = false, onCl
                                             disabled={loading}
                                             title={tCommon("delete")}
                                             aria-label={tCommon("delete")}
-                                            className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded text-[#5e3f3a] transition hover:bg-[#e8ecf1] hover:text-[#930006]"
+                                            className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded text-fg-muted transition hover:bg-hover hover:text-danger"
                                         >
                                             <X className="h-3.5 w-3.5" />
                                         </button>
@@ -279,7 +279,7 @@ export default function GroupForm({ isOpen, mode, initial, loading = false, onCl
                             disabled={loading}
                             className="h-4 w-4 cursor-pointer accent-[#e3000f]"
                         />
-                        <span className="text-sm text-[#191c1e]">{t("fieldAllowEatLater")}</span>
+                        <span className="text-sm text-fg">{t("fieldAllowEatLater")}</span>
                     </label>
 
                     <div className="flex justify-end gap-3 pt-2">
@@ -287,7 +287,7 @@ export default function GroupForm({ isOpen, mode, initial, loading = false, onCl
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {tCommon("cancel")}
                         </button>

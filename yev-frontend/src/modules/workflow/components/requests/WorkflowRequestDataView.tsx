@@ -97,13 +97,13 @@ export default function WorkflowRequestDataView({ schema, data, printMode }: Wor
 
                 const formatted = formatValue(field.dataType, data[field.fieldKey] ?? null, field.optionsJson);
                 return (
-                    <span className="font-semibold text-[#191c1e] underline decoration-dotted underline-offset-2">
+                    <span className="font-semibold text-fg underline decoration-dotted underline-offset-2">
                         {formatted}
                     </span>
                 );
             },
         };
-        return <div className="workflow-document-canvas overflow-x-auto text-sm print:overflow-visible">{parse(schema.layoutHtml, options)}</div>;
+        return <div className="light workflow-document-canvas overflow-x-auto bg-card text-sm text-fg print:overflow-visible">{parse(schema.layoutHtml, options)}</div>;
     }
 
     const sortedFields = [...schema.fields].sort((a, b) => a.sortOrder - b.sortOrder);
@@ -113,11 +113,11 @@ export default function WorkflowRequestDataView({ schema, data, printMode }: Wor
             {sortedFields.map((field) => (
                 <div key={field.fieldKey} className={`${COLUMN_SPAN_CLASS[field.columnSpan] ?? COLUMN_SPAN_CLASS[1]} break-inside-avoid`}>
                     {field.dataType === FieldDataType.Label ? (
-                        <p className="text-sm font-semibold text-[#191c1e]">{field.labelVn}</p>
+                        <p className="text-sm font-semibold text-fg">{field.labelVn}</p>
                     ) : (
                         <>
-                            <p className="text-[11px] font-semibold uppercase text-[#8a8f94]">{field.labelVn}</p>
-                            <p className="mt-0.5 text-sm text-[#191c1e]">{formatValue(field.dataType, data[field.fieldKey] ?? null, field.optionsJson)}</p>
+                            <p className="text-[11px] font-semibold uppercase text-fg-subtle">{field.labelVn}</p>
+                            <p className="mt-0.5 text-sm text-fg">{formatValue(field.dataType, data[field.fieldKey] ?? null, field.optionsJson)}</p>
                         </>
                     )}
                 </div>

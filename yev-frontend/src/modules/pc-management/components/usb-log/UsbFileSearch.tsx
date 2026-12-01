@@ -100,7 +100,7 @@ export default function UsbFileSearch() {
     const summary = isLoading ? t("common.loadingData") : t("fileSearch.shown", { shown: rows.length, total: totalCount });
 
     return (
-        <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
             <ListToolbar
                 actions={<UsbExportButton items={[{ label: t("common.export"), fallbackFileName: "ThaoTacFileUSB.xlsx", download: () => UsbLogApi.exportFiles(filterParams()) }]} />}
             >
@@ -166,25 +166,25 @@ export default function UsbFileSearch() {
                         <TableStatusRows loading={isLoading} empty={rows.length === 0} columns={COLUMNS} emptyText={t("fileSearch.empty")} />
                         {rows.map((row) => (
                             <tr key={row.id} onClick={() => openMachine(row)} className={`${rowClassName} cursor-pointer`}>
-                                <td className="whitespace-nowrap px-3 py-2 tabular-nums text-[#5e3f3a]">{formatDateTime(row.occurredAt)}</td>
-                                <td className="min-w-64 px-3 py-2 text-[#191c1e] wrap-anywhere">
+                                <td className="whitespace-nowrap px-3 py-2 tabular-nums text-fg-muted">{formatDateTime(row.occurredAt)}</td>
+                                <td className="min-w-64 px-3 py-2 text-fg wrap-anywhere">
                                     <UsbFilePath file={row} />
                                 </td>
                                 <td className="hidden whitespace-nowrap px-3 py-2 sm:table-cell">
                                     <UsbFileAction action={row.action} text={row.actionText} />
                                 </td>
-                                <td className="hidden whitespace-nowrap px-3 py-2 text-right tabular-nums text-[#5e3f3a] 2xl:table-cell">{formatBytes(row.sizeBytes)}</td>
+                                <td className="hidden whitespace-nowrap px-3 py-2 text-right tabular-nums text-fg-muted 2xl:table-cell">{formatBytes(row.sizeBytes)}</td>
                                 <td className="whitespace-nowrap px-3 py-2">
-                                    <div className="font-semibold text-[#191c1e]">{row.deviceCode ?? row.machineName}</div>
-                                    {row.deviceCode && <div className="text-xs text-[#5e3f3a]">{row.machineName}</div>}
+                                    <div className="font-semibold text-fg">{row.deviceCode ?? row.machineName}</div>
+                                    {row.deviceCode && <div className="text-xs text-fg-muted">{row.machineName}</div>}
                                 </td>
-                                <td className="hidden px-3 py-2 text-[#191c1e] 2xl:table-cell">
+                                <td className="hidden px-3 py-2 text-fg 2xl:table-cell">
                                     <UsbOwnerCell branchName={row.branchName} departmentName={row.departmentName} />
                                 </td>
-                                <td className="hidden px-3 py-2 text-[#5e3f3a] md:table-cell">{row.windowsUser || "-"}</td>
+                                <td className="hidden px-3 py-2 text-fg-muted md:table-cell">{row.windowsUser || "-"}</td>
                                 <td className="hidden px-3 py-2 lg:table-cell">
-                                    <div className="whitespace-nowrap text-[#191c1e]">{row.usbAlias ?? row.friendlyName ?? "-"}</div>
-                                    <div className="break-all text-xs text-[#8a8f94]">{row.serialNumber}</div>
+                                    <div className="whitespace-nowrap text-fg">{row.usbAlias ?? row.friendlyName ?? "-"}</div>
+                                    <div className="break-all text-xs text-fg-subtle">{row.serialNumber}</div>
                                 </td>
                             </tr>
                         ))}

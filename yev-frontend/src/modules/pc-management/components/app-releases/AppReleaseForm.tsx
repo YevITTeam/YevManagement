@@ -47,10 +47,10 @@ const MAX_APK_BYTES = 300 * 1024 * 1024;
 
 const emptyDraft: DraftValues = { versionCode: "", versionName: "", minVersionCode: "", apkUrl: "", changelog: "" };
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]";
-const fieldHintClassName = "mt-1.5 text-xs text-[#6b7075]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted";
+const fieldHintClassName = "mt-1.5 text-xs text-fg-soft";
 const fieldClassName =
-    "h-9 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition placeholder:text-[#6b7075] focus:border-[#e3000f] focus:ring-2 focus:ring-[#e3000f]/15 disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-9 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition placeholder:text-fg-soft focus:border-brand focus:ring-2 focus:ring-[#e3000f]/15 disabled:cursor-not-allowed disabled:bg-sunken";
 
 // Long names are cut in the middle so the extension stays visible.
 function splitFileName(name: string): [string, string] {
@@ -162,23 +162,23 @@ export default function AppReleaseForm({ isOpen, mode, initial, latestVersionCod
     const isBusy = loading || isUploading;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="app-release-form-title"
-                className="z-60 mx-4 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-line bg-card p-6 shadow-xl"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                    <h3 id="app-release-form-title" className="min-w-0 truncate text-lg font-semibold text-[#191c1e]">
+                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                    <h3 id="app-release-form-title" className="min-w-0 truncate text-lg font-semibold text-fg">
                         {mode === "create" ? t("createTitle") : t("editTitle", { name: initial?.versionName ?? "" })}
                     </h3>
                     <button
                         type="button"
                         onClick={() => !loading && onClose()}
-                        className="-mr-1.5 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] transition hover:bg-[#e6e9ec] hover:text-[#191c1e]"
+                        className="-mr-1.5 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill-deep hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -192,17 +192,17 @@ export default function AppReleaseForm({ isOpen, mode, initial, latestVersionCod
                             <RequiredMark />
                         </span>
                         {showFileRow ? (
-                            <div className="flex items-center gap-3 rounded-xl border border-[#e0e3e5] bg-[#f8fafc] p-3">
-                                <File className="size-5 shrink-0 text-[#6b7075]" />
+                            <div className="flex items-center gap-3 rounded-xl border border-line bg-sunken p-3">
+                                <File className="size-5 shrink-0 text-fg-soft" />
                                 <div className="min-w-0 flex-1">
-                                    <p className="flex min-w-0 text-sm font-medium text-[#191c1e]" title={displayName}>
+                                    <p className="flex min-w-0 text-sm font-medium text-fg" title={displayName}>
                                         <span className="truncate">{nameHead}</span>
                                         {nameTail && <span className="shrink-0">{nameTail}</span>}
                                     </p>
-                                    <p className="mt-0.5 flex items-center gap-1 text-xs text-[#5e3f3a]">
+                                    <p className="mt-0.5 flex items-center gap-1 text-xs text-fg-muted">
                                         {pickedFile ? (
                                             <>
-                                                <CircleCheck className="size-3.5 text-[#1e7a34]" />
+                                                <CircleCheck className="size-3.5 text-[#1e7a34] dark:text-ok" />
                                                 {t("apkUploaded", { size: sizeLabel })}
                                             </>
                                         ) : (
@@ -211,7 +211,7 @@ export default function AppReleaseForm({ isOpen, mode, initial, latestVersionCod
                                     </p>
                                 </div>
                                 <label
-                                    className={`text-xs font-medium text-[#191c1e] underline-offset-2 hover:underline ${
+                                    className={`text-xs font-medium text-fg underline-offset-2 hover:underline ${
                                         isBusy ? "cursor-not-allowed opacity-50" : "cursor-pointer"
                                     }`}
                                 >
@@ -228,13 +228,13 @@ export default function AppReleaseForm({ isOpen, mode, initial, latestVersionCod
                                 onDragLeave={() => setIsDragging(false)}
                                 onDrop={handleDrop}
                                 className={`flex flex-col items-center rounded-xl border border-dashed px-6 py-6 text-center transition-colors ${
-                                    isBusy ? "cursor-not-allowed" : "cursor-pointer hover:bg-[#f2f4f6]"
-                                } ${isDragging ? "border-[#191c1e]/40 bg-[#f2f4f6]" : "border-[#d4d7da] bg-[#f8fafc]/60"}`}
+                                    isBusy ? "cursor-not-allowed" : "cursor-pointer hover:bg-fill"
+                                } ${isDragging ? "border-fg/40 bg-fill" : "border-[#d4d7da] dark:border-line bg-sunken/60"}`}
                             >
                                 <input type="file" accept=".apk" onChange={handleFileSelected} disabled={isBusy} className="sr-only" />
-                                <p className="text-sm font-medium text-[#191c1e] [@media(hover:none)]:hidden">{t("dropzoneTitle")}</p>
-                                <p className="mt-1 text-sm text-[#5e3f3a]">{t("dropzoneHint")}</p>
-                                <span className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 text-xs font-semibold text-[#191c1e]">
+                                <p className="text-sm font-medium text-fg [@media(hover:none)]:hidden">{t("dropzoneTitle")}</p>
+                                <p className="mt-1 text-sm text-fg-muted">{t("dropzoneHint")}</p>
+                                <span className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-card px-3 text-xs font-semibold text-fg">
                                     <Upload className="size-3.5" />
                                     {isUploading ? t("uploadingApk") : t("chooseFile")}
                                 </span>
@@ -319,7 +319,7 @@ export default function AppReleaseForm({ isOpen, mode, initial, latestVersionCod
                             placeholder={t("fieldChangelogPlaceholder")}
                             disabled={loading}
                             rows={4}
-                            className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition placeholder:text-[#6b7075] focus:border-[#e3000f] focus:ring-2 focus:ring-[#e3000f]/15 disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                            className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition placeholder:text-fg-soft focus:border-brand focus:ring-2 focus:ring-[#e3000f]/15 disabled:cursor-not-allowed disabled:bg-sunken"
                         />
                     </label>
 
@@ -328,7 +328,7 @@ export default function AppReleaseForm({ isOpen, mode, initial, latestVersionCod
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-[#e0e3e5] bg-white px-4 text-sm font-semibold text-[#191c1e] transition hover:bg-[#e6e9ec] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-line bg-card px-4 text-sm font-semibold text-fg transition hover:bg-fill-deep disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {tCommon("cancel")}
                         </button>

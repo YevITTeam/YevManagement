@@ -21,8 +21,8 @@ const stateOrder: Record<DelegationState, number> = { active: 0, upcoming: 1, ex
 
 const stateBadgeClassName: Record<DelegationState, string> = {
     active: "bg-emerald-50 text-emerald-600",
-    upcoming: "bg-[#fff4e5] text-[#9a5b00]",
-    expired: "bg-[#f2f4f6] text-[#8a8f94]",
+    upcoming: "bg-warn-tint text-warn",
+    expired: "bg-fill text-fg-subtle",
 };
 
 // Dates are plain yyyy-MM-dd strings, so they compare lexically; today is the viewer's local day.
@@ -156,22 +156,22 @@ export default function ApprovalDelegationPanel() {
         return (
             <div
                 key={item.id}
-                className={`flex items-start gap-3 rounded-lg border border-[#e0e3e5] bg-white p-3 ${state === "expired" ? "opacity-60" : ""}`}
+                className={`flex items-start gap-3 rounded-lg border border-line bg-card p-3 ${state === "expired" ? "opacity-60" : ""}`}
             >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#fff4f2] text-sm font-semibold text-[#e3000f]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-tint text-sm font-semibold text-brand">
                     {getInitial(personName)}
                 </span>
                 <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-sm font-semibold text-[#191c1e]">{personName}</p>
+                        <p className="truncate text-sm font-semibold text-fg">{personName}</p>
                         <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${stateBadgeClassName[state]}`}>{stateLabel(item, state)}</span>
                     </div>
-                    <p className="mt-0.5 flex items-center gap-1 text-xs text-[#5e3f3a]">
+                    <p className="mt-0.5 flex items-center gap-1 text-xs text-fg-muted">
                         {formatDay(item.fromDate)}
-                        <ArrowRight className="h-3 w-3 text-[#8a8f94]" aria-hidden />
+                        <ArrowRight className="h-3 w-3 text-fg-subtle" aria-hidden />
                         {formatDay(item.toDate)}
                     </p>
-                    {item.reason && <p className="mt-0.5 truncate text-xs text-[#8a8f94]" title={item.reason}>{item.reason}</p>}
+                    {item.reason && <p className="mt-0.5 truncate text-xs text-fg-subtle" title={item.reason}>{item.reason}</p>}
                 </div>
                 {item.isMine && state !== "expired" && (
                     <div className="flex shrink-0 items-center gap-1">
@@ -184,10 +184,10 @@ export default function ApprovalDelegationPanel() {
     };
 
     const renderSection = (title: string, items: ApprovalDelegationDto[], nameOf: (d: ApprovalDelegationDto) => string) => (
-        <section className="rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-            <div className="flex items-center justify-between border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-2.5">
-                <h2 className="text-xs font-semibold uppercase tracking-wide text-[#5e3f3a]">
-                    {title} <span className="ml-1 text-[#8a8f94]">{items.length}</span>
+        <section className="rounded-xl border border-line bg-card shadow-sm">
+            <div className="flex items-center justify-between border-b border-line bg-sunken px-4 py-2.5">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
+                    {title} <span className="ml-1 text-fg-subtle">{items.length}</span>
                 </h2>
             </div>
             <div className="space-y-2 p-3">
@@ -205,7 +205,7 @@ export default function ApprovalDelegationPanel() {
     return (
         <div className="space-y-4">
             <div className="flex items-center gap-2">
-                <h1 className="mr-auto text-xl font-semibold text-[#191c1e]">{t("title")}</h1>
+                <h1 className="mr-auto text-xl font-semibold text-fg">{t("title")}</h1>
                 {expiredCount > 0 && (
                     <ToggleChip checked={showExpired} onChange={setShowExpired} icon={History} label={`${t("expired")} (${expiredCount})`} />
                 )}
@@ -220,7 +220,7 @@ export default function ApprovalDelegationPanel() {
                 </button>
             </div>
 
-            {error && <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>}
+            {error && <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>}
 
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
                 {renderSection(t("mineTitle"), given, (d) => d.delegateName)}

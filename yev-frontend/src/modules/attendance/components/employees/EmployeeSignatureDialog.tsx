@@ -17,7 +17,7 @@ interface EmployeeSignatureDialogProps {
     onClose: () => void;
 }
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-medium text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-medium text-fg-muted";
 
 export default function EmployeeSignatureDialog({ employee, onClose }: EmployeeSignatureDialogProps) {
     const t = useTranslations("Attendance.Employee");
@@ -61,20 +61,20 @@ export default function EmployeeSignatureDialog({ employee, onClose }: EmployeeS
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={handleClose} />
-            <div role="dialog" aria-modal="true" className="z-60 mx-4 w-full max-w-md rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl">
-                <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
+            <div role="dialog" aria-modal="true" className="z-60 mx-4 w-full max-w-md rounded-xl border border-line bg-card p-6 shadow-xl">
+                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
                     <div>
-                        <h3 className="text-lg font-semibold text-[#191c1e]">{t("signatureDialogTitle")}</h3>
-                        <p className="text-sm text-[#5e3f3a]">
+                        <h3 className="text-lg font-semibold text-fg">{t("signatureDialogTitle")}</h3>
+                        <p className="text-sm text-fg-muted">
                             {employee.lastName} {employee.firstName} ({employee.code})
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={handleClose}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -91,10 +91,10 @@ export default function EmployeeSignatureDialog({ employee, onClose }: EmployeeS
                             <img
                                 src={`data:image/png;base64,${current}`}
                                 alt={tSignature("currentSignatureAlt")}
-                                className="h-24 w-full rounded-lg border border-[#e0e3e5] bg-white object-contain"
+                                className="h-24 w-full rounded-lg border border-line bg-white object-contain"
                             />
                         ) : (
-                            <p className="text-sm text-[#9a5b00]">{tSignature("notRegistered")}</p>
+                            <p className="text-sm text-warn">{tSignature("notRegistered")}</p>
                         )}
                     </div>
 
@@ -108,7 +108,7 @@ export default function EmployeeSignatureDialog({ employee, onClose }: EmployeeS
                             type="button"
                             onClick={handleClose}
                             disabled={isSaving}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {tCommon("cancel")}
                         </button>

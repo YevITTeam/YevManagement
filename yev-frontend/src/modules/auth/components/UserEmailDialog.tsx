@@ -30,7 +30,7 @@ const PRIMARY_OPTION = 0;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const sectionLabelClassName = "text-xs font-medium text-[#5e3f3a]";
+const sectionLabelClassName = "text-xs font-medium text-fg-muted";
 const iconButtonClassName =
     "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition disabled:cursor-not-allowed disabled:opacity-40";
 
@@ -153,30 +153,30 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
     ];
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="fixed inset-0 bg-black/40" onClick={() => !busy && onClose()} />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 motion-safe:dialog-in">
+            <div className="fixed inset-0 bg-black/40 dark:bg-black/60" onClick={() => !busy && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="user-email-dialog-title"
-                className="z-60 flex max-h-full w-full max-w-2xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 flex max-h-full w-full max-w-2xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-start justify-between gap-4 border-b border-[#e0e3e5] px-6 py-4">
+                <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
                     <div className="min-w-0">
-                        <h3 id="user-email-dialog-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="user-email-dialog-title" className="text-lg font-semibold text-fg">
                             Email người dùng
                         </h3>
-                        <p className="mt-0.5 truncate text-sm text-[#5e3f3a]">
+                        <p className="mt-0.5 truncate text-sm text-fg-muted">
                             {user.fullName || user.userName}
-                            <span className="text-[#8a8f94]"> · {user.userName}</span>
+                            <span className="text-fg-subtle"> · {user.userName}</span>
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={onClose}
                         disabled={busy}
-                        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill hover:text-fg disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -189,7 +189,7 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
                             <span className={sectionLabelClassName}>Email{emails.length > 0 && ` (${emails.length})`}</span>
                             {overview && emails.length === 0 && (
                                 <span
-                                    className="inline-flex items-center gap-1.5 text-xs text-[#9a5b00]"
+                                    className="inline-flex items-center gap-1.5 text-xs text-warn"
                                     title="Hệ thống không gửi được mail cho người này khi chưa có email"
                                 >
                                     <span className="size-1.5 rounded-full bg-amber-500" />
@@ -202,22 +202,22 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
                                 onClick={() => void handleLoadSuggestions()}
                                 disabled={busy}
                                 title="Tìm email của tài khoản này trên AD (mail và alias)"
-                                className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#e3000f] transition hover:text-[#b40009] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-brand transition hover:text-[#b40009] dark:hover:text-[#ff7a82] disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <Sparkles className="h-3.5 w-3.5" />
                                 {busyAction === "suggestions" ? "Đang tìm..." : "Gợi ý từ AD"}
                             </button>
                         </div>
 
-                        <ul className="divide-y divide-[#f1f5f9] rounded-lg border border-[#e0e3e5]">
-                            {isLoading && !overview && <li className="px-3 py-3 text-sm text-[#8a8f94]">Đang tải...</li>}
+                        <ul className="divide-y divide-line-soft rounded-lg border border-line">
+                            {isLoading && !overview && <li className="px-3 py-3 text-sm text-fg-subtle">Đang tải...</li>}
 
                             {emails.map((item) => {
                                 const isLockedPrimary = item.isPrimary && emails.length > 1;
                                 return (
                                     <li key={item.id} className="group flex items-center gap-1 px-1.5 py-1">
                                         {item.isPrimary ? (
-                                            <span className="flex size-8 shrink-0 items-center justify-center text-[#e3000f]" title="Email chính">
+                                            <span className="flex size-8 shrink-0 items-center justify-center text-brand" title="Email chính">
                                                 <Star className="h-4 w-4 fill-current" />
                                             </span>
                                         ) : (
@@ -229,18 +229,18 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
                                                 disabled={busy}
                                                 title="Đặt làm email chính"
                                                 aria-label="Đặt làm email chính"
-                                                className={`${iconButtonClassName} text-[#c9cdd1] hover:bg-[#fff4f2] hover:text-[#e3000f]`}
+                                                className={`${iconButtonClassName} text-fg-faint hover:bg-brand-tint hover:text-brand`}
                                             >
                                                 <Star className="h-4 w-4" />
                                             </button>
                                         )}
                                         <div className="min-w-0 flex-1 px-1.5">
-                                            <p className="truncate text-sm font-medium text-[#191c1e]" title={item.email}>
+                                            <p className="truncate text-sm font-medium text-fg" title={item.email}>
                                                 {item.email}
                                             </p>
-                                            {item.note && <p className="truncate text-xs text-[#8a8f94]">{item.note}</p>}
+                                            {item.note && <p className="truncate text-xs text-fg-subtle">{item.note}</p>}
                                         </div>
-                                        <span className="shrink-0 px-1 text-xs text-[#8a8f94]">
+                                        <span className="shrink-0 px-1 text-xs text-fg-subtle">
                                             {USER_EMAIL_SOURCE_LABELS[item.source] ?? item.source}
                                         </span>
                                         <button
@@ -249,7 +249,7 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
                                             disabled={busy || isLockedPrimary}
                                             title={isLockedPrimary ? "Chọn email chính khác trước khi xoá" : "Xoá email"}
                                             aria-label="Xoá email"
-                                            className={`${iconButtonClassName} text-[#8a8f94] hover:bg-[#fff4f2] hover:text-[#930006] disabled:hover:bg-transparent disabled:hover:text-[#8a8f94]`}
+                                            className={`${iconButtonClassName} text-fg-subtle hover:bg-brand-tint hover:text-danger disabled:hover:bg-transparent disabled:hover:text-fg-subtle`}
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </button>
@@ -258,24 +258,24 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
                             })}
 
                             {newSuggestions.map((item) => (
-                                <li key={`suggest-${item.email}`} className="flex items-center gap-1 bg-[#f8fafc] px-1.5 py-1">
-                                    <span className="flex size-8 shrink-0 items-center justify-center text-[#c9cdd1]">
+                                <li key={`suggest-${item.email}`} className="flex items-center gap-1 bg-sunken px-1.5 py-1">
+                                    <span className="flex size-8 shrink-0 items-center justify-center text-fg-faint">
                                         <Mail className="h-4 w-4" />
                                     </span>
                                     <div className="min-w-0 flex-1 px-1.5">
-                                        <p className="truncate text-sm text-[#5e3f3a]" title={item.email}>
+                                        <p className="truncate text-sm text-fg-muted" title={item.email}>
                                             {item.email}
                                         </p>
-                                        {item.note && <p className="truncate text-xs text-[#8a8f94]">{item.note}</p>}
+                                        {item.note && <p className="truncate text-xs text-fg-subtle">{item.note}</p>}
                                     </div>
-                                    <span className="shrink-0 px-1 text-xs text-[#8a8f94]">
+                                    <span className="shrink-0 px-1 text-xs text-fg-subtle">
                                         {USER_EMAIL_SOURCE_LABELS[item.source] ?? item.source}
                                     </span>
                                     <button
                                         type="button"
                                         onClick={() => void handleAddSuggestion(item)}
                                         disabled={busy}
-                                        className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold text-[#e3000f] transition hover:bg-[#fff4f2] disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold text-brand transition hover:bg-brand-tint disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         <Plus className="h-3.5 w-3.5" />
                                         Thêm
@@ -283,11 +283,11 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
                                 </li>
                             ))}
                             {suggestions !== null && newSuggestions.length === 0 && (
-                                <li className="bg-[#f8fafc] px-3 py-2 text-xs text-[#8a8f94]">Không có gợi ý mới từ AD.</li>
+                                <li className="bg-sunken px-3 py-2 text-xs text-fg-subtle">Không có gợi ý mới từ AD.</li>
                             )}
 
                             <li className="flex items-center gap-1 px-1.5 py-1">
-                                <span className="flex size-8 shrink-0 items-center justify-center text-[#8a8f94]">
+                                <span className="flex size-8 shrink-0 items-center justify-center text-fg-subtle">
                                     <Plus className="h-4 w-4" />
                                 </span>
                                 <input
@@ -303,7 +303,7 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
                                     placeholder="Thêm email rồi nhấn Enter"
                                     aria-label="Thêm email"
                                     disabled={busy}
-                                    className="h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1.5 text-sm text-[#191c1e] outline-none transition hover:border-[#e0e3e5] focus:border-[#e3000f] focus:bg-white focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed"
+                                    className="h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1.5 text-sm text-fg outline-none transition hover:border-line focus:border-brand focus:bg-card focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed"
                                 />
                                 {newEmail.trim() && (
                                     <button
@@ -324,15 +324,15 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
                             <p className={`mb-2 ${sectionLabelClassName}`} title="Mỗi module gửi mail về email được chọn; để Email chính thì gửi về email chính.">
                                 Nhận thông báo theo module
                             </p>
-                            <ul className="divide-y divide-[#f1f5f9] rounded-lg border border-[#e0e3e5]">
+                            <ul className="divide-y divide-line-soft rounded-lg border border-line">
                                 {modules.map((m) => (
                                     <li key={m.moduleCode} className="flex items-center gap-3 py-1.5 pl-3 pr-1.5">
                                         <span
-                                            className={`min-w-0 flex-1 truncate text-sm ${m.isApplied ? "text-[#191c1e]" : "text-[#8a8f94]"}`}
+                                            className={`min-w-0 flex-1 truncate text-sm ${m.isApplied ? "text-fg" : "text-fg-subtle"}`}
                                             title={m.isApplied ? undefined : "Module này chưa đọc cấu hình email — lưu sẵn, chưa có tác dụng"}
                                         >
                                             {m.moduleName}
-                                            {!m.isApplied && <span className="ml-2 text-xs text-[#9a5b00]">Chưa áp dụng</span>}
+                                            {!m.isApplied && <span className="ml-2 text-xs text-warn">Chưa áp dụng</span>}
                                         </span>
                                         <div className="w-60 shrink-0">
                                             <StyledSelect
@@ -341,7 +341,7 @@ export default function UserEmailDialog({ isOpen, user, onClose, onChanged }: Pr
                                                 onChange={(value) => void handleModuleChange(m.moduleCode, value)}
                                                 disabled={busy || emails.length === 0}
                                                 ariaLabel={`Email nhận cho ${m.moduleName}`}
-                                                triggerClassName="h-8 w-full rounded-md border border-[#e0e3e5] bg-white px-2.5 pr-8 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc] disabled:opacity-60"
+                                                triggerClassName="h-8 w-full rounded-md border border-line bg-card px-2.5 pr-8 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken disabled:opacity-60"
                                             />
                                         </div>
                                     </li>

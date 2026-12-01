@@ -1,9 +1,9 @@
 // Sent/received as numbers; labels live in useEnumLabels (i18n).
 
 export const otFormStatusClasses: Record<number, string> = {
-    0: "border border-[#f5d0a9] bg-[#fff4e5] text-[#9a5b00]",
+    0: "border border-warn-line bg-warn-tint text-warn",
     1: "border border-emerald-200 bg-emerald-50 text-emerald-600",
-    2: "border border-[#e9bcb6] bg-[#fff4f2] text-[#930006]",
+    2: "border border-brand-line bg-brand-tint text-danger",
 };
 
 export const otFormStatusDotClasses: Record<number, string> = {

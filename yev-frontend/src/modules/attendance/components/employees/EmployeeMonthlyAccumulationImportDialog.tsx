@@ -98,24 +98,24 @@ export default function EmployeeMonthlyAccumulationImportDialog({
     };
 
     const numberClassName =
-        "h-9 rounded-md border border-[#e0e3e5] bg-white px-2.5 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+        "h-9 rounded-md border border-line bg-card px-2.5 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={handleClose} />
             <div
                 role="dialog"
                 aria-modal="true"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-2xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-2xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div className="flex items-center gap-1.5">
-                        <h3 className="text-lg font-semibold text-[#191c1e]">{t("monthlyAccumulationImportTitle")}</h3>
+                        <h3 className="text-lg font-semibold text-fg">{t("monthlyAccumulationImportTitle")}</h3>
                         <InfoTooltip text={t("monthlyAccumulationImportDesc")} />
                     </div>
                     <button
                         onClick={handleClose}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -125,7 +125,7 @@ export default function EmployeeMonthlyAccumulationImportDialog({
                 <div className="flex-1 overflow-auto p-4">
                     {!result ? (
                         <div className="flex flex-wrap items-center gap-2">
-                            <div className="inline-flex shrink-0 rounded-lg border border-[#e0e3e5] bg-[#f2f4f6] p-0.5" role="radiogroup">
+                            <div className="inline-flex shrink-0 rounded-lg border border-line bg-fill p-0.5" role="radiogroup">
                                 {([
                                     ["month", t("accumulationModeMonth"), undefined],
                                     ["year", t("accumulationModeYear"), t("accumulationModeYearHint")],
@@ -142,14 +142,14 @@ export default function EmployeeMonthlyAccumulationImportDialog({
                                             resetState();
                                         }}
                                         className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed ${
-                                            mode === key ? "bg-white text-[#e3000f] shadow-sm" : "text-[#5e3f3a] hover:text-[#191c1e]"
+                                            mode === key ? "bg-card text-brand shadow-sm" : "text-fg-muted hover:text-fg"
                                         }`}
                                     >
                                         {label}
                                     </button>
                                 ))}
                             </div>
-                            <label className="flex items-center gap-1.5 text-xs font-medium text-[#5e3f3a]">
+                            <label className="flex items-center gap-1.5 text-xs font-medium text-fg-muted">
                                 {t("monthlyAccumulationYear")}
                                 <input
                                     type="number"
@@ -160,7 +160,7 @@ export default function EmployeeMonthlyAccumulationImportDialog({
                                 />
                             </label>
                             {!isYearMode && (
-                                <label className="flex items-center gap-1.5 text-xs font-medium text-[#5e3f3a]">
+                                <label className="flex items-center gap-1.5 text-xs font-medium text-fg-muted">
                                     {t("monthlyAccumulationMonth")}
                                     <input
                                         type="number"
@@ -179,7 +179,7 @@ export default function EmployeeMonthlyAccumulationImportDialog({
                                 accept=".xlsx"
                                 onChange={handleFileChange}
                                 disabled={isImporting}
-                                className="min-w-48 flex-1 text-sm text-[#191c1e] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#f8fafc] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#191c1e] hover:file:bg-[#f2f4f6]"
+                                className="min-w-48 flex-1 text-sm text-fg file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sunken file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-fg hover:file:bg-fill"
                             />
                             <IconButton icon={Download} label={tCommon("downloadTemplate")} onClick={handleDownloadTemplate} disabled={isDownloadingTemplate} />
                             <ExportFilteredButton
@@ -193,7 +193,7 @@ export default function EmployeeMonthlyAccumulationImportDialog({
                         </div>
                     ) : (
                         <div className="space-y-3">
-                            <div className="flex flex-wrap items-center gap-4 rounded-lg bg-[#f8fafc] px-4 py-3 text-sm">
+                            <div className="flex flex-wrap items-center gap-4 rounded-lg bg-sunken px-4 py-3 text-sm">
                                 <span className="font-semibold text-emerald-600">
                                     {t("monthlyAccumulationAdjustedCount", { count: result.adjustedCount })}
                                 </span>
@@ -202,36 +202,36 @@ export default function EmployeeMonthlyAccumulationImportDialog({
                                         {t("monthlyAccumulationAdjustedYearCount", { count: result.adjustedYearCount })}
                                     </span>
                                 )}
-                                <span className="text-[#5e3f3a]">
+                                <span className="text-fg-muted">
                                     {t("monthlyAccumulationUnchangedCount", { count: result.unchangedCount })}
                                 </span>
-                                <span className={result.skippedCount > 0 ? "font-semibold text-[#930006]" : "text-[#5e3f3a]"}>
+                                <span className={result.skippedCount > 0 ? "font-semibold text-danger" : "text-fg-muted"}>
                                     {t("monthlyAccumulationSkippedCount", { count: result.skippedCount })}
                                 </span>
-                                <span className="text-[#5e3f3a]">
+                                <span className="text-fg-muted">
                                     {t("monthlyAccumulationTotalDelta", { hours: result.totalDeltaHours.toFixed(2) })}
                                 </span>
                                 {result.totalDeltaYearHours !== undefined && result.totalDeltaYearHours !== 0 && (
-                                    <span className="text-[#5e3f3a]">
+                                    <span className="text-fg-muted">
                                         {t("monthlyAccumulationTotalDeltaYear", { hours: result.totalDeltaYearHours.toFixed(2) })}
                                     </span>
                                 )}
                             </div>
 
                             {result.skippedRows.length > 0 && (
-                                <div className="max-h-96 overflow-y-auto rounded-lg border border-[#e0e3e5]">
+                                <div className="max-h-96 overflow-y-auto rounded-lg border border-line">
                                     <table className="min-w-full border-collapse text-left text-sm">
                                         <thead>
-                                            <tr className="border-b border-[#e0e3e5] bg-[#fff4f2] text-xs font-semibold uppercase tracking-[0.06em] text-[#930006]">
+                                            <tr className="border-b border-line bg-brand-tint text-xs font-semibold uppercase tracking-[0.06em] text-danger">
                                                 <th className="px-3 py-2">{t("monthlyAccumulationColCode")}</th>
                                                 <th className="px-3 py-2">{t("monthlyAccumulationColReason")}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             {result.skippedRows.map((row, index) => (
-                                                <tr key={`${row.employeeCode}-${index}`} className="border-b border-[#f1f5f9]">
-                                                    <td className="px-3 py-2 font-semibold text-[#191c1e]">{row.employeeCode}</td>
-                                                    <td className="px-3 py-2 text-[#930006]">{row.reason}</td>
+                                                <tr key={`${row.employeeCode}-${index}`} className="border-b border-line-soft">
+                                                    <td className="px-3 py-2 font-semibold text-fg">{row.employeeCode}</td>
+                                                    <td className="px-3 py-2 text-danger">{row.reason}</td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -242,12 +242,12 @@ export default function EmployeeMonthlyAccumulationImportDialog({
                     )}
                 </div>
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={handleClose}
                         disabled={isImporting}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {result ? tCommon("close") : tCommon("cancel")}
                     </button>

@@ -166,7 +166,7 @@ const ProductionCatalogList = forwardRef<ListHandle, ProductionCatalogListProps>
 
     return (
         <div className="space-y-4">
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <ListToolbar>
                     <SearchField value={keyword} onChange={setKeyword} onEnter={handleSearch} placeholder={t("searchPlaceholder")} />
                     {hasWorkshop && (
@@ -225,20 +225,20 @@ const ProductionCatalogList = forwardRef<ListHandle, ProductionCatalogListProps>
                         <tbody>
                             <TableStatusRows loading={isLoading} empty={items.length === 0} columns={columnCount} emptyText={t("noData")} />
                             {items.map((item) => (
-                                <tr key={item.id} className="border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
-                                    {showWorkshop && <td className="px-3 py-2 text-sm text-[#5e3f3a]">{item.workshopCode}</td>}
-                                    <td className="px-3 py-2 text-sm font-semibold text-[#191c1e]">{item.code}</td>
+                                <tr key={item.id} className="border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover">
+                                    {showWorkshop && <td className="px-3 py-2 text-sm text-fg-muted">{item.workshopCode}</td>}
+                                    <td className="px-3 py-2 text-sm font-semibold text-fg">{item.code}</td>
                                     {isLine ? (
                                         <>
-                                            {showTeam && <td className="px-3 py-2 text-sm text-[#5e3f3a]">{item.teamCode || "-"}</td>}
-                                            <td className="px-3 py-2 text-sm text-[#5e3f3a]">{item.congDoan || "-"}</td>
-                                            <td className="px-3 py-2 text-sm text-[#5e3f3a]">{item.cdMae || "-"}</td>
-                                            <td className="px-3 py-2 text-sm text-[#5e3f3a]">{item.sortCode || "-"}</td>
+                                            {showTeam && <td className="px-3 py-2 text-sm text-fg-muted">{item.teamCode || "-"}</td>}
+                                            <td className="px-3 py-2 text-sm text-fg-muted">{item.congDoan || "-"}</td>
+                                            <td className="px-3 py-2 text-sm text-fg-muted">{item.cdMae || "-"}</td>
+                                            <td className="px-3 py-2 text-sm text-fg-muted">{item.sortCode || "-"}</td>
                                         </>
                                     ) : (
-                                        <td className="px-3 py-2 text-sm text-[#5e3f3a]">{(isTask ? item.staffKind : item.nameVn) || "-"}</td>
+                                        <td className="px-3 py-2 text-sm text-fg-muted">{(isTask ? item.staffKind : item.nameVn) || "-"}</td>
                                     )}
-                                    <td className="px-3 py-2 text-right text-sm text-[#5e3f3a]">{item.employeeCount}</td>
+                                    <td className="px-3 py-2 text-right text-sm text-fg-muted">{item.employeeCount}</td>
                                     <td className="px-3 py-2 text-right">
                                         <div className="inline-flex items-center gap-1">
                                             <IconButton icon={Pencil} label={tCommon("edit")} onClick={() => openForm(item)} size="sm" variant="ghost" />

@@ -86,21 +86,21 @@ export default function EmployeeOtHourLimitImportDialog({ isOpen, onClose, onImp
     const sortedRows = result ? [...result.rows].sort((a, b) => Number(a.success) - Number(b.success)) : [];
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={handleClose} />
             <div
                 role="dialog"
                 aria-modal="true"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-2xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-2xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div className="flex items-center gap-1.5">
-                        <h3 className="text-lg font-semibold text-[#191c1e]">{t("otHourLimitImportTitle")}</h3>
+                        <h3 className="text-lg font-semibold text-fg">{t("otHourLimitImportTitle")}</h3>
                         <InfoTooltip text={t("otHourLimitImportDesc")} />
                     </div>
                     <button
                         onClick={handleClose}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -116,20 +116,20 @@ export default function EmployeeOtHourLimitImportDialog({ isOpen, onClose, onImp
                                 accept=".xlsx"
                                 onChange={handleFileChange}
                                 disabled={isImporting}
-                                className="min-w-0 flex-1 text-sm text-[#191c1e] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#f8fafc] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#191c1e] hover:file:bg-[#f2f4f6]"
+                                className="min-w-0 flex-1 text-sm text-fg file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sunken file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-fg hover:file:bg-fill"
                             />
                             <IconButton icon={Download} label={tCommon("downloadTemplate")} onClick={handleDownloadTemplate} disabled={isDownloadingTemplate} />
                             <ExportFilteredButton download={() => EmployeeImportApi.exportOtHourLimits(exportFilter)} fallbackFileName="GioiHanOT.xlsx" />
                         </div>
                     ) : (
                         <div className="space-y-3">
-                            <p className="text-sm font-semibold text-[#191c1e]">
+                            <p className="text-sm font-semibold text-fg">
                                 {t("otHourLimitImportResultSummary", { updated: result.updatedCount, skipped: result.skippedCount })}
                             </p>
-                            <div className="max-h-96 overflow-y-auto rounded-lg border border-[#e0e3e5]">
+                            <div className="max-h-96 overflow-y-auto rounded-lg border border-line">
                                 <table className="min-w-full border-collapse text-left text-sm">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                             <th className="px-3 py-2">{t("otHourLimitColEmployeeCode")}</th>
                                             <th className="px-3 py-2 text-right">{t("otHourLimitColMonthly")}</th>
                                             <th className="px-3 py-2 text-right">{t("otHourLimitColYearly")}</th>
@@ -138,15 +138,15 @@ export default function EmployeeOtHourLimitImportDialog({ isOpen, onClose, onImp
                                     </thead>
                                     <tbody>
                                         {sortedRows.map((row) => (
-                                            <tr key={row.rowNumber} className="border-b border-[#f1f5f9]">
-                                                <td className="px-3 py-2 font-semibold text-[#191c1e]">{row.employeeCode}</td>
-                                                <td className="px-3 py-2 text-right tabular-nums text-[#191c1e]">{row.monthlyLimit ?? "-"}</td>
-                                                <td className="px-3 py-2 text-right tabular-nums text-[#191c1e]">{row.yearlyLimit ?? "-"}</td>
+                                            <tr key={row.rowNumber} className="border-b border-line-soft">
+                                                <td className="px-3 py-2 font-semibold text-fg">{row.employeeCode}</td>
+                                                <td className="px-3 py-2 text-right tabular-nums text-fg">{row.monthlyLimit ?? "-"}</td>
+                                                <td className="px-3 py-2 text-right tabular-nums text-fg">{row.yearlyLimit ?? "-"}</td>
                                                 <td className="px-3 py-2">
                                                     {row.success ? (
                                                         <CheckCircle2 className="h-4 w-4 text-emerald-600" role="img" aria-label={t("otHourLimitRowSuccess")} />
                                                     ) : (
-                                                        <span className="text-[#930006]">{row.error}</span>
+                                                        <span className="text-danger">{row.error}</span>
                                                     )}
                                                 </td>
                                             </tr>
@@ -158,12 +158,12 @@ export default function EmployeeOtHourLimitImportDialog({ isOpen, onClose, onImp
                     )}
                 </div>
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={handleClose}
                         disabled={isImporting}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {result ? tCommon("close") : tCommon("cancel")}
                     </button>

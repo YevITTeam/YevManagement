@@ -12,9 +12,9 @@ import BrandLogo from "@/components/common/BrandLogo";
 
 const REMEMBERED_USERNAME_KEY = "yev_remembered_username";
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 export default function LoginForm() {
     const t = useTranslations("Login");
@@ -76,14 +76,14 @@ export default function LoginForm() {
     const isBusy = isSubmitting || isWindowsLoggingIn;
 
     return (
-        <div className="flex min-h-full items-center justify-center bg-[#f8fafc] px-4 py-12">
-            <div className="w-full max-w-sm rounded-xl border border-[#e0e3e5] bg-white p-8 shadow-sm">
+        <div className="flex min-h-full items-center justify-center bg-sunken px-4 py-12">
+            <div className="w-full max-w-sm rounded-xl border border-line bg-card p-8 shadow-sm">
                 <div className="mb-7 flex flex-col items-center gap-4">
                     <div className="flex items-center gap-2.5">
                         <BrandLogo className="h-6 w-12" />
-                        <span className="text-base font-semibold text-[#191c1e]">YEV Management</span>
+                        <span className="text-base font-semibold text-fg">YEV Management</span>
                     </div>
-                    <h1 className="text-lg font-semibold text-[#191c1e]">{t("title")}</h1>
+                    <h1 className="text-lg font-semibold text-fg">{t("title")}</h1>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -118,7 +118,7 @@ export default function LoginForm() {
                                 type="button"
                                 onClick={() => setShowPassword((current) => !current)}
                                 tabIndex={-1}
-                                className="absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                className="absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-fg-muted transition hover:text-fg"
                                 aria-label={showPassword ? t("hidePassword") : t("showPassword")}
                             >
                                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -126,13 +126,13 @@ export default function LoginForm() {
                         </div>
                     </label>
 
-                    <label className="flex cursor-pointer items-center gap-2 text-sm text-[#5e3f3a]">
+                    <label className="flex cursor-pointer items-center gap-2 text-sm text-fg-muted">
                         <input
                             type="checkbox"
                             checked={rememberUsername}
                             onChange={(event) => setRememberUsername(event.target.checked)}
                             disabled={isBusy}
-                            className="h-4 w-4 cursor-pointer rounded border-[#e0e3e5] text-[#e3000f] focus:ring-[#ffe0e3]"
+                            className="h-4 w-4 cursor-pointer rounded border-line text-brand focus:ring-brand-ring"
                         />
                         {t("remember")}
                     </label>
@@ -147,10 +147,10 @@ export default function LoginForm() {
                     </button>
                 </form>
 
-                <div className="my-4 flex items-center gap-3 text-xs uppercase tracking-wide text-[#8a8f94]">
-                    <div className="h-px flex-1 bg-[#e0e3e5]" />
+                <div className="my-4 flex items-center gap-3 text-xs uppercase tracking-wide text-fg-subtle">
+                    <div className="h-px flex-1 bg-line" />
                     {t("or")}
-                    <div className="h-px flex-1 bg-[#e0e3e5]" />
+                    <div className="h-px flex-1 bg-line" />
                 </div>
 
                 <button
@@ -158,9 +158,9 @@ export default function LoginForm() {
                     onClick={handleWindowsLogin}
                     disabled={isBusy}
                     title={t("ssoNote")}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#e0e3e5] bg-white px-4 py-2.5 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                    <Monitor className="h-4 w-4 text-[#5e3f3a]" />
+                    <Monitor className="h-4 w-4 text-fg-muted" />
                     {isWindowsLoggingIn ? t("submitting") : t("windows")}
                 </button>
 
@@ -168,7 +168,7 @@ export default function LoginForm() {
                     href="/huong-dan"
                     target="_blank"
                     prefetch={false}
-                    className="mt-5 flex items-center justify-center gap-1.5 text-sm font-medium text-[#5e3f3a] transition hover:text-[#e3000f]"
+                    className="mt-5 flex items-center justify-center gap-1.5 text-sm font-medium text-fg-muted transition hover:text-brand"
                 >
                     <BookOpen className="h-4 w-4" />
                     {t("guide")}

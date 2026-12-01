@@ -49,10 +49,10 @@ export default function CoordinatorsBox({
     embedded?: boolean;
 }) {
     return (
-        <div className={embedded ? "space-y-1.5 p-2.5" : "space-y-1.5 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] p-2.5"}>
+        <div className={embedded ? "space-y-1.5 p-2.5" : "space-y-1.5 rounded-lg border border-line bg-sunken p-2.5"}>
             <div className="flex items-center gap-1.5">
-                <Users className="h-3.5 w-3.5 text-[#8a8f94]" />
-                <span className={embedded ? "text-xs font-semibold text-[#191c1e]" : "text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]"}>{labels.title}</span>
+                <Users className="h-3.5 w-3.5 text-fg-subtle" />
+                <span className={embedded ? "text-xs font-semibold text-fg" : "text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted"}>{labels.title}</span>
                 <InfoTooltip text={labels.hint} />
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -62,12 +62,12 @@ export default function CoordinatorsBox({
                     <>
                         {!embedded && <AvatarStack people={coordinators.map((c) => ({ id: c.employeeId, name: c.fullName, code: c.employeeCode }))} />}
                         {coordinators.length === 0 ? (
-                            <span className="text-xs italic text-[#8a8f94]">{labels.noCoordinators}</span>
+                            <span className="text-xs italic text-fg-subtle">{labels.noCoordinators}</span>
                         ) : (
                             coordinators.map((coordinator) => (
                                 <span
                                     key={coordinator.employeeId}
-                                    className="inline-flex items-center gap-1 rounded-full border border-[#e0e3e5] bg-white py-0.5 pl-2 pr-1 text-xs text-[#5e3f3a]"
+                                    className="inline-flex items-center gap-1 rounded-full border border-line bg-card py-0.5 pl-2 pr-1 text-xs text-fg-muted"
                                 >
                                     {coordinator.fullName} ({coordinator.employeeCode})
                                     {!coordinator.userName && <IconFlag icon={UserX} label={labels.notLinkedHint} tone="warning" />}
@@ -77,7 +77,7 @@ export default function CoordinatorsBox({
                                         disabled={isSaving}
                                         title={labels.removeHint}
                                         aria-label={labels.removeHint}
-                                        className="cursor-pointer rounded-full p-0.5 text-[#8a8f94] transition hover:bg-[#fff4f2] hover:text-[#930006] disabled:cursor-not-allowed disabled:opacity-40"
+                                        className="cursor-pointer rounded-full p-0.5 text-fg-subtle transition hover:bg-brand-tint hover:text-danger disabled:cursor-not-allowed disabled:opacity-40"
                                     >
                                         <X size={10} />
                                     </button>
@@ -92,7 +92,7 @@ export default function CoordinatorsBox({
                                 onQueryChange={onAddQueryChange}
                                 placeholder={labels.addPlaceholder}
                                 disabled={isSaving}
-                                triggerClassName="h-7 rounded-md border border-dashed border-[#e0e3e5] bg-white px-2 pr-7 text-xs! text-[#5e3f3a] outline-none transition focus:border-[#e3000f]"
+                                triggerClassName="h-7 rounded-md border border-dashed border-line bg-card px-2 pr-7 text-xs! text-fg-muted outline-none transition focus:border-brand"
                             />
                         </div>
                     </>

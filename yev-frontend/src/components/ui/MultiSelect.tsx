@@ -36,7 +36,7 @@ interface PanelPosition {
 }
 
 const defaultTriggerClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 pr-9 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 pr-9 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 // Searchable multi-select: ticking an option keeps the panel open, and every selected option is
 // shown as a removable chip under the trigger (same look as the IP chips in DeviceForm).
@@ -138,7 +138,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                     }}
                     tabIndex={disabled ? -1 : 0}
                 >
-                    <span className={`flex-1 truncate ${values.length === 0 ? "text-[#8a8f94]" : ""}`}>
+                    <span className={`flex-1 truncate ${values.length === 0 ? "text-fg-subtle" : ""}`}>
                         {values.length === 0 || (compact && allSelected)
                             ? placeholder
                             : compact
@@ -146,7 +146,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                               : t("selectedCount", { count: values.length })}
                     </span>
                     <ChevronDown
-                        className={`pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8f94] transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
+                        className={`pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
                     />
                 </div>
 
@@ -165,7 +165,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                             }}
                             className="z-[100] flex flex-col overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-lg"
                         >
-                            <div className="shrink-0 border-b border-[#f1f5f9] p-2">
+                            <div className="shrink-0 border-b border-line-soft p-2">
                                 <input
                                     ref={inputRef}
                                     value={query}
@@ -177,7 +177,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                                         close();
                                     }}
                                     placeholder={t("searchEllipsis")}
-                                    className="h-8 w-full rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-3 text-sm text-[#191c1e] outline-none focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                    className="h-8 w-full rounded-lg border border-line bg-sunken px-3 text-sm text-fg outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                 />
                             </div>
 
@@ -185,7 +185,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                                 <button
                                     type="button"
                                     onMouseDown={() => onChange([])}
-                                    className="flex w-full shrink-0 items-center gap-2 border-b border-[#f1f5f9] px-3 py-2 text-left text-xs text-[#8a8f94] transition-colors hover:bg-[#f8fafc]"
+                                    className="flex w-full shrink-0 items-center gap-2 border-b border-line-soft px-3 py-2 text-left text-xs text-fg-subtle transition-colors hover:bg-sunken"
                                 >
                                     <X size={11} /> {t("clearAllSelection")}
                                 </button>
@@ -193,7 +193,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
 
                             <ul id={listboxId} role="listbox" aria-multiselectable="true" className="flex-1 overflow-y-auto">
                                 {filtered.length === 0 ? (
-                                    <li className="px-3 py-4 text-center text-sm text-[#8a8f94]">{t("noResults")}</li>
+                                    <li className="px-3 py-4 text-center text-sm text-fg-subtle">{t("noResults")}</li>
                                 ) : (
                                     filtered.slice(0, maxVisible).map((opt) => {
                                         const isSelected = values.includes(opt.value);
@@ -210,7 +210,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                                             >
                                                 <span
                                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
-                                                        isSelected ? "border-[#e3000f] bg-[#e3000f] text-white" : "border-[#cbd5e1] bg-white"
+                                                        isSelected ? "border-brand bg-[#e3000f] text-white" : "border-[#cbd5e1] bg-card dark:border-fg-faint"
                                                     }`}
                                                 >
                                                     {isSelected && <Check size={12} />}
@@ -223,7 +223,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                             </ul>
 
                             {(normalizedQuery !== "" || (maxVisible !== undefined && filtered.length > maxVisible)) && (
-                                <div className="shrink-0 border-t border-[#f1f5f9] px-3 py-1.5 text-right text-xs text-[#8a8f94]">
+                                <div className="shrink-0 border-t border-line-soft px-3 py-1.5 text-right text-xs text-fg-subtle">
                                     {maxVisible !== undefined && filtered.length > maxVisible
                                         ? t("shownOfTotal", { shown: maxVisible, total: filtered.length })
                                         : t("resultCount", { count: filtered.length })}
@@ -239,14 +239,14 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                     {selectedOptions.map((opt) => (
                         <span
                             key={opt.value}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[#e0e3e5] bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#191c1e]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-sunken px-3 py-1 text-xs font-medium text-fg"
                         >
                             {opt.label}
                             <button
                                 type="button"
                                 onClick={() => toggle(opt.value)}
                                 disabled={disabled}
-                                className="cursor-pointer text-[#5e3f3a] transition hover:text-[#e3000f] disabled:cursor-not-allowed"
+                                className="cursor-pointer text-fg-muted transition hover:text-brand disabled:cursor-not-allowed"
                                 aria-label={t("removeItem", { label: opt.label })}
                             >
                                 <X size={12} />

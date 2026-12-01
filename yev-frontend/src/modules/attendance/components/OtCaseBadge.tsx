@@ -90,7 +90,7 @@ export default function OtCaseBadge({
                 title={t("explainCode", { code })}
                 aria-label={t("explainCode", { code })}
                 aria-expanded={position !== null}
-                className="cursor-pointer rounded-full text-[#8a8f94] transition hover:text-[#e3000f]"
+                className="cursor-pointer rounded-full text-fg-subtle transition hover:text-brand"
             >
                 <Info className="h-3.5 w-3.5" />
             </button>
@@ -99,7 +99,7 @@ export default function OtCaseBadge({
                     ref={panelRef}
                     role="tooltip"
                     style={{ top: position.top, left: position.left, width: PANEL_WIDTH }}
-                    className="fixed z-70 space-y-1 whitespace-normal rounded-lg bg-[#191c1e] p-2 text-left text-xs font-normal leading-relaxed text-white shadow-lg"
+                    className="motion-safe:animate-pop-in fixed z-70 space-y-1 whitespace-normal rounded-lg bg-[#191c1e] p-2 dark:bg-fill-deep text-left text-xs font-normal leading-relaxed text-white shadow-lg"
                 >
                     {rows.map((row) => (
                         <div key={row.code} className={`rounded-md px-2 py-1 ${row.code === code ? "bg-white/15" : ""}`}>

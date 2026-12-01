@@ -30,7 +30,7 @@ export function SortableTh({ label, sortKey, sort, onSort, className = "" }: Sor
                 type="button"
                 onClick={() => onSort(nextSort(sort, sortKey))}
                 title={`Sắp xếp theo ${label.toLowerCase()}`}
-                className={`inline-flex cursor-pointer items-center gap-1.5 uppercase transition hover:text-[#191c1e] ${active ? "text-[#191c1e]" : ""}`}
+                className={`inline-flex cursor-pointer items-center gap-1.5 uppercase transition hover:text-fg ${active ? "text-fg" : ""}`}
             >
                 {label}
                 {!active && <ArrowUpDown className="h-3.5 w-3.5 opacity-50" />}

@@ -43,7 +43,7 @@ export default function AccumulationDaysView({ employeeId, year, month, monthTot
         <div className="space-y-3">
             <div className="flex items-center justify-between">
                 <IconButton icon={ArrowLeft} label={t("daysBack")} onClick={onBack} variant="ghost" />
-                <span className="text-sm font-semibold text-[#191c1e]">{t("daysTitle", { month, year })}</span>
+                <span className="text-sm font-semibold text-fg">{t("daysTitle", { month, year })}</span>
             </div>
 
             {isLoading ? (
@@ -53,14 +53,14 @@ export default function AccumulationDaysView({ employeeId, year, month, monthTot
                     ))}
                 </div>
             ) : error ? (
-                <div className="py-8 text-center text-sm text-[#930006]">{error}</div>
+                <div className="py-8 text-center text-sm text-danger">{error}</div>
             ) : (
                 <>
                     <div className="grid grid-cols-7 gap-1.5">
                         {t("weekdays")
                             .split("|")
                             .map((label) => (
-                                <div key={label} className="text-center text-[11px] font-semibold uppercase tracking-wide text-[#8a8f94]">
+                                <div key={label} className="text-center text-[11px] font-semibold uppercase tracking-wide text-fg-subtle">
                                     {label}
                                 </div>
                             ))}
@@ -71,21 +71,21 @@ export default function AccumulationDaysView({ employeeId, year, month, monthTot
                             const day = i + 1;
                             const hours = hoursByDay.get(day) ?? 0;
                             return (
-                                <div key={day} className="rounded-lg border border-[#e0e3e5] bg-white px-1 py-1 text-center">
-                                    <div className="text-[11px] text-[#8a8f94]">{day}</div>
-                                    <div className="h-5 text-sm font-semibold text-[#191c1e]">{hours > 0 && `${hours}h`}</div>
+                                <div key={day} className="rounded-lg border border-line bg-card px-1 py-1 text-center">
+                                    <div className="text-[11px] text-fg-subtle">{day}</div>
+                                    <div className="h-5 text-sm font-semibold text-fg">{hours > 0 && `${hours}h`}</div>
                                 </div>
                             );
                         })}
                     </div>
 
-                    <div className="rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-2.5 text-sm">
+                    <div className="rounded-lg border border-line bg-sunken px-4 py-2.5 text-sm">
                         <div className="flex items-center justify-between">
-                            <span className="font-semibold text-[#191c1e]">{t("daysTotal")}</span>
-                            <span className="font-semibold text-[#191c1e]">{monthTotalHours}h</span>
+                            <span className="font-semibold text-fg">{t("daysTotal")}</span>
+                            <span className="font-semibold text-fg">{monthTotalHours}h</span>
                         </div>
                         {otherHours !== 0 && (
-                            <div className="mt-1 flex items-center justify-between text-xs text-[#5e3f3a]">
+                            <div className="mt-1 flex items-center justify-between text-xs text-fg-muted">
                                 <span title={t("daysOtherHint")}>{t("daysOther")}</span>
                                 <span className="font-semibold">{otherHours}h</span>
                             </div>

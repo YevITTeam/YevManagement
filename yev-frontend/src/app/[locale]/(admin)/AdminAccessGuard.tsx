@@ -19,7 +19,7 @@ export default function AdminAccessGuard({ children }: { children: ReactNode }) 
 
   if (isLoading || !canAccess) {
     return (
-      <div className="flex min-h-full items-center justify-center bg-[#f8fafc] text-sm text-[#5e3f3a]">
+      <div className="flex min-h-full items-center justify-center bg-sunken text-sm text-fg-muted">
         {isLoading ? "Đang tải..." : "Bạn không có quyền truy cập mục này."}
       </div>
     );
@@ -33,7 +33,7 @@ export function AdminPageGate({ permission, children }: { permission: string; ch
   const { user } = useAuth();
   if (!hasPermission(user, permission)) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center rounded-xl border border-[#e0e3e5] bg-white p-8 text-sm text-[#5e3f3a] shadow-sm">
+      <div className="flex min-h-[40vh] items-center justify-center rounded-xl border border-line bg-card p-8 text-sm text-fg-muted shadow-sm">
         Bạn không có quyền truy cập mục này.
       </div>
     );

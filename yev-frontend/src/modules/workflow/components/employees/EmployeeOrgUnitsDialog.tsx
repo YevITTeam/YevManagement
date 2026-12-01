@@ -13,6 +13,7 @@ import type { OrgUnitTreeDto } from "@/modules/workflow/types/org-unit.dto";
 import type { JobTitleDto } from "@/modules/workflow/types/job-title.dto";
 import type { ReplaceEmployeeOrgUnitItemDto } from "@/modules/workflow/types/employee-org-unit.dto";
 import { getApiErrorMessage } from "@/lib/apiError";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 import { randomClientId } from "@/lib/uuid";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 
@@ -137,31 +138,31 @@ export default function EmployeeOrgUnitsDialog({ employee, onClose }: EmployeeOr
     };
 
     const fieldClassName =
-        "h-9 w-full rounded-lg border border-[#e0e3e5] bg-white px-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+        "h-9 w-full rounded-lg border border-line bg-card px-2 pr-8 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !isSaving && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="employee-org-units-title"
-                className="z-60 flex max-h-full w-full max-w-3xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 flex max-h-full w-full max-w-3xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between gap-3 border-b border-[#e0e3e5] px-6 py-4">
+                <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-4">
                     <div className="min-w-0">
-                        <h3 id="employee-org-units-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="employee-org-units-title" className="text-lg font-semibold text-fg">
                             {t("orgUnitsTitle")}
                         </h3>
-                        <p className="mt-1 text-sm text-[#5e3f3a]">
+                        <p className="mt-1 text-sm text-fg-muted">
                             {employee.fullName} ({employee.employeeCode})
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={() => !isSaving && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -169,16 +170,16 @@ export default function EmployeeOrgUnitsDialog({ employee, onClose }: EmployeeOr
                 </div>
 
                 {isLoading ? (
-                    <div className="px-6 py-10 text-center text-sm text-[#5e3f3a]">{tCommon("loading")}</div>
+                    <div className="px-6 py-10 text-center text-sm text-fg-muted">{tCommon("loading")}</div>
                 ) : error ? (
-                    <div className="m-6 rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="m-6 rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 ) : (
                     <>
                         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 py-4">
                             <div className="overflow-x-auto">
                                 <table className="w-full min-w-[34rem] border-collapse text-left">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                             <th className="py-2 pr-3">{t("orgUnitsColOrgUnit")}</th>
                                             <th className="py-2 pr-3">{t("orgUnitsColJobTitle")}</th>
                                             <th className="py-2 pr-3 text-center">{t("orgUnitsColPrimary")}</th>
@@ -188,45 +189,32 @@ export default function EmployeeOrgUnitsDialog({ employee, onClose }: EmployeeOr
                                     <tbody>
                                         {items.length === 0 && (
                                             <tr>
-                                                <td colSpan={4} className="py-6 text-center text-sm text-[#5e3f3a]">
+                                                <td colSpan={4} className="py-6 text-center text-sm text-fg-muted">
                                                     {t("orgUnitsNoData")}
                                                 </td>
                                             </tr>
                                         )}
                                         {items.map((item) => (
-                                            <tr key={item.clientId} className="border-b border-[#f1f5f9]">
+                                            <tr key={item.clientId} className="border-b border-line-soft">
                                                 <td className="py-2 pr-3">
-                                                    <select
+                                                    <StyledSelect
                                                         value={item.orgUnitId}
-                                                        onChange={(event) => updateRow(item.clientId, { orgUnitId: Number(event.target.value) })}
+                                                        onChange={(orgUnitId) => updateRow(item.clientId, { orgUnitId })}
                                                         disabled={isSaving}
-                                                        className={fieldClassName}
-                                                    >
-                                                        {flatUnits.map((unit) => (
-                                                            <option key={unit.id} value={unit.id}>
-                                                                {unit.label}
-                                                            </option>
-                                                        ))}
-                                                    </select>
+                                                        ariaLabel={t("orgUnitsColOrgUnit")}
+                                                        triggerClassName={fieldClassName}
+                                                        options={flatUnits.map((unit) => ({ value: unit.id, label: unit.label }))}
+                                                    />
                                                 </td>
                                                 <td className="py-2 pr-3">
-                                                    <select
+                                                    <StyledSelect
                                                         value={item.jobTitleId ?? 0}
-                                                        onChange={(event) =>
-                                                            updateRow(item.clientId, {
-                                                                jobTitleId: Number(event.target.value) === 0 ? null : Number(event.target.value),
-                                                            })
-                                                        }
+                                                        onChange={(v) => updateRow(item.clientId, { jobTitleId: v === 0 ? null : v })}
                                                         disabled={isSaving}
-                                                        className={fieldClassName}
-                                                    >
-                                                        <option value={0}>{t("orgUnitsNoJobTitle")}</option>
-                                                        {jobTitles.map((jt) => (
-                                                            <option key={jt.id} value={jt.id}>
-                                                                {jt.nameVn}
-                                                            </option>
-                                                        ))}
-                                                    </select>
+                                                        ariaLabel={t("orgUnitsColJobTitle")}
+                                                        triggerClassName={fieldClassName}
+                                                        options={[{ value: 0, label: t("orgUnitsNoJobTitle") }, ...jobTitles.map((jt) => ({ value: jt.id, label: jt.nameVn }))]}
+                                                    />
                                                 </td>
                                                 <td className="py-2 pr-3 text-center">
                                                     <input
@@ -234,7 +222,7 @@ export default function EmployeeOrgUnitsDialog({ employee, onClose }: EmployeeOr
                                                         checked={item.isPrimary}
                                                         onChange={(event) => updateRow(item.clientId, { isPrimary: event.target.checked })}
                                                         disabled={isSaving}
-                                                        className="h-4 w-4 rounded border-[#e0e3e5] text-[#e3000f] focus:ring-[#e3000f]"
+                                                        className="h-4 w-4 rounded border-line text-brand focus:ring-[#e3000f]"
                                                     />
                                                 </td>
                                                 <td className="py-2 pr-1 text-right">
@@ -244,7 +232,7 @@ export default function EmployeeOrgUnitsDialog({ employee, onClose }: EmployeeOr
                                                         disabled={isSaving}
                                                         title={tCommon("delete")}
                                                         aria-label={tCommon("delete")}
-                                                        className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-[#930006] hover:bg-[#fff4f2] disabled:opacity-50"
+                                                        className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-danger hover:bg-brand-tint disabled:opacity-50"
                                                     >
                                                         <Trash2 className="h-3.5 w-3.5" />
                                                     </button>
@@ -259,18 +247,18 @@ export default function EmployeeOrgUnitsDialog({ employee, onClose }: EmployeeOr
                                 type="button"
                                 onClick={addRow}
                                 disabled={isSaving || flatUnits.length === 0}
-                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                             >
                                 <Plus className="h-3.5 w-3.5" /> {t("orgUnitsAddRow")}
                             </button>
                         </div>
 
-                        <div className="flex justify-end gap-3 border-t border-[#e0e3e5] px-6 py-4">
+                        <div className="flex justify-end gap-3 border-t border-line px-6 py-4">
                             <button
                                 type="button"
                                 onClick={onClose}
                                 disabled={isSaving}
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {tCommon("cancel")}
                             </button>

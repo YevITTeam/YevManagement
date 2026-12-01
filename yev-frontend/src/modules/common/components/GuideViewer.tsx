@@ -25,24 +25,24 @@ export default function GuideViewer() {
                         type="button"
                         onClick={() => setActive(guide)}
                         className={`flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2.5 text-left text-sm font-medium transition ${guide.key === active.key
-                            ? "border-[#e3000f] bg-white text-[#191c1e]"
-                            : "border-transparent text-[#5e3f3a] hover:bg-[#eceef0] hover:text-[#191c1e]"
+                            ? "border-brand bg-card text-fg"
+                            : "border-transparent text-fg-muted hover:bg-fill-strong hover:text-fg"
                             }`}
                     >
-                        <FileText className={`h-4 w-4 shrink-0 ${guide.key === active.key ? "text-[#e3000f]" : ""}`} />
+                        <FileText className={`h-4 w-4 shrink-0 ${guide.key === active.key ? "text-brand" : ""}`} />
                         {t(guide.key)}
                     </button>
                 ))}
             </nav>
 
-            <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-[#e0e3e5] bg-white">
-                <div className="flex items-center justify-between gap-3 border-b border-[#e0e3e5] px-4 py-2">
-                    <span className="truncate text-sm font-semibold text-[#191c1e]">{t(active.key)}</span>
+            <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-line bg-card">
+                <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
+                    <span className="truncate text-sm font-semibold text-fg">{t(active.key)}</span>
                     <a
                         href={active.file}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#5e3f3a] transition hover:text-[#e3000f]"
+                        className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-fg-muted transition hover:text-brand"
                     >
                         <ExternalLink className="h-3.5 w-3.5" />
                         {t("openNewTab")}

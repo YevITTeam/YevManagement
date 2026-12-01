@@ -27,6 +27,7 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Badge, type BadgeVariant } from "@/components/ui/Badge";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 import { getApiErrorMessage } from "@/lib/apiError";
 
@@ -238,14 +239,14 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
 
     if (isLoading) {
         return (
-            <div className="space-y-3 rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-5">
+            <div className="space-y-3 rounded-xl border border-line bg-card p-4 shadow-sm sm:p-5">
                 <Skeleton className="h-7 w-56" />
                 <Skeleton className="h-4 w-40" />
                 <Skeleton className="mt-4 h-32 w-full" />
             </div>
         );
     }
-    if (error || !request) return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error ?? t("loadError")}</div>;
+    if (error || !request) return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error ?? t("loadError")}</div>;
 
     const statusMeta = STATUS_META[request.status];
     const currentStep = request.steps.find((s) => s.stepOrder === request.currentStepOrder && s.status === StepStatus.Current) ?? null;
@@ -496,23 +497,23 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
         <div className="space-y-6 print:hidden">
             <div className="flex flex-wrap items-end justify-between gap-3">
                 <div className="min-w-0">
-                    <Link href="/workflow/requests" className="flex items-center gap-1.5 text-sm font-semibold text-[#5e3f3a] hover:text-[#191c1e]">
+                    <Link href="/workflow/requests" className="flex items-center gap-1.5 text-sm font-semibold text-fg-muted hover:text-fg">
                         <ArrowLeft className="h-3.5 w-3.5" /> {t("backToList")}
                     </Link>
                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <h1 className="text-2xl font-semibold text-[#191c1e]">{request.requestCode ?? t("draftLabel")}</h1>
+                        <h1 className="text-2xl font-semibold text-fg">{request.requestCode ?? t("draftLabel")}</h1>
                         <Badge variant={statusMeta?.variant ?? "neutral"} withDot>
                             {statusMeta ? t(statusMeta.labelKey) : request.status}
                         </Badge>
                     </div>
-                    <p className="mt-1 text-sm text-[#5e3f3a]">{request.formDefinitionNameVn}</p>
+                    <p className="mt-1 text-sm text-fg-muted">{request.formDefinitionNameVn}</p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                     {request.status !== RequestStatus.Draft && request.formSchemaJson && (
                         <button
                             onClick={() => setPrintOpen(true)}
-                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
                         >
                             <Printer className="h-3.5 w-3.5" /> {t("printButton")}
                         </button>
@@ -520,7 +521,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                     {canCancel && (
                         <button
                             onClick={() => setCancelConfirmOpen(true)}
-                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e9bcb6] bg-white px-3 py-1.5 text-xs font-semibold text-[#930006] transition hover:bg-[#fff4f2]"
+                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-brand-line bg-card px-3 py-1.5 text-xs font-semibold text-danger transition hover:bg-brand-tint"
                         >
                             <Ban className="h-3.5 w-3.5" /> {t("cancelButton")}
                         </button>
@@ -529,7 +530,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
             </div>
 
             {request.status === RequestStatus.SentBack && (
-                <div className="rounded-lg border border-[#f5d0a9] bg-[#fff8ee] px-4 py-3 text-sm text-[#8a5a00]">
+                <div className="rounded-lg border border-warn-line bg-[#fff8ee] px-4 py-3 text-sm text-[#8a5a00] dark:bg-warn-tint dark:text-warn">
                     {canEditAndResubmit ? t("sentBackEditableNotice") : t("sentBackNotice")}
                 </div>
             )}
@@ -537,8 +538,8 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
             {/* Wide screens keep the approval trail and actions beside the form, so approvers don't scroll past it. */}
             <div className={`grid grid-cols-1 items-start gap-6 ${hasSideColumn ? "xl:grid-cols-[minmax(0,1fr)_22rem]" : ""}`}>
                 <div className="min-w-0 space-y-6">
-                    <section className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-5">
-                        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#5e3f3a]">{t("dataSectionTitle")}</h2>
+                    <section className="rounded-xl border border-line bg-card p-4 shadow-sm sm:p-5">
+                        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-fg-muted">{t("dataSectionTitle")}</h2>
                         {(request.status === RequestStatus.Draft || (request.status === RequestStatus.SentBack && canEditAndResubmit)) && formSchema?.layoutHtml ? (
                             <DocumentFormRenderer
                                 layoutHtml={formSchema.layoutHtml}
@@ -561,17 +562,17 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                         ) : request.formSchemaJson ? (
                             <WorkflowRequestDataView schema={request.formSchemaJson} data={request.dataJson ?? {}} />
                         ) : (
-                            <p className="text-sm text-[#8a8f94]">{t("noSchema")}</p>
+                            <p className="text-sm text-fg-subtle">{t("noSchema")}</p>
                         )}
                     </section>
 
                     {!isNew && (
-                        <section className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-5">
+                        <section className="rounded-xl border border-line bg-card p-4 shadow-sm sm:p-5">
                             <div className="mb-4 flex items-center justify-between gap-3">
-                                <h2 className="text-sm font-semibold uppercase tracking-wide text-[#5e3f3a]">{t("attachmentsSectionTitle")}</h2>
+                                <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{t("attachmentsSectionTitle")}</h2>
                                 {canManageAttachments && (
                                     <label
-                                        className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] ${
+                                        className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill ${
                                             isUploadingAttachment ? "cursor-not-allowed opacity-50" : "cursor-pointer"
                                         }`}
                                     >
@@ -586,10 +587,10 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                             ) : (
                                 <ul className="space-y-2">
                                     {request.attachments.map((a) => (
-                                        <li key={a.id} className="flex items-center justify-between gap-2 rounded-lg border border-[#e0e3e5] px-3 py-2">
+                                        <li key={a.id} className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2">
                                             <div className="min-w-0">
-                                                <p className="truncate text-sm font-medium text-[#191c1e]">{a.originalFileName}</p>
-                                                <p className="text-xs text-[#8a8f94]">
+                                                <p className="truncate text-sm font-medium text-fg">{a.originalFileName}</p>
+                                                <p className="text-xs text-fg-subtle">
                                                     {formatFileSize(a.fileSizeBytes)} · {a.uploadedByEmployeeName} · {new Date(a.uploadedAt).toLocaleString("vi-VN")}
                                                 </p>
                                             </div>
@@ -598,7 +599,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                                     onClick={() => setPreviewAttachment(a)}
                                                     title={t("previewButton")}
                                                     aria-label={t("previewButton")}
-                                                    className="flex cursor-pointer items-center gap-1 rounded-lg border border-[#e0e3e5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                                                    className="flex cursor-pointer items-center gap-1 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
                                                 >
                                                     <Eye className="h-3.5 w-3.5" />
                                                 </button>
@@ -606,7 +607,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                                     onClick={() => handleDownloadAttachment(a.id, a.originalFileName)}
                                                     title={t("downloadButton")}
                                                     aria-label={t("downloadButton")}
-                                                    className="flex cursor-pointer items-center gap-1 rounded-lg border border-[#e0e3e5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                                                    className="flex cursor-pointer items-center gap-1 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
                                                 >
                                                     <Download className="h-3.5 w-3.5" />
                                                 </button>
@@ -616,7 +617,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                                         disabled={deletingAttachmentId === a.id}
                                                         title={tCommon("delete")}
                                                         aria-label={tCommon("delete")}
-                                                        className="flex cursor-pointer items-center gap-1 rounded-lg border border-[#e9bcb6] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#930006] transition hover:bg-[#fff4f2] disabled:opacity-50"
+                                                        className="flex cursor-pointer items-center gap-1 rounded-lg border border-brand-line bg-card px-2.5 py-1.5 text-xs font-semibold text-danger transition hover:bg-brand-tint disabled:opacity-50"
                                                     >
                                                         <Trash2 className="h-3.5 w-3.5" />
                                                     </button>
@@ -630,11 +631,11 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                     )}
 
                     {request.status === RequestStatus.Draft && (
-                        <div className="sticky bottom-0 z-20 flex justify-end gap-2 border-t border-[#e0e3e5] bg-[#f8fafc]/95 py-3 backdrop-blur">
+                        <div className="sticky bottom-0 z-20 flex justify-end gap-2 border-t border-line bg-sunken/95 py-3 backdrop-blur">
                             <button
                                 onClick={handleSaveDraft}
                                 disabled={isSavingDraft || isSubmitting}
-                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                             >
                                 <Save className="h-3.5 w-3.5" /> {isSavingDraft ? tCommon("processing") : t("saveDraftButton")}
                             </button>
@@ -649,11 +650,11 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                     )}
 
                     {canEditAndResubmit && (
-                        <div className="sticky bottom-0 z-20 flex justify-end gap-2 border-t border-[#e0e3e5] bg-[#f8fafc]/95 py-3 backdrop-blur">
+                        <div className="sticky bottom-0 z-20 flex justify-end gap-2 border-t border-line bg-sunken/95 py-3 backdrop-blur">
                             <button
                                 onClick={handleSaveDraft}
                                 disabled={isSavingDraft || isResubmitting}
-                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                             >
                                 <Save className="h-3.5 w-3.5" /> {isSavingDraft ? tCommon("processing") : t("saveEditButton")}
                             </button>
@@ -670,8 +671,8 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
 
                 <div className="min-w-0 space-y-6">
                     {request.steps.length > 0 && (
-                        <section className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-5">
-                            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#5e3f3a]">{t("stepsSectionTitle")}</h2>
+                        <section className="rounded-xl border border-line bg-card p-4 shadow-sm sm:p-5">
+                            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-fg-muted">{t("stepsSectionTitle")}</h2>
                             <div className="space-y-3">
                                 {request.steps
                                     .slice()
@@ -679,11 +680,11 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                     .map((step) => {
                                         const meta = STEP_STATUS_META[step.status];
                                         return (
-                                            <div key={step.id} className={`rounded-lg border p-3 ${step.status === StepStatus.Current ? "border-[#e3000f] bg-[#fff4f2]" : "border-[#e0e3e5]"}`}>
+                                            <div key={step.id} className={`rounded-lg border p-3 ${step.status === StepStatus.Current ? "border-brand bg-brand-tint" : "border-line"}`}>
                                                 <div className="flex flex-wrap items-center justify-between gap-2">
-                                                    <p className="text-sm font-semibold text-[#191c1e]">
+                                                    <p className="text-sm font-semibold text-fg">
                                                         {t("stepOrderLabel", { order: step.stepOrder })} — {step.stepNameSnapshot}
-                                                        {step.isAdHoc && <span className="ml-1.5 text-xs font-normal text-[#8a8f94]">({t("adHocLabel")})</span>}
+                                                        {step.isAdHoc && <span className="ml-1.5 text-xs font-normal text-fg-subtle">({t("adHocLabel")})</span>}
                                                     </p>
                                                     <Badge variant={meta?.variant ?? "neutral"}>{meta ? t(meta.labelKey) : step.status}</Badge>
                                                 </div>
@@ -692,7 +693,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                                         <span
                                                             key={p.id}
                                                             className={`rounded-full border px-2.5 py-1 text-xs ${
-                                                                p.actedAt ? "border-[#c9e5d0] bg-[#e6f4ea] text-[#1e7a34]" : "border-[#e0e3e5] bg-white text-[#5e3f3a]"
+                                                                p.actedAt ? "border-[#c9e5d0] bg-ok-tint text-[#1e7a34] dark:border-emerald-200 dark:text-ok" : "border-line bg-card text-fg-muted"
                                                             }`}
                                                         >
                                                             {p.employeeFullName}
@@ -708,12 +709,12 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                     )}
 
                     {canAct && currentStep && (
-                        <section className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-5">
-                            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#5e3f3a]">{t("actionSectionTitle")}</h2>
+                        <section className="rounded-xl border border-line bg-card p-4 shadow-sm sm:p-5">
+                            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-fg-muted">{t("actionSectionTitle")}</h2>
 
                             {onBehalfOptions.length > 0 && (
                                 <label className="mb-3 block max-w-sm">
-                                    <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("onBehalfOfLabel")}</span>
+                                    <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("onBehalfOfLabel")}</span>
                                     <SearchableSelect
                                         options={onBehalfOptions}
                                         value={onBehalfOfEmployeeId}
@@ -724,18 +725,18 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                             )}
 
                             <label className="mb-3 block">
-                                <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("commentLabel")}</span>
+                                <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("commentLabel")}</span>
                                 <textarea
                                     value={comment}
                                     onChange={(e) => setComment(e.target.value)}
                                     rows={2}
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                 />
                             </label>
 
                             {currentStep.requireSignatureSnapshot && (
                                 <div className="mb-3 max-w-sm">
-                                    <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("signatureLabel")}</span>
+                                    <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("signatureLabel")}</span>
                                     {isSignatureLoading ? (
                                         <Skeleton className="h-20 w-full" />
                                     ) : (
@@ -768,7 +769,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                             setSendBackOpen(true);
                                         }}
                                         disabled={isActionInFlight}
-                                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         <RotateCcw className="h-3.5 w-3.5" /> {t("sendBackButton")}
                                     </button>
@@ -780,7 +781,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                             setAddApproverOpen(true);
                                         }}
                                         disabled={isActionInFlight}
-                                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         <UserPlus className="h-3.5 w-3.5" /> {t("addApproverButton")}
                                     </button>
@@ -790,8 +791,8 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                     )}
 
                     {!isNew && (
-                        <section className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-5">
-                            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#5e3f3a]">{t("historySectionTitle")}</h2>
+                        <section className="rounded-xl border border-line bg-card p-4 shadow-sm sm:p-5">
+                            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-fg-muted">{t("historySectionTitle")}</h2>
                             {request.histories.length === 0 ? (
                                 <EmptyState icon={History} title={t("noHistory")} />
                             ) : (
@@ -800,13 +801,13 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                         .slice()
                                         .sort((a, b) => new Date(b.actionAt).getTime() - new Date(a.actionAt).getTime())
                                         .map((h) => (
-                                            <div key={h.id} className="border-l-2 border-[#e0e3e5] pl-3">
-                                                <p className="text-sm text-[#191c1e]">
+                                            <div key={h.id} className="border-l-2 border-line pl-3">
+                                                <p className="text-sm text-fg">
                                                     <span className="font-semibold">{h.actorNameSnapshot}</span> {t(ACTION_LABEL_KEY[h.action] ?? "actionComment")}
-                                                    {h.onBehalfOfEmployeeName && <span className="text-[#8a8f94]"> ({t("onBehalfOfHistorySuffix", { name: h.onBehalfOfEmployeeName })})</span>}
+                                                    {h.onBehalfOfEmployeeName && <span className="text-fg-subtle"> ({t("onBehalfOfHistorySuffix", { name: h.onBehalfOfEmployeeName })})</span>}
                                                 </p>
-                                                {h.comment && <p className="text-sm text-[#5e3f3a]">&quot;{h.comment}&quot;</p>}
-                                                <p className="text-xs text-[#8a8f94]">{new Date(h.actionAt).toLocaleString("vi-VN")}</p>
+                                                {h.comment && <p className="text-sm text-fg-muted">&quot;{h.comment}&quot;</p>}
+                                                <p className="text-xs text-fg-subtle">{new Date(h.actionAt).toLocaleString("vi-VN")}</p>
                                             </div>
                                         ))}
                                 </div>
@@ -867,18 +868,12 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                 cancelLabel={tCommon("cancel")}
             >
                 <label className="block">
-                    <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("sendBackTargetLabel")}</span>
-                    <select
+                    <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("sendBackTargetLabel")}</span>
+                    <StyledSelect
                         value={sendBackTarget}
-                        onChange={(e) => setSendBackTarget(Number(e.target.value))}
-                        className="h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm outline-none focus:border-[#e3000f]"
-                    >
-                        {sendBackOptions.map((order) => (
-                            <option key={order} value={order}>
-                                {order === 0 ? t("sendBackToSubmitter") : t("stepOrderLabel", { order })}
-                            </option>
-                        ))}
-                    </select>
+                        onChange={setSendBackTarget}
+                        options={sendBackOptions.map((order) => ({ value: order, label: order === 0 ? t("sendBackToSubmitter") : t("stepOrderLabel", { order }) }))}
+                    />
                 </label>
             </FormDialog>
 
@@ -892,25 +887,19 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                 cancelLabel={tCommon("cancel")}
             >
                 <label className="block">
-                    <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("addApproverEmployeeLabel")}</span>
+                    <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("addApproverEmployeeLabel")}</span>
                     <SearchableSelect options={employeeOptions} value={addApproverEmployeeId} onChange={setAddApproverEmployeeId} placeholder={t("selectPlaceholder")} />
                 </label>
                 <label className="block">
-                    <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("addApproverInsertAfterLabel")}</span>
-                    <select
+                    <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("addApproverInsertAfterLabel")}</span>
+                    <StyledSelect
                         value={addApproverInsertAfter}
-                        onChange={(e) => setAddApproverInsertAfter(Number(e.target.value))}
-                        className="h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm outline-none focus:border-[#e3000f]"
-                    >
-                        {request.steps
+                        onChange={setAddApproverInsertAfter}
+                        options={request.steps
                             .slice()
                             .sort((a, b) => a.stepOrder - b.stepOrder)
-                            .map((s) => (
-                                <option key={s.id} value={s.stepOrder}>
-                                    {t("stepOrderLabel", { order: s.stepOrder })} — {s.stepNameSnapshot}
-                                </option>
-                            ))}
-                    </select>
+                            .map((s) => ({ value: s.stepOrder, label: `${t("stepOrderLabel", { order: s.stepOrder })} — ${s.stepNameSnapshot}` }))}
+                    />
                 </label>
             </FormDialog>
 

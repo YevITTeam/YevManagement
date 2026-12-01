@@ -10,7 +10,7 @@ export const metadata = {
 export default function PcScanLayout({ children }: { children: ReactNode }) {
   return (
     <PcAccessGuard>
-      <div className="min-h-full bg-[#f8fafc] px-4 pb-6 pt-4 sm:px-6">
+      <div className="min-h-full bg-sunken px-4 pb-6 pt-4 sm:px-6">
         {children}
       </div>
     </PcAccessGuard>

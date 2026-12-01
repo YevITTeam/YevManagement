@@ -93,28 +93,28 @@ export default function InventoryScanPage() {
 
     if (isLoading) {
         return (
-            <div className="flex items-center justify-center py-16 text-sm text-[#5e3f3a]">
+            <div className="flex items-center justify-center py-16 text-sm text-fg-muted">
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t("loading")}
             </div>
         );
     }
 
     if (error) {
-        return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>;
+        return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>;
     }
 
     if (!assignment) {
         return (
             <div className="mx-auto max-w-md space-y-4 py-12 text-center">
-                <ShieldAlert className="mx-auto h-12 w-12 text-[#930006]" />
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("noAssignmentTitle")}</h1>
-                <p className="text-sm text-[#5e3f3a]">{t("noAssignmentHint")}</p>
+                <ShieldAlert className="mx-auto h-12 w-12 text-danger" />
+                <h1 className="text-xl font-semibold text-fg">{t("noAssignmentTitle")}</h1>
+                <p className="text-sm text-fg-muted">{t("noAssignmentHint")}</p>
             </div>
         );
     }
 
     const branchBadge = (
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#fff4f2] px-3 py-1 text-xs font-semibold text-[#e3000f]">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-tint px-3 py-1 text-xs font-semibold text-brand">
             <Building2 className="h-3.5 w-3.5" /> {t("assignedBranchLabel")}: {assignment.branchName}
         </div>
     );
@@ -123,11 +123,11 @@ export default function InventoryScanPage() {
     if (!session) {
         return (
             <div className="mx-auto max-w-md space-y-6 py-12 text-center">
-                <ClipboardCheck className="mx-auto h-12 w-12 text-[#e3000f]" />
+                <ClipboardCheck className="mx-auto h-12 w-12 text-brand" />
                 {branchBadge}
                 <div>
-                    <h1 className="text-xl font-semibold text-[#191c1e]">{t("scanTitle")}</h1>
-                    <p className="mt-2 text-sm text-[#5e3f3a]">{t("notStartedHint")}</p>
+                    <h1 className="text-xl font-semibold text-fg">{t("scanTitle")}</h1>
+                    <p className="mt-2 text-sm text-fg-muted">{t("notStartedHint")}</p>
                 </div>
                 <button
                     onClick={handleStart}
@@ -144,10 +144,10 @@ export default function InventoryScanPage() {
     if (session.status === 1) {
         return (
             <div className="mx-auto max-w-md space-y-4 py-12 text-center">
-                <CheckCircle2 className="mx-auto h-12 w-12 text-[#1a7f37]" />
+                <CheckCircle2 className="mx-auto h-12 w-12 text-ok" />
                 {branchBadge}
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("completedTitle")}</h1>
-                <p className="text-sm text-[#5e3f3a]">
+                <h1 className="text-xl font-semibold text-fg">{t("completedTitle")}</h1>
+                <p className="text-sm text-fg-muted">
                     {t("completedHint", { found: session.foundCount, total: session.totalCount, by: session.endedBy ?? "" })}
                 </p>
             </div>
@@ -160,7 +160,7 @@ export default function InventoryScanPage() {
         <div className="mx-auto max-w-2xl space-y-6 pb-24">
             <div className="space-y-2">
                 {branchBadge}
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("scanTitle")}</h1>
+                <h1 className="text-xl font-semibold text-fg">{t("scanTitle")}</h1>
             </div>
 
             <form onSubmit={handleScanSubmit} className="space-y-2">
@@ -171,11 +171,11 @@ export default function InventoryScanPage() {
                     placeholder={t("scanInputPlaceholder")}
                     disabled={scanning}
                     autoFocus
-                    className="h-14 w-full rounded-xl border-2 border-[#e3000f] bg-white px-4 text-lg font-semibold text-[#191c1e] outline-none transition focus:ring-4 focus:ring-[#ffe0e3] disabled:opacity-50"
+                    className="h-14 w-full rounded-xl border-2 border-brand bg-card px-4 text-lg font-semibold text-fg outline-none transition focus:ring-4 focus:ring-brand-ring disabled:opacity-50"
                 />
                 {lastResult && (
                     <div
-                        className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${lastResult.ok ? "bg-[#e6f4ea] text-[#1a7f37]" : "bg-[#fff4f2] text-[#930006]"
+                        className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${lastResult.ok ? "bg-ok-tint text-ok" : "bg-brand-tint text-danger"
                             }`}
                     >
                         {lastResult.ok ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <XCircle className="h-4 w-4 shrink-0" />}
@@ -184,39 +184,39 @@ export default function InventoryScanPage() {
                 )}
             </form>
 
-            <div className="flex items-center justify-between rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-sm">
-                <span className="font-semibold text-[#191c1e]">{t("progressLabel")}</span>
-                <span className="font-semibold text-[#e3000f]">{session.foundCount}/{session.totalCount}</span>
+            <div className="flex items-center justify-between rounded-lg border border-line bg-sunken px-4 py-3 text-sm">
+                <span className="font-semibold text-fg">{t("progressLabel")}</span>
+                <span className="font-semibold text-brand">{session.foundCount}/{session.totalCount}</span>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white">
-                <ul className="max-h-[50vh] divide-y divide-[#f1f5f9] overflow-y-auto">
+            <div className="overflow-hidden rounded-xl border border-line bg-card">
+                <ul className="max-h-[50vh] divide-y divide-line-soft overflow-y-auto">
                     {session.items.map((item) => (
                         <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-3">
                             <div className="min-w-0">
-                                <div className="truncate text-sm font-semibold text-[#191c1e]">{item.deviceCode} - {item.deviceName}</div>
+                                <div className="truncate text-sm font-semibold text-fg">{item.deviceCode} - {item.deviceName}</div>
                                 {item.scannedAt && (
-                                    <div className="text-xs text-[#8a8f94]">{new Date(item.scannedAt).toLocaleTimeString("vi-VN")}</div>
+                                    <div className="text-xs text-fg-subtle">{new Date(item.scannedAt).toLocaleTimeString("vi-VN")}</div>
                                 )}
                             </div>
                             {item.status === 1 ? (
-                                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#1a7f37]" />
+                                <CheckCircle2 className="h-5 w-5 shrink-0 text-ok" />
                             ) : (
-                                <Circle className="h-5 w-5 shrink-0 text-[#8a8f94]" />
+                                <Circle className="h-5 w-5 shrink-0 text-fg-subtle" />
                             )}
                         </li>
                     ))}
                 </ul>
             </div>
 
-            <div className="fixed inset-x-0 bottom-0 border-t border-[#e0e3e5] bg-white p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+            <div className="fixed inset-x-0 bottom-0 border-t border-line bg-card p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
                 <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
-                    <span className="text-sm text-[#5e3f3a]">
+                    <span className="text-sm text-fg-muted">
                         {pendingCount > 0 ? t("pendingCountLabel", { count: pendingCount }) : t("allScannedLabel")}
                     </span>
                     <button
                         onClick={() => setEndDialogOpen(true)}
-                        className="cursor-pointer rounded-lg bg-[#191c1e] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                        className="cursor-pointer rounded-lg bg-[#191c1e] dark:bg-fill-deep px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
                     >
                         {t("endButton")}
                     </button>

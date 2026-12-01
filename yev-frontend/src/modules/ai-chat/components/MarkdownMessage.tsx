@@ -13,20 +13,20 @@ export default function MarkdownMessage({ content }: { content: string }) {
                 p: ({ children }) => <p className="my-1.5 first:mt-0 last:mb-0 leading-relaxed">{children}</p>,
 
                 h1: ({ children }) => (
-                    <h1 className="mb-1.5 mt-3 text-base font-semibold text-[#191c1e] first:mt-0">{children}</h1>
+                    <h1 className="mb-1.5 mt-3 text-base font-semibold text-fg first:mt-0">{children}</h1>
                 ),
                 h2: ({ children }) => (
-                    <h2 className="mb-1.5 mt-3 text-sm font-semibold text-[#191c1e] first:mt-0">{children}</h2>
+                    <h2 className="mb-1.5 mt-3 text-sm font-semibold text-fg first:mt-0">{children}</h2>
                 ),
                 h3: ({ children }) => (
-                    <h3 className="mb-1 mt-2.5 text-sm font-semibold text-[#5e3f3a] first:mt-0">{children}</h3>
+                    <h3 className="mb-1 mt-2.5 text-sm font-semibold text-fg-muted first:mt-0">{children}</h3>
                 ),
 
                 ul: ({ children }) => <ul className="my-1.5 list-disc space-y-0.5 pl-5">{children}</ul>,
                 ol: ({ children }) => <ol className="my-1.5 list-decimal space-y-0.5 pl-5">{children}</ol>,
                 li: ({ children }) => <li className="leading-relaxed">{children}</li>,
 
-                strong: ({ children }) => <strong className="font-semibold text-[#191c1e]">{children}</strong>,
+                strong: ({ children }) => <strong className="font-semibold text-fg">{children}</strong>,
                 em: ({ children }) => <em className="italic">{children}</em>,
 
                 a: ({ href, children }) => (
@@ -34,7 +34,7 @@ export default function MarkdownMessage({ content }: { content: string }) {
                         href={href}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="text-[#e3000f] underline underline-offset-2 hover:text-[#b40009]"
+                        className="text-brand underline underline-offset-2 hover:text-[#b40009] dark:hover:text-[#ff7a82]"
                     >
                         {children}
                     </a>
@@ -46,14 +46,14 @@ export default function MarkdownMessage({ content }: { content: string }) {
                         <table className="w-full border-collapse text-xs">{children}</table>
                     </div>
                 ),
-                thead: ({ children }) => <thead className="bg-[#eceef0]">{children}</thead>,
+                thead: ({ children }) => <thead className="bg-fill-strong">{children}</thead>,
                 th: ({ children }) => (
-                    <th className="border border-[#e0e3e5] px-2 py-1 text-left font-semibold text-[#191c1e]">
+                    <th className="border border-line px-2 py-1 text-left font-semibold text-fg">
                         {children}
                     </th>
                 ),
                 td: ({ children }) => (
-                    <td className="border border-[#e0e3e5] px-2 py-1 align-top">{children}</td>
+                    <td className="border border-line px-2 py-1 align-top">{children}</td>
                 ),
 
                 code: ({ className, children }) => {
@@ -62,14 +62,14 @@ export default function MarkdownMessage({ content }: { content: string }) {
 
                     if (isBlock) {
                         return (
-                            <code className="block overflow-x-auto rounded bg-[#191c1e] px-3 py-2 font-mono text-xs text-[#f8fafc]">
+                            <code className="block overflow-x-auto rounded bg-[#191c1e] px-3 py-2 font-mono text-xs text-[#f8fafc] dark:bg-page">
                                 {children}
                             </code>
                         );
                     }
 
                     return (
-                        <code className="rounded bg-[#eceef0] px-1 py-0.5 font-mono text-[0.8125rem] text-[#930006]">
+                        <code className="rounded bg-fill-strong px-1 py-0.5 font-mono text-[0.8125rem] text-danger">
                             {children}
                         </code>
                     );
@@ -77,12 +77,12 @@ export default function MarkdownMessage({ content }: { content: string }) {
                 pre: ({ children }) => <pre className="my-2">{children}</pre>,
 
                 blockquote: ({ children }) => (
-                    <blockquote className="my-2 border-l-2 border-[#e3000f] pl-3 text-[#5e3f3a]">
+                    <blockquote className="my-2 border-l-2 border-brand pl-3 text-fg-muted">
                         {children}
                     </blockquote>
                 ),
 
-                hr: () => <hr className="my-3 border-t border-[#e0e3e5]" />,
+                hr: () => <hr className="my-3 border-t border-line" />,
             }}
         >
             {content}

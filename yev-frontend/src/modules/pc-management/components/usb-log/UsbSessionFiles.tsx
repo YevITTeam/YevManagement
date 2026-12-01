@@ -17,11 +17,11 @@ const PAGE_SIZE = 50;
 
 // UsbFileAction → icon + tone. 5 = copied from the USB onto the PC: oldFilePath is the USB source, filePath the PC copy.
 const ACTION_META: Record<number, { icon: LucideIcon; className: string }> = {
-    1: { icon: FilePlus, className: "text-[#191c1e]" },
-    2: { icon: FilePen, className: "text-[#5e3f3a]" },
-    3: { icon: FileX, className: "text-[#930006]" },
-    4: { icon: FileSymlink, className: "text-[#9a5b00]" },
-    5: { icon: FileInput, className: "text-[#5e3f3a]" },
+    1: { icon: FilePlus, className: "text-fg" },
+    2: { icon: FilePen, className: "text-fg-muted" },
+    3: { icon: FileX, className: "text-danger" },
+    4: { icon: FileSymlink, className: "text-warn" },
+    5: { icon: FileInput, className: "text-fg-muted" },
 };
 
 // File count with the sensitive part flagged in red; shared by every list that shows a file count.
@@ -29,9 +29,9 @@ export function UsbFileCount({ total, sensitive }: { total: number; sensitive: n
     const t = useTranslations("usbLog");
     return (
         <span className="inline-flex items-center gap-2 whitespace-nowrap tabular-nums">
-            <span className={total === 0 ? "text-[#8a8f94]" : undefined}>{total}</span>
+            <span className={total === 0 ? "text-fg-subtle" : undefined}>{total}</span>
             {sensitive > 0 && (
-                <span title={t("files.sensitiveTitle")} className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#e3000f]">
+                <span title={t("files.sensitiveTitle")} className="inline-flex items-center gap-0.5 text-xs font-semibold text-brand">
                     <TriangleAlert className="h-3.5 w-3.5" aria-label={t("files.sensitive")} />
                     {sensitive}
                 </span>
@@ -44,7 +44,7 @@ export function UsbFileAction({ action, text }: { action: number; text: string }
     const meta = ACTION_META[action];
     const Icon = meta?.icon;
     return (
-        <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${meta?.className ?? "text-[#5e3f3a]"}`}>
+        <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${meta?.className ?? "text-fg-muted"}`}>
             {Icon && <Icon className="h-3.5 w-3.5" />}
             {text}
         </span>
@@ -58,10 +58,10 @@ export function UsbFilePath({ file }: { file: Pick<UsbFileEventDto, "filePath" |
         <>
             {file.isSensitive && (
                 <span title={t("files.sensitiveTitle")}>
-                    <TriangleAlert className="mr-1 inline h-3.5 w-3.5 align-[-2px] text-[#e3000f]" aria-label={t("files.sensitive")} />
+                    <TriangleAlert className="mr-1 inline h-3.5 w-3.5 align-[-2px] text-brand" aria-label={t("files.sensitive")} />
                 </span>
             )}
-            {file.oldFilePath && <span className="text-[#8a8f94]">{file.oldFilePath} → </span>}
+            {file.oldFilePath && <span className="text-fg-subtle">{file.oldFilePath} → </span>}
             {file.filePath}
         </>
     );
@@ -91,9 +91,9 @@ export default function UsbSessionFiles({ sessionId, sensitiveCount = 0 }: { ses
         setSort(next);
     };
 
-    if (error) return <div className="text-sm text-[#930006]">{error}</div>;
+    if (error) return <div className="text-sm text-danger">{error}</div>;
     if (isLoading && rows.length === 0) return <Skeleton className="h-20 w-full" />;
-    if (rows.length === 0) return <div className="py-2 text-sm text-[#8a8f94]">{t("files.empty")}</div>;
+    if (rows.length === 0) return <div className="py-2 text-sm text-fg-subtle">{t("files.empty")}</div>;
 
     return (
         <div className="space-y-2">
@@ -114,7 +114,7 @@ export default function UsbSessionFiles({ sessionId, sensitiveCount = 0 }: { ses
                         <span />
                     )}
                     {totalPages > 1 && (
-                        <div className="flex items-center gap-1 text-sm text-[#5e3f3a]">
+                        <div className="flex items-center gap-1 text-sm text-fg-muted">
                             <IconButton icon={ChevronLeft} label={t("files.prev")} size="sm" variant="ghost" disabled={pageIndex <= 1 || isLoading} onClick={() => setPageIndex((current) => current - 1)} />
                             <span className="tabular-nums">
                                 {pageIndex} / {totalPages}
@@ -124,10 +124,10 @@ export default function UsbSessionFiles({ sessionId, sensitiveCount = 0 }: { ses
                     )}
                 </div>
             )}
-            <div className="relative overflow-x-auto rounded-lg border border-[#e0e3e5] bg-white">
+            <div className="relative overflow-x-auto rounded-lg border border-line bg-card">
                 <table className="min-w-full text-left text-sm">
                     <thead>
-                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold text-[#5e3f3a] [&>th]:whitespace-nowrap">
+                        <tr className="border-b border-line bg-sunken text-xs font-semibold text-fg-muted [&>th]:whitespace-nowrap">
                             <SortableTh label={t("files.time")} sortKey="occurredAt" sort={sort} onSort={handleSort} className="px-3 py-1.5" />
                             <SortableTh label={t("common.actions")} sortKey="action" sort={sort} onSort={handleSort} className="px-3 py-1.5" />
                             <SortableTh label={t("common.file")} sortKey="filePath" sort={sort} onSort={handleSort} className="px-3 py-1.5" />
@@ -136,15 +136,15 @@ export default function UsbSessionFiles({ sessionId, sensitiveCount = 0 }: { ses
                     </thead>
                     <tbody>
                         {rows.map((row) => (
-                            <tr key={row.id} className="border-b border-[#f1f5f9] last:border-0">
-                                <td className="whitespace-nowrap px-3 py-1.5 text-xs text-[#5e3f3a] tabular-nums">{formatDateTime(row.occurredAt)}</td>
+                            <tr key={row.id} className="border-b border-line-soft last:border-0">
+                                <td className="whitespace-nowrap px-3 py-1.5 text-xs text-fg-muted tabular-nums">{formatDateTime(row.occurredAt)}</td>
                                 <td className="whitespace-nowrap px-3 py-1.5">
                                     <UsbFileAction action={row.action} text={row.actionText} />
                                 </td>
-                                <td className="px-3 py-1.5 text-[#191c1e] wrap-anywhere">
+                                <td className="px-3 py-1.5 text-fg wrap-anywhere">
                                     <UsbFilePath file={row} />
                                 </td>
-                                <td className="whitespace-nowrap px-3 py-1.5 text-right text-xs text-[#5e3f3a] tabular-nums">{formatBytes(row.sizeBytes)}</td>
+                                <td className="whitespace-nowrap px-3 py-1.5 text-right text-xs text-fg-muted tabular-nums">{formatBytes(row.sizeBytes)}</td>
                             </tr>
                         ))}
                     </tbody>

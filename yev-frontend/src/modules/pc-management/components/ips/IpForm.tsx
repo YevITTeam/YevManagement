@@ -21,10 +21,10 @@ interface IpFormProps {
     onSubmit: (values: IpFormValues) => void | Promise<void>;
 }
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
-const readonlyValueClassName = "flex h-10 items-center rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-3 text-sm text-[#191c1e]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
+const readonlyValueClassName = "flex h-10 items-center rounded-lg border border-line bg-sunken px-3 text-sm text-fg";
 
 export default function IpForm({ isOpen, initial, loading = false, onClose, onSubmit }: IpFormProps) {
     const [values, setValues] = useState<IpFormValues>({ status: "0", note: "" });
@@ -52,23 +52,23 @@ export default function IpForm({ isOpen, initial, loading = false, onClose, onSu
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="ip-form-title"
-                className="z-60 mx-4 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-line bg-card p-6 shadow-xl"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                    <h3 id="ip-form-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                    <h3 id="ip-form-title" className="text-lg font-semibold text-fg">
                         Cập nhật địa chỉ IP
                     </h3>
                     <button
                         type="button"
                         onClick={() => !loading && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -93,7 +93,7 @@ export default function IpForm({ isOpen, initial, loading = false, onClose, onSu
                     </div>
 
                     {isAssignedToDevice ? (
-                        <p className="rounded-lg border border-[#d8e2ff] bg-[#f4f5ff] px-3 py-2 text-sm text-[#004494]">
+                        <p className="rounded-lg border border-[#d8e2ff] dark:border-line bg-[#f4f5ff] dark:bg-fill px-3 py-2 text-sm text-[#004494] dark:text-blue-300">
                             IP này đang gắn thiết bị nên chỉ có thể sửa Ghi chú. Muốn gỡ gán, thực hiện qua màn hình Thiết bị.
                         </p>
                     ) : (
@@ -121,7 +121,7 @@ export default function IpForm({ isOpen, initial, loading = false, onClose, onSu
                             placeholder="Nhập ghi chú..."
                             disabled={loading}
                             rows={3}
-                            className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                            className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                         />
                     </label>
 
@@ -130,7 +130,7 @@ export default function IpForm({ isOpen, initial, loading = false, onClose, onSu
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             Huỷ
                         </button>

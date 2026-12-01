@@ -27,17 +27,17 @@ const PAGE_SIZE = 10;
 type TabKey = "mine" | "pending" | "all";
 
 const STATUS_META: Record<number, { labelKey: string; variant: BadgeVariant; dotClassName: string }> = {
-    [RequestStatus.Draft]: { labelKey: "statusDraft", variant: "neutral", dotClassName: "bg-[#8a8f94]" },
+    [RequestStatus.Draft]: { labelKey: "statusDraft", variant: "neutral", dotClassName: "bg-fg-subtle" },
     [RequestStatus.Submitted]: { labelKey: "statusSubmitted", variant: "info", dotClassName: "bg-[#1a56db]" },
     [RequestStatus.InProgress]: { labelKey: "statusInProgress", variant: "info", dotClassName: "bg-[#1a56db]" },
     [RequestStatus.Approved]: { labelKey: "statusApproved", variant: "success", dotClassName: "bg-[#16a34a]" },
     [RequestStatus.Rejected]: { labelKey: "statusRejected", variant: "danger", dotClassName: "bg-[#dc2626]" },
     [RequestStatus.SentBack]: { labelKey: "statusSentBack", variant: "warning", dotClassName: "bg-[#f59e0b]" },
-    [RequestStatus.Cancelled]: { labelKey: "statusCancelled", variant: "neutral", dotClassName: "bg-[#8a8f94]" },
+    [RequestStatus.Cancelled]: { labelKey: "statusCancelled", variant: "neutral", dotClassName: "bg-fg-subtle" },
 };
 
 const filterTriggerClassName =
-    "h-9 w-44 rounded-lg border border-[#e0e3e5] bg-white px-3 pr-9 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-9 w-44 rounded-lg border border-line bg-card px-3 pr-9 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 const headerCellClassName = "whitespace-nowrap px-4 py-2.5";
 
@@ -128,7 +128,7 @@ export default function WorkflowRequestList() {
     };
 
     const renderCode = (item: WorkflowRequestListItemDto) =>
-        item.requestCode ?? <span className="font-medium text-[#6b7075]">{t("draftLabel")}</span>;
+        item.requestCode ?? <span className="font-medium text-fg-soft">{t("draftLabel")}</span>;
 
     const rangeFrom = (pageIndex - 1) * pageSize + 1;
     const rangeTo = rangeFrom + items.length - 1;
@@ -137,12 +137,12 @@ export default function WorkflowRequestList() {
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-lg font-semibold text-[#191c1e]">{t("listTitle")}</h1>
+                <h1 className="text-lg font-semibold text-fg">{t("listTitle")}</h1>
                 <div className="flex flex-wrap items-center gap-2">
                     <button
                         onClick={() => refetch()}
                         disabled={isLoading}
-                        className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                        className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                     >
                         <RefreshCw className="h-3.5 w-3.5" /> {tCommon("refresh")}
                     </button>
@@ -155,8 +155,8 @@ export default function WorkflowRequestList() {
                 </div>
             </div>
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e0e3e5] px-4 py-2.5">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2.5">
                     {/* Tabs stay on one line and scroll sideways on phones instead of wrapping. */}
                     <div className="min-w-0 max-w-full overflow-x-auto [&_[role=tab]]:shrink-0 [&_[role=tab]]:whitespace-nowrap">
                         <Tabs tabs={tabs} activeKey={tab} onChange={setTab} />
@@ -172,7 +172,7 @@ export default function WorkflowRequestList() {
                     )}
                 </div>
 
-                {error && <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>}
+                {error && <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>}
 
                 {isEmpty ? (
                     <EmptyState icon={Inbox} title={tab === "pending" ? t("noPending") : t("noData")} />
@@ -181,7 +181,7 @@ export default function WorkflowRequestList() {
                         <TableScroll className="hidden md:block">
                             <table className="min-w-full border-collapse text-left text-sm">
                                 <thead>
-                                    <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                                    <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                         <th className={headerCellClassName}>{t("colRequestCode")}</th>
                                         <th className={headerCellClassName}>{t("colFormDefinition")}</th>
                                         {showApplicant && <th className={headerCellClassName}>{t("colCreatedBy")}</th>}
@@ -198,26 +198,26 @@ export default function WorkflowRequestList() {
                                                 tabIndex={0}
                                                 onClick={() => goToDetail(item.id)}
                                                 onKeyDown={(event) => event.key === "Enter" && goToDetail(item.id)}
-                                                className="cursor-pointer border-b border-[#f1f5f9] transition-colors hover:bg-[#f8fafc] focus-visible:bg-[#f8fafc] focus-visible:outline-none"
+                                                className="cursor-pointer border-b border-line-soft transition-colors hover:bg-sunken focus-visible:bg-sunken focus-visible:outline-none"
                                             >
-                                                <td className="whitespace-nowrap px-4 py-2.5 font-semibold tabular-nums text-[#191c1e]">{renderCode(item)}</td>
-                                                <td className="px-4 py-2.5 text-[#191c1e]">
+                                                <td className="whitespace-nowrap px-4 py-2.5 font-semibold tabular-nums text-fg">{renderCode(item)}</td>
+                                                <td className="px-4 py-2.5 text-fg">
                                                     <span className="block max-w-[26rem] truncate xl:max-w-[36rem]" title={item.formDefinitionNameVn}>
                                                         {item.formDefinitionNameVn}
                                                     </span>
                                                 </td>
                                                 {showApplicant && (
-                                                    <td className="whitespace-nowrap px-4 py-2.5 text-[#5e3f3a]">{item.createdByEmployeeName}</td>
+                                                    <td className="whitespace-nowrap px-4 py-2.5 text-fg-muted">{item.createdByEmployeeName}</td>
                                                 )}
                                                 <td className="whitespace-nowrap px-4 py-2.5">{renderStatus(item.status)}</td>
-                                                <td className="whitespace-nowrap px-4 py-2.5 tabular-nums text-[#5e3f3a]">{formatDate(item.submittedAt)}</td>
+                                                <td className="whitespace-nowrap px-4 py-2.5 tabular-nums text-fg-muted">{formatDate(item.submittedAt)}</td>
                                             </tr>
                                         ))}
                                 </tbody>
                             </table>
                         </TableScroll>
 
-                        <ul className="divide-y divide-[#f1f5f9] md:hidden">
+                        <ul className="divide-y divide-line-soft md:hidden">
                             {isLoading
                                 ? [0, 1, 2, 3].map((index) => (
                                       <li key={index} className="space-y-2 px-4 py-3">
@@ -230,14 +230,14 @@ export default function WorkflowRequestList() {
                                           <button
                                               type="button"
                                               onClick={() => goToDetail(item.id)}
-                                              className="block w-full cursor-pointer px-4 py-3 text-left transition-colors hover:bg-[#f8fafc]"
+                                              className="block w-full cursor-pointer px-4 py-3 text-left transition-colors hover:bg-sunken"
                                           >
                                               <span className="flex items-center justify-between gap-3">
-                                                  <span className="text-sm font-semibold tabular-nums text-[#191c1e]">{renderCode(item)}</span>
+                                                  <span className="text-sm font-semibold tabular-nums text-fg">{renderCode(item)}</span>
                                                   {renderStatus(item.status)}
                                               </span>
-                                              <span className="mt-1 block truncate text-sm text-[#191c1e]">{item.formDefinitionNameVn}</span>
-                                              <span className="mt-0.5 block text-xs text-[#5e3f3a]">
+                                              <span className="mt-1 block truncate text-sm text-fg">{item.formDefinitionNameVn}</span>
+                                              <span className="mt-0.5 block text-xs text-fg-muted">
                                                   {showApplicant ? `${item.createdByEmployeeName} · ` : ""}
                                                   {formatDate(item.submittedAt)}
                                               </span>

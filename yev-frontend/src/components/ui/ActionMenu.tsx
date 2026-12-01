@@ -49,8 +49,8 @@ export default function ActionMenu({ label, icon, items, disabled, iconOnly }: A
                 aria-expanded={open}
                 aria-label={label}
                 title={iconOnly ? label : undefined}
-                className={`flex cursor-pointer items-center gap-1.5 border border-[#e0e3e5] bg-white text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50 ${
-                    iconOnly ? "h-9 rounded-md px-2 text-[#5e3f3a]" : "h-10 rounded-lg px-4"
+                className={`flex cursor-pointer items-center gap-1.5 border border-line bg-card text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50 ${
+                    iconOnly ? "h-9 rounded-md px-2 text-fg-muted" : "h-10 rounded-lg px-4"
                 }`}
             >
                 {icon}
@@ -61,7 +61,7 @@ export default function ActionMenu({ label, icon, items, disabled, iconOnly }: A
             {open && (
                 <div
                     role="menu"
-                    className="absolute right-0 z-20 mt-1 w-max min-w-[200px] overflow-hidden rounded-lg border border-[#e0e3e5] bg-white py-1 shadow-lg"
+                    className="motion-safe:animate-pop-in absolute right-0 z-20 mt-1 w-max min-w-[200px] overflow-hidden rounded-lg border border-line bg-card py-1 shadow-lg"
                 >
                     {items.map((item) => (
                         <button
@@ -74,7 +74,7 @@ export default function ActionMenu({ label, icon, items, disabled, iconOnly }: A
                                 setOpen(false);
                                 item.onClick();
                             }}
-                            className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-4 py-2 text-left text-sm font-semibold text-[#5e3f3a] transition hover:bg-[#f8fafc] hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-4 py-2 text-left text-sm font-semibold text-fg-muted transition hover:bg-sunken hover:text-fg disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {item.icon}
                             {item.label}

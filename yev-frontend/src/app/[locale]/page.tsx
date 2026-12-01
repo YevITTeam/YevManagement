@@ -109,27 +109,28 @@ export default function Home() {
   const externalItems = menuItems.filter((item) => item.isExternal);
 
   const renderCard = (item: ModuleCard) => {
+    // Dark: accent text is lightened and the tint derived from the accent so both read on a dark card.
     const cardClasses =
-      "group relative flex flex-col overflow-hidden rounded-xl border border-[#e0e3e5] bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md";
+      "group relative flex flex-col overflow-hidden rounded-xl border border-line bg-card p-5 shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] hover:border-[var(--accent)] hover:shadow-md [--accent-fg:var(--accent)] dark:[--accent-fg:color-mix(in_srgb,var(--accent),white_45%)] [--tint-bg:var(--tint)] dark:[--tint-bg:color-mix(in_srgb,var(--accent)_18%,transparent)]";
     const style = { "--accent": item.accent, "--tint": item.tint } as CSSProperties;
 
     const content = (
       <>
         <span className="absolute inset-x-0 top-0 h-1 bg-[var(--accent)]" aria-hidden />
         <div className="mb-3 flex items-start justify-between">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--tint)] text-[var(--accent)]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--tint-bg)] text-[var(--accent-fg)] transition-transform duration-200 motion-safe:group-hover:scale-110">
             {item.icon}
           </div>
           {item.isExternal && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#e0e3e5] bg-[#f8fafc] px-2 py-0.5 text-[11px] font-semibold text-[#5e3f3a]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-line bg-sunken px-2 py-0.5 text-[11px] font-semibold text-fg-muted">
               <ExternalLink className="h-3 w-3" />
               {t("externalBadge")}
             </span>
           )}
         </div>
-        <h3 className="text-base font-semibold text-[#191c1e] transition-colors group-hover:text-[var(--accent)]">{item.title}</h3>
-        <p className="mt-1 flex-1 text-sm text-[#5e3f3a]">{item.desc}</p>
-        <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-[var(--accent)]">
+        <h3 className="text-base font-semibold text-fg transition-colors group-hover:text-[var(--accent-fg)]">{item.title}</h3>
+        <p className="mt-1 flex-1 text-sm text-fg-muted">{item.desc}</p>
+        <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-[var(--accent-fg)]">
           {item.isExternal ? t("openExternal") : t("open")}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
         </div>
@@ -159,24 +160,24 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-[80vh] bg-[#f8fafc] px-6 py-6">
+    <div className="min-h-[80vh] bg-sunken px-6 py-6">
       <div className="mx-auto flex max-w-6xl flex-col gap-6">
-        <div className="rounded-xl border border-[#e0e3e5] bg-white px-6 py-5 shadow-sm">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#5e3f3a]">{t("eyebrow")}</p>
-          <h1 className="mt-2 text-center text-3xl font-semibold text-[#191c1e]">{t("title")}</h1>
-          <p className="mt-2 text-center text-sm text-[#5e3f3a]">{t("subtitle")}</p>
+        <div className="rounded-xl border border-line bg-card px-6 py-5 shadow-sm">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted">{t("eyebrow")}</p>
+          <h1 className="mt-2 text-center text-3xl font-semibold text-fg">{t("title")}</h1>
+          <p className="mt-2 text-center text-sm text-fg-muted">{t("subtitle")}</p>
         </div>
 
         {internalItems.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#8a8f94]">{t("sectionApps")}</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-subtle">{t("sectionApps")}</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">{internalItems.map(renderCard)}</div>
           </section>
         )}
 
         {externalItems.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#8a8f94]">{t("sectionExternal")}</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-subtle">{t("sectionExternal")}</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">{externalItems.map(renderCard)}</div>
           </section>
         )}

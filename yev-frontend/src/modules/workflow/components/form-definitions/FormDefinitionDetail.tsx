@@ -123,7 +123,7 @@ export default function FormDefinitionDetail({ id }: FormDefinitionDetailProps) 
 
     if (isLoading) {
         return (
-            <div className="space-y-3 rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-6">
+            <div className="space-y-3 rounded-xl border border-line bg-card p-4 shadow-sm sm:p-6">
                 <Skeleton className="h-7 w-64 max-w-full" />
                 <Skeleton className="h-4 w-48 max-w-full" />
                 <Skeleton className="h-4 w-96 max-w-full" />
@@ -132,7 +132,7 @@ export default function FormDefinitionDetail({ id }: FormDefinitionDetailProps) 
     }
 
     if (error || !formDefinition) {
-        return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>;
+        return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>;
     }
 
     const tabs: { key: TabKey; label: string }[] = [
@@ -147,42 +147,42 @@ export default function FormDefinitionDetail({ id }: FormDefinitionDetailProps) 
             <Link
                 href="/workflow/form-definitions"
                 prefetch={false}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5e3f3a] hover:text-[#191c1e]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-fg-muted hover:text-fg"
             >
                 <ArrowLeft className="h-4 w-4" /> {t("backToList")}
             </Link>
 
-            <div className="flex flex-col gap-4 rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-6 md:flex-row md:items-start md:justify-between">
+            <div className="flex flex-col gap-4 rounded-xl border border-line bg-card p-4 shadow-sm sm:p-6 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <h1 className="text-2xl font-semibold text-[#191c1e]">{formDefinition.nameVn}</h1>
+                        <h1 className="text-2xl font-semibold text-fg">{formDefinition.nameVn}</h1>
                         <Badge variant={formDefinition.isPublished ? "success" : "neutral"} withDot>
                             {formDefinition.isPublished ? t("statusPublished") : t("statusDraft")}
                         </Badge>
                     </div>
-                    <p className="mt-1 text-sm text-[#5e3f3a]">
+                    <p className="mt-1 text-sm text-fg-muted">
                         {formDefinition.code} · {formDefinition.formCategoryNameVn} · v{formDefinition.version}
                     </p>
-                    {formDefinition.description && <p className="mt-2 text-sm text-[#5e3f3a]">{formDefinition.description}</p>}
+                    {formDefinition.description && <p className="mt-2 text-sm text-fg-muted">{formDefinition.description}</p>}
                 </div>
 
                 {canManage && (
                     <div className="flex shrink-0 flex-wrap items-center gap-2">
                         <button
                             onClick={() => setCloneDialogOpen(true)}
-                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
                         >
                             <Copy className="hidden h-3.5 w-3.5 sm:block" /> {t("cloneAction")}
                         </button>
                         <button
                             onClick={() => setPublishConfirmOpen(true)}
-                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
                         >
                             <Rocket className="hidden h-3.5 w-3.5 sm:block" /> {formDefinition.isPublished ? t("republishAction") : t("publishAction")}
                         </button>
                         <button
                             onClick={() => setEditFormOpen(true)}
-                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
                         >
                             <Pencil className="hidden h-3.5 w-3.5 sm:block" /> {t("editBasicInfo")}
                         </button>
@@ -197,7 +197,7 @@ export default function FormDefinitionDetail({ id }: FormDefinitionDetailProps) 
                 </div>
             </div>
 
-            <div>
+            <div key={activeTab} className="motion-safe:animate-page-in">
                 {activeTab === "fields" && (
                     <FormFieldDesigner formDefinitionId={formDefinition.id} layoutHtml={formDefinition.layoutHtml} onLayoutChange={refetch} />
                 )}

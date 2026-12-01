@@ -147,7 +147,7 @@ export default function FormApprovalRoutesPanel({ formDefinitionId, routeConditi
     }
 
     if (error) {
-        return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>;
+        return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>;
     }
 
     return (
@@ -156,7 +156,7 @@ export default function FormApprovalRoutesPanel({ formDefinitionId, routeConditi
                 <button
                     type="button"
                     onClick={addRoute}
-                    className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                    className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                 >
                     <Plus className="h-3.5 w-3.5" /> {t("addRoute")}
                 </button>
@@ -171,7 +171,7 @@ export default function FormApprovalRoutesPanel({ formDefinitionId, routeConditi
             </div>
 
             {routes.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-[#e0e3e5]">
+                <div className="rounded-lg border border-dashed border-line">
                     <EmptyState icon={Route} title={t("noRoutes")} />
                 </div>
             ) : (

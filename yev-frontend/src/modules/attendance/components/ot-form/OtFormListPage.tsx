@@ -89,7 +89,7 @@ function ApprovalSummaryCell({
                     <span
                         key={index}
                         title={`${item.approverFullName ?? item.approverUserName} (${item.jobTitleNameSnapshot})`}
-                        className={`inline-flex items-center gap-0.5 whitespace-nowrap text-xs ${isRejected ? "text-[#930006]" : "text-emerald-700"}`}
+                        className={`inline-flex items-center gap-0.5 whitespace-nowrap text-xs ${isRejected ? "text-danger" : "text-emerald-700"}`}
                     >
                         {isRejected ? <X size={11} /> : <Check size={11} />}
                         {item.jobTitleNameSnapshot}
@@ -99,7 +99,7 @@ function ApprovalSummaryCell({
             {showWaitingCount && (
                 <span
                     title={t("waitingForNextMulti", { count: currentStepCandidateCount })}
-                    className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs text-[#9a5b00]"
+                    className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs text-warn"
                 >
                     <Users size={11} />
                     {currentStepCandidateCount}
@@ -424,7 +424,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                 }}
                 title={tCommon("edit")}
                 aria-label={tCommon("edit")}
-                className="cursor-pointer rounded-md p-1.5 text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                className="cursor-pointer rounded-md p-1.5 text-fg-muted transition hover:bg-fill hover:text-fg"
             >
                 <Pencil className="h-4 w-4" />
             </button>
@@ -440,7 +440,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
 
     return (
         <div className="space-y-4">
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 {/* Own row: five tabs plus the filters don't fit one line at 1366px. */}
                 {tabs && <div className="px-3 pt-2.5">{tabs}</div>}
                 <ListToolbar
@@ -462,7 +462,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                     onClick={() => openBulkAction("reject")}
                                     title={t("bulkRejectButton")}
                                     aria-label={t("bulkRejectButton")}
-                                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-[#e0e3e5] bg-white px-2.5 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] sm:px-3"
+                                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-card px-2.5 text-sm font-semibold text-fg transition hover:bg-fill sm:px-3"
                                 >
                                     <X className="h-4 w-4" />
                                     <span className="hidden sm:inline">{t("bulkRejectButton")}</span>
@@ -502,7 +502,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                         title={t("filterAdvancedButton")}
                         aria-label={t("filterAdvancedButton")}
                         className={`relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border transition ${
-                            showAdvancedFilter ? "border-[#e9bcb6] bg-[#fff4f2] text-[#e3000f]" : "border-[#e0e3e5] bg-white text-[#5e3f3a] hover:bg-[#f2f4f6]"
+                            showAdvancedFilter ? "border-brand-line bg-brand-tint text-brand" : "border-line bg-card text-fg-muted hover:bg-fill"
                         }`}
                     >
                         <SlidersHorizontal className="h-4 w-4" />
@@ -558,27 +558,27 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                 )}
 
                 {isPendingTab && (
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[#e0e3e5] bg-[#f8fafc] px-3 py-2">
-                        <span role="img" aria-label={t("calendarTitle")} title={t("calendarTitle")} className="text-[#5e3f3a]">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-sunken px-3 py-2">
+                        <span role="img" aria-label={t("calendarTitle")} title={t("calendarTitle")} className="text-fg-muted">
                             <CalendarClock className="h-4 w-4" aria-hidden />
                         </span>
                         <div className="flex items-center gap-2">
                             <button
                                 type="button"
                                 onClick={goToPreviousMonth}
-                                className="cursor-pointer rounded-md border border-[#e0e3e5] bg-white p-1 text-[#5e3f3a] transition hover:bg-[#f2f4f6]"
+                                className="cursor-pointer rounded-md border border-line bg-card p-1 text-fg-muted transition hover:bg-fill"
                                 title={t("calendarPrevMonth")}
                                 aria-label={t("calendarPrevMonth")}
                             >
                                 <ChevronLeft className="h-4 w-4" />
                             </button>
-                            <span className="min-w-[80px] text-center text-sm font-semibold text-[#191c1e]">
+                            <span className="min-w-[80px] text-center text-sm font-semibold text-fg">
                                 {t("calendarMonthLabel", { month: calendarMonthIndex + 1, year: calendarYear })}
                             </span>
                             <button
                                 type="button"
                                 onClick={goToNextMonth}
-                                className="cursor-pointer rounded-md border border-[#e0e3e5] bg-white p-1 text-[#5e3f3a] transition hover:bg-[#f2f4f6]"
+                                className="cursor-pointer rounded-md border border-line bg-card p-1 text-fg-muted transition hover:bg-fill"
                                 title={t("calendarNextMonth")}
                                 aria-label={t("calendarNextMonth")}
                             >
@@ -586,7 +586,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                             </button>
                         </div>
                         {calendarCounts.length === 0 ? (
-                            <span className="text-xs text-[#8a8f94]">{t("calendarEmpty")}</span>
+                            <span className="text-xs text-fg-subtle">{t("calendarEmpty")}</span>
                         ) : (
                             <div className="flex flex-wrap gap-2">
                                 {calendarCounts.map((item) => (
@@ -597,8 +597,8 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                         title={formatDate(item.date)}
                                         className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold tabular-nums transition ${
                                             appliedFilters.fromDate === item.date && appliedFilters.toDate === item.date
-                                                ? "border-[#e3000f] bg-[#fff4f2] text-[#e3000f]"
-                                                : "border-[#e0e3e5] bg-white text-[#191c1e] hover:bg-[#f2f4f6]"
+                                                ? "border-brand bg-brand-tint text-brand"
+                                                : "border-line bg-card text-fg hover:bg-fill"
                                         }`}
                                     >
                                         {formatDayMonth(item.date)}
@@ -648,7 +648,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                     <tr
                                         key={form.id}
                                         onClick={() => openForm(form.id)}
-                                        className="cursor-pointer border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]"
+                                        className="cursor-pointer border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover"
                                     >
                                         {canBulkApprove && (
                                             <td className="px-3 py-2.5 align-top" onClick={(event) => event.stopPropagation()}>
@@ -657,23 +657,23 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                         )}
                                         <td className="px-3 py-2.5 align-top">
                                             <div
-                                                className="whitespace-nowrap text-sm font-semibold text-[#191c1e]"
+                                                className="whitespace-nowrap text-sm font-semibold text-fg"
                                                 title={[departmentOther, form.workshopNameVn].filter(Boolean).join(" · ")}
                                             >
                                                 {department}
                                             </div>
-                                            <div className="text-xs text-[#5e3f3a]" title={unitOther}>
+                                            <div className="text-xs text-fg-muted" title={unitOther}>
                                                 {unit}
                                             </div>
                                         </td>
-                                        <td className="whitespace-nowrap px-3 py-2.5 align-top text-sm text-[#191c1e]">
+                                        <td className="whitespace-nowrap px-3 py-2.5 align-top text-sm text-fg">
                                             <OtCaseBadge code={form.otCaseCode} description={form.otCaseDescription} descriptionJp={form.otCaseDescriptionJp} />
                                         </td>
-                                        <td className="whitespace-nowrap px-3 py-2.5 align-top text-sm tabular-nums text-[#191c1e]">{formatDate(form.date)}</td>
-                                        <td className="whitespace-nowrap px-3 py-2.5 text-right align-top text-sm font-semibold tabular-nums text-[#191c1e]">{form.totalHour}h</td>
-                                        <td className="px-3 py-2.5 text-right align-top text-sm tabular-nums text-[#191c1e]">{form.numberOfEmployee}</td>
+                                        <td className="whitespace-nowrap px-3 py-2.5 align-top text-sm tabular-nums text-fg">{formatDate(form.date)}</td>
+                                        <td className="whitespace-nowrap px-3 py-2.5 text-right align-top text-sm font-semibold tabular-nums text-fg">{form.totalHour}h</td>
+                                        <td className="px-3 py-2.5 text-right align-top text-sm tabular-nums text-fg">{form.numberOfEmployee}</td>
                                         {showCreator && (
-                                            <td className="whitespace-nowrap px-3 py-2.5 align-top text-sm text-[#5e3f3a]">
+                                            <td className="whitespace-nowrap px-3 py-2.5 align-top text-sm text-fg-muted">
                                                 {form.createdByFullName ?? form.createdByUserName}
                                             </td>
                                         )}
@@ -695,7 +695,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                     </table>
                 </TableScroll>
 
-                <ul className="divide-y divide-[#f1f5f9] md:hidden">
+                <ul className="divide-y divide-line-soft md:hidden">
                     {forms.length === 0 &&
                         (isLoading ? (
                             Array.from({ length: 5 }).map((_, index) => (
@@ -721,17 +721,17 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                     className="min-w-0 flex-1 cursor-pointer text-left"
                                 >
                                     <span className="flex items-start justify-between gap-3">
-                                        <span className="min-w-0 text-sm font-semibold text-[#191c1e]" title={departmentOther}>
+                                        <span className="min-w-0 text-sm font-semibold text-fg" title={departmentOther}>
                                             {department}
                                         </span>
                                         {!isPendingTab && renderStatus(form.status)}
                                     </span>
-                                    <span className="mt-0.5 block truncate text-xs text-[#5e3f3a]" title={unitOther}>
+                                    <span className="mt-0.5 block truncate text-xs text-fg-muted" title={unitOther}>
                                         {unit}
                                     </span>
-                                    <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-[#5e3f3a]">
-                                        <span className="tabular-nums text-[#191c1e]">{formatDate(form.date)}</span>
-                                        <span className="font-semibold tabular-nums text-[#191c1e]">{form.totalHour}h</span>
+                                    <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-fg-muted">
+                                        <span className="tabular-nums text-fg">{formatDate(form.date)}</span>
+                                        <span className="font-semibold tabular-nums text-fg">{form.totalHour}h</span>
                                         <span className="inline-flex items-center gap-1 tabular-nums">
                                             <Users size={12} />
                                             {form.numberOfEmployee}
@@ -758,22 +758,22 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
             </section>
 
             {bulkAction && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto py-8">
+                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto py-8 motion-safe:dialog-in">
                     <div className="fixed inset-0 bg-black/40" onClick={closeBulkAction} />
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="z-60 mx-4 w-full max-w-lg rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                        className="z-60 mx-4 w-full max-w-lg rounded-xl border border-line bg-card p-6 shadow-xl"
                     >
-                        <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                            <h3 className="text-lg font-semibold text-[#191c1e]">
+                        <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                            <h3 className="text-lg font-semibold text-fg">
                                 {bulkAction === "approve"
                                     ? t("modalTitleBulkApprove", { count: selectedIds.length })
                                     : t("modalTitleBulkReject", { count: selectedIds.length })}
                             </h3>
                             <button
                                 onClick={closeBulkAction}
-                                className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                className="cursor-pointer text-fg-muted transition hover:text-fg"
                                 aria-label={tCommon("close")}
                             >
                                 <X className="h-5 w-5" />
@@ -782,8 +782,8 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
 
                         <div className="space-y-4">
                             {/* View opens a popup and edit a new tab, so the selection and this dialog survive. */}
-                            <div className="rounded-lg border border-[#e0e3e5] bg-[#f8fafc] p-3">
-                                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">{t("bulkReviewTitle")}</p>
+                            <div className="rounded-lg border border-line bg-sunken p-3">
+                                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">{t("bulkReviewTitle")}</p>
                                 <div className="max-h-40 space-y-1 overflow-y-auto">
                                     {forms
                                         .filter((form) => selectedIds.includes(form.id))
@@ -793,9 +793,9 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                             return (
                                                 <div
                                                     key={form.id}
-                                                    className="flex items-center justify-between gap-2 rounded-md border border-[#e0e3e5] bg-white px-2.5 py-1.5 text-xs"
+                                                    className="flex items-center justify-between gap-2 rounded-md border border-line bg-card px-2.5 py-1.5 text-xs"
                                                 >
-                                                    <span className="text-[#191c1e]" title={`#${form.id}`}>
+                                                    <span className="text-fg" title={`#${form.id}`}>
                                                         <span className="tabular-nums">{formatDayMonth(form.date)}</span> · {department} / {unit}
                                                     </span>
                                                     <div className="flex shrink-0 items-center">
@@ -804,7 +804,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                                             onClick={() => setPreviewFormId(form.id)}
                                                             title={tCommon("viewDetail")}
                                                             aria-label={tCommon("viewDetail")}
-                                                            className="cursor-pointer rounded-md p-1 text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                                            className="cursor-pointer rounded-md p-1 text-fg-muted transition hover:bg-fill hover:text-fg"
                                                         >
                                                             <Eye className="h-3.5 w-3.5" />
                                                         </button>
@@ -816,7 +816,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                                                 onClick={(event) => event.stopPropagation()}
                                                                 title={t("editInNewTab")}
                                                                 aria-label={t("editInNewTab")}
-                                                                className="cursor-pointer rounded-md p-1 text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                                                className="cursor-pointer rounded-md p-1 text-fg-muted transition hover:bg-fill hover:text-fg"
                                                             >
                                                                 <Pencil className="h-3.5 w-3.5" />
                                                             </a>
@@ -829,8 +829,8 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                             </div>
 
                             <label className="block">
-                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
-                                    {t("commentLabel")} {bulkAction === "reject" && <span className="text-[#930006]">*</span>}
+                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
+                                    {t("commentLabel")} {bulkAction === "reject" && <span className="text-danger">*</span>}
                                 </span>
                                 <textarea
                                     value={bulkComment}
@@ -838,13 +838,13 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                     disabled={isBulkSubmitting}
                                     rows={3}
                                     required={bulkAction === "reject"}
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                                 />
                             </label>
 
                             <label className="block">
-                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
-                                    {t("secondaryPasswordLabel")} <span className="text-[#930006]">*</span>
+                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
+                                    {t("secondaryPasswordLabel")} <span className="text-danger">*</span>
                                 </span>
                                 <input
                                     type="password"
@@ -852,7 +852,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                     onChange={(event) => setBulkSecondaryPassword(event.target.value)}
                                     disabled={isBulkSubmitting}
                                     autoComplete="off"
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                                 />
                             </label>
 
@@ -861,7 +861,7 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
                                     type="button"
                                     onClick={closeBulkAction}
                                     disabled={isBulkSubmitting}
-                                    className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {tCommon("cancel")}
                                 </button>
@@ -883,17 +883,17 @@ export default function OtFormListPage({ mode, tabs }: OtFormListPageProps) {
             )}
 
             {previewFormId !== null && (
-                <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 motion-safe:dialog-in">
                     <div className="fixed inset-0 bg-black/40" onClick={() => setPreviewFormId(null)} />
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-xl border border-[#e0e3e5] bg-[#f7f9fb] p-5 shadow-xl"
+                        className="relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-xl border border-line bg-page p-5 shadow-xl"
                     >
                         <button
                             type="button"
                             onClick={() => setPreviewFormId(null)}
-                            className="absolute right-3 top-3 z-10 cursor-pointer rounded-md p-1 text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                            className="absolute right-3 top-3 z-10 cursor-pointer rounded-md p-1 text-fg-muted transition hover:bg-fill hover:text-fg"
                             aria-label={tCommon("close")}
                         >
                             <X className="h-5 w-5" />

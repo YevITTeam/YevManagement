@@ -32,25 +32,25 @@ const monthRange = (year: number, month: number) => {
 
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1);
 const selectClassName =
-    "h-9 rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-9 rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 const formatDate = (value: string) =>
     new Date(value).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
 
 // NG reasons go to the note column (as in the Excel sheet); the cell only keeps the icon.
 function StatusCell({ status, note }: { status: boolean | null; note: string | null }) {
-    if (status === null) return <Minus className="mx-auto h-4 w-4 text-[#c9ced3]" />;
-    if (status) return <CheckCircle2 className="mx-auto h-4 w-4 text-[#1a7f37]" />;
-    return <XCircle className="mx-auto h-4 w-4 text-[#930006]" aria-label={note ?? undefined} />;
+    if (status === null) return <Minus className="mx-auto h-4 w-4 text-fg-faint" />;
+    if (status) return <CheckCircle2 className="mx-auto h-4 w-4 text-ok" />;
+    return <XCircle className="mx-auto h-4 w-4 text-danger" aria-label={note ?? undefined} />;
 }
 
 // Marks the warning-light columns (Server/Network/UPS) checked by QR scan; manual items are ticked by hand.
 function QrMark({ label }: { label: string }) {
-    return <QrCode className="mx-auto mt-1 h-3.5 w-3.5 text-[#5e3f3a]" aria-label={label} />;
+    return <QrCode className="mx-auto mt-1 h-3.5 w-3.5 text-fg-muted" aria-label={label} />;
 }
 
-const cell = "border-b border-[#f1f5f9] px-3 py-2.5 group-hover:bg-[#f8fafc]";
-const headCell ="border-b border-r border-[#e0e3e5] px-3 py-2 align-middle";
+const cell = "border-b border-line-soft px-3 py-2.5 group-hover:bg-sunken";
+const headCell ="border-b border-r border-line px-3 py-2 align-middle";
 
 export default function ServerCheckReportPage() {
     const t = useTranslations("Asset.ServerCheck");
@@ -141,14 +141,14 @@ export default function ServerCheckReportPage() {
     return (
         <div className="space-y-6">
             <div className="flex flex-col gap-3 print:hidden xl:flex-row xl:items-center xl:justify-between">
-                <h1 className="whitespace-nowrap text-lg font-semibold text-[#191c1e]">{t("reportTitle")}</h1>
+                <h1 className="whitespace-nowrap text-lg font-semibold text-fg">{t("reportTitle")}</h1>
                 {/* Below 2xl the text buttons collapse to icons; below xl the toolbar must wrap or it pushes the page sideways. */}
                 <div className="flex flex-wrap items-center gap-2 xl:flex-nowrap">
                     {canScan && (
                         <Link
                             href="/pc/server-check/scan"
                             title={t("startButton")}
-                            className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-2.5 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] 2xl:px-4"
+                            className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 text-sm font-semibold text-fg transition hover:bg-fill 2xl:px-4"
                         >
                             <QrCode className="h-3.5 w-3.5" /> <span className="hidden 2xl:inline">{t("startButton")}</span>
                         </Link>
@@ -157,7 +157,7 @@ export default function ServerCheckReportPage() {
                         <Link
                             href="/pc/server-check/assignments"
                             title={t("assignmentsButton")}
-                            className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-2.5 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] 2xl:px-4"
+                            className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 text-sm font-semibold text-fg transition hover:bg-fill 2xl:px-4"
                         >
                             <Users className="h-3.5 w-3.5" /> <span className="hidden 2xl:inline">{t("assignmentsButton")}</span>
                         </Link>
@@ -166,7 +166,7 @@ export default function ServerCheckReportPage() {
                         value={branchId ?? ""}
                         onChange={(v) => setBranchId(v === "" ? null : v)}
                         placeholder={t("branchFilterLabel")}
-                        triggerClassName="h-9 w-32 rounded-lg border border-[#e0e3e5] bg-white px-3 pr-9 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                        triggerClassName="h-9 w-32 rounded-lg border border-line bg-card px-3 pr-9 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                         options={branches.map((branch) => ({ value: branch.id, label: branch.branchName, searchText: branch.branchName.toLowerCase() }))}
                     />
                     <StyledSelect
@@ -188,7 +188,7 @@ export default function ServerCheckReportPage() {
                         disabled={isLoading}
                         title={tCommon("search")}
                         aria-label={tCommon("search")}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50 inline-flex h-9 w-9 shrink-0 items-center justify-center"
+                        className="cursor-pointer rounded-lg border border-line bg-card text-fg transition hover:bg-fill disabled:opacity-50 inline-flex h-9 w-9 shrink-0 items-center justify-center"
                     >
                         <Search className="h-4 w-4" />
                     </button>
@@ -196,7 +196,7 @@ export default function ServerCheckReportPage() {
                         onClick={handleExportExcel}
                         disabled={isExporting}
                         title={t("exportExcelButton")}
-                        className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-2.5 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50 2xl:px-4"
+                        className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50 2xl:px-4"
                     >
                         {isExporting ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -215,15 +215,15 @@ export default function ServerCheckReportPage() {
                 </div>
             </div>
 
-            {error && <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>}
+            {error && <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>}
 
             {/* Screen-only interactive table; printing uses ServerCheckReportPrintView to match the paper sheet. */}
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm print:hidden">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm print:hidden">
                 <div ref={tableScrollRef} onMouseDown={onTableScrollMouseDown} className="cursor-grab overflow-x-auto">
                     <table className="w-full border-separate border-spacing-0 text-center text-sm">
-                        <thead className="bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                        <thead className="bg-sunken text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                             <tr>
-                                <th rowSpan={3} className={`sticky left-0 z-10 min-w-[110px] bg-[#f8fafc] text-left ${headCell}`}>
+                                <th rowSpan={3} className={`sticky left-0 z-10 min-w-[110px] bg-sunken text-left ${headCell}`}>
                                     {t("colDate")}
                                 </th>
                                 <th colSpan={4 + (ambientColumn ? 1 : 0)} className={headCell}>{t("groupServerRoom")}</th>
@@ -262,21 +262,21 @@ export default function ServerCheckReportPage() {
                         <tbody>
                             {isLoading && (
                                 <tr>
-                                    <td colSpan={totalColumns} className="px-4 py-8 text-center text-sm text-[#5e3f3a]">
+                                    <td colSpan={totalColumns} className="px-4 py-8 text-center text-sm text-fg-muted">
                                         <Loader2 className="mx-auto h-5 w-5 animate-spin" />
                                     </td>
                                 </tr>
                             )}
                             {!isLoading && rows.length === 0 && (
                                 <tr>
-                                    <td colSpan={totalColumns} className="px-4 py-8 text-center text-sm text-[#5e3f3a]">
+                                    <td colSpan={totalColumns} className="px-4 py-8 text-center text-sm text-fg-muted">
                                         {t("noReportData")}
                                     </td>
                                 </tr>
                             )}
                             {dayRows.map(({ key, day, row }) => (
                                 <tr key={key} className="group">
-                                    <td className="sticky left-0 z-10 border-b border-r border-[#f1f5f9] bg-white px-4 py-2.5 text-left font-semibold text-[#191c1e] group-hover:bg-[#f8fafc]">
+                                    <td className="sticky left-0 z-10 border-b border-r border-line-soft bg-card px-4 py-2.5 text-left font-semibold text-fg group-hover:bg-sunken">
                                         {formatDate(day)}
                                     </td>
                                     {row ? (
@@ -301,13 +301,13 @@ export default function ServerCheckReportPage() {
                                     ) : (
                                         <td colSpan={4 + manualColumns.length} className={cell} />
                                     )}
-                                    <td className={`${cell} text-[#5e3f3a]`}>{row?.checkedBy ?? ""}</td>
-                                    <td className={`${cell} text-left text-xs text-[#930006]`}>{row ? buildNote(row) : ""}</td>
+                                    <td className={`${cell} text-fg-muted`}>{row?.checkedBy ?? ""}</td>
+                                    <td className={`${cell} text-left text-xs text-danger`}>{row ? buildNote(row) : ""}</td>
                                     <td className={cell}>
                                         {row && (
                                             <button
                                                 onClick={() => setSelectedSessionId(row.sessionId)}
-                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition border-[#e0e3e5] text-[#5e3f3a] hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition border-line text-fg-muted hover:bg-fill hover:text-fg"
                                                 title={tCommon("viewDetail")}
                                                 aria-label={tCommon("viewDetail")}
                                             >

@@ -50,9 +50,9 @@ import { isOvernight } from "@/modules/attendance/lib/time";
 import { MEAL_TICKET_MAIN, MEAL_TICKET_SECONDARY, computeActualHours, computeMealTicketType, isEarlyMealWindowOt, splitHoursByDay } from "@/modules/attendance/lib/mealTicket";
 import { MealTicketTypeBadge } from "./MealTicketTypeBadge";
 
-const fieldLabelClassName = "mb-1 block text-xs font-medium text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1 block text-xs font-medium text-fg-muted";
 const fieldClassName =
-    "h-9 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-9 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 function toMinutes(time: string): number {
     if (!time) return NaN;
@@ -132,19 +132,19 @@ function AccumulationCell({
     const total = Math.round((hours + extraHours) * 100) / 100;
     const isOver = total > limit;
     const withinRaisedLimit = !isOver && sharedLimit !== undefined && total > sharedLimit;
-    const overClassName = kind === "Daily" ? "font-semibold text-[#930006]" : "font-semibold text-[#9a5b00]";
+    const overClassName = kind === "Daily" ? "font-semibold text-danger" : "font-semibold text-warn";
     return (
         <td
-            className={`whitespace-nowrap px-3 py-2 text-center align-top text-sm ${isOver ? overClassName : "text-[#5e3f3a]"}`}
+            className={`whitespace-nowrap px-3 py-2 text-center align-top text-sm ${isOver ? overClassName : "text-fg-muted"}`}
             title={isOver ? t(`employeeOver${kind}Limit`, { code, hours: total, limit }) : undefined}
         >
             <span className="inline-flex items-center gap-1">
                 {isOver && <AlertTriangle className="h-3 w-3" />}
                 {hours}h
-                {extraHours > 0 && <span className="text-[11px] font-normal text-[#8a8f94]">+{Math.round(extraHours * 100) / 100}h</span>}
+                {extraHours > 0 && <span className="text-[11px] font-normal text-fg-subtle">+{Math.round(extraHours * 100) / 100}h</span>}
             </span>
             {withinRaisedLimit && (
-                <div className="text-[11px] text-[#8a8f94]" title={t("customLimitHint", { limit: sharedLimit })}>
+                <div className="text-[11px] text-fg-subtle" title={t("customLimitHint", { limit: sharedLimit })}>
                     {t("customLimitNote", { hours: limit })}
                 </div>
             )}
@@ -152,7 +152,7 @@ function AccumulationCell({
     );
 }
 
-const th3PillClassName = "inline-flex items-center rounded-full border border-[#f5d0a9] bg-[#fff4e5] px-1.5 py-0.5 text-[10px] font-semibold text-[#9a5b00]";
+const th3PillClassName = "inline-flex items-center rounded-full border border-warn-line bg-warn-tint px-1.5 py-0.5 text-[10px] font-semibold text-warn";
 
 // Flags next to the employee name: red when the day total would pass the daily limit (form is blocked), amber when the
 // month/year total would pass the limit (form becomes TH3).
@@ -195,7 +195,7 @@ interface EmployeeOverride {
 
 // Faint vertical rules (th darker than td) to track rows across many columns.
 const tableClassName =
-    "min-w-full border-collapse text-left [&_td]:border-r [&_td]:border-[#eef1f3] [&_td:last-child]:border-r-0 [&_th]:border-r [&_th]:border-[#e0e3e5]";
+    "min-w-full border-collapse text-left [&_td]:border-r [&_td]:border-[#eef1f3] dark:[&_td]:border-line-soft [&_td:last-child]:border-r-0 [&_th]:border-r [&_th]:border-line";
 const compactFieldClassName = fieldClassName.replace("h-10", "h-9");
 // Pinned right so actions stay visible while scrolling; bg-inherit takes the row's solid background
 // (every row needs one, see zebra) to cover content scrolling underneath.
@@ -227,10 +227,10 @@ function ToggleOptionCard({
             className={`flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                 checked
                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                    : "border-[#e0e3e5] bg-white text-[#191c1e] hover:bg-[#f8fafc]"
+                    : "border-line bg-card text-fg hover:bg-sunken"
             } ${disabled ? "cursor-not-allowed opacity-60" : ""}`}
         >
-            <span className={checked ? "text-emerald-600" : "text-[#5e3f3a]"}>{icon}</span>
+            <span className={checked ? "text-emerald-600" : "text-fg-muted"}>{icon}</span>
             {label}
         </button>
     );
@@ -765,13 +765,13 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                 <span role="group" aria-label={t("fieldStartTime")}>
                     <TimePicker24h compact value={rowStart} onChange={(value) => handleEmployeeOverrideChange(employeeId, "startTime", value)} disabled={disabled} />
                 </span>
-                <span className="text-[#8a8f94]">–</span>
+                <span className="text-fg-subtle">–</span>
                 <span role="group" aria-label={t("fieldEndTime")}>
                     <TimePicker24h compact value={rowEnd} onChange={(value) => handleEmployeeOverrideChange(employeeId, "endTime", value)} disabled={disabled} />
                 </span>
             </span>
             {outOfRange && (
-                <AlertTriangle aria-label={t("employeeTimeOutOfRange", { start: startTime, end: endTime })} className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-white text-[#930006]">
+                <AlertTriangle aria-label={t("employeeTimeOutOfRange", { start: startTime, end: endTime })} className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-card text-danger">
                     <title>{t("employeeTimeOutOfRange", { start: startTime, end: endTime })}</title>
                 </AlertTriangle>
             )}
@@ -785,7 +785,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                 onChange={(event) => handleEmployeeOverrideChange(employeeId, "noteVn", event.target.value)}
                 aria-label={t("colNote")}
                 disabled={disabled}
-                className="h-7 w-full rounded-md border border-[#e0e3e5] bg-white px-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                className="h-7 w-full rounded-md border border-line bg-card px-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
             />
         </td>
     );
@@ -1020,16 +1020,16 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
     }
 
     if (loadError) {
-        return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{loadError}</div>;
+        return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{loadError}</div>;
     }
 
     if (isBlockedNoScope) {
         return (
             <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h1 className="text-xl font-semibold text-[#191c1e]">{t("titleCreate")}</h1>
+                    <h1 className="text-xl font-semibold text-fg">{t("titleCreate")}</h1>
                 </div>
-                <div title={t("blockedNoScopeHint")} className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">
+                <div title={t("blockedNoScopeHint")} className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">
                     {t("blockedNoScopeMessage")}
                 </div>
             </div>
@@ -1039,19 +1039,19 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-xl font-semibold text-[#191c1e]">{isEditMode ? t("titleEdit", { id: otFormId }) : t("titleCreate")}</h1>
+                <h1 className="text-xl font-semibold text-fg">{isEditMode ? t("titleEdit", { id: otFormId }) : t("titleCreate")}</h1>
             </div>
 
             {!isEditMode && hasSignature === false && (
                 <div
                     title={t("noSignatureHint")}
-                    className="flex flex-wrap items-center gap-3 rounded-lg border border-[#f5d0a9] bg-[#fff4e5] px-4 py-2 text-sm text-[#9a5b00]"
+                    className="flex flex-wrap items-center gap-3 rounded-lg border border-warn-line bg-warn-tint px-4 py-2 text-sm text-warn"
                 >
                     <span>{t("noSignatureMessage")}</span>
                     <button
                         type="button"
                         onClick={() => router.push("/ot/signature")}
-                        className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#9a5b00] px-3 py-1 text-xs font-semibold text-[#9a5b00] transition hover:bg-[#fff0d8]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-warn px-3 py-1 text-xs font-semibold text-warn transition hover:bg-[#fff0d8] dark:hover:bg-warn-tint"
                     >
                         <PenLine className="h-3.5 w-3.5" />
                         {t("registerSignatureButton")}
@@ -1061,7 +1061,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
 
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid items-start gap-4 lg:min-h-[34rem] lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:items-stretch">
-                <section className="space-y-3.5 rounded-xl border border-[#e0e3e5] bg-white p-5 shadow-sm">
+                <section className="space-y-3.5 rounded-xl border border-line bg-card p-5 shadow-sm">
                     <div className="grid gap-x-3 gap-y-3 sm:grid-cols-2">
                         <label className="block">
                             <span className={fieldLabelClassName}>{t("fieldDepartment")}<RequiredMark /></span>
@@ -1116,7 +1116,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                         <span role="group" aria-label={t("fieldStartTime")}>
                                             <TimePicker24h value={startTime} onChange={setStartTime} disabled={isSubmitting} />
                                         </span>
-                                        <span className="text-[#8a8f94]">–</span>
+                                        <span className="text-fg-subtle">–</span>
                                         <span role="group" aria-label={t("fieldEndTime")}>
                                             <TimePicker24h value={endTime} onChange={setEndTime} disabled={isSubmitting} />
                                         </span>
@@ -1124,11 +1124,11 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                 </div>
                                 {/* Form hours are only the outer frame; the daily limit is warned per employee row. */}
                                 <span className="flex h-9 items-center gap-1.5">
-                                    <span title={t("fieldTotalHour")} className="rounded-full border border-[#e0e3e5] bg-[#f8fafc] px-2 py-0.5 text-xs font-semibold tabular-nums text-[#5e3f3a]">
+                                    <span title={t("fieldTotalHour")} className="rounded-full border border-line bg-sunken px-2 py-0.5 text-xs font-semibold tabular-nums text-fg-muted">
                                         {totalHour}h
                                     </span>
                                     {isOvernightForm && (
-                                        <span title={t("nextDayHint")} className="text-xs font-semibold text-[#9a5b00]">
+                                        <span title={t("nextDayHint")} className="text-xs font-semibold text-warn">
                                             {t("nextDayLabel")}
                                         </span>
                                     )}
@@ -1136,7 +1136,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                     {!isMultiGroup && otCase && (
                                         <span
                                             title={`${t("fieldOtCase")} — ${t(isEditMode ? "otCaseAutoHintEdit" : exceedsTh3 ? "otCaseAutoHintTh3" : touchesNonWorkingDay ? "otCaseAutoHintNonWorking" : "otCaseAutoHintWorking")}`}
-                                            className={otCase.code === "TH3" ? th3PillClassName.replace("text-[10px]", "text-xs") : "inline-flex items-center rounded-full border border-[#e0e3e5] bg-white px-1.5 py-0.5 text-xs font-semibold text-[#5e3f3a]"}
+                                            className={otCase.code === "TH3" ? th3PillClassName.replace("text-[10px]", "text-xs") : "inline-flex items-center rounded-full border border-line bg-card px-1.5 py-0.5 text-xs font-semibold text-fg-muted"}
                                         >
                                             <OtCaseBadge code={otCase.code} description={otCase.description} descriptionJp={otCase.descriptionJp} />
                                         </span>
@@ -1144,7 +1144,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                 </span>
                             </div>
                             {isTimeRangeInvalid && (
-                                <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-[#930006]">
+                                <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-danger">
                                     <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                                     {t("endTimeEqualsStartError")}
                                 </p>
@@ -1153,7 +1153,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                 <p
                                     role="status"
                                     className={`mt-2 flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold ${
-                                        today > holidayDeadline ? "border-[#e9bcb6] bg-[#fff4f2] text-[#930006]" : "border-[#f5d0a9] bg-[#fff4e5] text-[#9a5b00]"
+                                        today > holidayDeadline ? "border-brand-line bg-brand-tint text-danger" : "border-warn-line bg-warn-tint text-warn"
                                     }`}
                                 >
                                     <CalendarClock className="h-3.5 w-3.5 shrink-0" />
@@ -1182,13 +1182,13 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                             onChange={(event) => setSubReason(event.target.value)}
                             disabled={isSubmitting}
                             rows={2}
-                            className="w-full resize-none rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                            className="w-full resize-none rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                         />
                     </label>
 
-                    <div className="space-y-2.5 border-t border-[#e0e3e5] pt-3">
+                    <div className="space-y-2.5 border-t border-line pt-3">
                     {/* Always shown: meals are mandatory, only shuttle/photo room are optional. */}
-                    <span className="block text-xs font-semibold text-[#5e3f3a]">{t("otherSupportLabel")}</span>
+                    <span className="block text-xs font-semibold text-fg-muted">{t("otherSupportLabel")}</span>
 
                     {supportSections.map((section) => {
                         const part = processParts[section.key] ?? emptyProcessPart;
@@ -1196,7 +1196,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                         const counts = countMealTickets(section.employeeIds);
                         return (
                     <div key={section.key} className="space-y-2.5">
-                        {isMultiGroup && <span className="block text-sm font-semibold text-[#191c1e]">{groupLabel(section.key)}</span>}
+                        {isMultiGroup && <span className="block text-sm font-semibold text-fg">{groupLabel(section.key)}</span>}
                         <div className="flex flex-nowrap gap-1.5">
                             <ToggleOptionCard
                                 icon={<Car size={13} />}
@@ -1279,7 +1279,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                     </div>
                 </section>
 
-                <section className="flex flex-col gap-4 rounded-xl border border-[#e0e3e5] bg-white p-5 shadow-sm lg:h-0 lg:min-h-full">
+                <section className="flex flex-col gap-4 rounded-xl border border-line bg-card p-5 shadow-sm lg:h-0 lg:min-h-full">
                     {hasEmployeeTable && (
                         <div className="flex flex-wrap items-center gap-2">
                             {isGroupCreate && (
@@ -1303,13 +1303,13 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                         placeholder={t("addEmployeeSectionTitle")}
                                         ariaLabel={t("addEmployeeSectionTitle")}
                                         disabled={isSubmitting}
-                                        triggerClassName="h-9 w-full rounded-md border border-[#e0e3e5] bg-white px-2.5 pr-8 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f]"
+                                        triggerClassName="h-9 w-full rounded-md border border-line bg-card px-2.5 pr-8 text-sm text-fg outline-none transition focus:border-brand"
                                     />
                                 </div>
                             )}
                             <span
                                 title={t("selectedCount", { count: selectedEmployeeIds.length })}
-                                className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#e0e3e5] bg-[#f8fafc] px-3 py-1 text-xs font-semibold tabular-nums text-[#5e3f3a]"
+                                className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-line bg-sunken px-3 py-1 text-xs font-semibold tabular-nums text-fg-muted"
                             >
                                 <Users className="h-3.5 w-3.5" />
                                 {selectedEmployeeIds.length}
@@ -1322,20 +1322,20 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                         <div
                             ref={tableScrollRef}
                             onMouseDown={onTableScrollMouseDown}
-                            className="-mx-5 max-h-[70vh] cursor-grab overflow-auto border-y lg:max-h-none lg:min-h-0 lg:flex-1 border-[#e0e3e5]"
+                            className="-mx-5 max-h-[70vh] cursor-grab overflow-auto border-y lg:max-h-none lg:min-h-0 lg:flex-1 border-line"
                         >
                             <table className={tableClassName}>
-                                <thead className="sticky top-0 z-10 bg-white">
-                                    <tr className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                                <thead className="sticky top-0 z-10 bg-card">
+                                    <tr className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("employeeListTitle")}</th>
-                                        <th colSpan={2} className="border-b border-[#e0e3e5] px-3 py-2 text-center">{t("colAccumulation")}</th>
+                                        <th colSpan={2} className="border-b border-line px-3 py-2 text-center">{t("colAccumulation")}</th>
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colTime")}</th>
                                         {showAteLaterColumn && ateLaterHeader}
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colMealTicketType")}</th>
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colNote")}</th>
-                                        <th rowSpan={2} className="sticky right-0 z-10 bg-white px-2 py-2" />
+                                        <th rowSpan={2} className="sticky right-0 z-10 bg-card px-2 py-2" />
                                     </tr>
-                                    <tr className="whitespace-nowrap border-b border-[#e0e3e5] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                                    <tr className="whitespace-nowrap border-b border-line text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                         <th className="px-3 py-2 text-center">{t("colMonth")}</th>
                                         <th className="px-3 py-2 text-center">{t("colYear")}</th>
                                     </tr>
@@ -1345,10 +1345,10 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                         const removalReason = pendingRemovals[employee.employeeId];
                                         if (removalReason !== undefined) {
                                             return (
-                                                <tr key={employee.employeeId} className="border-b border-[#f1f5f9] bg-[#fff4f2] opacity-70">
-                                                    <td className="px-3 py-2 align-top text-sm text-[#930006]" colSpan={showAteLaterColumn ? 7 : 6}>
+                                                <tr key={employee.employeeId} className="border-b border-line-soft bg-brand-tint opacity-70">
+                                                    <td className="px-3 py-2 align-top text-sm text-danger" colSpan={showAteLaterColumn ? 7 : 6}>
                                                         <span className="whitespace-nowrap line-through">
-                                                            <span className="mr-1.5 font-semibold text-[#191c1e]">{employee.employeeCode}</span>
+                                                            <span className="mr-1.5 font-semibold text-fg">{employee.employeeCode}</span>
                                                             {employee.fullName}
                                                         </span>{" "}
                                                         — {removalReason ? t("willBeRemovedNote", { reason: removalReason }) : t("willBeRemovedNoteNoReason")}
@@ -1359,7 +1359,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                             onClick={() => undoRemoveEmployee(employee.employeeId)}
                                                             title={t("undoRemoveButton")}
                                                             aria-label={t("undoRemoveButton")}
-                                                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#e0e3e5] bg-white text-[#5e3f3a] hover:bg-[#f2f4f6] transition disabled:cursor-not-allowed disabled:opacity-50"
+                                                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-line bg-card text-fg-muted hover:bg-fill transition disabled:cursor-not-allowed disabled:opacity-50"
                                                         >
                                                             <Undo2 className="h-4 w-4" />
                                                         </button>
@@ -1375,8 +1375,8 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                         const earlyWindow = isEarlyMealWindowOt(currentStartTime, currentEndTime, setting);
                                         const mealTicketType = computeMealTicketType(currentStartTime, currentEndTime, currentDidEat, setting);
                                         return (
-                                            <tr key={employee.employeeId} className="border-b border-[#f1f5f9] bg-white even:bg-[#f8fafc]">
-                                                <td className="whitespace-nowrap px-3 py-2 align-top text-sm text-[#191c1e]">
+                                            <tr key={employee.employeeId} className="border-b border-line-soft bg-card even:bg-sunken">
+                                                <td className="whitespace-nowrap px-3 py-2 align-top text-sm text-fg">
                                                     <span className="mr-1.5 font-semibold">{employee.employeeCode}</span>
                                                     {employee.fullName}
                                                 </td>
@@ -1413,7 +1413,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                             disabled={isSubmitting}
                                                             title={t(isFormCreator ? "removeFromFormButton" : "removeEmployeeButton")}
                                                             aria-label={t(isFormCreator ? "removeFromFormButton" : "removeEmployeeButton")}
-                                                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#e9bcb6] bg-white text-[#930006] hover:bg-[#fff4f2] transition disabled:cursor-not-allowed disabled:opacity-50"
+                                                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-brand-line bg-card text-danger hover:bg-brand-tint transition disabled:cursor-not-allowed disabled:opacity-50"
                                                         >
                                                             <UserMinus className="h-4 w-4" />
                                                         </button>
@@ -1434,16 +1434,16 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                             const earlyWindow = isEarlyMealWindowOt(currentStartTime, currentEndTime, setting);
                                             const mealTicketType = computeMealTicketType(currentStartTime, currentEndTime, currentDidEat, setting);
                                             return (
-                                                <tr key={employeeId} className="border-b border-[#f1f5f9] bg-emerald-50">
-                                                    <td className="whitespace-nowrap px-3 py-2 align-top text-sm text-[#191c1e]">
+                                                <tr key={employeeId} className="border-b border-line-soft bg-emerald-50">
+                                                    <td className="whitespace-nowrap px-3 py-2 align-top text-sm text-fg">
                                                         <span className="mr-1.5 font-semibold">{meta.employeeCode}</span>
                                                         {meta.fullName}
                                                         <span className="ml-1.5 inline-flex align-middle">
                                                             <IconFlag icon={UserPlus} label={t("newlyAddedBadge")} tone="success" />
                                                         </span>
                                                     </td>
-                                                    <td className="px-3 py-2 text-center align-top text-sm text-[#8a8f94]">—</td>
-                                                    <td className="px-3 py-2 text-center align-top text-sm text-[#8a8f94]">—</td>
+                                                    <td className="px-3 py-2 text-center align-top text-sm text-fg-subtle">—</td>
+                                                    <td className="px-3 py-2 text-center align-top text-sm text-fg-subtle">—</td>
                                                     {renderTimeCell(employeeId, currentStartTime, currentEndTime, isSubmitting)}
                                                     {showAteLaterColumn && (
                                                         <td className="h-px p-0 align-top">
@@ -1472,7 +1472,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                             disabled={isSubmitting}
                                                             title={t("cancelAddButton")}
                                                             aria-label={t("cancelAddButton")}
-                                                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#e0e3e5] bg-white text-[#5e3f3a] hover:bg-[#f2f4f6] transition disabled:cursor-not-allowed disabled:opacity-50"
+                                                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-line bg-card text-fg-muted hover:bg-fill transition disabled:cursor-not-allowed disabled:opacity-50"
                                                         >
                                                             <X className="h-4 w-4" />
                                                         </button>
@@ -1494,14 +1494,14 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                             cancelLabel={tCommon("cancel")}
                             maxWidthClassName="max-w-md"
                         >
-                            <p className="text-sm text-[#5e3f3a]">{t("removeModalDesc")}</p>
+                            <p className="text-sm text-fg-muted">{t("removeModalDesc")}</p>
                             <label className="block">
                                 <span className={fieldLabelClassName}>{t("removeReasonLabel")}<RequiredMark /></span>
                                 <textarea
                                     value={removeReasonInput}
                                     onChange={(event) => setRemoveReasonInput(event.target.value)}
                                     rows={3}
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                 />
                             </label>
                         </FormDialog>
@@ -1518,11 +1518,11 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                         <div
                             ref={tableScrollRef}
                             onMouseDown={onTableScrollMouseDown}
-                            className="-mx-5 -mb-5 max-h-[70vh] cursor-grab overflow-auto rounded-b-xl border-y lg:max-h-none lg:min-h-0 lg:flex-1 border-[#e0e3e5]"
+                            className="-mx-5 -mb-5 max-h-[70vh] cursor-grab overflow-auto rounded-b-xl border-y lg:max-h-none lg:min-h-0 lg:flex-1 border-line"
                         >
                             <table className={tableClassName}>
-                                <thead className="sticky top-0 z-10 bg-white">
-                                    <tr className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                                <thead className="sticky top-0 z-10 bg-card">
+                                    <tr className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                         <th rowSpan={2} className="h-px w-10 p-0 align-bottom">
                                             <label className="flex h-full cursor-pointer items-end justify-center px-3 py-2 has-disabled:cursor-not-allowed">
                                                 <input
@@ -1541,13 +1541,13 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                             </label>
                                         </th>
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("employeeListTitle")}</th>
-                                        <th colSpan={3} className="border-b border-[#e0e3e5] px-3 py-2 text-center">{t("colAccumulation")}</th>
+                                        <th colSpan={3} className="border-b border-line px-3 py-2 text-center">{t("colAccumulation")}</th>
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colTime")}</th>
                                         {showAteLaterColumn && ateLaterHeader}
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colMealTicketType")}</th>
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colNote")}</th>
                                     </tr>
-                                    <tr className="whitespace-nowrap border-b border-[#e0e3e5] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                                    <tr className="whitespace-nowrap border-b border-line text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                         <th className="px-3 py-2 text-center">{t("colDay")}</th>
                                         <th className="px-3 py-2 text-center">{t("colMonth")}</th>
                                         <th className="px-3 py-2 text-center">{t("colYear")}</th>
@@ -1567,7 +1567,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                 if (!isSubmitting && !isControlClick(event) && section.visibleEmployees.length > 0)
                                                     setEmployeesSelected(section.visibleEmployees.map((employee) => employee.id), !allSelected);
                                             }}
-                                            className="cursor-pointer border-b border-[#e0e3e5] bg-[#eef1f4]"
+                                            className="cursor-pointer border-b border-line bg-[#eef1f4] dark:bg-fill-strong"
                                         >
                                             <td className="px-3 py-2 align-middle">
                                                 <input
@@ -1581,14 +1581,14 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                             </td>
                                             <td colSpan={showAteLaterColumn ? 8 : 7} className="px-3 py-2 text-sm">
                                                 <span className="inline-flex items-center gap-2">
-                                                    <span className="font-semibold text-[#191c1e]">{groupLabel(section.groupId)}</span>
-                                                    <span className="text-xs tabular-nums text-[#5e3f3a]">
+                                                    <span className="font-semibold text-fg">{groupLabel(section.groupId)}</span>
+                                                    <span className="text-xs tabular-nums text-fg-muted">
                                                         {section.selectedIds.length}/{section.employees.length}
                                                     </span>
                                                     {caseCode && (
                                                         <span
                                                             title={t("fieldOtCase")}
-                                                            className={caseCode === "TH3" ? th3PillClassName : "inline-flex items-center rounded-full border border-[#e0e3e5] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#5e3f3a]"}
+                                                            className={caseCode === "TH3" ? th3PillClassName : "inline-flex items-center rounded-full border border-line bg-card px-1.5 py-0.5 text-[10px] font-semibold text-fg-muted"}
                                                         >
                                                             {caseCode}
                                                         </span>
@@ -1624,7 +1624,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                 onClick={(event) => {
                                                     if (!isSubmitting && !isControlClick(event)) toggleEmployee(employee.id);
                                                 }}
-                                                className={`cursor-pointer border-b border-[#f1f5f9] transition-colors ${checked ? "bg-[#fff4f2]" : "bg-white even:bg-[#f2f4f7] hover:bg-[#e8ecf1]"}`}
+                                                className={`cursor-pointer border-b border-line-soft transition-colors ${checked ? "bg-brand-tint" : "bg-card even:bg-fill-alt hover:bg-hover"}`}
                                             >
                                                 <td className="px-3 py-2 align-top">
                                                     <input
@@ -1636,7 +1636,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                     />
                                                 </td>
                                                 <td className="whitespace-nowrap px-3 py-2 align-top text-sm">
-                                                    <span className={overlappingEmployeeIds.includes(employee.id) ? "line-through text-[#930006]" : "text-[#191c1e]"}>
+                                                    <span className={overlappingEmployeeIds.includes(employee.id) ? "line-through text-danger" : "text-fg"}>
                                                         <span className="mr-1.5 font-semibold">{employee.code}</span>
                                                         {employee.lastName} {employee.firstName}
                                                     </span>
@@ -1686,21 +1686,21 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                 </section>
                 </div>
 
-                                <div className="sticky bottom-0 z-20 flex justify-end gap-3 border-t border-[#e0e3e5] bg-[#f8fafc]/95 py-3 backdrop-blur">
+                                <div className="sticky bottom-0 z-20 flex justify-end gap-3 border-t border-line bg-sunken/95 py-3 backdrop-blur">
                     {resubmitKind != null && (
                         <input
                             value={resubmitReason}
                             onChange={(event) => setResubmitReason(event.target.value)}
                             placeholder={t("resubmitReasonPlaceholder")}
                             disabled={isSubmitting}
-                            className="h-10 min-w-0 flex-1 rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                            className="h-10 min-w-0 flex-1 rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                         />
                     )}
                     <button
                         type="button"
                         onClick={() => router.back()}
                         disabled={isSubmitting}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {t("cancelButton")}
                     </button>
@@ -1715,18 +1715,18 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
             </form>
 
             {isDeadlineDialogOpen && holidayDeadline && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center" onKeyDown={(e) => e.key === "Escape" && setDismissedDeadlineKey(holidayDeadlineKey)}>
+                <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in" onKeyDown={(e) => e.key === "Escape" && setDismissedDeadlineKey(holidayDeadlineKey)}>
                     <div className="fixed inset-0 bg-black/40" onClick={() => setDismissedDeadlineKey(holidayDeadlineKey)} />
-                    <div role="alertdialog" aria-modal="true" aria-labelledby="holiday-sign-title" className="z-60 mx-4 w-full max-w-md rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl">
-                        <h3 id="holiday-sign-title" className="mb-3 flex items-center gap-2 text-lg font-semibold text-[#191c1e]">
-                            <AlertTriangle className="h-5 w-5 shrink-0 text-[#930006]" />
+                    <div role="alertdialog" aria-modal="true" aria-labelledby="holiday-sign-title" className="z-60 mx-4 w-full max-w-md rounded-xl border border-line bg-card p-6 shadow-xl">
+                        <h3 id="holiday-sign-title" className="mb-3 flex items-center gap-2 text-lg font-semibold text-fg">
+                            <AlertTriangle className="h-5 w-5 shrink-0 text-danger" />
                             {t("holidaySignTitle")}
                             <InfoTooltip text={t("holidaySignReason")} />
                         </h3>
-                        <p className="mb-3 text-sm font-semibold text-[#930006]">
+                        <p className="mb-3 text-sm font-semibold text-danger">
                             {t(today > holidayDeadline ? "holidaySignOverdue" : "holidaySignDueToday", { deadline: formatDeadline(holidayDeadline) })}
                         </p>
-                        <ul className="mb-5 list-disc space-y-1 pl-5 text-sm text-[#5e3f3a]">
+                        <ul className="mb-5 list-disc space-y-1 pl-5 text-sm text-fg-muted">
                             <li>{t("holidaySignRuleWeekend")}</li>
                             <li>{t("holidaySignRuleOther")}</li>
                         </ul>
@@ -1752,7 +1752,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                     hasSecondaryPassword === false && (
                         <>
                             {t("secondaryPasswordMissingHint")}{" "}
-                            <Link href="/ot/secondary-password" className="font-semibold underline hover:text-[#e3000f]">
+                            <Link href="/ot/secondary-password" className="font-semibold underline hover:text-brand">
                                 {t("setupLink")}
                             </Link>
                         </>

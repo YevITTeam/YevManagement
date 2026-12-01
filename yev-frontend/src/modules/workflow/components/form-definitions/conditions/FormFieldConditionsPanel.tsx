@@ -8,6 +8,7 @@ import { FormDefinitionApi } from "@/modules/workflow/api/form-definition.api";
 import type { FormFieldDto } from "@/modules/workflow/types/form-field.dto";
 import { ConditionOperator, ConditionEffect, type ReplaceFormFieldConditionItemDto } from "@/modules/workflow/types/form-field-condition.dto";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 import { EmptyState } from "@/components/common/EmptyState";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 import { getApiErrorMessage } from "@/lib/apiError";
@@ -17,8 +18,9 @@ interface FormFieldConditionsPanelProps {
 }
 
 const fieldBaseClassName =
-    "h-9 rounded-lg border border-[#e0e3e5] bg-white px-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-9 rounded-lg border border-line bg-card px-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 const selectClassName = `${fieldBaseClassName} w-full`;
+const triggerClassName = `${selectClassName} pr-8`;
 
 // Target/Source must be saved fields (FKs to FormFields.Id), not unsaved ones from the fields tab. No autosave.
 export default function FormFieldConditionsPanel({ formDefinitionId }: FormFieldConditionsPanelProps) {
@@ -110,12 +112,30 @@ export default function FormFieldConditionsPanel({ formDefinitionId }: FormField
     }
 
     if (error) {
-        return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>;
+        return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>;
     }
 
     if (fields.length < 2) {
-        return <div className="rounded-lg border border-[#f5d0a9] bg-[#fff4e5] px-4 py-3 text-sm text-[#9a5b00]">{t("needAtLeastTwoFields")}</div>;
+        return <div className="rounded-lg border border-warn-line bg-warn-tint px-4 py-3 text-sm text-warn">{t("needAtLeastTwoFields")}</div>;
     }
+
+    const fieldOptions = fields.map((f) => ({ value: f.id, label: f.labelVn }));
+    const operatorOptions = [
+        { value: ConditionOperator.Equals, label: t("operatorEquals") },
+        { value: ConditionOperator.NotEquals, label: t("operatorNotEquals") },
+        { value: ConditionOperator.Contains, label: t("operatorContains") },
+        { value: ConditionOperator.GreaterThan, label: t("operatorGreaterThan") },
+        { value: ConditionOperator.LessThan, label: t("operatorLessThan") },
+        { value: ConditionOperator.Between, label: t("operatorBetween") },
+        { value: ConditionOperator.IsEmpty, label: t("operatorIsEmpty") },
+        { value: ConditionOperator.IsNotEmpty, label: t("operatorIsNotEmpty") },
+    ];
+    const effectOptions = [
+        { value: ConditionEffect.Show, label: t("effectShow") },
+        { value: ConditionEffect.Hide, label: t("effectHide") },
+        { value: ConditionEffect.Require, label: t("effectRequire") },
+        { value: ConditionEffect.ReadOnly, label: t("effectReadOnly") },
+    ];
 
     return (
         <div className="space-y-4">
@@ -123,7 +143,7 @@ export default function FormFieldConditionsPanel({ formDefinitionId }: FormField
                 <button
                     type="button"
                     onClick={addRow}
-                    className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                    className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                 >
                     <Plus className="h-3.5 w-3.5" /> {t("addCondition")}
                 </button>
@@ -138,7 +158,7 @@ export default function FormFieldConditionsPanel({ formDefinitionId }: FormField
             </div>
 
             {items.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-[#e0e3e5]">
+                <div className="rounded-lg border border-dashed border-line">
                     <EmptyState icon={GitBranch} title={t("noConditions")} />
                 </div>
             ) : (
@@ -148,59 +168,44 @@ export default function FormFieldConditionsPanel({ formDefinitionId }: FormField
                         const needsCompareValue = item.operator !== ConditionOperator.IsEmpty && item.operator !== ConditionOperator.IsNotEmpty;
 
                         return (
-                            <div key={index} className="rounded-lg border border-[#e0e3e5] bg-white p-3">
+                            <div key={index} className="rounded-lg border border-line bg-card p-3">
                                 <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:flex sm:flex-wrap sm:items-end">
                                     <label className="block sm:w-48">
-                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("conditionTarget")}</span>
-                                        <select
+                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("conditionTarget")}</span>
+                                        <StyledSelect<number>
+                                            options={fieldOptions}
                                             value={item.targetFieldId}
-                                            onChange={(event) => updateRow(index, { targetFieldId: Number(event.target.value) })}
-                                            className={selectClassName}
-                                        >
-                                            {fields.map((f) => (
-                                                <option key={f.id} value={f.id}>
-                                                    {f.labelVn}
-                                                </option>
-                                            ))}
-                                        </select>
+                                            onChange={(targetFieldId) => updateRow(index, { targetFieldId })}
+                                            triggerClassName={triggerClassName}
+                                            ariaLabel={t("conditionTarget")}
+                                        />
                                     </label>
 
                                     <label className="block sm:w-48">
-                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("conditionSource")}</span>
-                                        <select
+                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("conditionSource")}</span>
+                                        <StyledSelect<number>
+                                            options={fieldOptions}
                                             value={item.sourceFieldId}
-                                            onChange={(event) => updateRow(index, { sourceFieldId: Number(event.target.value) })}
-                                            className={selectClassName}
-                                        >
-                                            {fields.map((f) => (
-                                                <option key={f.id} value={f.id}>
-                                                    {f.labelVn}
-                                                </option>
-                                            ))}
-                                        </select>
+                                            onChange={(sourceFieldId) => updateRow(index, { sourceFieldId })}
+                                            triggerClassName={triggerClassName}
+                                            ariaLabel={t("conditionSource")}
+                                        />
                                     </label>
 
                                     <label className="block sm:w-36">
-                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("conditionOperator")}</span>
-                                        <select
+                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("conditionOperator")}</span>
+                                        <StyledSelect<ConditionOperator>
+                                            options={operatorOptions}
                                             value={item.operator}
-                                            onChange={(event) => updateRow(index, { operator: Number(event.target.value) as ConditionOperator })}
-                                            className={selectClassName}
-                                        >
-                                            <option value={ConditionOperator.Equals}>{t("operatorEquals")}</option>
-                                            <option value={ConditionOperator.NotEquals}>{t("operatorNotEquals")}</option>
-                                            <option value={ConditionOperator.Contains}>{t("operatorContains")}</option>
-                                            <option value={ConditionOperator.GreaterThan}>{t("operatorGreaterThan")}</option>
-                                            <option value={ConditionOperator.LessThan}>{t("operatorLessThan")}</option>
-                                            <option value={ConditionOperator.Between}>{t("operatorBetween")}</option>
-                                            <option value={ConditionOperator.IsEmpty}>{t("operatorIsEmpty")}</option>
-                                            <option value={ConditionOperator.IsNotEmpty}>{t("operatorIsNotEmpty")}</option>
-                                        </select>
+                                            onChange={(operator) => updateRow(index, { operator })}
+                                            triggerClassName={triggerClassName}
+                                            ariaLabel={t("conditionOperator")}
+                                        />
                                     </label>
 
                                     {needsCompareValue && (
                                         <label className="block sm:w-36">
-                                            <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">
+                                            <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">
                                                 {t("conditionCompareValue")}
                                             </span>
                                             <input
@@ -213,7 +218,7 @@ export default function FormFieldConditionsPanel({ formDefinitionId }: FormField
 
                                     {needsCompareValue2 && (
                                         <label className="block sm:w-36">
-                                            <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">
+                                            <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">
                                                 {t("conditionCompareValue2")}
                                             </span>
                                             <input
@@ -225,21 +230,18 @@ export default function FormFieldConditionsPanel({ formDefinitionId }: FormField
                                     )}
 
                                     <label className="block sm:w-36">
-                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("conditionEffect")}</span>
-                                        <select
+                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("conditionEffect")}</span>
+                                        <StyledSelect<ConditionEffect>
+                                            options={effectOptions}
                                             value={item.effect}
-                                            onChange={(event) => updateRow(index, { effect: Number(event.target.value) as ConditionEffect })}
-                                            className={selectClassName}
-                                        >
-                                            <option value={ConditionEffect.Show}>{t("effectShow")}</option>
-                                            <option value={ConditionEffect.Hide}>{t("effectHide")}</option>
-                                            <option value={ConditionEffect.Require}>{t("effectRequire")}</option>
-                                            <option value={ConditionEffect.ReadOnly}>{t("effectReadOnly")}</option>
-                                        </select>
+                                            onChange={(effect) => updateRow(index, { effect })}
+                                            triggerClassName={triggerClassName}
+                                            ariaLabel={t("conditionEffect")}
+                                        />
                                     </label>
 
                                     <label className="block">
-                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("conditionLogicGroup")}</span>
+                                        <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("conditionLogicGroup")}</span>
                                         <input
                                             type="number"
                                             min={1}
@@ -254,7 +256,7 @@ export default function FormFieldConditionsPanel({ formDefinitionId }: FormField
                                         onClick={() => removeRow(index)}
                                         title={t("removeCondition")}
                                         aria-label={t("removeCondition")}
-                                        className="col-span-2 flex h-9 w-9 cursor-pointer items-center justify-center justify-self-end rounded-md text-[#930006] transition hover:bg-[#fff4f2] sm:ml-auto"
+                                        className="col-span-2 flex h-9 w-9 cursor-pointer items-center justify-center justify-self-end rounded-md text-danger transition hover:bg-brand-tint sm:ml-auto"
                                     >
                                         <Trash2 className="h-4 w-4" />
                                     </button>

@@ -13,15 +13,15 @@ Lệnh này chỉ ép đi đúng thứ tự — **không chép lại luật** (m
 ## Trước khi viết dòng code nào
 
 1. **Đọc `docs/docs-fe/DESIGN_SYSTEM.md` cả file** (đọc trọn được).
-2. **Màu = arbitrary hex theo `DESIGN_SYSTEM.md` §1** (`bg-[#e3000f]`, `text-[#191c1e]`…). `tailwind.config.ts` có khai token (`brand-red`, `surface`…) nhưng dự án chạy **Tailwind v4 không có `@config`**, nên
-   các class token đó **không sinh CSS** — đừng dùng chúng, đừng "khôi phục" chúng. Không đổi bảng màu, không thêm token/font/thang spacing mới.
+2. **Màu = class token theo `DESIGN_SYSTEM.md` §1** (`bg-card`, `text-fg`, `border-line`…, khai trong `globals.css`, tự đổi theo giao diện tối);
+   hex chỉ cho nền nút đỏ và màu lẻ kèm `dark:`. Không đổi bảng màu, không thêm token/font/thang spacing mới.
 3. **Tìm component có sẵn trước khi dựng mới**: `yev-frontend/src/components/ui/`,
    `yev-frontend/src/components/common/`. Đã có thì dùng, chỉ tạo mới khi thật sự chưa có.
 4. Màn danh sách CRUD → **theo blueprint `§5`**, đừng vẽ bố cục mới. Khuôn mẫu code:
    `yev-frontend/src/modules/pc-management/components/branches/` (`docs/docs-fe/frontend-conventions.md §3`).
 
 Báo một dòng kết quả audit trước khi đi tiếp, ví dụ:
-> Audit: màu hex theo DESIGN_SYSTEM §1 (token tailwind.config không hoạt động ở Tailwind v4); đã có `SearchableSelect`, `TimePicker24h`; màn CRUD → blueprint §5.
+> Audit: màu token theo DESIGN_SYSTEM §1 (có giao diện tối); đã có `SearchableSelect`, `TimePicker24h`; màn CRUD → blueprint §5.
 
 Rồi làm tiếp mục **"Gọi `evon:ui-ux`"** bên dưới — kết quả audit này chính là thứ điền vào ràng buộc truyền cho skill.
 
@@ -38,16 +38,16 @@ Rồi làm tiếp mục **"Gọi `evon:ui-ux`"** bên dưới — kết quả au
 ## Gọi `evon:ui-ux` — làm ngay sau audit, trước khi code
 
 Gọi skill `evon:ui-ux` bằng Skill tool, `args` = việc cần làm + khối ràng buộc dưới đây (điền phần trong `<>`).
-Khối này phải đi kèm vì skill đó tự audit `globals.css` — file gần như trống, không khai token màu — và sẽ tự chọn token/màu riêng nếu không được báo.
+Khối này phải đi kèm vì skill đó sẽ tự chọn token/màu riêng nếu không được báo.
 
 ```
 <việc cần làm>
 
 Ràng buộc của dự án — ưu tiên hơn mọi mặc định của skill:
 - Design system là docs/docs-fe/DESIGN_SYSTEM.md (đã đọc). Lệch thì DESIGN_SYSTEM.md thắng.
-- Audit đã chạy xong, đừng áp token của skill. Màu của dự án là hex trực tiếp trong class (bg-[#e3000f], text-[#191c1e],
-  border-[#e0e3e5]… — bảng ở DESIGN_SYSTEM.md §1); KHÔNG dùng class token như bg-brand-red/text-muted vì Tailwind v4
-  ở đây không nạp tailwind.config.ts. Font Inter. Không thêm token, font, thang spacing mới.
+- Audit đã chạy xong, đừng áp token của skill. Màu của dự án là class token khai trong src/app/[locale]/globals.css
+  (bg-card, bg-sunken, text-fg, text-fg-muted, border-line, text-brand… — bảng ở DESIGN_SYSTEM.md §1), tự đổi theo
+  giao diện tối; không bg-white, không hex trung tính; nền nút đỏ giữ bg-[#e3000f]. Font Inter. Không thêm token, font, thang spacing mới.
 - Dùng component có sẵn ở yev-frontend/src/components/ui và common: <liệt kê cái liên quan đã tìm thấy>.
 - Ưu tiên tối giản: bỏ mô tả/nhãn/khung thừa, tối ưu diện tích cho nội dung chính (DESIGN_SYSTEM §0, §4.10).
 - Text hiển thị tiếng Việt; comment code tiếng Anh, 1 dòng (tối đa 2), chỉ nói vì sao.

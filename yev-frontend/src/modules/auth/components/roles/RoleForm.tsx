@@ -36,24 +36,24 @@ export default function RoleForm({ initial, onCancel, onSubmit }: Props) {
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                     Tên vai trò<RequiredMark />
                 </label>
                 <input
                     value={roleName}
                     onChange={(e) => setRoleName(e.target.value)}
-                    className="h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                    className="h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                     placeholder="ví dụ: Admin, Manager"
                     required
                 />
             </div>
 
             <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">Mô tả (tuỳ chọn)</label>
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">Mô tả (tuỳ chọn)</label>
                 <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="block w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                    className="block w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                     rows={3}
                 />
             </div>
@@ -63,7 +63,7 @@ export default function RoleForm({ initial, onCancel, onSubmit }: Props) {
                     <button
                         type="button"
                         onClick={onCancel}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                     >
                         Huỷ
                     </button>

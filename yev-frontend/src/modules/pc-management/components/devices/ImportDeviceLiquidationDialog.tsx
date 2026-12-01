@@ -127,21 +127,21 @@ export default function ImportDeviceLiquidationDialog({
         : localSkippedRows;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={handleClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="import-device-liquidation-title"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-4xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-4xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div>
-                        <h3 id="import-device-liquidation-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="import-device-liquidation-title" className="text-lg font-semibold text-fg">
                             Nhập thanh lý hàng loạt
                         </h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">
+                        <p className="mt-1 text-xs text-fg-muted">
                             Chọn file danh sách mã máy (1 cột &quot;Mã máy&quot;) để chuyển hàng loạt thiết bị đang
                             &quot;Chờ thanh lý&quot; sang &quot;Đã thanh lý&quot;. Thiết bị sẽ bị gỡ hết IP và ẩn email
                             sau khi thanh lý.
@@ -151,7 +151,7 @@ export default function ImportDeviceLiquidationDialog({
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -160,21 +160,21 @@ export default function ImportDeviceLiquidationDialog({
 
                 {result ? (
                     <div className="flex-1 overflow-auto p-6">
-                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-sm">
-                            <span className="font-semibold text-[#16a34a]">Đã thanh lý {result.liquidatedCount} thiết bị</span>
-                            <span className="text-[#5e3f3a]">Đã gỡ IP: {result.releasedIpCount}</span>
-                            <span className="text-[#5e3f3a]">Đã gỡ phần mềm: {result.releasedSoftwareCount}</span>
-                            <span className={allSkippedRows.length > 0 ? "font-semibold text-[#930006]" : "text-[#5e3f3a]"}>
+                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-line bg-sunken px-4 py-3 text-sm">
+                            <span className="font-semibold text-[#16a34a] dark:text-ok">Đã thanh lý {result.liquidatedCount} thiết bị</span>
+                            <span className="text-fg-muted">Đã gỡ IP: {result.releasedIpCount}</span>
+                            <span className="text-fg-muted">Đã gỡ phần mềm: {result.releasedSoftwareCount}</span>
+                            <span className={allSkippedRows.length > 0 ? "font-semibold text-danger" : "text-fg-muted"}>
                                 Bỏ qua (lỗi): {allSkippedRows.length}
                             </span>
                         </div>
 
                         {allSkippedRows.length > 0 && (
                             <div>
-                                <h4 className="mb-2 text-sm font-semibold text-[#930006]">Dòng bị bỏ qua</h4>
+                                <h4 className="mb-2 text-sm font-semibold text-danger">Dòng bị bỏ qua</h4>
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#fff4f2] font-semibold uppercase tracking-[0.1em] text-[#930006]">
+                                        <tr className="border-b border-line bg-brand-tint font-semibold uppercase tracking-[0.1em] text-danger">
                                             <th className="whitespace-nowrap px-3 py-2">Dòng</th>
                                             <th className="whitespace-nowrap px-3 py-2">Mã máy</th>
                                             <th className="px-3 py-2">Lỗi</th>
@@ -182,10 +182,10 @@ export default function ImportDeviceLiquidationDialog({
                                     </thead>
                                     <tbody>
                                         {allSkippedRows.map((row) => (
-                                            <tr key={row.rowNumber} className="border-b border-[#f1f5f9]">
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.deviceCode}</td>
-                                                <td className="px-3 py-2 text-[#930006]">{row.errors.join("; ")}</td>
+                                            <tr key={row.rowNumber} className="border-b border-line-soft">
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.deviceCode}</td>
+                                                <td className="px-3 py-2 text-danger">{row.errors.join("; ")}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -195,19 +195,19 @@ export default function ImportDeviceLiquidationDialog({
                     </div>
                 ) : (
                     <>
-                        <div className="flex flex-wrap items-center gap-3 border-b border-[#e0e3e5] p-4">
+                        <div className="flex flex-wrap items-center gap-3 border-b border-line p-4">
                             <input
                                 ref={fileInputRef}
                                 type="file"
                                 accept=".xlsx,.xls,.csv"
                                 onChange={handleFileChange}
                                 disabled={isBusy}
-                                className="flex-1 text-sm text-[#191c1e] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#f8fafc] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#191c1e] hover:file:bg-[#f2f4f6]"
+                                className="flex-1 text-sm text-fg file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sunken file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-fg hover:file:bg-fill"
                             />
                             <a
                                 href="/assets/file-samples/ImportDeviceLiquidation.xlsx"
                                 download="ImportDeviceLiquidation.xlsx"
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                                className="cursor-pointer rounded-lg border border-line bg-sunken px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                             >
                                 Tải file mẫu
                             </a>
@@ -215,34 +215,34 @@ export default function ImportDeviceLiquidationDialog({
                                 type="button"
                                 onClick={handlePreview}
                                 disabled={!file || isBusy}
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isPreviewing ? "Đang xem trước..." : "Xem trước"}
                             </button>
                         </div>
 
                         {summary && (
-                            <div className="flex flex-wrap items-center gap-4 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-xs font-semibold">
-                                <span className="text-[#191c1e]">Tổng: {summary.totalRows} dòng</span>
-                                <span className="text-[#16a34a]">Hợp lệ: {summary.validRows}</span>
-                                <span className={summary.invalidRows > 0 ? "text-[#930006]" : "text-[#5e3f3a]"}>
+                            <div className="flex flex-wrap items-center gap-4 border-b border-line bg-sunken px-4 py-3 text-xs font-semibold">
+                                <span className="text-fg">Tổng: {summary.totalRows} dòng</span>
+                                <span className="text-[#16a34a] dark:text-ok">Hợp lệ: {summary.validRows}</span>
+                                <span className={summary.invalidRows > 0 ? "text-danger" : "text-fg-muted"}>
                                     Lỗi: {summary.invalidRows}
                                 </span>
                                 {summary.invalidRows > 0 && (
-                                    <span className="text-[#930006]">— Các dòng lỗi sẽ tự bị bỏ qua khi xác nhận thanh lý.</span>
+                                    <span className="text-danger">— Các dòng lỗi sẽ tự bị bỏ qua khi xác nhận thanh lý.</span>
                                 )}
                             </div>
                         )}
 
                         <div className="flex-1 overflow-auto p-2">
                             {rows.length === 0 ? (
-                                <div className="px-4 py-12 text-center text-sm text-[#5e3f3a]">
+                                <div className="px-4 py-12 text-center text-sm text-fg-muted">
                                     {isPreviewing ? "Đang đọc file..." : "Chưa có dữ liệu xem trước. Chọn file rồi bấm \"Xem trước\"."}
                                 </div>
                             ) : (
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line bg-sunken font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                             <th className="whitespace-nowrap px-3 py-2">Dòng</th>
                                             <th className="whitespace-nowrap px-3 py-2">Mã máy</th>
                                             <th className="whitespace-nowrap px-3 py-2">Trạng thái hiện tại</th>
@@ -253,14 +253,14 @@ export default function ImportDeviceLiquidationDialog({
                                         {rows.map((row) => (
                                             <tr
                                                 key={row.rowNumber}
-                                                className={`border-b border-[#f1f5f9] ${!row.isValid ? "bg-[#fff4f2]" : ""}`}
+                                                className={`border-b border-line-soft ${!row.isValid ? "bg-brand-tint" : ""}`}
                                             >
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.deviceCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.currentStatusText}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.deviceCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.currentStatusText}</td>
                                                 <td className="px-3 py-2">
                                                     {!row.isValid ? (
-                                                        <span className="text-[#930006]">{row.errors.join("; ")}</span>
+                                                        <span className="text-danger">{row.errors.join("; ")}</span>
                                                     ) : (
                                                         "-"
                                                     )}
@@ -274,12 +274,12 @@ export default function ImportDeviceLiquidationDialog({
                     </>
                 )}
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {result ? "Đóng" : "Huỷ"}
                     </button>

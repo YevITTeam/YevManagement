@@ -84,26 +84,26 @@ export default function FormCategoryCoordinatorsDialog({ formCategory, onClose }
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !isSaving && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="form-category-coordinators-title"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border border-line bg-card p-6 shadow-xl"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
+                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
                     <div>
-                        <h3 id="form-category-coordinators-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="form-category-coordinators-title" className="text-lg font-semibold text-fg">
                             {t("coordinatorsTitle")}
                         </h3>
-                        <p className="mt-1 text-sm text-[#5e3f3a]">{formCategory.nameVn}</p>
+                        <p className="mt-1 text-sm text-fg-muted">{formCategory.nameVn}</p>
                     </div>
                     <button
                         type="button"
                         onClick={() => !isSaving && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -111,51 +111,51 @@ export default function FormCategoryCoordinatorsDialog({ formCategory, onClose }
                 </div>
 
                 {isLoading ? (
-                    <div className="py-10 text-center text-sm text-[#5e3f3a]">{tCommon("loading")}</div>
+                    <div className="py-10 text-center text-sm text-fg-muted">{tCommon("loading")}</div>
                 ) : error ? (
-                    <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 ) : (
                     <>
                         <div className="relative mb-3">
-                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8f94]" />
+                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle" />
                             <input
                                 value={keyword}
                                 onChange={(event) => setKeyword(event.target.value)}
                                 placeholder={t("coordinatorsSearchPlaceholder")}
-                                className="h-10 w-full rounded-lg border border-[#e0e3e5] bg-white pl-9 pr-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                className="h-10 w-full rounded-lg border border-line bg-card pl-9 pr-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                             />
                         </div>
 
-                        <div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-[#e0e3e5]">
+                        <div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-line">
                             {filteredEmployees.length === 0 ? (
-                                <div className="px-4 py-6 text-center text-sm text-[#5e3f3a]">{t("coordinatorsNoData")}</div>
+                                <div className="px-4 py-6 text-center text-sm text-fg-muted">{t("coordinatorsNoData")}</div>
                             ) : (
                                 filteredEmployees.map((employee) => (
                                     <label
                                         key={employee.id}
-                                        className="flex cursor-pointer items-center gap-3 border-b border-[#f1f5f9] px-4 py-2.5 text-sm last:border-b-0 hover:bg-[#f8fafc]"
+                                        className="flex cursor-pointer items-center gap-3 border-b border-line-soft px-4 py-2.5 text-sm last:border-b-0 hover:bg-sunken"
                                     >
                                         <input
                                             type="checkbox"
                                             checked={selectedIds.has(employee.id)}
                                             onChange={() => toggle(employee.id)}
                                             disabled={isSaving}
-                                            className="h-4 w-4 rounded border-[#e0e3e5] text-[#e3000f] focus:ring-[#e3000f]"
+                                            className="h-4 w-4 rounded border-line text-brand focus:ring-[#e3000f]"
                                         />
-                                        <span className="text-[#191c1e]">{employee.fullName}</span>
-                                        <span className="text-xs text-[#8a8f94]">({employee.employeeCode})</span>
+                                        <span className="text-fg">{employee.fullName}</span>
+                                        <span className="text-xs text-fg-subtle">({employee.employeeCode})</span>
                                     </label>
                                 ))
                             )}
                         </div>
 
-                        <div className="mt-4 flex items-center gap-3 border-t border-[#e0e3e5] pt-4">
-                            <p className="mr-auto text-xs text-[#5e3f3a]">{t("coordinatorsSelectedCount", { count: selectedIds.size })}</p>
+                        <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+                            <p className="mr-auto text-xs text-fg-muted">{t("coordinatorsSelectedCount", { count: selectedIds.size })}</p>
                             <button
                                 type="button"
                                 onClick={onClose}
                                 disabled={isSaving}
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {tCommon("cancel")}
                             </button>

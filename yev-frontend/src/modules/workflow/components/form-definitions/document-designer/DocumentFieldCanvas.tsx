@@ -236,8 +236,8 @@ const DocumentFieldCanvas = forwardRef<DocumentFieldCanvasHandle, DocumentFieldC
     return (
         <div
             ref={wrapperRef}
-            className={`relative overflow-x-auto rounded-xl border-2 bg-white shadow-sm transition-colors ${
-                isDragOver ? "border-[#e3000f]/60 bg-[#fff4f2]" : "border-transparent"
+            className={`light relative overflow-x-auto rounded-xl border-2 bg-card shadow-sm transition-colors ${
+                isDragOver ? "border-brand/60 bg-brand-tint" : "border-transparent"
             }`}
         >
             <div

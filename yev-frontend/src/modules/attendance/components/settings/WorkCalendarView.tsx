@@ -6,15 +6,15 @@ import { useLocale, useTranslations } from "next-intl";
 import { WorkCalendarDayType, type WorkCalendarDayDto } from "@/modules/attendance/types/work-calendar.dto";
 
 const DAY_TYPE_CELL_CLASS: Record<WorkCalendarDayType, string> = {
-    [WorkCalendarDayType.PublicHoliday]: "bg-[#bfdbfe] font-semibold text-[#1e3a8a]",
-    [WorkCalendarDayType.SpecialHoliday]: "bg-[#f5d0a9] font-semibold text-[#9a5b00]",
-    [WorkCalendarDayType.Sunday]: "font-semibold text-[#e3000f]",
+    [WorkCalendarDayType.PublicHoliday]: "bg-[#bfdbfe] font-semibold text-[#1e3a8a] dark:bg-blue-900/60 dark:text-blue-200",
+    [WorkCalendarDayType.SpecialHoliday]: "bg-warn-line font-semibold text-warn",
+    [WorkCalendarDayType.Sunday]: "font-semibold text-brand",
 };
 
 const LEGEND_SWATCH_CLASS: Record<WorkCalendarDayType, string> = {
-    [WorkCalendarDayType.PublicHoliday]: "bg-[#bfdbfe]",
-    [WorkCalendarDayType.SpecialHoliday]: "bg-[#f5d0a9]",
-    [WorkCalendarDayType.Sunday]: "bg-white ring-1 ring-[#e3000f]",
+    [WorkCalendarDayType.PublicHoliday]: "bg-[#bfdbfe] dark:bg-blue-900/60",
+    [WorkCalendarDayType.SpecialHoliday]: "bg-warn-line",
+    [WorkCalendarDayType.Sunday]: "bg-card ring-1 ring-[#e3000f]",
 };
 
 const LEGEND_ORDER = [WorkCalendarDayType.PublicHoliday, WorkCalendarDayType.SpecialHoliday, WorkCalendarDayType.Sunday] as const;
@@ -56,7 +56,7 @@ export default function WorkCalendarView({ year, days, onDayClick }: { year: num
 
     return (
         <div className="mt-3">
-            <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#5e3f3a]">
+            <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-fg-muted">
                 {LEGEND_ORDER.map((dayType) => (
                     <span key={dayType} className="inline-flex items-center gap-1.5">
                         <span className={`inline-block h-3 w-3 rounded-sm ${LEGEND_SWATCH_CLASS[dayType]}`} />
@@ -65,7 +65,7 @@ export default function WorkCalendarView({ year, days, onDayClick }: { year: num
                 ))}
             </div>
 
-            {days.length === 0 && <p className="mb-3 text-xs text-[#9a5b00]">{t("calendarEmpty", { year })}</p>}
+            {days.length === 0 && <p className="mb-3 text-xs text-warn">{t("calendarEmpty", { year })}</p>}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {Array.from({ length: 12 }, (_, monthIndex) => {
@@ -78,11 +78,11 @@ export default function WorkCalendarView({ year, days, onDayClick }: { year: num
                     ];
 
                     return (
-                        <div key={month} className="rounded-lg border border-[#e0e3e5] bg-white p-2.5">
-                            <h3 className="mb-1.5 text-xs font-semibold capitalize text-[#191c1e]">{monthFormatter.format(new Date(Date.UTC(year, monthIndex, 1)))}</h3>
+                        <div key={month} className="rounded-lg border border-line bg-card p-2.5">
+                            <h3 className="mb-1.5 text-xs font-semibold capitalize text-fg">{monthFormatter.format(new Date(Date.UTC(year, monthIndex, 1)))}</h3>
                             <div className="grid grid-cols-7 gap-0.5 text-center text-[11px]">
                                 {weekdayLabels.map((label, index) => (
-                                    <span key={label} className={`py-0.5 font-semibold ${index === 0 ? "text-[#e3000f]" : "text-[#8a8f94]"}`}>
+                                    <span key={label} className={`py-0.5 font-semibold ${index === 0 ? "text-brand" : "text-fg-subtle"}`}>
                                         {label}
                                     </span>
                                 ))}
@@ -91,9 +91,9 @@ export default function WorkCalendarView({ year, days, onDayClick }: { year: num
                                     const key = toDateKey(year, month, day);
                                     const entry = dayByDate.get(key);
                                     const title = entry ? `${dayTypeLabel[entry.dayType]}${entry.note ? ` — ${entry.note}` : ""}` : undefined;
-                                    const className = `rounded py-0.5 ${entry ? DAY_TYPE_CELL_CLASS[entry.dayType] : "text-[#191c1e]"} ${key === todayKey ? "ring-2 ring-[#e3000f]" : ""}`;
+                                    const className = `rounded py-0.5 ${entry ? DAY_TYPE_CELL_CLASS[entry.dayType] : "text-fg"} ${key === todayKey ? "ring-2 ring-[#e3000f]" : ""}`;
                                     return onDayClick ? (
-                                        <button key={key} type="button" title={title} onClick={() => onDayClick(key)} className={`${className} cursor-pointer hover:ring-1 hover:ring-[#5e3f3a]`}>
+                                        <button key={key} type="button" title={title} onClick={() => onDayClick(key)} className={`${className} cursor-pointer hover:ring-1 hover:ring-fg-muted`}>
                                             {day}
                                         </button>
                                     ) : (

@@ -12,6 +12,7 @@ import { AccessTargetType, type ReplaceFormAccessItemDto } from "@/modules/workf
 import type { OrgUnitTreeDto } from "@/modules/workflow/types/org-unit.dto";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 import { EmptyState } from "@/components/common/EmptyState";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 import { getApiErrorMessage } from "@/lib/apiError";
@@ -21,7 +22,7 @@ interface FormAccessesPanelProps {
 }
 
 const selectClassName =
-    "h-9 w-full rounded-lg border border-[#e0e3e5] bg-white px-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-9 w-full rounded-lg border border-line bg-card px-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 // Parent units indented by tree depth.
 function flattenOrgUnits(nodes: OrgUnitTreeDto[], depth = 0): SelectOption[] {
@@ -112,7 +113,7 @@ export default function FormAccessesPanel({ formDefinitionId }: FormAccessesPane
     }
 
     if (error) {
-        return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>;
+        return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>;
     }
 
     return (
@@ -121,7 +122,7 @@ export default function FormAccessesPanel({ formDefinitionId }: FormAccessesPane
                 <button
                     type="button"
                     onClick={addRow}
-                    className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                    className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                 >
                     <Plus className="h-3.5 w-3.5" /> {t("addAccess")}
                 </button>
@@ -136,28 +137,30 @@ export default function FormAccessesPanel({ formDefinitionId }: FormAccessesPane
             </div>
 
             {items.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-[#e0e3e5]">
+                <div className="rounded-lg border border-dashed border-line">
                     <EmptyState icon={ShieldCheck} title={t("noAccesses")} />
                 </div>
             ) : (
                 <div className="space-y-3">
                     {items.map((item, index) => (
-                        <div key={index} className="flex flex-wrap items-end gap-x-3 gap-y-2.5 rounded-lg border border-[#e0e3e5] bg-white p-3">
+                        <div key={index} className="flex flex-wrap items-end gap-x-3 gap-y-2.5 rounded-lg border border-line bg-card p-3">
                             <label className="block w-40 shrink-0">
-                                <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("accessTargetType")}</span>
-                                <select
+                                <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("accessTargetType")}</span>
+                                <StyledSelect<AccessTargetType>
+                                    options={[
+                                        { value: AccessTargetType.Employee, label: t("targetTypeEmployee") },
+                                        { value: AccessTargetType.OrgUnit, label: t("targetTypeOrgUnit") },
+                                        { value: AccessTargetType.Role, label: t("targetTypeRole") },
+                                    ]}
                                     value={item.targetType}
-                                    onChange={(event) => changeTargetType(index, Number(event.target.value) as AccessTargetType)}
-                                    className={selectClassName}
-                                >
-                                    <option value={AccessTargetType.Employee}>{t("targetTypeEmployee")}</option>
-                                    <option value={AccessTargetType.OrgUnit}>{t("targetTypeOrgUnit")}</option>
-                                    <option value={AccessTargetType.Role}>{t("targetTypeRole")}</option>
-                                </select>
+                                    onChange={(targetType) => changeTargetType(index, targetType)}
+                                    triggerClassName={`${selectClassName} pr-8`}
+                                    ariaLabel={t("accessTargetType")}
+                                />
                             </label>
 
                             <div className="order-last w-full min-w-0 sm:order-none sm:w-auto sm:max-w-md sm:flex-1">
-                                <span className="mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]">{t("accessTarget")}</span>
+                                <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("accessTarget")}</span>
                                 {item.targetType === AccessTargetType.Employee && (
                                     <SearchableSelect
                                         options={employeeOptions}
@@ -192,7 +195,7 @@ export default function FormAccessesPanel({ formDefinitionId }: FormAccessesPane
                                 onClick={() => removeRow(index)}
                                 title={t("removeAccess")}
                                 aria-label={t("removeAccess")}
-                                className="ml-auto flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#930006] transition hover:bg-[#fff4f2] sm:ml-0"
+                                className="ml-auto flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-danger transition hover:bg-brand-tint sm:ml-0"
                             >
                                 <Trash2 className="h-4 w-4" />
                             </button>

@@ -137,7 +137,7 @@ function RootDropZone({ label }: { label: string }) {
         <div
             ref={setNodeRef}
             className={`mb-2 rounded-lg border border-dashed px-3 py-2 text-center text-xs transition-colors ${
-                isOver ? "border-[#e3000f] bg-[#fff4f2] text-[#e3000f]" : "border-[#c9cdd1] text-[#8a8f94]"
+                isOver ? "border-brand bg-brand-tint text-brand" : "border-fg-faint text-fg-subtle"
             }`}
         >
             {label}
@@ -155,7 +155,7 @@ interface LevelInfo {
 const LEVEL_ICONS: LucideIcon[] = [Landmark, Factory, Briefcase, UsersRound];
 
 const rowActionClassName =
-    "flex size-7 cursor-pointer items-center justify-center rounded-md text-[#5e3f3a] transition hover:bg-[#e6e9ec] hover:text-[#191c1e]";
+    "flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-muted transition hover:bg-fill-deep hover:text-fg";
 
 interface TreeNodeProps {
     node: OrgUnitTreeDto;
@@ -201,7 +201,7 @@ function TreeNode({ node, levels, collapsedIds, canManage, selectedId, onSelect,
                     setDropRef(element);
                 }}
                 className={`group flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors ${
-                    isSelected ? "bg-[#f2f4f6]" : "hover:bg-[#f8fafc]"
+                    isSelected ? "bg-fill" : "hover:bg-sunken"
                 } ${isOver ? "ring-2 ring-[#e3000f]" : ""} ${isDragging ? "opacity-40" : ""}`}
             >
                 {canManage && (
@@ -212,7 +212,7 @@ function TreeNode({ node, levels, collapsedIds, canManage, selectedId, onSelect,
                         {...attributes}
                         title={t("dragHandleUnit")}
                         aria-label={t("dragHandleUnit")}
-                        className="flex size-5 shrink-0 cursor-grab touch-none items-center justify-center rounded text-[#8a8f94] opacity-0 transition hover:bg-[#eceef0] group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+                        className="flex size-5 shrink-0 cursor-grab touch-none items-center justify-center rounded text-fg-subtle opacity-0 transition hover:bg-fill-strong group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
                     >
                         <GripVertical className="size-3.5" />
                     </button>
@@ -222,7 +222,7 @@ function TreeNode({ node, levels, collapsedIds, canManage, selectedId, onSelect,
                     onClick={() => onToggle(node.id)}
                     disabled={!hasBody}
                     aria-expanded={hasBody ? expanded : undefined}
-                    className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#5e3f3a] transition hover:bg-[#eceef0] hover:text-[#191c1e] disabled:pointer-events-none disabled:opacity-0"
+                    className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-muted transition hover:bg-fill-strong hover:text-fg disabled:pointer-events-none disabled:opacity-0"
                 >
                     {expanded ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
                 </button>
@@ -230,20 +230,20 @@ function TreeNode({ node, levels, collapsedIds, canManage, selectedId, onSelect,
                 <span
                     title={level?.name}
                     className={`flex size-7 shrink-0 items-center justify-center rounded-md ${
-                        level?.isTop ? "bg-[#fff4f2] text-[#e3000f]" : "bg-[#f2f4f6] text-[#5e3f3a]"
+                        level?.isTop ? "bg-brand-tint text-brand" : "bg-fill text-fg-muted"
                     }`}
                 >
                     <LevelIcon className="size-4" />
                 </span>
 
                 <button type="button" onClick={() => onSelect(node.id)} className="min-w-0 cursor-pointer truncate text-left text-sm">
-                    <span className="font-semibold text-[#191c1e]">{node.nameVn}</span>
-                    {node.nameJp && <span className="ml-2 text-xs text-[#5e3f3a]">{node.nameJp}</span>}
+                    <span className="font-semibold text-fg">{node.nameVn}</span>
+                    {node.nameJp && <span className="ml-2 text-xs text-fg-muted">{node.nameJp}</span>}
                 </button>
 
-                <span className="hidden shrink-0 font-mono text-xs text-[#8a8f94] sm:inline">{node.code}</span>
+                <span className="hidden shrink-0 font-mono text-xs text-fg-subtle sm:inline">{node.code}</span>
                 {hasMembers && (
-                    <span className="inline-flex shrink-0 items-center gap-1 text-xs tabular-nums text-[#5e3f3a]" title={t("memberCountTitle")}>
+                    <span className="inline-flex shrink-0 items-center gap-1 text-xs tabular-nums text-fg-muted" title={t("memberCountTitle")}>
                         <Users className="size-3.5" /> {node.members.length}
                     </span>
                 )}
@@ -267,7 +267,7 @@ function TreeNode({ node, levels, collapsedIds, canManage, selectedId, onSelect,
                             onClick={() => onDelete(node)}
                             title={tCommon("delete")}
                             aria-label={tCommon("delete")}
-                            className="flex size-7 cursor-pointer items-center justify-center rounded-md text-[#930006] transition hover:bg-[#fff4f2]"
+                            className="flex size-7 cursor-pointer items-center justify-center rounded-md text-danger transition hover:bg-brand-tint"
                         >
                             <Trash2 className="size-3.5" />
                         </button>
@@ -276,7 +276,7 @@ function TreeNode({ node, levels, collapsedIds, canManage, selectedId, onSelect,
             </div>
 
             {hasBody && expanded && (
-                <div className="ml-5 border-l border-[#e0e3e5] pl-3">
+                <div className="motion-safe:animate-pop-in ml-5 border-l border-line pl-3">
                     <OrgUnitMemberTree members={node.members} orgUnitId={node.id} draggable={canManage} />
                     {node.children.map((child) => (
                         <TreeNode
@@ -523,13 +523,13 @@ export default function OrgUnitList() {
     return (
         <div className="space-y-4">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                <h1 className="text-lg font-semibold text-[#191c1e]">{t("title")}</h1>
+                <h1 className="text-lg font-semibold text-fg">{t("title")}</h1>
 
                 <div className="flex flex-wrap items-center gap-2">
                     <button
                         onClick={() => fetchAll()}
                         disabled={isLoading}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                     >
                         <RefreshCw className="h-3.5 w-3.5" /> {tCommon("refresh")}
                     </button>
@@ -546,43 +546,43 @@ export default function OrgUnitList() {
             </div>
 
             {orgLevels.length === 0 && !isLoading && (
-                <div className="rounded-xl border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">
+                <div className="rounded-xl border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">
                     {t("noOrgLevelWarning")}
                 </div>
             )}
 
             <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd} onDragCancel={() => setDragging(null)}>
             <div className={view === "list" ? "grid gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start" : ""}>
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 {error && (
-                    <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 )}
 
                 {tree.length > 0 && (
-                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-sunken px-4 py-2.5">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                             <div className="relative">
-                                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8a8f94]" />
+                                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" />
                                 <input
                                     type="text"
                                     value={search}
                                     onChange={(event) => setSearch(event.target.value)}
                                     placeholder={t("searchPlaceholder")}
                                     aria-label={t("searchPlaceholder")}
-                                    className="h-8 w-64 rounded-lg border border-[#e0e3e5] bg-white pl-9 pr-8 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                    className="h-8 w-64 rounded-lg border border-line bg-card pl-9 pr-8 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                 />
                                 {isSearching && (
                                     <button
                                         type="button"
                                         onClick={() => setSearch("")}
                                         aria-label={t("clearSearch")}
-                                        className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-[#5e3f3a] transition hover:bg-[#eceef0] hover:text-[#191c1e]"
+                                        className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-fg-muted transition hover:bg-fill-strong hover:text-fg"
                                     >
                                         <X className="size-3.5" />
                                     </button>
                                 )}
                             </div>
-                            <p className="text-sm tabular-nums text-[#5e3f3a]">
+                            <p className="text-sm tabular-nums text-fg-muted">
                                 {t("treeSummary", { units: countUnits(visibleTree), members: employeeIds.size })}
                             </p>
                         </div>
@@ -603,7 +603,7 @@ export default function OrgUnitList() {
                                 disabled={isSearching || foldableIds.length === 0}
                                 title={t("collapseAll")}
                                 aria-label={t("collapseAll")}
-                                className="flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-2.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#e6e9ec] disabled:cursor-not-allowed disabled:opacity-50 sm:px-3"
+                                className="flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-2.5 text-xs font-semibold text-fg transition hover:bg-fill-deep disabled:cursor-not-allowed disabled:opacity-50 sm:px-3"
                             >
                                 <ChevronsDownUp className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{t("collapseAll")}</span>
                             </button>
@@ -613,7 +613,7 @@ export default function OrgUnitList() {
                                 disabled={isSearching || collapsedIds.size === 0}
                                 title={t("expandAll")}
                                 aria-label={t("expandAll")}
-                                className="flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-2.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#e6e9ec] disabled:cursor-not-allowed disabled:opacity-50 sm:px-3"
+                                className="flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-2.5 text-xs font-semibold text-fg transition hover:bg-fill-deep disabled:cursor-not-allowed disabled:opacity-50 sm:px-3"
                             >
                                 <ChevronsUpDown className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{t("expandAll")}</span>
                             </button>
@@ -623,7 +623,7 @@ export default function OrgUnitList() {
                     </div>
                 )}
 
-                <div className={view === "list" ? "p-3" : ""}>
+                <div key={view} className={`motion-safe:animate-page-in ${view === "list" ? "p-3" : ""}`}>
                     {view === "list" && dragging?.kind === "unit" && <RootDropZone label={t("dropRoot")} />}
                     {isLoading && tree.length === 0 && (
                         <div className="space-y-2 p-5">
@@ -658,7 +658,7 @@ export default function OrgUnitList() {
             {view === "list" && (
                 <aside
                     ref={detailRef}
-                    className={`scroll-mt-3 overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm lg:sticky lg:top-4 ${
+                    className={`scroll-mt-3 overflow-hidden rounded-xl motion-safe:animate-page-in border border-line bg-card shadow-sm lg:sticky lg:top-4 ${
                         selectedNode ? "" : "hidden lg:block"
                     }`}
                 >
@@ -685,7 +685,7 @@ export default function OrgUnitList() {
             </div>
             <DragOverlay>
                 {dragging && (
-                    <div className="rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-sm font-medium text-[#191c1e] shadow-lg">
+                    <div className="rounded-lg border border-line bg-card px-3 py-1.5 text-sm font-medium text-fg shadow-lg">
                         {dragging.kind === "member" ? dragging.member.employeeFullName : dragging.unit.nameVn}
                     </div>
                 )}

@@ -48,33 +48,33 @@ export default function EmployeeSignatureConfirmPage() {
 
     return (
         <div className="mx-auto max-w-lg px-4 py-6 sm:py-12">
-            <div className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-6">
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("title")}</h1>
+            <div className="rounded-xl border border-line bg-card p-4 shadow-sm sm:p-6">
+                <h1 className="text-xl font-semibold text-fg">{t("title")}</h1>
 
-                {isLoading && <p className="mt-4 text-sm text-[#5e3f3a]">{t("loading")}</p>}
+                {isLoading && <p className="mt-4 text-sm text-fg-muted">{t("loading")}</p>}
 
                 {!isLoading && loadError && (
-                    <p className="mt-4 rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">
+                    <p className="mt-4 rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">
                         {loadError}
                     </p>
                 )}
 
                 {!isLoading && !loadError && preview && !confirmed && (
                     <div className="mt-4 space-y-4">
-                        <p className="text-sm text-[#5e3f3a]">
+                        <p className="text-sm text-fg-muted">
                             {t("accountLabel", { employeeFullName: preview.employeeFullName })}
                         </p>
                         {/* eslint-disable-next-line @next/next/no-img-element -- base64 data URI; next/image needs fixed width/height */}
                         <img
                             src={`data:image/png;base64,${preview.signatureImage}`}
                             alt={t("newSignatureAlt")}
-                            className="h-24 w-full rounded-lg border border-[#e0e3e5] bg-white object-contain"
+                            className="h-24 w-full rounded-lg border border-line bg-white object-contain"
                         />
-                        <p className="text-sm text-[#191c1e]">
+                        <p className="text-sm text-fg">
                             {t("confirmQuestion", { expiresAt: new Date(preview.expiresAt).toLocaleString("vi-VN") })}
                         </p>
                         {confirmError && (
-                            <p className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">
+                            <p className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">
                                 {confirmError}
                             </p>
                         )}

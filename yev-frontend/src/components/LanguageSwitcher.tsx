@@ -53,7 +53,7 @@ export default function LanguageSwitcher() {
   }, []);
 
   return (
-    <div className="flex items-center gap-1 rounded-lg border border-[#e0e3e5] bg-white p-1" aria-label={t("language")}>
+    <div className="flex items-center gap-1 rounded-lg border border-line bg-card p-1" aria-label={t("language")}>
       {LOCALES.map(({ code, label }) => (
         <button
           key={code}
@@ -63,7 +63,7 @@ export default function LanguageSwitcher() {
           className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition disabled:cursor-not-allowed ${
             locale === code
               ? "bg-[#e3000f] text-white"
-              : "text-[#5e3f3a] hover:bg-[#f2f4f6]"
+              : "text-fg-muted hover:bg-fill"
           }`}
         >
           {label}

@@ -41,23 +41,23 @@ export default function DocumentImportDropzone({ onClose, onImported }: Document
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !isConverting && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="document-import-title"
-                className="z-60 mx-4 w-full max-w-lg rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-xl sm:p-6"
+                className="z-60 mx-4 w-full max-w-lg rounded-xl border border-line bg-card p-4 shadow-xl sm:p-6"
             >
-                <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#e0e3e5] pb-4">
-                    <h3 id="document-import-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="mb-4 flex items-center justify-between gap-3 border-b border-line pb-4">
+                    <h3 id="document-import-title" className="text-lg font-semibold text-fg">
                         {t("importDocxTitle")}
                     </h3>
                     <button
                         type="button"
                         onClick={() => !isConverting && onClose()}
-                        className="shrink-0 cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="shrink-0 cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -78,7 +78,7 @@ export default function DocumentImportDropzone({ onClose, onImported }: Document
                     }}
                     onClick={() => !isConverting && inputRef.current?.click()}
                     className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-6 text-center sm:p-10 transition-colors ${
-                        isDragOver ? "border-[#e3000f] bg-[#fff4f2]" : "border-[#e0e3e5] hover:border-[#e3000f]/50"
+                        isDragOver ? "border-brand bg-brand-tint" : "border-line hover:border-brand/50"
                     } ${isConverting ? "pointer-events-none opacity-60" : ""}`}
                 >
                     <input
@@ -92,11 +92,11 @@ export default function DocumentImportDropzone({ onClose, onImported }: Document
                         }}
                     />
                     {isConverting ? (
-                        <Loader2 className="h-10 w-10 animate-spin text-[#e3000f]" />
+                        <Loader2 className="h-10 w-10 animate-spin text-brand" />
                     ) : (
-                        <UploadCloud className="h-10 w-10 text-[#8a8f94]" />
+                        <UploadCloud className="h-10 w-10 text-fg-subtle" />
                     )}
-                    <p className="text-sm font-semibold text-[#191c1e]">{isConverting ? t("importDocxConverting") : t("importDocxDropHint")}</p>
+                    <p className="text-sm font-semibold text-fg">{isConverting ? t("importDocxConverting") : t("importDocxDropHint")}</p>
                 </div>
             </div>
         </div>

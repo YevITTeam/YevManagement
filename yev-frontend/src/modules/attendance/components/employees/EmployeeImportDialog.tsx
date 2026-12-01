@@ -161,18 +161,18 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={handleClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="import-employee-title"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-6xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-6xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div className="flex items-center gap-1.5">
-                        <h3 id="import-employee-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="import-employee-title" className="text-lg font-semibold text-fg">
                             {t("importTitle")}
                         </h3>
                         <InfoTooltip text={t("importDescription")} />
@@ -181,7 +181,7 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -190,31 +190,31 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
 
                 {result ? (
                     <div className="flex-1 overflow-auto p-6">
-                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-sm">
+                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-line bg-sunken px-4 py-3 text-sm">
                             <span className="font-semibold text-emerald-600">
                                 {t("importCreatedCount", { count: result.createdEmployeeCount })}
                             </span>
-                            <span className="text-[#5e3f3a]">{t("importUpdatedCount", { count: result.updatedEmployeeCount })}</span>
+                            <span className="text-fg-muted">{t("importUpdatedCount", { count: result.updatedEmployeeCount })}</span>
                             {result.createdDepartmentCount > 0 && (
-                                <span className="text-[#5e3f3a]">{t("importNewDepartmentCount", { count: result.createdDepartmentCount })}</span>
+                                <span className="text-fg-muted">{t("importNewDepartmentCount", { count: result.createdDepartmentCount })}</span>
                             )}
                             {result.createdGroupCount > 0 && (
-                                <span className="text-[#5e3f3a]">{t("importNewGroupCount", { count: result.createdGroupCount })}</span>
+                                <span className="text-fg-muted">{t("importNewGroupCount", { count: result.createdGroupCount })}</span>
                             )}
                             {result.resignedCount > 0 && (
-                                <span className="text-[#930006]">{t("importRemovedCount", { count: result.resignedCount })}</span>
+                                <span className="text-danger">{t("importRemovedCount", { count: result.resignedCount })}</span>
                             )}
-                            <span className={result.skippedCount > 0 ? "font-semibold text-[#930006]" : "text-[#5e3f3a]"}>
+                            <span className={result.skippedCount > 0 ? "font-semibold text-danger" : "text-fg-muted"}>
                                 {t("importSkippedCount", { count: result.skippedCount })}
                             </span>
                         </div>
 
                         {result.skippedRows.length > 0 && (
                             <div>
-                                <h4 className="mb-2 text-sm font-semibold text-[#930006]">{t("importSkippedRowsTitle")}</h4>
+                                <h4 className="mb-2 text-sm font-semibold text-danger">{t("importSkippedRowsTitle")}</h4>
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#fff4f2] font-semibold uppercase tracking-[0.1em] text-[#930006]">
+                                        <tr className="border-b border-line bg-brand-tint font-semibold uppercase tracking-[0.1em] text-danger">
                                             <th className="whitespace-nowrap px-3 py-2">{t("importColRow")}</th>
                                             <th className="whitespace-nowrap px-3 py-2">{t("importColCode")}</th>
                                             <th className="px-3 py-2">{t("importColError")}</th>
@@ -222,10 +222,10 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                                     </thead>
                                     <tbody>
                                         {result.skippedRows.map((row) => (
-                                            <tr key={row.rowNumber} className="border-b border-[#f1f5f9]">
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.employeeCode}</td>
-                                                <td className="px-3 py-2 text-[#930006]">{row.errors.join("; ")}</td>
+                                            <tr key={row.rowNumber} className="border-b border-line-soft">
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.employeeCode}</td>
+                                                <td className="px-3 py-2 text-danger">{row.errors.join("; ")}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -235,8 +235,8 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                     </div>
                 ) : (
                     <>
-                        <div className="flex flex-wrap items-center gap-3 border-b border-[#e0e3e5] p-4">
-                            <div className="inline-flex shrink-0 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] p-0.5" role="radiogroup">
+                        <div className="flex flex-wrap items-center gap-3 border-b border-line p-4">
+                            <div className="inline-flex shrink-0 rounded-lg border border-line bg-sunken p-0.5" role="radiogroup">
                                 {([
                                     [EMPLOYEE_IMPORT_MODE.add, t("importModeAdd"), t("importModeAddHint")],
                                     [EMPLOYEE_IMPORT_MODE.overwrite, t("importModeOverwrite"), t("importModeOverwriteHint")],
@@ -250,7 +250,7 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                                         disabled={isBusy}
                                         onClick={() => handleModeChange(value)}
                                         className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed ${
-                                            mode === value ? "bg-white text-[#191c1e] shadow-sm" : "text-[#5e3f3a] hover:text-[#191c1e]"
+                                            mode === value ? "bg-card text-fg shadow-sm" : "text-fg-muted hover:text-fg"
                                         }`}
                                     >
                                         {label}
@@ -263,13 +263,13 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                                 accept=".xlsx"
                                 onChange={handleFileChange}
                                 disabled={isBusy}
-                                className="flex-1 text-sm text-[#191c1e] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#f8fafc] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#191c1e] hover:file:bg-[#f2f4f6]"
+                                className="flex-1 text-sm text-fg file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sunken file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-fg hover:file:bg-fill"
                             />
                             <button
                                 type="button"
                                 onClick={handlePreview}
                                 disabled={!file || isBusy}
-                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isPreviewing && <Loader2 className="h-4 w-4 animate-spin" />}
                                 {t("importPreviewButton")}
@@ -279,23 +279,23 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                         </div>
 
                         {summary && (
-                            <div className="flex flex-wrap items-center gap-4 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-xs font-semibold">
-                                <span className="text-[#191c1e]">{t("importSummaryTotal", { count: summary.totalRows })}</span>
+                            <div className="flex flex-wrap items-center gap-4 border-b border-line bg-sunken px-4 py-3 text-xs font-semibold">
+                                <span className="text-fg">{t("importSummaryTotal", { count: summary.totalRows })}</span>
                                 <span className="text-emerald-600">{t("importSummaryValid", { count: summary.validRows })}</span>
                                 <span
-                                    className={summary.invalidRows > 0 ? "text-[#930006]" : "text-[#5e3f3a]"}
+                                    className={summary.invalidRows > 0 ? "text-danger" : "text-fg-muted"}
                                     title={summary.invalidRows > 0 ? t("importSummaryHint") : undefined}
                                 >
                                     {t("importSummaryInvalid", { count: summary.invalidRows })}
                                 </span>
                                 {summary.newDepartmentCount > 0 && (
-                                    <span className="text-[#5e3f3a]">{t("importNewDepartmentCount", { count: summary.newDepartmentCount })}</span>
+                                    <span className="text-fg-muted">{t("importNewDepartmentCount", { count: summary.newDepartmentCount })}</span>
                                 )}
                                 {summary.newGroupCount > 0 && (
-                                    <span className="text-[#5e3f3a]">{t("importNewGroupCount", { count: summary.newGroupCount })}</span>
+                                    <span className="text-fg-muted">{t("importNewGroupCount", { count: summary.newGroupCount })}</span>
                                 )}
                                 {removedRows.length > 0 && (
-                                    <span className="text-[#930006]">{t("importRemovedCount", { count: removedRows.length })}</span>
+                                    <span className="text-danger">{t("importRemovedCount", { count: removedRows.length })}</span>
                                 )}
                             </div>
                         )}
@@ -314,7 +314,7 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                             ) : (
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line bg-sunken font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                             <th className="whitespace-nowrap px-3 py-2">{t("importColRow")}</th>
                                             <th className="whitespace-nowrap px-3 py-2">{t("importColCode")}</th>
                                             <th className="whitespace-nowrap px-3 py-2">{t("importColResolvedName")}</th>
@@ -329,25 +329,25 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                                         {rows.map((row) => (
                                             <tr
                                                 key={row.rowNumber}
-                                                className={`border-b border-[#f1f5f9] ${!row.isValid ? "bg-[#fff4f2]" : ""}`}
+                                                className={`border-b border-line-soft ${!row.isValid ? "bg-brand-tint" : ""}`}
                                             >
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.employeeCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.employeeCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {row.resolvedLastName ?? "-"} {row.resolvedFirstName ?? ""}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {[row.workshopCode, row.departmentCode].filter(Boolean).join(" · ") || "-"}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {row.groupCode ? `${row.groupCode} — ${row.groupNameVn ?? ""}` : "-"}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {[row.lineCode, row.teamCode, row.shiftTeamCode, row.staffKind, row.congDoan, row.taskName]
                                                         .filter(Boolean)
                                                         .join(" · ") || "-"}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     <span className="inline-flex gap-1">
                                                         {row.isNewEmployee && <IconFlag icon={UserPlus} label={t("importNewEmployeeTag")} tone="success" />}
                                                         {row.isNewDepartment && <IconFlag icon={Building2} label={t("importNewDepartmentTag")} tone="neutral" />}
@@ -355,7 +355,7 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                                                     </span>
                                                 </td>
                                                 <td className="px-3 py-2">
-                                                    {row.errors.length === 0 ? "-" : <div className="text-[#930006]">{row.errors.join("; ")}</div>}
+                                                    {row.errors.length === 0 ? "-" : <div className="text-danger">{row.errors.join("; ")}</div>}
                                                 </td>
                                             </tr>
                                         ))}
@@ -364,15 +364,15 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                             )}
                             {removedRows.length > 0 && (
                                 <div className="mt-4 px-1">
-                                    <h4 className="mb-2 text-sm font-semibold text-[#930006]">{t("importRemovedTitle")}</h4>
+                                    <h4 className="mb-2 text-sm font-semibold text-danger">{t("importRemovedTitle")}</h4>
                                     <table className="min-w-full border-collapse text-left text-xs">
                                         <tbody>
                                             {removedRows.map((row) => (
-                                                <tr key={row.employeeCode} className="border-b border-[#f1f5f9]">
-                                                    <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.employeeCode}</td>
-                                                    <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.fullName}</td>
-                                                    <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.groupNameVn ?? "-"}</td>
-                                                    <td className="w-full px-3 py-2 text-[#5e3f3a]">{row.lineCode ?? "-"}</td>
+                                                <tr key={row.employeeCode} className="border-b border-line-soft">
+                                                    <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.employeeCode}</td>
+                                                    <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.fullName}</td>
+                                                    <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.groupNameVn ?? "-"}</td>
+                                                    <td className="w-full px-3 py-2 text-fg-muted">{row.lineCode ?? "-"}</td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -383,12 +383,12 @@ export default function EmployeeImportDialog({ isOpen, onClose, onImported, expo
                     </>
                 )}
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {result ? tCommon("close") : tCommon("cancel")}
                     </button>

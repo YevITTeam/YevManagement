@@ -227,29 +227,29 @@ export default function DeviceListReportPrintDialog({ isOpen, onClose }: DeviceL
         }
     };
 
-    const labelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+    const labelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={onClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="print-report-title"
-                className="z-60 mx-4 flex max-h-[90vh] w-full max-w-3xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[90vh] w-full max-w-3xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-6 py-4">
+                <div className="flex items-center justify-between border-b border-line px-6 py-4">
                     <div>
-                        <h3 id="print-report-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="print-report-title" className="text-lg font-semibold text-fg">
                             Xuất báo cáo danh sách thiết bị
                         </h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">Lọc phạm vi rồi xuất báo cáo ra file PDF hoặc Excel.</p>
+                        <p className="mt-1 text-xs text-fg-muted">Lọc phạm vi rồi xuất báo cáo ra file PDF hoặc Excel.</p>
                     </div>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -315,11 +315,11 @@ export default function DeviceListReportPrintDialog({ isOpen, onClose }: DeviceL
                     </label>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 border-t border-[#e0e3e5] px-6 py-4">
-                    <div className="min-w-0 flex-1 text-sm text-[#5e3f3a]">
+                <div className="flex flex-wrap items-center gap-3 border-t border-line px-6 py-4">
+                    <div className="min-w-0 flex-1 text-sm text-fg-muted">
                         {visibleRows !== null ? (
                             <>
-                                Tìm thấy <strong className="text-[#191c1e]">{visibleRows.length}</strong> thiết bị khớp điều kiện lọc.
+                                Tìm thấy <strong className="text-fg">{visibleRows.length}</strong> thiết bị khớp điều kiện lọc.
                             </>
                         ) : (
                             "Bấm “Xem số lượng dữ liệu” để kiểm tra trước khi xuất."
@@ -329,14 +329,14 @@ export default function DeviceListReportPrintDialog({ isOpen, onClose }: DeviceL
                         type="button"
                         onClick={fetchReport}
                         disabled={isLoading}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isLoading ? "Đang tải..." : "Xem số lượng dữ liệu"}
                     </button>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                     >
                         Đóng
                     </button>
@@ -344,7 +344,7 @@ export default function DeviceListReportPrintDialog({ isOpen, onClose }: DeviceL
                         type="button"
                         onClick={handleExportExcel}
                         disabled={!visibleRows || visibleRows.length === 0 || isExportingExcel}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#16a34a] bg-white px-4 py-2 text-sm font-semibold text-[#15803d] transition hover:bg-[#f0fdf4] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#16a34a] bg-card px-4 py-2 text-sm font-semibold text-[#15803d] dark:text-ok transition hover:bg-[#f0fdf4] dark:hover:bg-ok-tint disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <FileSpreadsheet className="h-4 w-4" /> {isExportingExcel ? "Đang xuất..." : "Xuất Excel"}
                     </button>

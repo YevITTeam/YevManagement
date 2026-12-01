@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import type { OrgUnitDto } from "@/modules/workflow/types/org-unit.dto";
 import type { OrgLevelDto } from "@/modules/workflow/types/org-level.dto";
 import { useDialogReset } from "@/modules/common/hooks/useDialogReset";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 
 export interface OrgUnitFormValues {
     code: string;
@@ -36,9 +37,9 @@ interface OrgUnitFormProps {
     onSubmit: (values: OrgUnitFormValues) => void | Promise<void>;
 }
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 export default function OrgUnitForm({
     isOpen,
@@ -91,23 +92,23 @@ export default function OrgUnitForm({
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="org-unit-form-title"
-                className="z-60 mx-4 w-full max-w-md rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 w-full max-w-md rounded-xl border border-line bg-card p-6 shadow-xl"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                    <h3 id="org-unit-form-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                    <h3 id="org-unit-form-title" className="text-lg font-semibold text-fg">
                         {mode === "create" ? t("createTitle") : t("editTitle")}
                     </h3>
                     <button
                         type="button"
                         onClick={() => !loading && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -153,44 +154,25 @@ export default function OrgUnitForm({
 
                     <label className="block">
                         <span className={fieldLabelClassName}>{t("fieldOrgLevel")}</span>
-                        <select
+                        <StyledSelect
                             value={values.orgLevelId}
-                            onChange={(event) => setValues((current) => ({ ...current, orgLevelId: Number(event.target.value) }))}
+                            onChange={(orgLevelId) => setValues((current) => ({ ...current, orgLevelId }))}
                             disabled={loading}
-                            required
-                            className={fieldClassName}
-                        >
-                            <option value={0} disabled>
-                                {t("fieldOrgLevelPlaceholder")}
-                            </option>
-                            {orgLevels.map((level) => (
-                                <option key={level.id} value={level.id}>
-                                    {level.levelNumber} — {level.nameVn}
-                                </option>
-                            ))}
-                        </select>
+                            options={[
+                                { value: 0, label: t("fieldOrgLevelPlaceholder"), disabled: true },
+                                ...orgLevels.map((level) => ({ value: level.id, label: `${level.levelNumber} — ${level.nameVn}` })),
+                            ]}
+                        />
                     </label>
 
                     <label className="block">
                         <span className={fieldLabelClassName}>{t("fieldParent")}</span>
-                        <select
+                        <StyledSelect
                             value={values.parentId ?? 0}
-                            onChange={(event) =>
-                                setValues((current) => ({
-                                    ...current,
-                                    parentId: Number(event.target.value) === 0 ? null : Number(event.target.value),
-                                }))
-                            }
+                            onChange={(parentId) => setValues((current) => ({ ...current, parentId: parentId === 0 ? null : parentId }))}
                             disabled={loading}
-                            className={fieldClassName}
-                        >
-                            <option value={0}>{t("fieldParentNone")}</option>
-                            {parentOptions.map((option) => (
-                                <option key={option.id} value={option.id}>
-                                    {option.label}
-                                </option>
-                            ))}
-                        </select>
+                            options={[{ value: 0, label: t("fieldParentNone") }, ...parentOptions.map((option) => ({ value: option.id, label: option.label }))]}
+                        />
                     </label>
 
                     <label className="block">
@@ -209,7 +191,7 @@ export default function OrgUnitForm({
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {tCommon("cancel")}
                         </button>

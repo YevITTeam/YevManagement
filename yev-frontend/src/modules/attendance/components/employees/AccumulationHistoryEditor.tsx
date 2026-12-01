@@ -15,10 +15,10 @@ interface AccumulationHistoryEditorProps {
 }
 
 const inputClass =
-    "h-9 w-28 rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-9 w-28 rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 const monthInputClass =
-    "h-9 w-full rounded-lg border border-[#e0e3e5] bg-white px-2 text-center text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-9 w-full rounded-lg border border-line bg-card px-2 text-center text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
 
@@ -81,8 +81,8 @@ export default function AccumulationHistoryEditor({ data, onSaved, onCancel }: A
 
     return (
         <div className="space-y-3">
-            <div className="flex items-center justify-between rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-2.5">
-                <span className="text-sm font-semibold text-[#191c1e]">{t("yearTotalLabel")}</span>
+            <div className="flex items-center justify-between rounded-lg border border-line bg-sunken px-4 py-2.5">
+                <span className="text-sm font-semibold text-fg">{t("yearTotalLabel")}</span>
                 <span className="flex items-center gap-1.5">
                     <input
                         inputMode="decimal"
@@ -91,21 +91,21 @@ export default function AccumulationHistoryEditor({ data, onSaved, onCancel }: A
                         className={inputClass}
                         aria-label={t("yearTotalLabel")}
                     />
-                    <span className="text-xs text-[#8a8f94]">{tEmployee("unitHour")}</span>
+                    <span className="text-xs text-fg-subtle">{tEmployee("unitHour")}</span>
                 </span>
             </div>
-            {yearBelowMonths && <p className="text-xs text-[#930006]">{t("invalidYear")}</p>}
-            {!monthsValid && <p className="text-xs text-[#930006]">{t("invalidNumber")}</p>}
+            {yearBelowMonths && <p className="text-xs text-danger">{t("invalidYear")}</p>}
+            {!monthsValid && <p className="text-xs text-danger">{t("invalidNumber")}</p>}
 
-            <div className="flex items-center justify-between px-1 text-xs text-[#5e3f3a]">
+            <div className="flex items-center justify-between px-1 text-xs text-fg-muted">
                 <span title={t("initialDerived")}>{t("initialBalanceLabel")}</span>
-                <span className="font-semibold text-[#191c1e]">{round2(initialBalance)}h</span>
+                <span className="font-semibold text-fg">{round2(initialBalance)}h</span>
             </div>
 
             <div className="grid grid-cols-4 gap-2">
                 {monthTexts.map((text, index) => (
                     <label key={index} className="block">
-                        <span className="mb-0.5 block text-center text-[11px] font-semibold uppercase tracking-wide text-[#8a8f94]">
+                        <span className="mb-0.5 block text-center text-[11px] font-semibold uppercase tracking-wide text-fg-subtle">
                             {t("monthShort", { month: index + 1 })}
                         </span>
                         <input
@@ -124,7 +124,7 @@ export default function AccumulationHistoryEditor({ data, onSaved, onCancel }: A
                     type="button"
                     onClick={onCancel}
                     disabled={isSaving}
-                    className="h-10 cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                    className="h-10 cursor-pointer rounded-lg border border-line bg-card px-4 text-sm font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                 >
                     {tCommon("cancel")}
                 </button>

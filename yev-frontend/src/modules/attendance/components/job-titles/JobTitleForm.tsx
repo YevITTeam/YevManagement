@@ -29,9 +29,9 @@ const terminalLevelOptions = [0, 1, 2, 3];
 
 const emptyValues: JobTitleFormValues = { code: "", name: "", terminalLevel: 0 };
 
-const fieldLabelClassName = "mb-1 block text-xs font-semibold text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1 block text-xs font-semibold text-fg-muted";
 const fieldClassName =
-    "h-9 w-full rounded-md border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-9 w-full rounded-md border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 export default function JobTitleForm({ isOpen, mode, initial, loading = false, onClose, onSubmit }: JobTitleFormProps) {
     const t = useTranslations("Attendance.JobTitle");
@@ -72,25 +72,25 @@ export default function JobTitleForm({ isOpen, mode, initial, loading = false, o
     const isEdit = mode === "edit" && !!initial;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && !isSubmitting && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="job-title-form-title"
-                className={`z-60 mx-4 flex max-h-[88vh] w-full flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl ${
+                className={`z-60 mx-4 flex max-h-[88vh] w-full flex-col rounded-xl border border-line bg-card shadow-xl ${
                     isEdit ? "max-w-3xl" : "max-w-md"
                 }`}
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-5 py-3">
-                    <h3 id="job-title-form-title" className="text-base font-semibold text-[#191c1e]">
+                <div className="flex items-center justify-between border-b border-line px-5 py-3">
+                    <h3 id="job-title-form-title" className="text-base font-semibold text-fg">
                         {mode === "create" ? t("createTitle") : t("editTitle")}
                     </h3>
                     <button
                         type="button"
                         onClick={() => !loading && !isSubmitting && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -140,12 +140,12 @@ export default function JobTitleForm({ isOpen, mode, initial, loading = false, o
                         {isEdit && initial && <JobTitlePermissionSection ref={permissionRef} jobTitleId={initial.id} />}
                     </div>
 
-                    <div className="flex justify-end gap-2 border-t border-[#e0e3e5] px-5 py-3">
+                    <div className="flex justify-end gap-2 border-t border-line px-5 py-3">
                         <button
                             type="button"
                             onClick={onClose}
                             disabled={loading || isSubmitting}
-                            className="h-9 cursor-pointer rounded-md border border-[#e0e3e5] bg-white px-4 text-sm! font-semibold! text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-9 cursor-pointer rounded-md border border-line bg-card px-4 text-sm! font-semibold! text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {tCommon("cancel")}
                         </button>

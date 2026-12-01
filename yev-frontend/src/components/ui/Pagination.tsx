@@ -30,7 +30,7 @@ function buildPageItems(current: number, total: number): (number | "…")[] {
 }
 
 const arrowClassName =
-    "inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
+    "inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
 
 // Footer of a paged list: count on the left, `‹ 1 2 3 … ›` on the right. The page buttons collapse to
 // `‹ 2 / 9 ›` below `sm`, and the nav is omitted when there is a single page.
@@ -49,14 +49,14 @@ export function Pagination({ pageIndex, totalPages, onPageChange, disabled, summ
     };
 
     return (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#e0e3e5] px-4 py-2.5">
-            <p className="text-sm tabular-nums text-[#5e3f3a]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line px-4 py-2.5">
+            <p className="text-sm tabular-nums text-fg-muted">
                 <span className="hidden sm:inline">{summary}</span>
                 <span className="sm:hidden">{compactSummary}</span>
             </p>
             <div className="flex items-center gap-3">
                 {onPageSizeChange && pageSize !== undefined && (
-                    <label className="flex items-center gap-2 whitespace-nowrap text-sm text-[#5e3f3a]" title={tCommon("rowsPerPageTitle")}>
+                    <label className="flex items-center gap-2 whitespace-nowrap text-sm text-fg-muted" title={tCommon("rowsPerPageTitle")}>
                         {tCommon("rowsPerPage")}
                         <input
                             key={pageSize}
@@ -67,7 +67,7 @@ export function Pagination({ pageIndex, totalPages, onPageChange, disabled, summ
                             defaultValue={pageSize}
                             onBlur={(event) => commitPageSize(event.currentTarget)}
                             onKeyDown={(event) => event.key === "Enter" && commitPageSize(event.currentTarget)}
-                            className="h-9 w-16 rounded-md border border-[#e0e3e5] bg-white px-2 text-right text-sm tabular-nums text-[#191c1e] outline-none focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                            className="h-9 w-16 rounded-md border border-line bg-card px-2 text-right text-sm tabular-nums text-fg outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
                         />
                     </label>
                 )}
@@ -88,13 +88,13 @@ export function Pagination({ pageIndex, totalPages, onPageChange, disabled, summ
                         >
                             <ChevronLeft className="size-4" />
                         </button>
-                        <span className="inline-flex h-9 items-center px-2 text-sm font-medium tabular-nums text-[#191c1e] sm:hidden">
+                        <span className="inline-flex h-9 items-center px-2 text-sm font-medium tabular-nums text-fg sm:hidden">
                             {pageIndex} / {totalPages}
                         </span>
                         <span className="hidden items-center gap-1 sm:flex">
                             {buildPageItems(pageIndex, totalPages).map((item, index) =>
                                 item === "…" ? (
-                                    <span key={`gap-${index}`} className="inline-flex h-9 min-w-9 items-center justify-center text-sm text-[#6b7075]">
+                                    <span key={`gap-${index}`} className="inline-flex h-9 min-w-9 items-center justify-center text-sm text-fg-soft">
                                         …
                                     </span>
                                 ) : (
@@ -105,7 +105,7 @@ export function Pagination({ pageIndex, totalPages, onPageChange, disabled, summ
                                         aria-current={item === pageIndex ? "page" : undefined}
                                         onClick={() => onPageChange(item)}
                                         className={`inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg px-2 text-sm font-medium tabular-nums ${
-                                            item === pageIndex ? "bg-[#e6e9ec] text-[#191c1e]" : "text-[#191c1e]/70 hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                            item === pageIndex ? "bg-fill-deep text-fg" : "text-fg/70 hover:bg-fill hover:text-fg"
                                         }`}
                                     >
                                         {item}

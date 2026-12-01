@@ -41,13 +41,13 @@ import CoordinatorsBox, { type CoordinatorsBoxLabels } from "./CoordinatorsBox";
 
 const EMPTY_BORROWED: GroupBorrowedApproversDto = { candidates: [], creatorMustSign: false, stepwiseEdit: false };
 
-const sectionTitleClassName = "text-sm font-semibold text-[#191c1e]";
+const sectionTitleClassName = "text-sm font-semibold text-fg";
 // Compact trigger for the selects in this screen (default input trigger is too tall/wide for a tree UI).
 const compactSelectClassName =
-    "h-8 w-full rounded-md border border-[#e0e3e5] bg-white px-2.5 pr-8 text-xs! text-[#191c1e] outline-none transition focus:border-[#e3000f]";
+    "h-8 w-full rounded-md border border-line bg-card px-2.5 pr-8 text-xs! text-fg outline-none transition focus:border-brand";
 // Short dashed trigger matching the people-row add link; the panel still opens at full width.
 const addStepTriggerClassName =
-    "h-7 w-full rounded-md border border-dashed border-[#e0e3e5] bg-white px-2 pr-7 text-xs! text-[#5e3f3a] outline-none transition hover:bg-[#f2f4f6] focus:border-[#e3000f]";
+    "h-7 w-full rounded-md border border-dashed border-line bg-card px-2 pr-7 text-xs! text-fg-muted outline-none transition hover:bg-fill focus:border-brand";
 
 const toJobTitleOptions = (jobTitles: JobTitleDto[], codeWithRank: (code: string, rank: number) => string): SelectOption[] =>
     jobTitles.map((jt) => ({
@@ -828,7 +828,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
 
     return (
         <div className="space-y-4">
-            <section className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 shadow-sm">
+            <section className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-line bg-card px-3 py-2 shadow-sm">
                 {workshops.length > 0 && (
                     <div className="w-36 max-w-full">
                         <SearchableSelect
@@ -880,7 +880,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
             </section>
 
             {typeof departmentId !== "number" && !isLoadingOptions && (
-                <div className="rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+                <div className="rounded-xl border border-line bg-card shadow-sm">
                     <EmptyState icon={Building2} title={tDept("intro")} />
                 </div>
             )}
@@ -888,7 +888,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
             {typeof departmentId === "number" && (
                 // Left: the merged group → department pipeline; right: sticky coordinators panel, only when the user may see one.
                 <div className={`grid grid-cols-1 gap-4 ${showSidePanel ? "lg:grid-cols-[1fr_300px]" : ""}`}>
-                    <div className="@container order-2 space-y-4 rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm lg:order-1">
+                    <div className="@container order-2 space-y-4 rounded-xl border border-line bg-card p-4 shadow-sm lg:order-1">
                         {/* Intermediate levels — the form passes these first */}
                         <div>
                             <StepSectionHeader
@@ -905,7 +905,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                                     )
                                 }
                             >
-                                <Users className="h-4 w-4 text-[#e3000f]" />
+                                <Users className="h-4 w-4 text-brand" />
                                 <h3 className={sectionTitleClassName} title={tGroup("description")}>{tGroup("sectionTitle")}</h3>
                                 {typeof groupId === "number" && !isLoadingGroupSteps && isAdmin && (
                                     <IconButton icon={Layers} label={tGroup("applyTitle")} onClick={openApplyDialog} disabled={isSavingGroup} size="sm" />
@@ -913,7 +913,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                             </StepSectionHeader>
 
                             {typeof groupId !== "number" ? (
-                                <p className="text-sm italic text-[#8a8f94]">{tGroup("chooseGroupHint")}</p>
+                                <p className="text-sm italic text-fg-subtle">{tGroup("chooseGroupHint")}</p>
                             ) : isLoadingGroupSteps ? (
                                 loadingStepsSkeleton
                             ) : (
@@ -968,7 +968,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                                             ))}
                                     </ol>
 
-                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#e0e3e5] pt-3">
+                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3">
                                         {isAdmin && <div className="w-32">
                                             <SearchableSelect
                                                 options={toJobTitleOptions(availableGroupJobTitles, codeWithRank)}
@@ -978,7 +978,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                                                 triggerClassName={addStepTriggerClassName}
                                             />
                                         </div>}
-                                        <label className="flex cursor-pointer items-center gap-2 text-xs text-[#191c1e]" title={tGroup("creatorMustSignHint")}>
+                                        <label className="flex cursor-pointer items-center gap-2 text-xs text-fg" title={tGroup("creatorMustSignHint")}>
                                             <input
                                                 type="checkbox"
                                                 checked={groupBorrowed.creatorMustSign}
@@ -988,7 +988,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                                             />
                                             {tGroup("creatorMustSignLabel")}
                                         </label>
-                                        <label className="flex cursor-pointer items-center gap-2 text-xs text-[#191c1e]" title={tGroup("stepwiseEditHint")}>
+                                        <label className="flex cursor-pointer items-center gap-2 text-xs text-fg" title={tGroup("stepwiseEditHint")}>
                                             <input
                                                 type="checkbox"
                                                 checked={groupBorrowed.stepwiseEdit}
@@ -1002,9 +1002,9 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                                             {tGroup("stepwiseEditLabel")}
                                         </label>
                                     </div>
-                                    {isAdmin && groupSigningMinNotMet && <p className="text-xs text-[#930006]">{tGroup("intermediateMinHint")}</p>}
-                                    {isAdmin && groupLevelIncomplete && <p className="text-xs text-[#930006]">{tGroup("levelIncompleteHint")}</p>}
-                                    {isAdmin && groupRepeatedNames && <p className="text-xs text-[#930006]">{tGroup("levelRepeatedHint", { names: groupRepeatedNames })}</p>}
+                                    {isAdmin && groupSigningMinNotMet && <p className="text-xs text-danger">{tGroup("intermediateMinHint")}</p>}
+                                    {isAdmin && groupLevelIncomplete && <p className="text-xs text-danger">{tGroup("levelIncompleteHint")}</p>}
+                                    {isAdmin && groupRepeatedNames && <p className="text-xs text-danger">{tGroup("levelRepeatedHint", { names: groupRepeatedNames })}</p>}
 
                                 </>
                             )}
@@ -1013,7 +1013,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                         {/* Terminal levels — after the group block */}
                         <div>
                             <StepSectionHeader columns={deptSteps.length > 0 && <StepColumnHeaders />}>
-                                <Building2 className="h-4 w-4 text-[#e3000f]" />
+                                <Building2 className="h-4 w-4 text-brand" />
                                 <h3 className={sectionTitleClassName} title={tDept("description")}>{tDept("sectionTitle")}</h3>
                             </StepSectionHeader>
 
@@ -1022,7 +1022,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                             ) : (
                                 <>
                                     {deptSteps.length === 0 && (
-                                        <p className="mb-2 flex items-center gap-1.5 text-sm text-[#9a5b00]">
+                                        <p className="mb-2 flex items-center gap-1.5 text-sm text-warn">
                                             <TriangleAlert className="h-4 w-4 shrink-0" />
                                             {tDept("noSteps")}
                                         </p>
@@ -1066,7 +1066,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                                         </ol>
                                     )}
 
-                                    {isAdmin && <div className="flex flex-wrap items-center gap-2 border-t border-[#e0e3e5] pt-3">
+                                    {isAdmin && <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
                                         <div className="w-32">
                                             <SearchableSelect
                                                 options={toJobTitleOptions(availableDeptJobTitles, codeWithRank)}
@@ -1085,7 +1085,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
 
                     {showSidePanel && (
                     <aside className="order-1 space-y-4 lg:sticky lg:top-6 lg:order-2 lg:self-start">
-                        <div className="divide-y divide-[#e0e3e5] rounded-lg border border-[#e0e3e5] bg-white shadow-sm">
+                        <div className="divide-y divide-line rounded-lg border border-line bg-card shadow-sm">
                         {showGroupCoordinators && (
                             <CoordinatorsBox
                                 embedded
@@ -1131,7 +1131,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                 cancelLabel={tCommon("cancel")}
             >
                 <label className="block">
-                    <span className="mb-1 block text-xs font-medium text-[#5e3f3a]">{tGroup("applyLevelLabel")}</span>
+                    <span className="mb-1 block text-xs font-medium text-fg-muted">{tGroup("applyLevelLabel")}</span>
                     <SearchableSelect
                         options={groupSteps.map((s) => ({ value: s.jobTitleId, label: s.jobTitleName, searchText: s.jobTitleName.toLowerCase() }))}
                         value={applyLevelId}
@@ -1140,7 +1140,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                     />
                 </label>
                 <label className="block">
-                    <span className="mb-1 block text-xs font-medium text-[#5e3f3a]">{tGroup("applyPersonLabel")}</span>
+                    <span className="mb-1 block text-xs font-medium text-fg-muted">{tGroup("applyPersonLabel")}</span>
                     <SearchableSelect
                         options={buildMemberOptions(new Set())}
                         value={applyEmployeeId}
@@ -1149,7 +1149,7 @@ const ApprovalStepManager = forwardRef<ListHandle, ListToolbarProps>(function Ap
                     />
                 </label>
                 <div>
-                    <span className="mb-1 block text-xs font-medium text-[#5e3f3a]">{tGroup("fieldGroup")}</span>
+                    <span className="mb-1 block text-xs font-medium text-fg-muted">{tGroup("fieldGroup")}</span>
                     <MultiSelect
                         options={groupOptions.map((o) => ({ value: Number(o.value), label: o.label, searchText: o.searchText }))}
                         values={applyGroupIds}

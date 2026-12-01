@@ -49,21 +49,21 @@ export default function AccumulationHistoryModal({ employeeId, employeeLabel, ca
     );
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={onClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="accumulation-history-title"
-                className="z-60 mx-4 w-full max-h-[90vh] max-w-lg overflow-y-auto rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 w-full max-h-[90vh] max-w-lg overflow-y-auto rounded-xl border border-line bg-card p-6 shadow-xl"
             >
                 <div className="mb-4 flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                        <h2 id="accumulation-history-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h2 id="accumulation-history-title" className="text-lg font-semibold text-fg">
                             {t("modalTitle")}
                         </h2>
-                        <p className="text-sm text-[#5e3f3a]">{employeeLabel}</p>
+                        <p className="text-sm text-fg-muted">{employeeLabel}</p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
                         {canEdit && data && !isLoading && !isEditing && selectedMonth === null && (
@@ -77,7 +77,7 @@ export default function AccumulationHistoryModal({ employeeId, employeeLabel, ca
                                 setSelectedMonth(null);
                             }}
                             ariaLabel={t("fieldYear")}
-                            triggerClassName="h-9 rounded-lg border border-[#e0e3e5] bg-white px-2 pr-7 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                            triggerClassName="h-9 rounded-lg border border-line bg-card px-2 pr-7 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                             options={YEAR_OPTIONS.map((y) => ({ value: y, label: String(y) }))}
                         />
                         <button
@@ -85,7 +85,7 @@ export default function AccumulationHistoryModal({ employeeId, employeeLabel, ca
                             onClick={onClose}
                             aria-label={tCommon("close")}
                             title={tCommon("close")}
-                            className="cursor-pointer rounded-lg p-1 text-[#8a8f94] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                            className="cursor-pointer rounded-lg p-1 text-fg-subtle transition hover:bg-fill hover:text-fg"
                         >
                             <X className="h-5 w-5" />
                         </button>
@@ -102,7 +102,7 @@ export default function AccumulationHistoryModal({ employeeId, employeeLabel, ca
                         </div>
                     </div>
                 ) : error ? (
-                    <div className="py-8 text-center text-sm text-[#930006]">{error}</div>
+                    <div className="py-8 text-center text-sm text-danger">{error}</div>
                 ) : data ? (
                     isEditing ? (
                         <AccumulationHistoryEditor

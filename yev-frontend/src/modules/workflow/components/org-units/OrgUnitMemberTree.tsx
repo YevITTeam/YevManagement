@@ -24,12 +24,12 @@ function MemberContent({ member }: { member: OrgUnitTreeMemberDto }) {
     const t = useTranslations("Workflow.OrgUnit");
     return (
         <>
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#f2f4f6] text-xs font-semibold text-[#5e3f3a]">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-fill text-xs font-semibold text-fg-muted">
                 {initialOf(member.employeeFullName)}
             </span>
             <span className="min-w-0 truncate">
-                <span className="font-medium text-[#191c1e]">{member.employeeFullName}</span>
-                <span className="ml-2 text-xs text-[#5e3f3a]">{member.jobTitleNameVn ?? t("treeMemberNoJobTitle")}</span>
+                <span className="font-medium text-fg">{member.employeeFullName}</span>
+                <span className="ml-2 text-xs text-fg-muted">{member.jobTitleNameVn ?? t("treeMemberNoJobTitle")}</span>
             </span>
         </>
     );
@@ -54,7 +54,7 @@ function DraggableMemberRow({ member, orgUnitId }: { member: OrgUnitTreeMemberDt
                 {...attributes}
                 title={t("dragHandleMember")}
                 aria-label={t("dragHandleMember")}
-                className="flex size-5 shrink-0 cursor-grab touch-none items-center justify-center rounded text-[#8a8f94] opacity-0 transition hover:bg-[#eceef0] group-hover/member:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+                className="flex size-5 shrink-0 cursor-grab touch-none items-center justify-center rounded text-fg-subtle opacity-0 transition hover:bg-fill-strong group-hover/member:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
             >
                 <GripVertical className="size-3.5" />
             </button>

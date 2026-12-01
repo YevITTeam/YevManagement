@@ -103,25 +103,25 @@ export default function JobTitlePermissionSection({ jobTitleId, ref }: JobTitleP
     const allVisibleChecked = visiblePermissions.length > 0 && visiblePermissions.every((p) => selectedCodes.has(p.code));
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col gap-2 border-t border-[#e0e3e5] pt-3">
+        <div className="flex min-h-0 flex-1 flex-col gap-2 border-t border-line pt-3">
             <div className="flex flex-wrap items-center gap-2">
-                <h4 className="flex items-center gap-1.5 text-sm font-semibold text-[#191c1e]">
+                <h4 className="flex items-center gap-1.5 text-sm font-semibold text-fg">
                     {t("sectionTitle")}
                     <InfoTooltip text={t("description")} />
                 </h4>
                 {!isLoading && allowedPermissions.length > 0 && (
                     <>
-                        <span className="text-xs font-semibold text-[#5e3f3a]">
+                        <span className="text-xs font-semibold text-fg-muted">
                             {t("selectedCount", { count: allowedPermissions.filter((p) => selectedCodes.has(p.code)).length, total: allowedPermissions.length })}
                         </span>
                         <div className="relative ml-auto w-44">
-                            <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8a8f94]" />
+                            <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-subtle" />
                             <input
                                 value={keyword}
                                 onChange={(event) => setKeyword(event.target.value)}
                                 onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
                                 placeholder={t("searchPlaceholder")}
-                                className="h-7 w-full rounded-md border border-[#e0e3e5] bg-white pl-7 pr-2 text-xs! text-[#191c1e] outline-none transition focus:border-[#e3000f]"
+                                className="h-7 w-full rounded-md border border-line bg-card pl-7 pr-2 text-xs! text-fg outline-none transition focus:border-brand"
                             />
                         </div>
                         <IconButton
@@ -142,9 +142,9 @@ export default function JobTitlePermissionSection({ jobTitleId, ref }: JobTitleP
                     ))}
                 </div>
             ) : allowedPermissions.length === 0 ? (
-                <p className="text-sm text-[#5e3f3a]">{t("noAllowedPermissions")}</p>
+                <p className="text-sm text-fg-muted">{t("noAllowedPermissions")}</p>
             ) : (
-                <ul className="grid min-h-0 flex-1 auto-rows-min gap-x-2 gap-y-0.5 overflow-y-auto rounded-lg border border-[#e0e3e5] p-1.5 sm:grid-cols-2">
+                <ul className="grid min-h-0 flex-1 auto-rows-min gap-x-2 gap-y-0.5 overflow-y-auto rounded-lg border border-line p-1.5 sm:grid-cols-2">
                     {visiblePermissions.map((permission) => {
                         const checked = selectedCodes.has(permission.code);
                         return (
@@ -154,18 +154,18 @@ export default function JobTitlePermissionSection({ jobTitleId, ref }: JobTitleP
                                     onClick={() => handleToggle(permission.code)}
                                     title={permission.code}
                                     aria-pressed={checked}
-                                    className={`flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1 text-left text-[13px]! transition hover:bg-[#f2f4f6] ${
-                                        checked ? "bg-[#fff4f2]" : ""
+                                    className={`flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1 text-left text-[13px]! transition hover:bg-fill ${
+                                        checked ? "bg-brand-tint" : ""
                                     }`}
                                 >
                                     <span
                                         className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
-                                            checked ? "border-[#e3000f] bg-[#e3000f] text-white" : "border-[#8a8f94] bg-white"
+                                            checked ? "border-brand bg-[#e3000f] text-white" : "border-fg-subtle bg-card"
                                         }`}
                                     >
                                         {checked && <Check size={11} />}
                                     </span>
-                                    <span className="min-w-0 break-words text-[#191c1e]">{permission.description}</span>
+                                    <span className="min-w-0 break-words text-fg">{permission.description}</span>
                                 </button>
                             </li>
                         );

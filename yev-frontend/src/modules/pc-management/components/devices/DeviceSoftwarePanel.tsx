@@ -38,9 +38,9 @@ function toDateInputValue(value: string | null) {
     return value.slice(0, 10);
 }
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 export default function DeviceSoftwarePanel({ deviceId, deviceStatus, softwares, onChanged }: DeviceSoftwarePanelProps) {
     const [pickerOpen, setPickerOpen] = useState(false);
@@ -164,15 +164,15 @@ export default function DeviceSoftwarePanel({ deviceId, deviceStatus, softwares,
 
     return (
         <div className="space-y-6">
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                <div className="flex flex-col gap-3 border-b border-[#e0e3e5] bg-[#f8fafc] p-4 md:flex-row md:items-center md:justify-between">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                <div className="flex flex-col gap-3 border-b border-line bg-sunken p-4 md:flex-row md:items-center md:justify-between">
                     <div>
-                        <h3 className="text-base font-semibold text-[#191c1e]">Phần mềm đã cài</h3>
-                        <p className="mt-0.5 text-xs text-[#5e3f3a]">
+                        <h3 className="text-base font-semibold text-fg">Phần mềm đã cài</h3>
+                        <p className="mt-0.5 text-xs text-fg-muted">
                             {visibleSoftwares.length} / {softwares.length} phần mềm đang cài trên thiết bị.
                         </p>
                         {!canInstall && (
-                            <p className="mt-0.5 text-xs font-semibold text-[#930006]">
+                            <p className="mt-0.5 text-xs font-semibold text-danger">
                                 Thiết bị đang chờ thanh lý/đã thanh lý — không thể cài thêm phần mềm.
                             </p>
                         )}
@@ -181,7 +181,7 @@ export default function DeviceSoftwarePanel({ deviceId, deviceStatus, softwares,
                         <StyledSelect
                             value={priorityFilter}
                             onChange={setPriorityFilter}
-                            triggerClassName="h-9 w-44 rounded-lg border border-[#e0e3e5] bg-white px-3 pr-9 text-xs text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                            triggerClassName="h-9 w-44 rounded-lg border border-line bg-card px-3 pr-9 text-xs text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                             options={[
                                 { value: PRIORITY_FILTER_ALL, label: "Tất cả mức ưu tiên" },
                                 ...priorityOptions.values.map((value) => ({ value: String(value), label: `Ưu tiên ${value}` })),
@@ -202,7 +202,7 @@ export default function DeviceSoftwarePanel({ deviceId, deviceStatus, softwares,
                 <div className="overflow-x-auto">
                     <table className="min-w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                 <th className="whitespace-nowrap px-4 py-3">Tên phần mềm</th>
                                 <th className="whitespace-nowrap px-4 py-3">Ngày cài</th>
                                 <th className="whitespace-nowrap px-4 py-3">License key</th>
@@ -210,7 +210,7 @@ export default function DeviceSoftwarePanel({ deviceId, deviceStatus, softwares,
                                     <button
                                         type="button"
                                         onClick={togglePrioritySort}
-                                        className="cursor-pointer inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                        className="cursor-pointer inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted transition hover:text-fg"
                                         title="Sắp xếp theo ưu tiên"
                                     >
                                         Ưu tiên
@@ -224,22 +224,22 @@ export default function DeviceSoftwarePanel({ deviceId, deviceStatus, softwares,
                         <tbody>
                             {visibleSoftwares.length === 0 && (
                                 <tr>
-                                    <td colSpan={5} className="px-4 py-8 text-center text-sm text-[#5e3f3a]">
+                                    <td colSpan={5} className="px-4 py-8 text-center text-sm text-fg-muted">
                                         {softwares.length === 0 ? "Chưa cài phần mềm nào." : "Không có phần mềm phù hợp."}
                                     </td>
                                 </tr>
                             )}
                             {visibleSoftwares.map((item) => (
-                                <tr key={item.softwareId} className="border-b border-[#f1f5f9] bg-white even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
-                                    <td className="whitespace-nowrap px-4 py-3 text-sm font-semibold text-[#191c1e]">{item.softwareName}</td>
-                                    <td className="whitespace-nowrap px-4 py-3 text-sm text-[#5e3f3a]">{formatDate(item.installDate)}</td>
-                                    <td className="whitespace-nowrap px-4 py-3 text-sm text-[#5e3f3a]">{item.licenseKey || "-"}</td>
-                                    <td className="whitespace-nowrap px-4 py-3 text-right text-sm text-[#5e3f3a]">{item.softwarePriority ?? "—"}</td>
+                                <tr key={item.softwareId} className="border-b border-line-soft bg-card even:bg-fill-alt hover:bg-hover">
+                                    <td className="whitespace-nowrap px-4 py-3 text-sm font-semibold text-fg">{item.softwareName}</td>
+                                    <td className="whitespace-nowrap px-4 py-3 text-sm text-fg-muted">{formatDate(item.installDate)}</td>
+                                    <td className="whitespace-nowrap px-4 py-3 text-sm text-fg-muted">{item.licenseKey || "-"}</td>
+                                    <td className="whitespace-nowrap px-4 py-3 text-right text-sm text-fg-muted">{item.softwarePriority ?? "—"}</td>
                                     <td className="whitespace-nowrap px-4 py-3 text-right text-sm">
                                         <div className="inline-flex items-center gap-1.5">
                                             <button
                                                 onClick={() => openEdit(item)}
-                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-[#e0e3e5] text-[#5e3f3a] hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-line text-fg-muted hover:bg-fill hover:text-fg"
                                                 title="Sửa"
                                                 aria-label="Sửa"
                                             >
@@ -247,7 +247,7 @@ export default function DeviceSoftwarePanel({ deviceId, deviceStatus, softwares,
                                             </button>
                                             <button
                                                 onClick={() => setDeletingItem(item)}
-                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-[#e9bcb6] text-[#930006] hover:bg-[#fff4f2]"
+                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-brand-line text-danger hover:bg-brand-tint"
                                                 title="Gỡ"
                                                 aria-label="Gỡ"
                                             >
@@ -263,14 +263,14 @@ export default function DeviceSoftwarePanel({ deviceId, deviceStatus, softwares,
             </section>
 
             {editingItem && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center">
+                <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
                     <div className="fixed inset-0 bg-black/40" onClick={closeEdit} />
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="z-60 mx-4 max-h-[90vh] w-full max-w-sm overflow-y-auto rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                        className="z-60 mx-4 max-h-[90vh] w-full max-w-sm overflow-y-auto rounded-xl border border-line bg-card p-6 shadow-xl"
                     >
-                        <h3 className="mb-4 text-lg font-semibold text-[#191c1e]">Sửa: {editingItem.softwareName}</h3>
+                        <h3 className="mb-4 text-lg font-semibold text-fg">Sửa: {editingItem.softwareName}</h3>
                         <form onSubmit={handleSaveEdit} className="space-y-4">
                             <label className="block">
                                 <span className={fieldLabelClassName}>License key</span>
@@ -296,7 +296,7 @@ export default function DeviceSoftwarePanel({ deviceId, deviceStatus, softwares,
                                     type="button"
                                     onClick={closeEdit}
                                     disabled={isSavingEdit}
-                                    className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     Huỷ
                                 </button>

@@ -54,7 +54,7 @@ export default function AuthGuard({ children }: { children: ReactNode }) {
 
     if (isLoading || (!user && !onLoginPage) || (user && onLoginPage) || mustChangePassword) {
         return (
-            <div className="flex min-h-full items-center justify-center bg-[#f8fafc] text-sm text-[#5e3f3a]">
+            <div className="flex min-h-full items-center justify-center bg-sunken text-sm text-fg-muted">
                 Đang tải...
             </div>
         );

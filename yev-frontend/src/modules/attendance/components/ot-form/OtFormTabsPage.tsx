@@ -53,7 +53,7 @@ export default function OtFormTabsPage() {
 
     // Same pill look as ui/Tabs, hand-rolled only because the pending tab carries a count badge.
     const tabBar = (
-        <div role="tablist" className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-lg bg-[#f8fafc] p-1">
+        <div role="tablist" className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-lg bg-sunken p-1">
             {visibleTabs.map((tab) => {
                 const isActive = activeTab === tab.key;
                 const badgeCount = tab.key === "pending-approvals" ? pendingApprovalsCount : 0;
@@ -66,7 +66,7 @@ export default function OtFormTabsPage() {
                         title={tab.title}
                         onClick={() => selectTab(tab.key)}
                         className={`flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-semibold transition ${
-                            isActive ? "bg-white text-[#191c1e] shadow-sm" : "text-[#5e3f3a] hover:text-[#191c1e]"
+                            isActive ? "bg-card text-fg shadow-sm" : "text-fg-muted hover:text-fg"
                         }`}
                     >
                         {tab.label}
@@ -83,12 +83,12 @@ export default function OtFormTabsPage() {
 
     return (
         <div className="space-y-4">
-            <h1 className="text-xl font-semibold text-[#191c1e]">{t("title")}</h1>
+            <h1 className="text-xl font-semibold text-fg">{t("title")}</h1>
 
             {/* Lazy-mount and keep mounted so switching tabs doesn't refetch. */}
             {visibleTabs.map((tab) =>
                 visitedTabs.has(tab.key) || activeTab === tab.key ? (
-                    <div key={tab.key} className={activeTab === tab.key ? "" : "hidden"}>
+                    <div key={tab.key} className={activeTab === tab.key ? "motion-safe:animate-page-in" : "hidden"}>
                         <OtFormListPage mode={tab.key} tabs={tabBar} />
                     </div>
                 ) : null

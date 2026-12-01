@@ -125,12 +125,12 @@ export default function LoginQrDialog({ isOpen, user, status, onClose, onChanged
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#191c1e]/60 backdrop-blur-sm">
-            <div className="mx-4 flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-lg">
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-6 py-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#191c1e]/60 backdrop-blur-sm dark:bg-black/60 motion-safe:dialog-in">
+            <div className="mx-4 flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-line bg-card shadow-lg">
+                <div className="flex items-center justify-between border-b border-line px-6 py-4">
                     <div>
-                        <h3 className="text-lg font-semibold text-[#191c1e]">Mã QR đăng nhập</h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">
+                        <h3 className="text-lg font-semibold text-fg">Mã QR đăng nhập</h3>
+                        <p className="mt-1 text-xs text-fg-muted">
                             {displayName} — {user.userName}
                         </p>
                     </div>
@@ -138,7 +138,7 @@ export default function LoginQrDialog({ isOpen, user, status, onClose, onChanged
                         type="button"
                         onClick={onClose}
                         disabled={busy}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#e3000f] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer text-fg-muted transition hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -146,28 +146,28 @@ export default function LoginQrDialog({ isOpen, user, status, onClose, onChanged
                 </div>
 
                 <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
-                    <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-xs text-[#930006]">
+                    <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-xs text-danger">
                         Ai có mã này đều đăng nhập được tài khoản này, không cần mật khẩu. Hãy giữ kín.
                     </div>
 
                     {qrDataUrl ? (
                         <div className="flex flex-col items-center gap-3">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={qrDataUrl} alt="Mã QR đăng nhập" className="h-64 w-64 rounded-lg border border-[#e0e3e5]" />
-                            <p className="text-center text-xs text-[#5e3f3a]">
+                            <img src={qrDataUrl} alt="Mã QR đăng nhập" className="h-64 w-64 rounded-lg border border-line" />
+                            <p className="text-center text-xs text-fg-muted">
                                 Mã chỉ hiện một lần — hãy in ngay.
                             </p>
                         </div>
                     ) : (
-                        <div className="rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-sm text-[#191c1e]">
+                        <div className="rounded-lg border border-line bg-sunken px-4 py-3 text-sm text-fg">
                             {status ? (
                                 <>
                                     <p className="font-semibold">Đang có mã QR hoạt động</p>
-                                    <p className="mt-1 text-xs text-[#5e3f3a]">
+                                    <p className="mt-1 text-xs text-fg-muted">
                                         Tạo {formatDateTime(status.createdAt)} · đã dùng {status.useCount} lần
                                         {status.lastUsedAt ? ` · gần nhất ${formatDateTime(status.lastUsedAt)}` : ""}
                                     </p>
-                                    <p className="mt-1 text-xs text-[#5e3f3a]">Cần in lại thì tạo mã mới (mã cũ mất hiệu lực).</p>
+                                    <p className="mt-1 text-xs text-fg-muted">Cần in lại thì tạo mã mới (mã cũ mất hiệu lực).</p>
                                 </>
                             ) : (
                                 <p className="font-semibold">Chưa có mã QR đăng nhập.</p>
@@ -190,7 +190,7 @@ export default function LoginQrDialog({ isOpen, user, status, onClose, onChanged
                                 type="button"
                                 onClick={handlePrint}
                                 disabled={busy}
-                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <Printer className="h-3.5 w-3.5" />
                                 In mã QR
@@ -201,7 +201,7 @@ export default function LoginQrDialog({ isOpen, user, status, onClose, onChanged
                                 type="button"
                                 onClick={handleRevoke}
                                 disabled={busy}
-                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e9bcb6] bg-white px-4 py-2 text-sm font-semibold text-[#930006] transition hover:bg-[#fff4f2] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-brand-line bg-card px-4 py-2 text-sm font-semibold text-danger transition hover:bg-brand-tint disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <ShieldOff className="h-3.5 w-3.5" />
                                 {isRevoking ? "Đang thu hồi..." : "Thu hồi"}
@@ -210,29 +210,29 @@ export default function LoginQrDialog({ isOpen, user, status, onClose, onChanged
                     </div>
 
                     <div>
-                        <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                        <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                             Nhật ký (50 mục gần nhất)
                         </h4>
-                        <div className="max-h-56 overflow-y-auto rounded-lg border border-[#e0e3e5]">
+                        <div className="max-h-56 overflow-y-auto rounded-lg border border-line">
                             {isLoadingLogs ? (
-                                <div className="px-4 py-6 text-center text-sm text-[#5e3f3a]">Đang tải...</div>
+                                <div className="px-4 py-6 text-center text-sm text-fg-muted">Đang tải...</div>
                             ) : logs.length === 0 ? (
-                                <div className="px-4 py-6 text-center text-sm text-[#5e3f3a]">Chưa có hoạt động nào.</div>
+                                <div className="px-4 py-6 text-center text-sm text-fg-muted">Chưa có hoạt động nào.</div>
                             ) : (
-                                <ul className="divide-y divide-[#e0e3e5]">
+                                <ul className="divide-y divide-line">
                                     {logs.map((log) => (
                                         <li key={log.id} className="px-4 py-2.5 text-xs">
                                             <div className="flex items-center justify-between gap-2">
                                                 <span
                                                     className={`font-semibold ${
-                                                        log.action === "LoginFailed" ? "text-[#930006]" : "text-[#191c1e]"
+                                                        log.action === "LoginFailed" ? "text-danger" : "text-fg"
                                                     }`}
                                                 >
                                                     {ACTION_LABELS[log.action] ?? log.action}
                                                 </span>
-                                                <span className="text-[#8a8f94]">{formatDateTime(log.createdAt)}</span>
+                                                <span className="text-fg-subtle">{formatDateTime(log.createdAt)}</span>
                                             </div>
-                                            <div className="mt-0.5 text-[#5e3f3a]">
+                                            <div className="mt-0.5 text-fg-muted">
                                                 {log.actorName ? `Bởi ${log.actorName}` : null}
                                                 {log.ipAddress ? `${log.actorName ? " · " : ""}IP ${log.ipAddress}` : null}
                                                 {log.note ? ` · ${log.note}` : null}

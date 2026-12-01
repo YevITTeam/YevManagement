@@ -93,8 +93,8 @@ function LocalizedName({ vn, jp, locale }: { vn: string | null; jp: string | nul
 function InfoField({ label, children, wide = false }: { label: string; children: ReactNode; wide?: boolean }) {
     return (
         <div className={wide ? "col-span-2" : undefined}>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">{label}</div>
-            <div className="mt-0.5 text-sm font-semibold text-[#191c1e]">{children}</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-fg-muted">{label}</div>
+            <div className="mt-0.5 text-sm font-semibold text-fg">{children}</div>
         </div>
     );
 }
@@ -376,7 +376,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
     }
 
     if (error || !form) {
-        return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>;
+        return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>;
     }
 
     const approvalStepViews = buildApprovalSteps(form);
@@ -394,18 +394,18 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
     const mealCounts = mealCountsText(form.processPart, t);
     const removeLabel = isFormCreator ? t("removeFromFormButton") : t("removeEmployeeButton");
     const headerButtonClass =
-        "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]";
-    const fieldLabelClass = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+        "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill";
+    const fieldLabelClass = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
     const textareaClass =
-        "w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
-    const hintClass = "rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-3 py-2 text-xs text-[#930006]";
+        "w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
+    const hintClass = "rounded-lg border border-brand-line bg-brand-tint px-3 py-2 text-xs text-danger";
 
     return (
         <div className="space-y-4">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                    <h1 className="text-xl font-semibold text-[#191c1e]">{t("titleWithId", { id: form.id })}</h1>
-                    <p className="mt-1 text-[15px] text-[#5e3f3a]">
+                    <h1 className="text-xl font-semibold text-fg">{t("titleWithId", { id: form.id })}</h1>
+                    <p className="mt-1 text-[15px] text-fg-muted">
                         <LocalizedName vn={form.departmentNameVn} jp={form.departmentNameJp} locale={locale} />
                         {form.groupNameVn && (
                             <>
@@ -458,12 +458,12 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
             {/* Two columns only at 2xl: below that the employee table (8-11 cols) needs the full width to avoid scrolling. */}
             <div className="grid items-start gap-4 2xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
                 <div className="grid items-start gap-4 lg:grid-cols-2 2xl:grid-cols-1">
-                    <section className="space-y-3.5 rounded-xl border border-[#e0e3e5] bg-white p-5 shadow-sm">
+                    <section className="space-y-3.5 rounded-xl border border-line bg-card p-5 shadow-sm">
                         <div className="grid grid-cols-2 gap-x-3 gap-y-3">
                             <InfoField label={t("timeLabel")} wide>
                                 <span className="inline-flex flex-wrap items-center gap-x-1.5">
                                     {formatDate(form.date)}
-                                    <span className="text-[#8a8f94]">·</span>
+                                    <span className="text-fg-subtle">·</span>
                                     <TimeRange start={formatTime(form.startTime)} end={formatTime(form.endTime)} hours={form.totalHour} />
                                 </span>
                             </InfoField>
@@ -488,8 +488,8 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                         </div>
 
                         {/* Off items stay visible struck through; meal is on for every form, so only its non-zero counts show. */}
-                        <div className="space-y-2 border-t border-[#e0e3e5] pt-3.5">
-                            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">{t("processPartTitle")}</h2>
+                        <div className="space-y-2 border-t border-line pt-3.5">
+                            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted">{t("processPartTitle")}</h2>
                             <div className="flex flex-wrap items-center gap-1.5">
                                 <ProcessPartTile
                                     icon={<Car size={12} />}
@@ -505,10 +505,10 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                     activeLabel={t("yes")}
                                     inactiveLabel={t("no")}
                                 />
-                                {mealCounts && <span className="text-xs font-semibold text-[#191c1e]">{mealCounts}</span>}
+                                {mealCounts && <span className="text-xs font-semibold text-fg">{mealCounts}</span>}
                             </div>
                             {form.processPart?.anotherSuggestionVn && (
-                                <div className="flex items-start gap-2 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-3 py-2 text-xs text-[#5e3f3a]">
+                                <div className="flex items-start gap-2 rounded-lg border border-line bg-sunken px-3 py-2 text-xs text-fg-muted">
                                     <span role="img" title={t("anotherSuggestionFieldLabel")} aria-label={t("anotherSuggestionFieldLabel")} className="mt-0.5 shrink-0">
                                         <MessageCircle size={14} aria-hidden />
                                     </span>
@@ -519,9 +519,9 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                     </section>
 
                     {(form.paperScan || canUploadScan) && (
-                        <section className="rounded-xl border border-[#e0e3e5] bg-white p-5 shadow-sm">
+                        <section className="rounded-xl border border-line bg-card p-5 shadow-sm">
                             <div className="mb-3 flex items-center justify-between gap-2">
-                                <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">{t("paperScanTitle")}</h2>
+                                <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted">{t("paperScanTitle")}</h2>
                                 {form.paperScan && (
                                     <Badge variant={PAPER_SCAN_BADGE[form.paperScan.status]}>
                                         {[t("paperScanPending"), t("paperScanApproved"), t("paperScanRejected")][form.paperScan.status]}
@@ -529,28 +529,28 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                 )}
                             </div>
                             {form.paperScan && (
-                                <div className="space-y-1 text-xs text-[#5e3f3a]">
+                                <div className="space-y-1 text-xs text-fg-muted">
                                     {canViewScan ? (
                                         <button
                                             type="button"
                                             onClick={() => openPaperScan(id, t("paperScanOpenError"))}
-                                            className="inline-flex cursor-pointer items-center gap-1.5 break-all text-left font-semibold text-[#191c1e] hover:text-[#e3000f]"
+                                            className="inline-flex cursor-pointer items-center gap-1.5 break-all text-left font-semibold text-fg hover:text-brand"
                                         >
                                             <FileText className="h-3.5 w-3.5 shrink-0" />
                                             {form.paperScan.fileName}
                                         </button>
                                     ) : (
-                                        <div className="break-all font-semibold text-[#191c1e]">{form.paperScan.fileName}</div>
+                                        <div className="break-all font-semibold text-fg">{form.paperScan.fileName}</div>
                                     )}
                                     {form.paperScan.reviewComment && (
-                                        <div className="italic text-[#191c1e]">
+                                        <div className="italic text-fg">
                                             {form.paperScan.reviewedByFullName}: &quot;{form.paperScan.reviewComment}&quot;
                                         </div>
                                     )}
                                 </div>
                             )}
                             {canUploadScan && (
-                                <label className={`mt-3 inline-flex items-center gap-2 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] ${isUploadingScan ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
+                                <label className={`mt-3 inline-flex items-center gap-2 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill ${isUploadingScan ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
                                     <Upload className="h-3.5 w-3.5" />
                                     {form.paperScan ? t("paperScanReplace") : t("paperScanUpload")}
                                     <input
@@ -569,10 +569,10 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                         </section>
                     )}
 
-                    <section className="rounded-xl border border-[#e0e3e5] bg-white p-5 shadow-sm">
-                        <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">{t("approvalProgressTitle")}</h2>
+                    <section className="rounded-xl border border-line bg-card p-5 shadow-sm">
+                        <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted">{t("approvalProgressTitle")}</h2>
                         {form.approvalChainWarning && (
-                            <div className="mb-4 rounded-lg border border-[#f5d0a9] bg-[#fff4e5] px-3 py-2 text-xs text-[#9a5b00]">
+                            <div className="mb-4 rounded-lg border border-warn-line bg-warn-tint px-3 py-2 text-xs text-warn">
                                 {form.approvalChainWarning}
                             </div>
                         )}
@@ -585,10 +585,10 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                 </span>
                                 <div className="min-w-0 flex-1 space-y-0.5 pt-0.5">
                                     <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-                                        <span className="text-sm font-semibold text-[#191c1e]">{t("createdByLabel")}</span>
-                                        <span className="text-[11px] text-[#8a8f94]">{formatDateTime(form.createdAt)}</span>
+                                        <span className="text-sm font-semibold text-fg">{t("createdByLabel")}</span>
+                                        <span className="text-[11px] text-fg-subtle">{formatDateTime(form.createdAt)}</span>
                                     </div>
-                                    <div className="text-xs text-[#5e3f3a]">
+                                    <div className="text-xs text-fg-muted">
                                         {form.createdByFullName ?? form.createdByUserName}
                                     </div>
                                     {form.creatorSignatureImage && (
@@ -596,7 +596,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                         <img
                                             src={`data:image/png;base64,${form.creatorSignatureImage}`}
                                             alt={t("signatureAlt", { name: form.createdByFullName ?? form.createdByUserName })}
-                                            className="mt-1 h-10 w-28 rounded border border-[#e0e3e5] bg-white object-contain"
+                                            className="mt-1 h-10 w-28 rounded border border-line bg-white object-contain"
                                         />
                                     )}
                                 </div>
@@ -608,7 +608,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                     <li key={view.step.id} className="relative flex gap-3 pb-4 last:pb-0">
                                         {index < approvalStepViews.length - 1 && (
                                             <span
-                                                className={`absolute bottom-0 left-3.5 top-7 w-px ${view.state === "done" ? "bg-emerald-500" : "bg-[#e0e3e5]"}`}
+                                                className={`absolute bottom-0 left-3.5 top-7 w-px ${view.state === "done" ? "bg-emerald-500" : "bg-line"}`}
                                                 aria-hidden
                                             />
                                         )}
@@ -618,10 +618,10 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                                 view.state === "done"
                                                     ? "border-emerald-500 bg-emerald-500 text-white"
                                                     : view.state === "rejected"
-                                                    ? "border-[#930006] bg-[#930006] text-white"
+                                                    ? "border-danger bg-[#930006] text-white"
                                                     : view.state === "current"
-                                                    ? "border-[#9a5b00] bg-[#fff4e5] text-[#9a5b00]"
-                                                    : "border-[#e0e3e5] bg-white text-[#8a8f94]"
+                                                    ? "border-warn bg-warn-tint text-warn"
+                                                    : "border-line bg-card text-fg-subtle"
                                             }`}
                                         >
                                             {view.state === "done" && <Check size={14} />}
@@ -631,36 +631,36 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                         </span>
                                         <div className="min-w-0 flex-1 space-y-0.5 pt-0.5">
                                             <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-                                                <span className={`text-sm font-semibold ${isMuted ? "text-[#8a8f94]" : "text-[#191c1e]"}`}>
+                                                <span className={`text-sm font-semibold ${isMuted ? "text-fg-subtle" : "text-fg"}`}>
                                                     {view.step.jobTitleNameSnapshot}
                                                 </span>
                                                 {history && (
-                                                    <span className="text-[11px] text-[#8a8f94]">{formatDateTime(history.actionAt)}</span>
+                                                    <span className="text-[11px] text-fg-subtle">{formatDateTime(history.actionAt)}</span>
                                                 )}
                                             </div>
                                             {history ? (
                                                 <>
-                                                    <div className="text-xs text-[#5e3f3a]">
+                                                    <div className="text-xs text-fg-muted">
                                                         {history.approverFullName ?? history.approverUserName}
                                                         {history.onBehalfOfUserName &&
                                                             ` (${t("onBehalfOf", { name: history.onBehalfOfFullName ?? history.onBehalfOfUserName })})`}{" "}
                                                         · {history.isPaperApproval ? t("paperApprovalLabel") : enumLabels.approvalAction[history.action]}
                                                     </div>
                                                     {history.comment && (
-                                                        <div className="text-xs italic text-[#191c1e]">&quot;{history.comment}&quot;</div>
+                                                        <div className="text-xs italic text-fg">&quot;{history.comment}&quot;</div>
                                                     )}
                                                     {history.hasSignature && history.signatureImage && (
                                                         // eslint-disable-next-line @next/next/no-img-element -- base64 data URI, next/image can't optimize it
                                                         <img
                                                             src={`data:image/png;base64,${history.signatureImage}`}
                                                             alt={t("signatureAlt", { name: history.approverFullName ?? history.approverUserName })}
-                                                            className="mt-1 h-10 w-28 rounded border border-[#e0e3e5] bg-white object-contain"
+                                                            className="mt-1 h-10 w-28 rounded border border-line bg-white object-contain"
                                                         />
                                                     )}
                                                 </>
                                             ) : view.state === "current" ? (
                                                 <div
-                                                    className="text-xs text-[#9a5b00]"
+                                                    className="text-xs text-warn"
                                                     title={
                                                         view.step.candidates.length > 1
                                                             ? t("waitingCandidatesTooltip", {
@@ -672,7 +672,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                                     {t("waitingShort")}
                                                 </div>
                                             ) : view.state === "skipped" ? (
-                                                <div className="text-xs text-[#8a8f94]">{t("skippedShort")}</div>
+                                                <div className="text-xs text-fg-subtle">{t("skippedShort")}</div>
                                             ) : null}
                                             {/* Candidates snapshotted at creation; only for unprocessed steps (processed ones show the real approver). */}
                                             {!history && (view.state === "current" || view.state === "upcoming") && view.step.candidates.length > 0 && (
@@ -682,8 +682,8 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                                             key={candidate.employeeId}
                                                             className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-medium ${
                                                                 view.state === "current"
-                                                                    ? "border-[#f5d0a9] bg-[#fff4e5] text-[#9a5b00]"
-                                                                    : "border-[#e0e3e5] bg-[#f8fafc] text-[#5e3f3a]"
+                                                                    ? "border-warn-line bg-warn-tint text-warn"
+                                                                    : "border-line bg-sunken text-fg-muted"
                                                             }`}
                                                         >
                                                             <User size={10} />
@@ -696,7 +696,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                                                 .slice(3)
                                                                 .map((candidate) => candidate.fullName)
                                                                 .join(", ")}
-                                                            className="inline-flex items-center rounded-full border border-[#e0e3e5] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#5e3f3a]"
+                                                            className="inline-flex items-center rounded-full border border-line bg-card px-2 py-0.5 text-[11px] font-semibold text-fg-muted"
                                                         >
                                                             +{view.step.candidates.length - 3}
                                                         </span>
@@ -704,7 +704,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                                     {view.step.delegates.map((delegate) => (
                                                         <span
                                                             key={`${delegate.delegatorUserName}-${delegate.delegateFullName}`}
-                                                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-[#c9ced3] bg-white px-2 py-0.5 text-[11px] font-medium text-[#5e3f3a]"
+                                                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-[#c9ced3] dark:border-fg-faint bg-card px-2 py-0.5 text-[11px] font-medium text-fg-muted"
                                                         >
                                                             <User size={10} />
                                                             {delegate.delegateFullName} (
@@ -728,36 +728,36 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
 
                 {/* Right column: employees and edit log. */}
                 <div className="min-w-0 space-y-6">
-                    <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3">
-                            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                    <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-sunken px-4 py-3">
+                            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                 {t("employeeListTitle", { count: form.numberOfEmployee })}
                             </h2>
                             <span
                                 title={t("totalWorkedHoursLabel")}
-                                className="inline-flex items-center gap-1 rounded-full border border-[#e0e3e5] bg-white px-3 py-0.5 text-xs font-semibold tabular-nums text-[#191c1e]"
+                                className="inline-flex items-center gap-1 rounded-full border border-line bg-card px-3 py-0.5 text-xs font-semibold tabular-nums text-fg"
                             >
-                                <Clock className="h-3.5 w-3.5 text-[#8a8f94]" aria-hidden />
+                                <Clock className="h-3.5 w-3.5 text-fg-subtle" aria-hidden />
                                 {formatHours(totalWorkedHours)}
                             </span>
                         </div>
                         {/* The list can be hundreds of rows: scroll inside the table with a sticky header instead of stretching the page. */}
                         <div className="relative max-h-[560px] overflow-auto">
-                            <table className="min-w-full border-collapse text-left [&_td]:border-r [&_td]:border-[#eef1f3] [&_td:last-child]:border-r-0 [&_th]:border-r [&_th]:border-[#e0e3e5]">
+                            <table className="min-w-full border-collapse text-left [&_td]:border-r [&_td]:border-[#eef1f3] dark:[&_td]:border-line-soft [&_td:last-child]:border-r-0 [&_th]:border-r [&_th]:border-line">
                                 <thead className="sticky top-0 z-10">
-                                    <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                    <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                         <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom">{t("colEmployee")}</th>
                                         {showLineCol && <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom">{t("colBlockCode")}</th>}
                                         {showTeamCol && <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom">{t("colTeamCode")}</th>}
                                         {showShiftCol && <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom">{t("colShiftTeam")}</th>}
                                         <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom">{t("colTime")}</th>
                                         <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 text-center align-bottom">{t("colHours")}</th>
-                                        <th colSpan={2} className="whitespace-nowrap border-b border-[#e0e3e5] px-3 py-1.5 text-center">{t("colAccumulation")}</th>
+                                        <th colSpan={2} className="whitespace-nowrap border-b border-line px-3 py-1.5 text-center">{t("colAccumulation")}</th>
                                         <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 text-center align-bottom">{t("colMeal")}</th>
                                         {hasNotes && <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom">{t("colNote")}</th>}
                                         {canRemoveEmployee && <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom" />}
                                     </tr>
-                                    <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                    <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                         <th className="whitespace-nowrap px-3 py-1.5 text-center">{t("colMonth")}</th>
                                         <th className="whitespace-nowrap px-3 py-1.5 text-center">{t("colYear")}</th>
                                     </tr>
@@ -766,20 +766,20 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                     {form.employees.map((employee) => {
                                         const employeeCell = (
                                             <>
-                                                <span className="mr-2 tabular-nums text-[#5e3f3a]">{employee.employeeCode}</span>
-                                                <span className="font-medium text-[#191c1e]">{employee.fullName}</span>
+                                                <span className="mr-2 tabular-nums text-fg-muted">{employee.employeeCode}</span>
+                                                <span className="font-medium text-fg">{employee.fullName}</span>
                                             </>
                                         );
                                         // Removed: keep the row as an audit trail, dimmed and struck through, with the reason instead of the numbers.
                                         if (employee.isRemoved) {
                                             const level = stepNameByOrder(form, employee.removedAtLevel);
                                             return (
-                                                <tr key={employee.employeeId} className="border-b border-[#f1f5f9] bg-[#f8fafc] opacity-60">
+                                                <tr key={employee.employeeId} className="border-b border-line-soft bg-sunken opacity-60">
                                                     <td className="whitespace-nowrap px-3 py-2.5 text-sm line-through">{employeeCell}</td>
                                                     <td
                                                         colSpan={removedColSpan}
                                                         title={employee.removedAt ? formatDateTime(employee.removedAt) : undefined}
-                                                        className="px-3 py-2.5 text-xs text-[#930006]"
+                                                        className="px-3 py-2.5 text-xs text-danger"
                                                     >
                                                         <span className="inline-flex items-center gap-1.5">
                                                             <UserX className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -798,18 +798,18 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                         return (
                                             <tr
                                                 key={employee.employeeId}
-                                                className={`border-b border-[#f1f5f9] transition-colors ${
-                                                    isOverLimit ? "bg-[#fff4f2] hover:bg-[#ffe9e6]" : "bg-white even:bg-[#f2f4f7] hover:bg-[#e8ecf1]"
+                                                className={`border-b border-line-soft transition-colors ${
+                                                    isOverLimit ? "bg-brand-tint hover:bg-[#ffe9e6] dark:hover:bg-brand-ring" : "bg-card even:bg-fill-alt hover:bg-hover"
                                                 }`}
                                             >
                                                 <td className="whitespace-nowrap px-3 py-2.5 text-sm">{employeeCell}</td>
-                                                {showLineCol && <td className="whitespace-nowrap px-3 py-2.5 text-sm text-[#5e3f3a]">{employee.blockCodeSnapshot ?? "—"}</td>}
-                                                {showTeamCol && <td className="whitespace-nowrap px-3 py-2.5 text-sm text-[#5e3f3a]">{employee.teamCodeSnapshot ?? "—"}</td>}
-                                                {showShiftCol && <td className="whitespace-nowrap px-3 py-2.5 text-sm text-[#5e3f3a]">{employee.shiftTeamCodeSnapshot ?? "—"}</td>}
-                                                <td className="whitespace-nowrap px-3 py-2.5 text-sm text-[#5e3f3a]">
+                                                {showLineCol && <td className="whitespace-nowrap px-3 py-2.5 text-sm text-fg-muted">{employee.blockCodeSnapshot ?? "—"}</td>}
+                                                {showTeamCol && <td className="whitespace-nowrap px-3 py-2.5 text-sm text-fg-muted">{employee.teamCodeSnapshot ?? "—"}</td>}
+                                                {showShiftCol && <td className="whitespace-nowrap px-3 py-2.5 text-sm text-fg-muted">{employee.shiftTeamCodeSnapshot ?? "—"}</td>}
+                                                <td className="whitespace-nowrap px-3 py-2.5 text-sm text-fg-muted">
                                                     <TimeRange start={formatTime(employee.startTime)} end={formatTime(employee.endTime)} />
                                                 </td>
-                                                <td className="px-3 py-2.5 text-center text-sm font-semibold tabular-nums text-[#191c1e]">
+                                                <td className="px-3 py-2.5 text-center text-sm font-semibold tabular-nums text-fg">
                                                     {formatHours(employee.actualHours)}
                                                 </td>
                                                 <td className="whitespace-nowrap px-3 py-2.5 text-center text-sm">
@@ -830,7 +830,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                                                 onClick={() => setHistoryEmployee(employee)}
                                                                 title={t("viewAccumulationHistoryHint")}
                                                                 aria-label={t("viewAccumulationHistoryHint")}
-                                                                className="cursor-pointer rounded-full p-0.5 text-[#8a8f94] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                                                className="cursor-pointer rounded-full p-0.5 text-fg-subtle transition hover:bg-fill hover:text-fg"
                                                             >
                                                                 <History className="h-3.5 w-3.5" />
                                                             </button>
@@ -847,7 +847,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                                     </span>
                                                 </td>
                                                 {hasNotes && (
-                                                    <td className="px-3 py-2.5 text-sm text-[#5e3f3a]">{bilingualText(employee.noteVn, employee.noteJp)}</td>
+                                                    <td className="px-3 py-2.5 text-sm text-fg-muted">{bilingualText(employee.noteVn, employee.noteJp)}</td>
                                                 )}
                                                 {canRemoveEmployee && (
                                                     <td className="px-3 py-2.5 text-right">
@@ -857,7 +857,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                                                 onClick={() => openRemove(employee)}
                                                                 title={removeLabel}
                                                                 aria-label={removeLabel}
-                                                                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-[#e9bcb6] bg-white p-1.5 text-[#930006] transition hover:bg-[#fff4f2]"
+                                                                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-brand-line bg-card p-1.5 text-danger transition hover:bg-brand-tint"
                                                             >
                                                                 <UserX className="h-3.5 w-3.5" />
                                                             </button>
@@ -873,17 +873,17 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                     </section>
 
                     {form.editLogs.length > 0 && (
-                        <details className="group overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a] [&::-webkit-details-marker]:hidden">
+                        <details className="group overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted [&::-webkit-details-marker]:hidden">
                                 <span>
                                     {t("editLogTitle")} ({form.editLogs.length})
                                 </span>
                                 <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
                             </summary>
-                            <div className="overflow-x-auto border-t border-[#e0e3e5] px-5 py-3">
+                            <div className="motion-safe:animate-pop-in overflow-x-auto border-t border-line px-5 py-3">
                                 <table className="min-w-full border-collapse text-left">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] text-xs font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                             <th className="whitespace-nowrap px-3 py-2">{t("editLogColTime")}</th>
                                             <th className="whitespace-nowrap px-3 py-2">{t("editLogColActor")}</th>
                                             <th className="whitespace-nowrap px-3 py-2">{t("editLogColEmployee")}</th>
@@ -893,12 +893,12 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                     </thead>
                                     <tbody>
                                         {form.editLogs.map((log, index) => (
-                                            <tr key={index} className="border-b border-[#f1f5f9] text-sm">
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{formatDateTime(log.actionAt)}</td>
-                                                <td className="px-3 py-2 text-[#191c1e]">{log.actionByFullName ?? log.actionByUserName}</td>
-                                                <td className="px-3 py-2 text-[#191c1e]">{log.employeeCodeSnapshot ?? "-"}</td>
-                                                <td className="px-3 py-2 text-[#5e3f3a]">{editLogActionLabel(log)}</td>
-                                                <td className="px-3 py-2 text-[#191c1e]">
+                                            <tr key={index} className="border-b border-line-soft text-sm">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{formatDateTime(log.actionAt)}</td>
+                                                <td className="px-3 py-2 text-fg">{log.actionByFullName ?? log.actionByUserName}</td>
+                                                <td className="px-3 py-2 text-fg">{log.employeeCodeSnapshot ?? "-"}</td>
+                                                <td className="px-3 py-2 text-fg-muted">{editLogActionLabel(log)}</td>
+                                                <td className="px-3 py-2 text-fg">
                                                     {log.actionType === 5
                                                         ? log.newValue
                                                         : log.oldValue != null || log.newValue != null
@@ -916,10 +916,10 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
             </div>
 
             {showApprovalActions && (
-                <div className="sticky bottom-0 z-20 flex justify-end gap-3 border-t border-[#e0e3e5] bg-[#f8fafc]/95 py-3 backdrop-blur">
+                <div className="sticky bottom-0 z-20 flex justify-end gap-3 border-t border-line bg-sunken/95 py-3 backdrop-blur">
                     <button
                         onClick={() => openAction("reject")}
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#930006] bg-white px-4 py-2 text-sm font-semibold text-[#930006] transition hover:bg-[#fff4f2]"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-danger bg-card px-4 py-2 text-sm font-semibold text-danger transition hover:bg-brand-tint"
                     >
                         <X className="h-4 w-4" />
                         {t("rejectButton")}
@@ -951,7 +951,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                     <span className={fieldLabelClass}>
                         {actionOpen === "reject" ? (
                             <>
-                                {t("reasonLabel")} <span className="text-[#930006]">*</span>
+                                {t("reasonLabel")} <span className="text-danger">*</span>
                             </>
                         ) : (
                             t("commentLabel")
@@ -969,7 +969,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
 
                 <label className="block">
                     <span className={fieldLabelClass}>
-                        {t("secondaryPasswordLabel")} <span className="text-[#930006]">*</span>
+                        {t("secondaryPasswordLabel")} <span className="text-danger">*</span>
                     </span>
                     <input
                         type="password"
@@ -977,14 +977,14 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                         onChange={(event) => setSecondaryPassword(event.target.value)}
                         disabled={isSubmittingAction}
                         autoComplete="off"
-                        className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                        className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                     />
                 </label>
 
                 {hasSecondaryPassword === false && (
                     <div className={hintClass}>
                         {t("secondaryPasswordMissingHint")}{" "}
-                        <Link href="/ot/secondary-password" className="font-semibold underline hover:text-[#e3000f]">
+                        <Link href="/ot/secondary-password" className="font-semibold underline hover:text-brand">
                             {t("setupLink")}
                         </Link>
                     </div>
@@ -993,7 +993,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                 {actionOpen === "approve" && requireSignatureToApprove && hasMySignature === false && (
                     <div className={hintClass}>
                         {t("approveSignatureMissingHint")}{" "}
-                        <Link href="/ot/signature" className="font-semibold underline hover:text-[#e3000f]">
+                        <Link href="/ot/signature" className="font-semibold underline hover:text-brand">
                             {t("setupLink")}
                         </Link>
                     </div>
@@ -1002,10 +1002,10 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
 
             {isPrintOpen &&
                 createPortal(
-                    <div id="ot-print-portal" className="fixed inset-0 z-50 flex justify-center bg-black/40 p-4">
+                    <div id="ot-print-portal" className="fixed inset-0 z-50 flex justify-center bg-black/40 p-4 motion-safe:dialog-in">
                         {/* Print only the popup: hide the rest of the page and un-fix the overlay */}
                         <style>{`@media print{body>*:not(#ot-print-portal){display:none!important}#ot-print-portal,#ot-print-portal>div{position:static!important;display:block!important;overflow:visible!important;max-height:none!important;padding:0!important;background:none!important;box-shadow:none!important}}`}</style>
-                        <div className="max-h-full w-full max-w-5xl overflow-y-auto rounded-xl bg-white shadow-xl">
+                        <div className="max-h-full w-full max-w-5xl overflow-y-auto rounded-xl bg-card shadow-xl">
                             <OtFormPrintView id={form.id} onClose={() => setIsPrintOpen(false)} />
                         </div>
                     </div>,
@@ -1023,10 +1023,10 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                 cancelLabel={tCommon("cancel")}
                 maxWidthClassName="max-w-lg"
             >
-                <p className="text-sm text-[#5e3f3a]">{t("deleteModalDesc")}</p>
+                <p className="text-sm text-fg-muted">{t("deleteModalDesc")}</p>
                 <label className="block">
                     <span className={fieldLabelClass}>
-                        {t("deleteReasonLabel")} <span className="text-[#930006]">*</span>
+                        {t("deleteReasonLabel")} <span className="text-danger">*</span>
                     </span>
                     <textarea
                         value={deleteReason}
@@ -1050,12 +1050,12 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                 cancelLabel={tCommon("cancel")}
                 maxWidthClassName="max-w-lg"
             >
-                <p className="text-sm text-[#5e3f3a]" title={t("removeModalHint")}>
+                <p className="text-sm text-fg-muted" title={t("removeModalHint")}>
                     {t("removeModalDesc")}
                 </p>
                 <label className="block">
                     <span className={fieldLabelClass}>
-                        {isFormCreator ? t("reasonLabel") : t("removeReasonLabel")} <span className="text-[#930006]">*</span>
+                        {isFormCreator ? t("reasonLabel") : t("removeReasonLabel")} <span className="text-danger">*</span>
                     </span>
                     <textarea
                         value={removeReason}

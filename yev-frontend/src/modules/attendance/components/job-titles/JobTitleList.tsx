@@ -166,7 +166,7 @@ const JobTitleList = forwardRef<ListHandle, ListToolbarProps>(function JobTitleL
 
     return (
         <div className="space-y-4">
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <ListToolbar
                     actions={
                         isOrderDirty && (
@@ -207,26 +207,26 @@ const JobTitleList = forwardRef<ListHandle, ListToolbarProps>(function JobTitleL
                                     onDragStart={canReorder ? drag.handleDragStart(index) : undefined}
                                     onDragOver={canReorder ? drag.handleDragOver(index) : undefined}
                                     onDragEnd={canReorder ? drag.handleDragEnd : undefined}
-                                    className={`border-b border-[#f1f5f9] transition-colors ${
-                                        drag.dragIndex === index ? "z-10 bg-[#fff4f2] shadow-lg" : "hover:bg-[#f8fafc]"
+                                    className={`border-b border-line-soft transition-colors ${
+                                        drag.dragIndex === index ? "z-10 bg-brand-tint shadow-lg" : "hover:bg-sunken"
                                     }`}
                                 >
-                                    <td className="px-3 py-2 text-sm text-[#5e3f3a]">
+                                    <td className="px-3 py-2 text-sm text-fg-muted">
                                         <span className="inline-flex items-center gap-1">
                                             <span
                                                 title={canReorder ? t("dragHandleLabel") : t("dragDisabledHint")}
                                                 aria-label={t("dragHandleLabel")}
-                                                className={`inline-flex ${canReorder ? "cursor-grab text-[#8a8f94] active:cursor-grabbing" : "cursor-not-allowed text-[#e0e3e5]"}`}
+                                                className={`inline-flex ${canReorder ? "cursor-grab text-fg-subtle active:cursor-grabbing" : "cursor-not-allowed text-line"}`}
                                             >
                                                 <GripVertical className="h-4 w-4" />
                                             </span>
                                             {index + 1}
                                         </span>
                                     </td>
-                                    <td className="px-3 py-2 text-sm font-semibold text-[#191c1e]">{jobTitle.code}</td>
-                                    <td className="px-3 py-2 text-sm text-[#5e3f3a]">{jobTitle.name}</td>
+                                    <td className="px-3 py-2 text-sm font-semibold text-fg">{jobTitle.code}</td>
+                                    <td className="px-3 py-2 text-sm text-fg-muted">{jobTitle.name}</td>
                                     {/* 0 = intermediate level, the common case: leave the cell empty. */}
-                                    <td className="px-3 py-2 text-sm text-[#5e3f3a]">
+                                    <td className="px-3 py-2 text-sm text-fg-muted">
                                         {jobTitle.terminalLevel !== 0 && (enumLabels.terminalLevel[jobTitle.terminalLevel] ?? jobTitle.terminalLevel)}
                                     </td>
                                     <td className="px-3 py-2 text-right">

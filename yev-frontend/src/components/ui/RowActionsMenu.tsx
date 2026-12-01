@@ -68,7 +68,7 @@ export default function RowActionsMenu({ actions }: RowActionsMenuProps) {
             <button
                 ref={buttonRef}
                 onClick={toggle}
-                className="cursor-pointer rounded-md p-1 text-[#5e3f3a] max-lg:p-2 transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                className="cursor-pointer rounded-md p-1 text-fg-muted max-lg:p-2 transition hover:bg-fill hover:text-fg"
                 title="Thao tác"
                 aria-haspopup="menu"
                 aria-expanded={open}
@@ -83,7 +83,7 @@ export default function RowActionsMenu({ actions }: RowActionsMenuProps) {
                         ref={menuRef}
                         role="menu"
                         style={{ position: "fixed", top: coords.top, right: coords.right }}
-                        className="z-50 w-max min-w-[140px] overflow-hidden rounded-lg border border-[#e0e3e5] bg-white py-1 shadow-lg"
+                        className="motion-safe:animate-pop-in z-50 w-max min-w-[140px] overflow-hidden rounded-lg border border-line bg-card py-1 shadow-lg"
                     >
                         {actions.map(({ icon: Icon, ...action }) => (
                             <button
@@ -94,10 +94,10 @@ export default function RowActionsMenu({ actions }: RowActionsMenuProps) {
                                     setOpen(false);
                                     action.onClick();
                                 }}
-                                className={`flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! transition hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-50 ${
+                                className={`flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! transition hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-50 ${
                                     action.variant === "danger"
-                                        ? "text-[#930006] hover:text-[#e3000f]"
-                                        : "text-[#5e3f3a] hover:text-[#191c1e]"
+                                        ? "text-danger hover:text-brand"
+                                        : "text-fg-muted hover:text-fg"
                                 }`}
                             >
                                 {Icon && <Icon className="h-3.5 w-3.5" />}

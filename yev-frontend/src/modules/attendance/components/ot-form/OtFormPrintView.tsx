@@ -102,7 +102,7 @@ export default function OtFormPrintView({ id, onClose }: OtFormPrintViewProps) {
     const closeButton = onClose && (
         <button
             onClick={onClose}
-            className="cursor-pointer rounded-md p-2 text-[#5e3f3a] transition hover:bg-[#f2f4f6]"
+            className="cursor-pointer rounded-md p-2 text-fg-muted transition hover:bg-fill"
             aria-label={tCommon("close")}
             title={tCommon("close")}
         >
@@ -112,11 +112,11 @@ export default function OtFormPrintView({ id, onClose }: OtFormPrintViewProps) {
 
     if (error || !form) {
         return (
-            <div className="flex items-center justify-between gap-3 bg-white px-4 py-3">
+            <div className="flex items-center justify-between gap-3 bg-card px-4 py-3">
                 {error ? (
-                    <span className="text-sm text-[#930006]">{error}</span>
+                    <span className="text-sm text-danger">{error}</span>
                 ) : (
-                    <span className="inline-flex items-center gap-2 text-sm text-[#5e3f3a]">
+                    <span className="inline-flex items-center gap-2 text-sm text-fg-muted">
                         <Loader2 className="h-4 w-4 animate-spin" /> {tCommon("loading")}
                     </span>
                 )}
@@ -128,11 +128,11 @@ export default function OtFormPrintView({ id, onClose }: OtFormPrintViewProps) {
     const rejectHistory = form.approvalHistories.find((item) => item.action === 2) ?? null;
 
     return (
-        <div className="min-h-full bg-[#eceef0] print:bg-white">
+        <div className="min-h-full bg-fill-strong print:bg-card">
             <style>{pageCss(paperSize)}</style>
 
-            <div className="no-print sticky top-0 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[#e0e3e5] bg-white px-4 py-3 print:hidden">
-                <div role="radiogroup" aria-label={t("paperSizeLabel")} className="inline-flex rounded-lg border border-[#e0e3e5] bg-[#f2f4f6] p-0.5">
+            <div className="no-print sticky top-0 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-card px-4 py-3 print:hidden">
+                <div role="radiogroup" aria-label={t("paperSizeLabel")} className="inline-flex rounded-lg border border-line bg-fill p-0.5">
                     {PAPER_OPTIONS.map(({ size, icon: Icon }) => {
                         const active = paperSize === size;
                         return (
@@ -143,7 +143,7 @@ export default function OtFormPrintView({ id, onClose }: OtFormPrintViewProps) {
                                 onClick={() => selectPaperSize(size)}
                                 title={size === "a4" ? t("paperSizeA4") : t("paperSizeA5")}
                                 className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-semibold transition ${
-                                    active ? "bg-white text-[#e3000f] shadow-sm" : "text-[#5e3f3a] hover:text-[#191c1e]"
+                                    active ? "bg-card text-brand shadow-sm" : "text-fg-muted hover:text-fg"
                                 }`}
                             >
                                 <Icon className="h-4 w-4" /> {size === "a4" ? t("paperSizeA4Short") : t("paperSizeA5Short")}
@@ -151,7 +151,7 @@ export default function OtFormPrintView({ id, onClose }: OtFormPrintViewProps) {
                         );
                     })}
                 </div>
-                <span className="text-xs text-[#8a8f94]">{t("pageCount", { count: pages.length })}</span>
+                <span className="text-xs text-fg-subtle">{t("pageCount", { count: pages.length })}</span>
 
                 <div className="ml-auto flex items-center gap-2">
                     <button
@@ -159,7 +159,7 @@ export default function OtFormPrintView({ id, onClose }: OtFormPrintViewProps) {
                         disabled={isExporting}
                         title={t("exportPdfButton")}
                         aria-label={t("exportPdfButton")}
-                        className="inline-flex cursor-pointer items-center rounded-md border border-[#e0e3e5] bg-white p-2 text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex cursor-pointer items-center rounded-md border border-line bg-card p-2 text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isExporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
                     </button>
@@ -174,12 +174,12 @@ export default function OtFormPrintView({ id, onClose }: OtFormPrintViewProps) {
             </div>
 
             {rejectHistory && (
-                <div className="no-print border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-2 text-sm text-[#930006] print:hidden">
+                <div className="no-print border-b border-brand-line bg-brand-tint px-4 py-2 text-sm text-danger print:hidden">
                     {t("rejectedBy", { name: rejectHistory.approverFullName ?? rejectHistory.approverUserName, comment: rejectHistory.comment ?? "" })}
                 </div>
             )}
 
-            <div className="overflow-x-auto p-6 print:overflow-visible print:p-0">
+            <div className="light overflow-x-auto p-6 print:overflow-visible print:p-0">
                 {/* The template escapes every data field; markup is shared with the PDF export (otFormPdf.ts). */}
                 {pages.map((html, index) => (
                     <div key={index} className="otp-page" dangerouslySetInnerHTML={{ __html: html }} />

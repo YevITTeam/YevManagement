@@ -282,21 +282,21 @@ export default function PrintDeviceQrLabelsDialog({ isOpen, deviceIds, onClose, 
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={onClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="print-qr-title"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div>
-                        <h3 id="print-qr-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="print-qr-title" className="text-lg font-semibold text-fg">
                             In tem QR thiết bị
                         </h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">
+                        <p className="mt-1 text-xs text-fg-muted">
                             Đã chọn {deviceIds.length} thiết bị. Tem chỉ in chữ Mã thiết bị + Số serial — chọn thêm thông tin muốn nhét vào
                             mã QR (hiện ra khi quét).
                         </p>
@@ -304,7 +304,7 @@ export default function PrintDeviceQrLabelsDialog({ isOpen, deviceIds, onClose, 
                     <button
                         type="button"
                         onClick={onClose}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -313,17 +313,17 @@ export default function PrintDeviceQrLabelsDialog({ isOpen, deviceIds, onClose, 
 
                 <div className="flex-1 overflow-y-auto p-6">
                     {isLoading ? (
-                        <div className="py-8 text-center text-sm text-[#5e3f3a]">Đang tải dữ liệu...</div>
+                        <div className="py-8 text-center text-sm text-fg-muted">Đang tải dữ liệu...</div>
                     ) : error ? (
-                        <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                        <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                     ) : (
                         <div className="space-y-5">
                             <div>
-                                <div className="mb-2 text-sm font-semibold text-[#191c1e]">Khổ in</div>
+                                <div className="mb-2 text-sm font-semibold text-fg">Khổ in</div>
                                 <div className="grid grid-cols-2 gap-2">
                                     <label
                                         className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
-                                            printMode === "zebra" ? "border-[#e3000f] bg-[#fff4f2] text-[#191c1e]" : "border-[#e0e3e5] text-[#5e3f3a]"
+                                            printMode === "zebra" ? "border-brand bg-brand-tint text-fg" : "border-line text-fg-muted"
                                         }`}
                                     >
                                         <input
@@ -337,7 +337,7 @@ export default function PrintDeviceQrLabelsDialog({ isOpen, deviceIds, onClose, 
                                     </label>
                                     <label
                                         className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
-                                            printMode === "a4" ? "border-[#e3000f] bg-[#fff4f2] text-[#191c1e]" : "border-[#e0e3e5] text-[#5e3f3a]"
+                                            printMode === "a4" ? "border-brand bg-brand-tint text-fg" : "border-line text-fg-muted"
                                         }`}
                                     >
                                         <input
@@ -352,7 +352,7 @@ export default function PrintDeviceQrLabelsDialog({ isOpen, deviceIds, onClose, 
                                 </div>
                             </div>
 
-                            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#191c1e]">
+                            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-fg">
                                 <input
                                     type="checkbox"
                                     checked={includeQr}
@@ -363,10 +363,10 @@ export default function PrintDeviceQrLabelsDialog({ isOpen, deviceIds, onClose, 
                             </label>
 
                             <div className={includeQr ? "" : "pointer-events-none opacity-40"}>
-                                <div className="mb-2 text-sm font-semibold text-[#191c1e]">Thông tin nhét vào mã QR (không in chữ ra tem)</div>
+                                <div className="mb-2 text-sm font-semibold text-fg">Thông tin nhét vào mã QR (không in chữ ra tem)</div>
                                 <div className="grid grid-cols-2 gap-2">
                                     {FIELD_DEFS.map((field) => (
-                                        <label key={field.key} className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                                        <label key={field.key} className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                                             <input
                                                 type="checkbox"
                                                 checked={encodedFields.has(field.key)}
@@ -383,11 +383,11 @@ export default function PrintDeviceQrLabelsDialog({ isOpen, deviceIds, onClose, 
                     )}
                 </div>
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                     >
                         Huỷ
                     </button>

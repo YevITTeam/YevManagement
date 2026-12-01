@@ -90,9 +90,9 @@ interface LinePair {
     shiftTeamCode: string;
 }
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-medium text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-medium text-fg-muted";
 const fieldClassName =
-    "h-9 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-9 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 const hourFieldClassName = fieldClassName.replace("w-full", "w-24");
 const selectTriggerClassName = `${fieldClassName} pr-9`;
 
@@ -315,23 +315,23 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
     const showOtLimit = mode === "create" || canEditOtLimit;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="employee-form-title"
-                className="z-60 flex max-h-full w-full max-w-4xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 flex max-h-full w-full max-w-4xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-6 py-4">
-                    <h3 id="employee-form-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="flex items-center justify-between border-b border-line px-6 py-4">
+                    <h3 id="employee-form-title" className="text-lg font-semibold text-fg">
                         {mode === "create" ? t("createTitle") : t("editTitle")}
                     </h3>
                     <button
                         type="button"
                         onClick={() => !loading && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -339,7 +339,7 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                 </div>
 
                 <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-                    <div className="min-h-0 flex-1 divide-y divide-[#f1f5f9] overflow-y-auto px-6 py-5">
+                    <div className="min-h-0 flex-1 divide-y divide-line-soft overflow-y-auto px-6 py-5">
                         <FormSection title={t("sectionPersonal")}>
                             <label className="block">
                                 <span className={fieldLabelClassName}>{t("fieldCode")}<RequiredMark /></span>
@@ -388,7 +388,7 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                                     className={fieldClassName}
                                 />
                                 {showUserSuggestions && filteredUserSuggestions.length > 0 && (
-                                    <ul className="absolute z-10 mt-1 max-h-56 w-full min-w-56 overflow-y-auto rounded-lg border border-[#e0e3e5] bg-white shadow-lg">
+                                    <ul className="motion-safe:animate-pop-in absolute z-10 mt-1 max-h-56 w-full min-w-56 overflow-y-auto rounded-lg border border-line bg-card shadow-lg">
                                         {filteredUserSuggestions.map((u) => (
                                             <li key={u.id}>
                                                 <button
@@ -398,10 +398,10 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                                                         setValues((current) => ({ ...current, userName: u.userName }));
                                                         setShowUserSuggestions(false);
                                                     }}
-                                                    className="block w-full cursor-pointer px-3 py-2 text-left text-sm hover:bg-[#f8fafc]"
+                                                    className="block w-full cursor-pointer px-3 py-2 text-left text-sm hover:bg-sunken"
                                                 >
-                                                    <div className="font-semibold text-[#191c1e]">{u.fullName || u.userName}</div>
-                                                    <div className="text-xs text-[#5e3f3a]">{u.userName}</div>
+                                                    <div className="font-semibold text-fg">{u.fullName || u.userName}</div>
+                                                    <div className="text-xs text-fg-muted">{u.userName}</div>
                                                 </button>
                                             </li>
                                         ))}
@@ -456,7 +456,7 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                                                 disabled={loading}
                                                 title={t("removeApprovalScope")}
                                                 aria-label={t("removeApprovalScope")}
-                                                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#e0e3e5] text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                                                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line text-fg-muted transition hover:bg-fill disabled:opacity-50"
                                             >
                                                 <X className="h-4 w-4" />
                                             </button>
@@ -466,7 +466,7 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                                         type="button"
                                         onClick={() => setValues((current) => ({ ...current, approvalScopes: [...current.approvalScopes, { workshopId: 0, departmentId: 0 }] }))}
                                         disabled={loading}
-                                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-[#e0e3e5] px-3 py-1.5 text-xs font-semibold text-[#5e3f3a] transition hover:border-[#e3000f] hover:text-[#e3000f] disabled:opacity-50"
+                                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-line px-3 py-1.5 text-xs font-semibold text-fg-muted transition hover:border-brand hover:text-brand disabled:opacity-50"
                                     >
                                         <Plus className="h-3.5 w-3.5" /> {t("addApprovalScope")}
                                     </button>
@@ -514,7 +514,7 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
 
                             {/* Workshop Manager / Director carry no group or department. */}
                             {!needsGroup && !needsDepartment && (
-                                <p className="text-sm text-[#8a8f94] sm:col-span-2 lg:col-span-3 lg:pt-7">{t("orgUnitCompanyWide")}</p>
+                                <p className="text-sm text-fg-subtle sm:col-span-2 lg:col-span-3 lg:pt-7">{t("orgUnitCompanyWide")}</p>
                             )}
                         </FormSection>
 
@@ -550,7 +550,7 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                                     <div>
                                         <span className={fieldLabelClassName}>{tProduction("colTeam")}</span>
                                         {/* Set by the line's team in Danh mục, never typed per person. */}
-                                        <div title={t("teamFollowsLineHint")} className={`${fieldClassName} flex items-center bg-[#f8fafc] text-[#5e3f3a]`}>
+                                        <div title={t("teamFollowsLineHint")} className={`${fieldClassName} flex items-center bg-sunken text-fg-muted`}>
                                             {selectedPair?.teamCode ?? "-"}
                                         </div>
                                     </div>
@@ -617,7 +617,7 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                                                 disabled={loading}
                                                 className={hourFieldClassName}
                                             />
-                                            <span className="text-xs text-[#8a8f94]">{t("unitHour")}</span>
+                                            <span className="text-xs text-fg-subtle">{t("unitHour")}</span>
                                         </span>
                                     </label>
                                 ))}
@@ -625,12 +625,12 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
                         )}
                     </div>
 
-                    <div className="flex justify-end gap-3 border-t border-[#e0e3e5] px-6 py-4">
+                    <div className="flex justify-end gap-3 border-t border-line px-6 py-4">
                         <button
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {tCommon("cancel")}
                         </button>
@@ -652,7 +652,7 @@ export default function EmployeeForm({ isOpen, mode, initial, loading = false, o
 function FormSection({ title, children }: { title: string; children: ReactNode }) {
     return (
         <section className="grid gap-x-6 gap-y-3 py-5 first:pt-0 last:pb-0 lg:grid-cols-[8rem_1fr]">
-            <h4 className="text-sm font-semibold text-[#191c1e] lg:pt-7">{title}</h4>
+            <h4 className="text-sm font-semibold text-fg lg:pt-7">{title}</h4>
             <div className="grid content-start gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">{children}</div>
         </section>
     );

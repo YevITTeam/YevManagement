@@ -60,19 +60,19 @@ export default function UsbExportButton({ items }: { items: UsbExportItem[] }) {
                 aria-label={label}
                 aria-haspopup={items.length > 1 ? "menu" : undefined}
                 aria-expanded={items.length > 1 ? open : undefined}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#e0e3e5] bg-white text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-line bg-card text-fg-muted transition hover:bg-fill hover:text-fg disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileSpreadsheet className="h-4 w-4" />}
             </button>
             {open && (
-                <div role="menu" className="absolute right-0 z-20 mt-1 w-max min-w-44 overflow-hidden rounded-lg border border-[#e0e3e5] bg-white py-1 shadow-lg">
+                <div role="menu" className="motion-safe:animate-pop-in absolute right-0 z-20 mt-1 w-max min-w-44 overflow-hidden rounded-lg border border-line bg-card py-1 shadow-lg">
                     {items.map((item) => (
                         <button
                             key={item.label}
                             type="button"
                             role="menuitem"
                             onClick={() => run(item)}
-                            className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-2 text-left text-sm font-medium text-[#5e3f3a] transition hover:bg-[#f8fafc] hover:text-[#191c1e]"
+                            className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-2 text-left text-sm font-medium text-fg-muted transition hover:bg-sunken hover:text-fg"
                         >
                             <FileSpreadsheet className="h-4 w-4" />
                             {item.label}

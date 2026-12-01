@@ -2,6 +2,7 @@
 
 import { Plus, Trash2 } from "lucide-react";
 
+import { StyledSelect } from "@/components/ui/StyledSelect";
 import type { Member, ScheduleTask, TaskStatus } from "../types/schedule";
 import { getVariance, initialsOf, memberColor, statusMeta, TASK_STATUSES, varianceMeta } from "../lib/task";
 
@@ -14,18 +15,18 @@ interface PlanTaskTableProps {
 }
 
 const cellInputClass =
-  "h-9 w-full rounded-lg border border-[#e0e3e5] bg-white px-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+  "h-9 w-full rounded-lg border border-line bg-card px-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 export default function PlanTaskTable({ tasks, members, onUpdateTask, onAddTask, onDeleteTask }: PlanTaskTableProps) {
   return (
     <div className="pt-4">
       {tasks.length === 0 ? (
-        <p className="pb-3 text-sm text-[#5e3f3a]">Chưa có task nào. Bấm “Thêm task” để bắt đầu.</p>
+        <p className="pb-3 text-sm text-fg-muted">Chưa có task nào. Bấm “Thêm task” để bắt đầu.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="min-w-[720px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-[#e0e3e5] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5e3f3a]">
+              <tr className="border-b border-line text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
                 <th className="px-2 py-2">Trạng thái</th>
                 <th className="px-2 py-2">Nội dung task</th>
                 <th className="px-2 py-2">Phụ trách</th>
@@ -42,19 +43,15 @@ export default function PlanTaskTable({ tasks, members, onUpdateTask, onAddTask,
                 const assignee = assigneeIndex >= 0 ? members[assigneeIndex] : null;
 
                 return (
-                  <tr key={task.id} className="border-b border-[#f1f5f9] align-middle">
+                  <tr key={task.id} className="border-b border-line-soft align-middle">
                     <td className="px-2 py-2">
-                      <select
+                      <StyledSelect<TaskStatus>
+                        options={TASK_STATUSES.map((status) => ({ value: status, label: statusMeta[status].label }))}
                         value={task.status}
-                        onChange={(event) => onUpdateTask(task.id, { status: event.target.value as TaskStatus })}
-                        className={`h-8 cursor-pointer rounded-full border-0 px-2.5 text-xs font-semibold outline-none ${statusMeta[task.status].badgeClass}`}
-                      >
-                        {TASK_STATUSES.map((status) => (
-                          <option key={status} value={status}>
-                            {statusMeta[status].label}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={(status) => onUpdateTask(task.id, { status })}
+                        ariaLabel="Trạng thái"
+                        triggerClassName={`h-8 rounded-full border-0 px-2.5 pr-7 text-xs font-semibold outline-none ${statusMeta[task.status].badgeClass}`}
+                      />
                     </td>
 
                     <td className="px-2 py-2">
@@ -77,18 +74,13 @@ export default function PlanTaskTable({ tasks, members, onUpdateTask, onAddTask,
                             {initialsOf(assignee.name)}
                           </span>
                         )}
-                        <select
-                          value={task.assigneeId}
-                          onChange={(event) => onUpdateTask(task.id, { assigneeId: event.target.value })}
-                          className={`${cellInputClass} min-w-[130px] cursor-pointer`}
-                        >
-                          <option value="">— Chưa giao —</option>
-                          {members.map((member) => (
-                            <option key={member.id} value={member.id}>
-                              {member.name}
-                            </option>
-                          ))}
-                        </select>
+                        <StyledSelect
+                          options={[{ value: "", label: "— Chưa giao —" }, ...members.map((member) => ({ value: member.id, label: member.name }))]}
+                          value={assignee ? task.assigneeId : ""}
+                          onChange={(assigneeId) => onUpdateTask(task.id, { assigneeId })}
+                          ariaLabel="Phụ trách"
+                          triggerClassName={`${cellInputClass} min-w-[130px] pr-7`}
+                        />
                       </div>
                     </td>
 
@@ -113,14 +105,14 @@ export default function PlanTaskTable({ tasks, members, onUpdateTask, onAddTask,
                           {vMeta && <span className={`text-[11px] font-semibold ${vMeta.className}`}>{vMeta.label}</span>}
                         </div>
                       ) : (
-                        <span className="text-sm text-[#9aa0a6]">—</span>
+                        <span className="text-sm text-[#9aa0a6] dark:text-fg-subtle">—</span>
                       )}
                     </td>
 
                     <td className="px-2 py-2 text-right">
                       <button
                         onClick={() => onDeleteTask(task.id)}
-                        className="cursor-pointer rounded-lg p-1.5 text-[#930006] transition hover:bg-[#fff4f2]"
+                        className="cursor-pointer rounded-lg p-1.5 text-danger transition hover:bg-brand-tint"
                         aria-label="Xoá task"
                         title="Xoá task"
                       >
@@ -137,7 +129,7 @@ export default function PlanTaskTable({ tasks, members, onUpdateTask, onAddTask,
 
       <button
         onClick={onAddTask}
-        className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+        className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
       >
         <Plus className="h-3.5 w-3.5" /> Thêm task
       </button>

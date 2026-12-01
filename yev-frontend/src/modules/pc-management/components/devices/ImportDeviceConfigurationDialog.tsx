@@ -246,15 +246,15 @@ export default function ImportDeviceConfigurationDialog({
     const renderAccountBadge = (state: number | null) => {
         switch (state) {
             case DomainAccountState.ExistsInIdentity:
-                return <span className="text-[#16a34a]">Đã có trên Identity</span>;
+                return <span className="text-[#16a34a] dark:text-ok">Đã có trên Identity</span>;
             case DomainAccountState.WillCreate:
-                return <span className="font-semibold text-[#e3000f]">Sẽ tạo user mới</span>;
+                return <span className="font-semibold text-brand">Sẽ tạo user mới</span>;
             case DomainAccountState.Disabled:
-                return <span className="text-[#b45309]">Bị vô hiệu hoá trong AD</span>;
+                return <span className="text-[#b45309] dark:text-warn">Bị vô hiệu hoá trong AD</span>;
             case DomainAccountState.NotInDirectory:
-                return <span className="text-[#b45309]">Không có trong AD</span>;
+                return <span className="text-[#b45309] dark:text-warn">Không có trong AD</span>;
             case DomainAccountState.DirectoryUnavailable:
-                return <span className="text-[#b45309]">Không kiểm tra được AD</span>;
+                return <span className="text-[#b45309] dark:text-warn">Không kiểm tra được AD</span>;
             default:
                 return null;
         }
@@ -263,18 +263,18 @@ export default function ImportDeviceConfigurationDialog({
     const canConfirm = summary !== null && rows.some((row) => row.isValid) && result === null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={handleClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="import-device-configuration-title"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-6xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-6xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div>
-                        <h3 id="import-device-configuration-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="import-device-configuration-title" className="text-lg font-semibold text-fg">
                             Đồng bộ cấu hình từ Tanium
                         </h3>
                     </div>
@@ -282,7 +282,7 @@ export default function ImportDeviceConfigurationDialog({
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -291,34 +291,34 @@ export default function ImportDeviceConfigurationDialog({
 
                 {result ? (
                     <div className="flex-1 overflow-auto p-6">
-                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-sm">
-                            <span className="font-semibold text-[#16a34a]">Tạo mới {result.createdConfigCount} cấu hình</span>
-                            <span className="text-[#5e3f3a]">Cập nhật: {result.updatedConfigCount}</span>
-                            <span className="text-[#5e3f3a]">Gán IP: {result.ipReassignedCount}</span>
-                            <span className="text-[#5e3f3a]">Đổi tên: {result.deviceNameUpdatedCount}</span>
-                            <span className="text-[#5e3f3a]">Ghi Serial: {result.serialUpdatedCount}</span>
-                            <span className="text-[#5e3f3a]">Tài khoản domain: {result.managerAccountUpdatedCount}</span>
-                            <span className="text-[#5e3f3a]">Email thêm mới: {result.emailAddedCount}</span>
-                            <span className="text-[#5e3f3a]">
+                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-line bg-sunken px-4 py-3 text-sm">
+                            <span className="font-semibold text-[#16a34a] dark:text-ok">Tạo mới {result.createdConfigCount} cấu hình</span>
+                            <span className="text-fg-muted">Cập nhật: {result.updatedConfigCount}</span>
+                            <span className="text-fg-muted">Gán IP: {result.ipReassignedCount}</span>
+                            <span className="text-fg-muted">Đổi tên: {result.deviceNameUpdatedCount}</span>
+                            <span className="text-fg-muted">Ghi Serial: {result.serialUpdatedCount}</span>
+                            <span className="text-fg-muted">Tài khoản domain: {result.managerAccountUpdatedCount}</span>
+                            <span className="text-fg-muted">Email thêm mới: {result.emailAddedCount}</span>
+                            <span className="text-fg-muted">
                                 User Identity: tạo {result.usersCreatedCount}
                                 {result.usersSkippedCount > 0 ? `, bỏ qua ${result.usersSkippedCount}` : ""}
                                 {result.usersUnavailableCount + result.usersFailedCount > 0
                                     ? `, chưa tạo được ${result.usersUnavailableCount + result.usersFailedCount}`
                                     : ""}
                             </span>
-                            <span className={localSkippedRows.length > 0 ? "font-semibold text-[#930006]" : "text-[#5e3f3a]"}>
+                            <span className={localSkippedRows.length > 0 ? "font-semibold text-danger" : "text-fg-muted"}>
                                 Bỏ qua (lỗi): {localSkippedRows.length}
                             </span>
                         </div>
 
                         {localSkippedRows.length > 0 && (
                             <div>
-                                <h4 className="mb-2 text-sm font-semibold text-[#930006]">
+                                <h4 className="mb-2 text-sm font-semibold text-danger">
                                     Dòng bị bỏ qua (sửa file rồi đồng bộ lại)
                                 </h4>
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#fff4f2] font-semibold uppercase tracking-[0.1em] text-[#930006]">
+                                        <tr className="border-b border-line bg-brand-tint font-semibold uppercase tracking-[0.1em] text-danger">
                                             <th className="whitespace-nowrap px-3 py-2">Dòng</th>
                                             <th className="whitespace-nowrap px-3 py-2">Computer Name</th>
                                             <th className="px-3 py-2">Lỗi</th>
@@ -326,10 +326,10 @@ export default function ImportDeviceConfigurationDialog({
                                     </thead>
                                     <tbody>
                                         {localSkippedRows.map((row) => (
-                                            <tr key={row.rowNumber} className="border-b border-[#f1f5f9]">
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.computerName}</td>
-                                                <td className="px-3 py-2 text-[#930006]">{row.errors.join("; ")}</td>
+                                            <tr key={row.rowNumber} className="border-b border-line-soft">
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.computerName}</td>
+                                                <td className="px-3 py-2 text-danger">{row.errors.join("; ")}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -339,19 +339,19 @@ export default function ImportDeviceConfigurationDialog({
                     </div>
                 ) : (
                     <>
-                        <div className="flex flex-wrap items-center gap-3 border-b border-[#e0e3e5] p-4">
+                        <div className="flex flex-wrap items-center gap-3 border-b border-line p-4">
                             <input
                                 ref={fileInputRef}
                                 type="file"
                                 accept=".xlsx,.xls,.csv"
                                 onChange={handleFileChange}
                                 disabled={isBusy}
-                                className="flex-1 text-sm text-[#191c1e] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#f8fafc] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#191c1e] hover:file:bg-[#f2f4f6]"
+                                className="flex-1 text-sm text-fg file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sunken file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-fg hover:file:bg-fill"
                             />
                             <a
                                 href="/assets/file-samples/Computer_Name.xlsx"
                                 download="Computer_Name.xlsx"
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                                className="cursor-pointer rounded-lg border border-line bg-sunken px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                             >
                                 Tải file mẫu
                             </a>
@@ -359,11 +359,11 @@ export default function ImportDeviceConfigurationDialog({
                                 type="button"
                                 onClick={handlePreview}
                                 disabled={!file || isBusy}
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isPreviewing ? "Đang xem trước..." : "Xem trước"}
                             </button>
-                            <label className="flex items-center gap-1.5 text-xs text-[#5e3f3a]">
+                            <label className="flex items-center gap-1.5 text-xs text-fg-muted">
                                 Tiền tố mã máy:
                                 <input
                                     type="text"
@@ -372,7 +372,7 @@ export default function ImportDeviceConfigurationDialog({
                                     disabled={isBusy}
                                     placeholder="VD: YDC, YLC, YDF, TYC"
                                     title="Các tiền tố cách nhau bằng dấu phẩy; để trống để đối chiếu tất cả"
-                                    className="w-40 rounded-lg border border-[#e0e3e5] px-2 py-1.5 text-xs text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="w-40 rounded-lg border border-line px-2 py-1.5 text-xs text-fg disabled:cursor-not-allowed disabled:opacity-50"
                                 />
                             </label>
 
@@ -382,15 +382,15 @@ export default function ImportDeviceConfigurationDialog({
                                     onClick={() => setIsTypePickerOpen((current) => !current)}
                                     disabled={isBusy}
                                     title="Chọn nhanh tiền tố theo loại thiết bị"
-                                    className="flex cursor-pointer items-center gap-1 rounded-lg border border-[#e0e3e5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="flex cursor-pointer items-center gap-1 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     Loại thiết bị
                                     <ChevronDown className="h-3.5 w-3.5" />
                                 </button>
                                 {isTypePickerOpen && (
-                                    <div className="absolute left-0 top-full z-10 mt-1 max-h-64 w-56 overflow-y-auto rounded-lg border border-[#e0e3e5] bg-white p-1.5 shadow-lg">
+                                    <div className="motion-safe:animate-pop-in absolute left-0 top-full z-10 mt-1 max-h-64 w-56 overflow-y-auto rounded-lg border border-line bg-card p-1.5 shadow-lg">
                                         {deviceTypes.length === 0 ? (
-                                            <div className="px-2 py-2 text-xs text-[#5e3f3a]">Không có loại thiết bị nào.</div>
+                                            <div className="px-2 py-2 text-xs text-fg-muted">Không có loại thiết bị nào.</div>
                                         ) : (
                                             deviceTypes.map((dt) => {
                                                 const checked = currentPrefixes.some(
@@ -399,7 +399,7 @@ export default function ImportDeviceConfigurationDialog({
                                                 return (
                                                     <label
                                                         key={dt.id}
-                                                        className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs text-[#191c1e] hover:bg-[#f8fafc]"
+                                                        className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs text-fg hover:bg-sunken"
                                                     >
                                                         <input
                                                             type="checkbox"
@@ -408,7 +408,7 @@ export default function ImportDeviceConfigurationDialog({
                                                             className="h-3.5 w-3.5 cursor-pointer accent-[#e3000f]"
                                                         />
                                                         <span className="font-semibold">{dt.typeCode}</span>
-                                                        <span className="truncate text-[#5e3f3a]">{dt.typeName}</span>
+                                                        <span className="truncate text-fg-muted">{dt.typeName}</span>
                                                     </label>
                                                 );
                                             })
@@ -421,7 +421,7 @@ export default function ImportDeviceConfigurationDialog({
                                 onClick={handleCheckMissingDevices}
                                 disabled={!file || isBusy}
                                 title='Thiết bị "Đang sử dụng" không có trong file Tanium'
-                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <FileSpreadsheet className="h-3.5 w-3.5" />
                                 {isCheckingMissing ? "Đang đối chiếu..." : "Xuất báo cáo đối chiếu"}
@@ -430,11 +430,11 @@ export default function ImportDeviceConfigurationDialog({
 
                         {missingDevices !== null ? (
                             <>
-                                <div className="flex flex-wrap items-center gap-4 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-xs font-semibold">
-                                    <span className={missingDevices.length > 0 ? "text-[#b45309]" : "text-[#16a34a]"}>
+                                <div className="flex flex-wrap items-center gap-4 border-b border-line bg-sunken px-4 py-3 text-xs font-semibold">
+                                    <span className={missingDevices.length > 0 ? "text-[#b45309] dark:text-warn" : "text-[#16a34a] dark:text-ok"}>
                                         Thiếu trong Tanium: {missingDevices.length} thiết bị
                                     </span>
-                                    <span className="text-[#5e3f3a]">
+                                    <span className="text-fg-muted">
                                         Thiết bị &quot;Đang sử dụng&quot; không có trong file
                                         {missingPrefixes.length > 0 ? ` — mã bắt đầu bằng ${missingPrefixes.join(", ")}` : ""}
                                     </span>
@@ -444,7 +444,7 @@ export default function ImportDeviceConfigurationDialog({
                                             onClick={handleDownloadMissingDevicesReport}
                                             disabled={isBusy || missingDevices.length === 0}
                                             title="Tải báo cáo này dưới dạng file Excel"
-                                            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             <FileSpreadsheet className="h-3.5 w-3.5" />
                                             {isExportingReport ? "Đang tải..." : "Tải Excel"}
@@ -453,7 +453,7 @@ export default function ImportDeviceConfigurationDialog({
                                             type="button"
                                             onClick={() => setMissingDevices(null)}
                                             disabled={isBusy}
-                                            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             <X className="h-3.5 w-3.5" />
                                             Đóng báo cáo
@@ -463,13 +463,13 @@ export default function ImportDeviceConfigurationDialog({
 
                                 <div ref={tableRef} onMouseDown={onTableMouseDown} className="flex-1 cursor-grab overflow-auto p-2">
                                     {missingDevices.length === 0 ? (
-                                        <div className="px-4 py-12 text-center text-sm text-[#16a34a]">
+                                        <div className="px-4 py-12 text-center text-sm text-[#16a34a] dark:text-ok">
                                             Không có thiết bị nào bị thiếu — mọi thiết bị &quot;Đang sử dụng&quot; đều có trong file Tanium.
                                         </div>
                                     ) : (
                                         <table className="min-w-full border-collapse text-left text-xs">
                                             <thead>
-                                                <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                                <tr className="border-b border-line bg-sunken font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                                     <th className="whitespace-nowrap px-3 py-2">STT</th>
                                                     <th className="whitespace-nowrap px-3 py-2">Mã máy</th>
                                                     <th className="whitespace-nowrap px-3 py-2">Tên máy</th>
@@ -484,19 +484,19 @@ export default function ImportDeviceConfigurationDialog({
                                             </thead>
                                             <tbody>
                                                 {missingDevices.map((device, index) => (
-                                                    <tr key={device.deviceCode} className="border-b border-[#f1f5f9]">
-                                                        <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{index + 1}</td>
-                                                        <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{device.deviceCode}</td>
-                                                        <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{device.deviceName}</td>
-                                                        <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{device.serialNumber ?? "-"}</td>
-                                                        <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{device.branchName}</td>
-                                                        <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{device.deviceTypeName}</td>
-                                                        <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                    <tr key={device.deviceCode} className="border-b border-line-soft">
+                                                        <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{index + 1}</td>
+                                                        <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{device.deviceCode}</td>
+                                                        <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{device.deviceName}</td>
+                                                        <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{device.serialNumber ?? "-"}</td>
+                                                        <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{device.branchName}</td>
+                                                        <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{device.deviceTypeName}</td>
+                                                        <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                             {[device.groupName, device.departmentName].filter(Boolean).join(" / ") || "-"}
                                                         </td>
-                                                        <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{device.manager || "-"}</td>
-                                                        <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{device.ipAddress ?? "-"}</td>
-                                                        <td className="max-w-[240px] truncate px-3 py-2 text-[#5e3f3a]" title={device.note ?? undefined}>
+                                                        <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{device.manager || "-"}</td>
+                                                        <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{device.ipAddress ?? "-"}</td>
+                                                        <td className="max-w-[240px] truncate px-3 py-2 text-fg-muted" title={device.note ?? undefined}>
                                                             {device.note ?? "-"}
                                                         </td>
                                                     </tr>
@@ -509,16 +509,16 @@ export default function ImportDeviceConfigurationDialog({
                         ) : (
                             <>
                         {summary && (
-                            <div className="flex flex-wrap items-center gap-4 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-xs font-semibold">
-                                <span className="text-[#191c1e]">Tổng: {summary.totalRows} dòng</span>
-                                <span className="text-[#16a34a]">Hợp lệ: {summary.validRows}</span>
-                                <span className={summary.invalidRows > 0 ? "text-[#930006]" : "text-[#5e3f3a]"}>
+                            <div className="flex flex-wrap items-center gap-4 border-b border-line bg-sunken px-4 py-3 text-xs font-semibold">
+                                <span className="text-fg">Tổng: {summary.totalRows} dòng</span>
+                                <span className="text-[#16a34a] dark:text-ok">Hợp lệ: {summary.validRows}</span>
+                                <span className={summary.invalidRows > 0 ? "text-danger" : "text-fg-muted"}>
                                     Lỗi: {summary.invalidRows}
                                 </span>
-                                <span className="text-[#5e3f3a]" title="Máy không thuộc mã YDC/YLC/YDF/AC/TYC bị bỏ qua">
+                                <span className="text-fg-muted" title="Máy không thuộc mã YDC/YLC/YDF/AC/TYC bị bỏ qua">
                                     Ngoài phạm vi: {summary.outOfScopeSkippedCount}
                                 </span>
-                                <label className="ml-auto flex cursor-pointer items-center gap-2 text-[#191c1e]">
+                                <label className="ml-auto flex cursor-pointer items-center gap-2 text-fg">
                                     <input
                                         type="checkbox"
                                         checked={overwriteExistingAccount}
@@ -528,7 +528,7 @@ export default function ImportDeviceConfigurationDialog({
                                     />
                                     Ghi đè tài khoản có sẵn
                                 </label>
-                                <label className="flex cursor-pointer items-center gap-2 text-[#191c1e]">
+                                <label className="flex cursor-pointer items-center gap-2 text-fg">
                                     <input
                                         type="checkbox"
                                         checked={createMissingUsers}
@@ -543,13 +543,13 @@ export default function ImportDeviceConfigurationDialog({
 
                         <div ref={tableRef} onMouseDown={onTableMouseDown} className="flex-1 cursor-grab overflow-auto p-2">
                             {rows.length === 0 ? (
-                                <div className="px-4 py-12 text-center text-sm text-[#5e3f3a]">
+                                <div className="px-4 py-12 text-center text-sm text-fg-muted">
                                     {isPreviewing ? "Đang đọc file..." : "Chọn file rồi bấm \"Xem trước\"."}
                                 </div>
                             ) : (
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line bg-sunken font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                             <th className="whitespace-nowrap px-3 py-2">Dòng</th>
                                             <th className="whitespace-nowrap px-3 py-2">Computer Name</th>
                                             <th className="whitespace-nowrap px-3 py-2">Mã máy</th>
@@ -567,45 +567,45 @@ export default function ImportDeviceConfigurationDialog({
                                         {rows.map((row) => (
                                             <tr
                                                 key={row.rowNumber}
-                                                className={`border-b border-[#f1f5f9] ${
-                                                    !row.isValid ? "bg-[#fff4f2]" : row.warnings.length > 0 ? "bg-[#fffbeb]" : ""
+                                                className={`border-b border-line-soft ${
+                                                    !row.isValid ? "bg-brand-tint" : row.warnings.length > 0 ? "bg-[#fffbeb] dark:bg-warn-tint" : ""
                                                 }`}
                                             >
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]" title={row.computerName}>
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg" title={row.computerName}>
                                                     {row.computerName}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {row.parsedDeviceCode}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {row.manufacturer ?? "-"} / {row.model ?? "-"}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {row.resolvedSerialNumber ? (
                                                         row.resolvedSerialNumber
                                                     ) : row.serialNumber ? (
-                                                        <span className="text-[#b45309]" title="Sẽ không ghi Serial — xem cảnh báo">
+                                                        <span className="text-[#b45309] dark:text-warn" title="Sẽ không ghi Serial — xem cảnh báo">
                                                             {row.serialNumber} (bỏ qua)
                                                         </span>
                                                     ) : (
                                                         "-"
                                                     )}
                                                 </td>
-                                                <td className="max-w-[160px] truncate px-3 py-2 text-[#5e3f3a]" title={row.cpu ?? undefined}>
+                                                <td className="max-w-[160px] truncate px-3 py-2 text-fg-muted" title={row.cpu ?? undefined}>
                                                     {row.cpu ?? "-"}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.ram ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.size ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.taniumIpAddress ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.ram ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.size ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.taniumIpAddress ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {row.resolvedManagerDomainAccount ? (
                                                         <div>
                                                             {row.resolvedManagerDomainAccount}
                                                             <div className="text-[11px]">{renderAccountBadge(row.accountState)}</div>
                                                         </div>
                                                     ) : row.lastLoggedInUser ? (
-                                                        <div className="text-[#8a8f94]" title="Tài khoản Local, không lưu">
+                                                        <div className="text-fg-subtle" title="Tài khoản Local, không lưu">
                                                             {row.lastLoggedInUser}
                                                         </div>
                                                     ) : null}
@@ -621,10 +621,10 @@ export default function ImportDeviceConfigurationDialog({
                                                 </td>
                                                 <td className="px-3 py-2">
                                                     {!row.isValid && (
-                                                        <div className="text-[#930006]">{row.errors.join("; ")}</div>
+                                                        <div className="text-danger">{row.errors.join("; ")}</div>
                                                     )}
                                                     {row.warnings.length > 0 && (
-                                                        <div className="text-[#b45309]">{row.warnings.join("; ")}</div>
+                                                        <div className="text-[#b45309] dark:text-warn">{row.warnings.join("; ")}</div>
                                                     )}
                                                     {row.isValid && row.warnings.length === 0 && "-"}
                                                 </td>
@@ -639,12 +639,12 @@ export default function ImportDeviceConfigurationDialog({
                     </>
                 )}
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {result ? "Đóng" : "Huỷ"}
                     </button>

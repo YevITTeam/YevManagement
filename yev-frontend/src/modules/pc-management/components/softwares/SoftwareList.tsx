@@ -209,27 +209,27 @@ const SoftwareList = forwardRef<ListHandle, ListToolbarProps>(function SoftwareL
 
     return (
         <div className="space-y-4">
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                <div className="flex flex-col gap-3 border-b border-[#e0e3e5] bg-[#f8fafc] p-4 md:flex-row md:items-center md:justify-between">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                <div className="flex flex-col gap-3 border-b border-line bg-sunken p-4 md:flex-row md:items-center md:justify-between">
                     <div className="flex flex-wrap gap-2">
                         <input
                             value={keyword}
                             onChange={(event) => setKeyword(event.target.value)}
                             onKeyDown={(event) => event.key === "Enter" && handleSearch()}
                             placeholder="Tìm theo mã hoặc tên phần mềm..."
-                            className="h-9 w-64 rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                            className="h-9 w-64 rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                         />
                         <button
                             onClick={handleSearch}
                             disabled={isLoading}
-                            className="cursor-pointer h-9 rounded-lg border border-[#e0e3e5] bg-white px-4 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                            className="cursor-pointer h-9 rounded-lg border border-line bg-card px-4 text-sm font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                         >
                             Tìm kiếm
                         </button>
                         <StyledSelect
                             value={priorityFilter}
                             onChange={handlePriorityFilterChange}
-                            triggerClassName="h-9 w-44 rounded-lg border border-[#e0e3e5] bg-white px-3 pr-9 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                            triggerClassName="h-9 w-44 rounded-lg border border-line bg-card px-3 pr-9 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                             options={[
                                 { value: PRIORITY_FILTER_ALL, label: "Tất cả mức ưu tiên" },
                                 ...priorityOptions.values.map((value) => ({ value: String(value), label: `Ưu tiên ${value}` })),
@@ -240,13 +240,13 @@ const SoftwareList = forwardRef<ListHandle, ListToolbarProps>(function SoftwareL
                 </div>
 
                 {error && (
-                    <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 )}
 
                 <TableScroll>
                     <table className="min-w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                 <th className="px-3 py-2">Mã</th>
                                 <th className="px-3 py-2">Tên phần mềm</th>
                                 <th className="hidden lg:table-cell px-3 py-2">Nhóm</th>
@@ -257,7 +257,7 @@ const SoftwareList = forwardRef<ListHandle, ListToolbarProps>(function SoftwareL
                                     <button
                                         type="button"
                                         onClick={togglePrioritySort}
-                                        className="cursor-pointer inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                        className="cursor-pointer inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted transition hover:text-fg"
                                         title="Sắp xếp theo ưu tiên"
                                     >
                                         Ưu tiên
@@ -271,25 +271,25 @@ const SoftwareList = forwardRef<ListHandle, ListToolbarProps>(function SoftwareL
                         <tbody>
                             {!isLoading && pagedSoftwares.length === 0 && (
                                 <tr>
-                                    <td colSpan={8} className="px-6 py-8 text-center text-sm text-[#5e3f3a]">
+                                    <td colSpan={8} className="px-6 py-8 text-center text-sm text-fg-muted">
                                         Không có dữ liệu phần mềm.
                                     </td>
                                 </tr>
                             )}
                             {pagedSoftwares.map((software) => (
-                                <tr key={software.id} className="border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
-                                    <td className="px-3 py-2 text-sm font-semibold text-[#191c1e]">{software.softwareCode}</td>
-                                    <td className="px-3 py-2 text-sm text-[#191c1e]">{software.softwareName}</td>
-                                    <td className="hidden lg:table-cell px-3 py-2 text-sm text-[#5e3f3a]">{software.softwareGroupName}</td>
-                                    <td className="hidden lg:table-cell px-3 py-2 text-sm text-[#5e3f3a]">{software.softwareType ?? "—"}</td>
-                                    <td className="hidden lg:table-cell px-3 py-2 text-sm text-[#5e3f3a]">{software.publisher ?? "—"}</td>
-                                    <td className="px-3 py-2 text-right text-sm text-[#5e3f3a]">{software.softwareQuantity ?? "—"}</td>
-                                    <td className="px-3 py-2 text-right text-sm text-[#5e3f3a]">{software.softwarePriority ?? "—"}</td>
+                                <tr key={software.id} className="border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover">
+                                    <td className="px-3 py-2 text-sm font-semibold text-fg">{software.softwareCode}</td>
+                                    <td className="px-3 py-2 text-sm text-fg">{software.softwareName}</td>
+                                    <td className="hidden lg:table-cell px-3 py-2 text-sm text-fg-muted">{software.softwareGroupName}</td>
+                                    <td className="hidden lg:table-cell px-3 py-2 text-sm text-fg-muted">{software.softwareType ?? "—"}</td>
+                                    <td className="hidden lg:table-cell px-3 py-2 text-sm text-fg-muted">{software.publisher ?? "—"}</td>
+                                    <td className="px-3 py-2 text-right text-sm text-fg-muted">{software.softwareQuantity ?? "—"}</td>
+                                    <td className="px-3 py-2 text-right text-sm text-fg-muted">{software.softwarePriority ?? "—"}</td>
                                     <td className="px-3 py-2 text-right text-sm">
                                         <div className="inline-flex items-center gap-1.5">
                                             <button
                                                 onClick={() => openEditForm(software)}
-                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-[#e0e3e5] text-[#5e3f3a] hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-line text-fg-muted hover:bg-fill hover:text-fg"
                                                 title="Sửa"
                                                 aria-label="Sửa"
                                             >
@@ -297,7 +297,7 @@ const SoftwareList = forwardRef<ListHandle, ListToolbarProps>(function SoftwareL
                                             </button>
                                             <button
                                                 onClick={() => setDeletingSoftware(software)}
-                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-[#e9bcb6] text-[#930006] hover:bg-[#fff4f2]"
+                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-brand-line text-danger hover:bg-brand-tint"
                                                 title="Xoá"
                                                 aria-label="Xoá"
                                             >

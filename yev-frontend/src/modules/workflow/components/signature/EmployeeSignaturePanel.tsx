@@ -50,11 +50,11 @@ export default function EmployeeSignaturePanel() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-semibold text-[#191c1e]">{t("title")}</h1>
-                <p className="mt-1 text-sm text-[#5e3f3a]">{t("description")}</p>
+                <h1 className="text-2xl font-semibold text-fg">{t("title")}</h1>
+                <p className="mt-1 text-sm text-fg-muted">{t("description")}</p>
             </div>
 
-            <section className="max-w-xl space-y-4 rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm sm:p-6">
+            <section className="max-w-xl space-y-4 rounded-xl border border-line bg-card p-4 shadow-sm sm:p-6">
                 {isLoading ? (
                     <div className="space-y-4">
                         <div>
@@ -66,7 +66,7 @@ export default function EmployeeSignaturePanel() {
                 ) : (
                     <>
                         <div>
-                            <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                            <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                 {t("currentSignatureLabel")}
                             </div>
                             {signature ? (
@@ -75,7 +75,7 @@ export default function EmployeeSignaturePanel() {
                                     <img
                                         src={`data:image/png;base64,${signature.signatureImage}`}
                                         alt={t("currentSignatureAlt")}
-                                        className="h-24 w-full rounded-lg border border-[#e0e3e5] bg-white object-contain"
+                                        className="h-24 w-full rounded-lg border border-line bg-white object-contain"
                                     />
                                     <p className="mt-1.5 flex items-center gap-1 text-xs text-emerald-700">
                                         <Check className="h-3.5 w-3.5 shrink-0" />
@@ -83,7 +83,7 @@ export default function EmployeeSignaturePanel() {
                                     </p>
                                 </>
                             ) : (
-                                <p className="flex items-center gap-1.5 rounded-lg border border-[#f5d0a9] bg-[#fff4e5] px-3 py-2 text-sm text-[#9a5b00]">
+                                <p className="flex items-center gap-1.5 rounded-lg border border-warn-line bg-warn-tint px-3 py-2 text-sm text-warn">
                                     <AlertTriangle className="h-4 w-4 shrink-0" />
                                     {t("notRegistered")}
                                 </p>
@@ -91,14 +91,14 @@ export default function EmployeeSignaturePanel() {
                         </div>
 
                         {confirmationSent ? (
-                            <div className="flex items-center gap-1.5 rounded-lg border border-[#f5d0a9] bg-[#fff4e5] px-4 py-3 text-sm text-[#9a5b00]">
+                            <div className="flex items-center gap-1.5 rounded-lg border border-warn-line bg-warn-tint px-4 py-3 text-sm text-warn">
                                 <Clock className="h-4 w-4 shrink-0" />
                                 {t("confirmationSentMessage")}
                             </div>
                         ) : (
                             <>
                                 <div>
-                                    <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                                    <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                         {t("uploadNewLabel")}
                                     </div>
                                     <SignatureUpload key="draft" onChange={setDraftBase64} disabled={isSaving} />

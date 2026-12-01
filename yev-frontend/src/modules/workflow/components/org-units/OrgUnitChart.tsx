@@ -24,8 +24,8 @@ const ROW_HEIGHT = 200;
 const CARD_TOP = 20;
 
 // Accent per row, top down; deeper rows reuse the last one. All pass contrast with white text.
-const TIER_COLORS = ["#e3000f", "#191c1e", "#9a5b00", "#5e3f3a"];
-const tierColor = (row: number) => TIER_COLORS[Math.min(row, TIER_COLORS.length - 1)];
+const TIER_BG = ["bg-[#e3000f]", "bg-[#191c1e] dark:bg-fill-deep", "bg-[#9a5b00]", "bg-[#5e3f3a]"];
+const tierBg = (row: number) => TIER_BG[Math.min(row, TIER_BG.length - 1)];
 
 const rankOf = (member: OrgUnitTreeMemberDto) => member.jobTitleRankOrder ?? Number.MAX_SAFE_INTEGER;
 
@@ -95,7 +95,7 @@ function deepestRow(people: PersonNode[], rowOfTitle: Map<number, number>, colla
 
 function PersonCard({ person, row, collapsedKeys, onToggle }: Omit<BranchProps, "rowOfTitle">) {
     const t = useTranslations("Workflow.OrgUnit");
-    const color = tierColor(row);
+    const tier = tierBg(row);
     const { member, unit } = person;
     const reports = person.children.length;
     const expanded = !collapsedKeys.has(person.key);
@@ -103,22 +103,20 @@ function PersonCard({ person, row, collapsedKeys, onToggle }: Omit<BranchProps, 
     return (
         <div className="relative h-40 w-48 pt-7">
             <span
-                className="absolute left-1/2 top-0 z-10 flex size-14 -translate-x-1/2 items-center justify-center rounded-full text-lg font-semibold text-white ring-4 ring-white"
-                style={{ backgroundColor: color }}
+                className={`absolute left-1/2 top-0 z-10 flex size-14 -translate-x-1/2 items-center justify-center rounded-full text-lg font-semibold text-white ring-4 ring-card ${tier}`}
             >
                 {initialOf(member.employeeFullName)}
             </span>
 
-            <div className="flex h-full flex-col overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <div className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <div className="flex flex-1 flex-col items-center justify-center px-3 pt-6 text-center">
-                    <p className="line-clamp-1 text-sm font-semibold text-[#191c1e]" title={member.employeeFullName}>
+                    <p className="line-clamp-1 text-sm font-semibold text-fg" title={member.employeeFullName}>
                         {member.employeeFullName}
                     </p>
-                    <p className="font-mono text-xs text-[#8a8f94]">{member.employeeCode}</p>
+                    <p className="font-mono text-xs text-fg-subtle">{member.employeeCode}</p>
                 </div>
                 <div
-                    className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white"
-                    style={{ backgroundColor: color }}
+                    className={`flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white ${tier}`}
                     title={`${unit.code} · ${unit.nameVn}${member.jobTitleNameVn ? `\n${member.jobTitleNameVn}` : ""}`}
                 >
                     <Building2 className="size-3.5 shrink-0" />
@@ -132,7 +130,7 @@ function PersonCard({ person, row, collapsedKeys, onToggle }: Omit<BranchProps, 
                     onClick={() => onToggle(person.key)}
                     aria-expanded={expanded}
                     title={expanded ? t("collapseBranch") : t("expandBranch")}
-                    className="absolute -bottom-3 left-1/2 z-10 flex h-6 -translate-x-1/2 cursor-pointer items-center gap-0.5 rounded-full border border-[#e0e3e5] bg-white px-1.5 text-xs font-medium tabular-nums text-[#5e3f3a] shadow-sm transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                    className="absolute -bottom-3 left-1/2 z-10 flex h-6 -translate-x-1/2 cursor-pointer items-center gap-0.5 rounded-full border border-line bg-card px-1.5 text-xs font-medium tabular-nums text-fg-muted shadow-sm transition hover:bg-fill hover:text-fg"
                 >
                     {expanded ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
                     {reports}
@@ -151,7 +149,7 @@ function PersonBranch({ person, row, rowOfTitle, collapsedKeys, onToggle }: Bran
             <PersonCard person={person} row={row} collapsedKeys={collapsedKeys} onToggle={onToggle} />
             {showReports && (
                 <>
-                    <div className="h-6 w-px bg-[#c9cdd1]" />
+                    <div className="h-6 w-px bg-fg-faint" />
                     <div className="flex">
                         {person.children.map((child, index) => {
                             const childRow = rowOf(child, rowOfTitle, row);
@@ -162,13 +160,13 @@ function PersonBranch({ person, row, rowOfTitle, collapsedKeys, onToggle }: Bran
                                 <div key={child.key} className="relative flex flex-col items-center px-2 pt-4">
                                     {person.children.length > 1 && (
                                         <div
-                                            className={`absolute top-0 h-px bg-[#c9cdd1] ${
+                                            className={`absolute top-0 h-px bg-fg-faint ${
                                                 isFirst ? "left-1/2 right-0" : isLast ? "left-0 right-1/2" : "left-0 right-0"
                                             }`}
                                         />
                                     )}
-                                    <div className="absolute left-1/2 top-0 h-4 w-px bg-[#c9cdd1]" />
-                                    {skipped > 0 && <div className="w-px bg-[#c9cdd1]" style={{ height: skipped * ROW_HEIGHT }} />}
+                                    <div className="absolute left-1/2 top-0 h-4 w-px bg-fg-faint" />
+                                    {skipped > 0 && <div className="w-px bg-fg-faint" style={{ height: skipped * ROW_HEIGHT }} />}
                                     <PersonBranch person={child} row={childRow} rowOfTitle={rowOfTitle} collapsedKeys={collapsedKeys} onToggle={onToggle} />
                                 </div>
                             );
@@ -190,7 +188,7 @@ export default function OrgUnitChart({ nodes }: { nodes: OrgUnitTreeDto[] }) {
     const rowOfTitle = new Map(titles.map((title, index) => [title.jobTitleId ?? -1, index]));
     const rowCount = deepestRow(people, rowOfTitle, collapsedKeys) + 1;
     const rows = Array.from({ length: rowCount }, (_, index) => titles[index]);
-    const bandStyle = (index: number): CSSProperties => ({ height: ROW_HEIGHT, backgroundColor: index % 2 === 0 ? "#ffffff" : "#f8fafc" });
+    const bandStyle = (index: number): CSSProperties => ({ height: ROW_HEIGHT, backgroundColor: index % 2 === 0 ? "var(--card)" : "var(--sunken)" });
 
     const toggle = (key: number) =>
         setCollapsedKeys((current) => {
@@ -201,7 +199,7 @@ export default function OrgUnitChart({ nodes }: { nodes: OrgUnitTreeDto[] }) {
         });
 
     if (people.length === 0) {
-        return <p className="p-6 text-center text-sm text-[#8a8f94]">{t("chartNoPeople")}</p>;
+        return <p className="p-6 text-center text-sm text-fg-subtle">{t("chartNoPeople")}</p>;
     }
 
     return (
@@ -209,20 +207,20 @@ export default function OrgUnitChart({ nodes }: { nodes: OrgUnitTreeDto[] }) {
             <div className="relative flex w-max min-w-full pb-8" style={{ minHeight: rowCount * ROW_HEIGHT + 32 }}>
                 <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0">
                     {rows.map((_, index) => (
-                        <div key={index} className="border-b border-[#f1f5f9]" style={bandStyle(index)} />
+                        <div key={index} className="border-b border-line-soft" style={bandStyle(index)} />
                     ))}
                 </div>
 
-                <div className="sticky left-0 z-20 w-28 shrink-0 border-r border-[#e0e3e5] sm:w-40">
+                <div className="sticky left-0 z-20 w-28 shrink-0 border-r border-line sm:w-40">
                     {rows.map((title, index) => (
-                        <div key={index} className="flex flex-col justify-center gap-1 border-b border-[#f1f5f9] px-3 sm:px-4" style={bandStyle(index)}>
+                        <div key={index} className="flex flex-col justify-center gap-1 border-b border-line-soft px-3 sm:px-4" style={bandStyle(index)}>
                             {title && (
                                 <>
-                                    <span className="flex items-center gap-2 text-sm font-semibold text-[#191c1e]">
-                                        <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: tierColor(index) }} />
+                                    <span className="flex items-center gap-2 text-sm font-semibold text-fg">
+                                        <span className={`size-2 shrink-0 rounded-full ${tierBg(index)}`} />
                                         {title.name || t("treeMemberNoJobTitle")}
                                     </span>
-                                    <span className="inline-flex items-center gap-1 pl-4 text-xs tabular-nums text-[#5e3f3a]" title={t("memberCountTitle")}>
+                                    <span className="inline-flex items-center gap-1 pl-4 text-xs tabular-nums text-fg-muted" title={t("memberCountTitle")}>
                                         <Users className="size-3" /> {title.count}
                                     </span>
                                 </>

@@ -178,38 +178,38 @@ export default function UserPermissionOverrideManager() {
         <div className="space-y-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                    <h1 className="text-2xl font-semibold text-[#191c1e]">Phân quyền riêng theo người dùng</h1>
-                    <p className="mt-1 text-[15px] text-[#5e3f3a]">
+                    <h1 className="text-2xl font-semibold text-fg">Phân quyền riêng theo người dùng</h1>
+                    <p className="mt-1 text-[15px] text-fg-muted">
                         Tick để cấp thêm, bỏ tick để thu hồi so với quyền theo vai trò của người này.
                     </p>
                 </div>
             </div>
 
             {isLoadingBase ? (
-                <div className="flex min-h-40 items-center justify-center border border-[#e0e3e5] bg-white text-sm text-[#5e3f3a]">
+                <div className="flex min-h-40 items-center justify-center border border-line bg-card text-sm text-fg-muted">
                     Đang tải dữ liệu...
                 </div>
             ) : users.length === 0 ? (
-                <div className="flex min-h-40 items-center justify-center border border-[#e0e3e5] bg-white text-sm text-[#5e3f3a]">
+                <div className="flex min-h-40 items-center justify-center border border-line bg-card text-sm text-fg-muted">
                     Chưa có người dùng nào.
                 </div>
             ) : (
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-[280px_1fr]">
-                    <section className="h-fit overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                        <div className="border-b border-[#e0e3e5] bg-[#f8fafc] p-3">
+                    <section className="h-fit overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                        <div className="border-b border-line bg-sunken p-3">
                             <div className="relative">
-                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5e3f3a]" />
+                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
                                 <input
                                     value={userSearchTerm}
                                     onChange={(event) => setUserSearchTerm(event.target.value)}
                                     placeholder="Tìm người dùng..."
-                                    className="h-9 w-full rounded-lg border border-[#e0e3e5] bg-white pl-9 pr-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                    className="h-9 w-full rounded-lg border border-line bg-card pl-9 pr-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                 />
                             </div>
                         </div>
-                        <div className="divide-y divide-[#f1f5f9]">
+                        <div className="divide-y divide-line-soft">
                             {paginatedUsers.length === 0 ? (
-                                <div className="px-4 py-6 text-center text-sm text-[#5e3f3a]">Không tìm thấy.</div>
+                                <div className="px-4 py-6 text-center text-sm text-fg-muted">Không tìm thấy.</div>
                             ) : (
                                 paginatedUsers.map((user) => (
                                     <button
@@ -218,8 +218,8 @@ export default function UserPermissionOverrideManager() {
                                         onClick={() => setSelectedUserId(user.id)}
                                         className={`block w-full cursor-pointer px-4 py-3 text-left text-sm transition ${
                                             user.id === selectedUserId
-                                                ? "bg-[#fff4f2] font-semibold text-[#e3000f]"
-                                                : "text-[#191c1e] hover:bg-[#f8fafc]"
+                                                ? "bg-brand-tint font-semibold text-brand"
+                                                : "text-fg hover:bg-sunken"
                                         }`}
                                     >
                                         {user.fullName || user.userName}
@@ -227,21 +227,21 @@ export default function UserPermissionOverrideManager() {
                                 ))
                             )}
                         </div>
-                        <div className="flex items-center justify-between border-t border-[#e0e3e5] px-3 py-2">
+                        <div className="flex items-center justify-between border-t border-line px-3 py-2">
                             <button
                                 type="button"
-                                className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-xs font-semibold text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-40"
+                                className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-xs font-semibold text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40"
                                 disabled={safeUserPageIndex <= 1}
                                 onClick={() => setUserPageIndex(Math.max(1, safeUserPageIndex - 1))}
                             >
                                 <ChevronLeft className="h-3.5 w-3.5" />
                             </button>
-                            <div className="text-xs font-semibold text-[#191c1e]">
+                            <div className="text-xs font-semibold text-fg">
                                 {safeUserPageIndex}/{userTotalPages}
                             </div>
                             <button
                                 type="button"
-                                className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-xs font-semibold text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-40"
+                                className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-xs font-semibold text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40"
                                 disabled={safeUserPageIndex >= userTotalPages}
                                 onClick={() => setUserPageIndex(Math.min(userTotalPages, safeUserPageIndex + 1))}
                             >
@@ -250,9 +250,9 @@ export default function UserPermissionOverrideManager() {
                         </div>
                     </section>
 
-                    <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                        <div className="flex items-center justify-between border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3">
-                            <div className="text-sm font-semibold text-[#191c1e]">
+                    <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                        <div className="flex items-center justify-between border-b border-line bg-sunken px-4 py-3">
+                            <div className="text-sm font-semibold text-fg">
                                 {selectedUser ? `Quyền riêng của "${selectedUser.fullName || selectedUser.userName}"` : "Chọn 1 người dùng"}
                             </div>
                             {canUpdateUserPermissions && (
@@ -270,13 +270,13 @@ export default function UserPermissionOverrideManager() {
                         </div>
 
                         {isEditingSelf && (
-                            <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">
+                            <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">
                                 Bạn đang xem tài khoản của chính mình — không thể tự chỉnh sửa quyền riêng cho tài khoản đang đăng nhập.
                             </div>
                         )}
 
                         {isLoadingUserPermissions ? (
-                            <div className="px-4 py-10 text-center text-sm text-[#5e3f3a]">Đang tải quyền...</div>
+                            <div className="px-4 py-10 text-center text-sm text-fg-muted">Đang tải quyền...</div>
                         ) : (
                             <PermissionTree
                                 moduleGroups={moduleGroups}
@@ -293,7 +293,7 @@ export default function UserPermissionOverrideManager() {
                                         );
                                     if (choice === "deny")
                                         return (
-                                            <span className="rounded-full border border-[#e9bcb6] bg-[#fff4f2] px-2 py-0.5 text-xs font-semibold text-[#930006]">
+                                            <span className="rounded-full border border-brand-line bg-brand-tint px-2 py-0.5 text-xs font-semibold text-danger">
                                                 Thu hồi
                                             </span>
                                         );

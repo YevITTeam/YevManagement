@@ -31,14 +31,14 @@ const REMOVE_WIDTH = "w-7";
 
 const controlClassName = "h-4 w-4 shrink-0 cursor-pointer accent-[#e3000f] disabled:cursor-not-allowed";
 const cellClassName = "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 @2xl:justify-center";
-const inlineLabelClassName = "whitespace-nowrap text-xs text-[#5e3f3a] @2xl:hidden";
+const inlineLabelClassName = "whitespace-nowrap text-xs text-fg-muted @2xl:hidden";
 
 export function StepSectionHeader({ children, columns }: { children: React.ReactNode; columns?: React.ReactNode }) {
     return (
         <div className={`mb-2 flex items-center gap-x-3 px-1.5 ${ROW_GRID}`}>
             <div className="flex min-w-0 flex-1 items-center gap-1.5 @2xl:col-span-2">
                 {children}
-                <div className="h-px flex-1 bg-[#e0e3e5]" />
+                <div className="h-px flex-1 bg-line" />
             </div>
             {columns}
         </div>
@@ -63,10 +63,10 @@ export function StepColumnHeaders({
 }) {
     const t = useTranslations("Attendance.JobTitle");
     return (
-        <div className="hidden items-center gap-2 text-xs font-medium text-[#5e3f3a] @2xl:flex">
+        <div className="hidden items-center gap-2 text-xs font-medium text-fg-muted @2xl:flex">
             <span className={`${SIGN_WIDTH} whitespace-nowrap text-center`} title={signHint}>
                 {t("columnSign")}
-                {signUsed !== undefined && <span className={signUsed >= 2 ? "text-[#9a5b00]" : "text-[#8a8f94]"}> {signUsed}/2</span>}
+                {signUsed !== undefined && <span className={signUsed >= 2 ? "text-warn" : "text-fg-subtle"}> {signUsed}/2</span>}
             </span>
             <span className={`${RESPONSIBLE_WIDTH} whitespace-nowrap text-center`} title={showResponsible ? responsibleHint : undefined}>
                 {showResponsible && t("columnResponsible")}
@@ -143,25 +143,25 @@ export default function StepCard({
             onDragStart={onDragStart}
             onDragOver={onDragOver}
             onDragEnd={onDragEnd}
-            className="group/step border-b border-[#f1f5f9] last:border-b-0"
+            className="group/step border-b border-line-soft last:border-b-0"
         >
             <div
                 className={`flex flex-wrap items-start gap-x-3 gap-y-1 rounded-md px-1.5 py-1.5 transition-[background-color,box-shadow] duration-150 ${ROW_GRID} ${
-                    isDragging ? "bg-[#fff4f2] shadow-md ring-2 ring-[#e3000f]/25" : ""
+                    isDragging ? "bg-brand-tint shadow-md ring-2 ring-[#e3000f]/25" : ""
                 }`}
             >
                 <div className="flex h-8 w-full items-center gap-2 @2xl:w-auto">
                     {editable ? (
-                        <span title={labels.dragHandleLabel} aria-label={labels.dragHandleLabel} className="shrink-0 cursor-grab text-[#8a8f94] hover:text-[#5e3f3a] active:cursor-grabbing">
+                        <span title={labels.dragHandleLabel} aria-label={labels.dragHandleLabel} className="shrink-0 cursor-grab text-fg-subtle hover:text-fg-muted active:cursor-grabbing">
                             <GripVertical className="h-4 w-4" />
                         </span>
                     ) : (
                         <span className="w-4 shrink-0" aria-hidden />
                     )}
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#191c1e] text-[11px] font-bold text-white">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#191c1e] text-[11px] dark:bg-fill-deep font-bold text-white">
                         {displayNumber}
                     </span>
-                    <span className="min-w-0 text-sm font-semibold text-[#191c1e]" title={`${jobTitleName} (${codeWithRank})`}>
+                    <span className="min-w-0 text-sm font-semibold text-fg" title={`${jobTitleName} (${codeWithRank})`}>
                         {jobTitleName}
                     </span>
                 </div>
@@ -221,7 +221,7 @@ export default function StepCard({
                                     aria-label={labels.resubmitSkipYes}
                                     title={`${resubmitSkipsIntermediate ? labels.resubmitSkipYes : labels.resubmitSkipNo} — ${labels.toggleResubmitSkipHint}`}
                                     className={`inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-default ${
-                                        resubmitSkipsIntermediate ? "border-[#e9bcb6] bg-[#fff4f2] text-[#e3000f]" : "border-[#e0e3e5] bg-white text-[#8a8f94] hover:bg-[#f2f4f6]"
+                                        resubmitSkipsIntermediate ? "border-brand-line bg-brand-tint text-brand" : "border-line bg-card text-fg-subtle hover:bg-fill"
                                     }`}
                                 >
                                     <FastForward className="h-3.5 w-3.5" />
@@ -239,7 +239,7 @@ export default function StepCard({
                             onClick={onRemove}
                             title={labels.removeStep}
                             aria-label={labels.removeStep}
-                            className={`flex h-8 ${REMOVE_WIDTH} shrink-0 cursor-pointer items-center justify-center rounded-md text-[#8a8f94] transition hover:bg-[#fff4f2] hover:text-[#930006] focus-visible:opacity-100 @2xl:opacity-0 @2xl:group-hover/step:opacity-100`}
+                            className={`flex h-8 ${REMOVE_WIDTH} shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-subtle transition hover:bg-brand-tint hover:text-danger focus-visible:opacity-100 @2xl:opacity-0 @2xl:group-hover/step:opacity-100`}
                         >
                             <Trash2 className="h-3.5 w-3.5" />
                         </button>

@@ -38,9 +38,9 @@ const emptyValues: IpPrefixFormValues = {
     description: "",
 };
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 // Four octets, each 0-255.
 const isValidIPv4 = (value: string): boolean => {
@@ -162,37 +162,37 @@ export default function IpPrefixForm({ isOpen, mode, initial, loading = false, o
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="ip-prefix-form-title"
-                className="z-60 mx-4 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-line bg-card p-6 shadow-xl"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                    <h3 id="ip-prefix-form-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                    <h3 id="ip-prefix-form-title" className="text-lg font-semibold text-fg">
                         {mode === "create" ? "Thêm dải mạng" : "Cập nhật dải mạng"}
                     </h3>
                     <button
                         type="button"
                         onClick={() => !loading && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
                     </button>
                 </div>
 
-                <p className="mb-4 rounded-lg border border-[#d8e2ff] bg-[#f4f5ff] px-3 py-2 text-sm text-[#004494]">
+                <p className="mb-4 rounded-lg border border-[#d8e2ff] dark:border-line bg-[#f4f5ff] dark:bg-fill px-3 py-2 text-sm text-[#004494] dark:text-blue-300">
                     {mode === "create"
                         ? "Tạo dải mạng sẽ tự động sinh 254 địa chỉ IP con (từ .1 đến .254, không sinh .0 và .255). Dải mạng (Prefix) cố định ngay lúc tạo — không thể sửa lại sau này, chỉ có thể xoá rồi tạo lại."
                         : "Có thể sửa Chi nhánh và cấu hình mạng. Dải mạng (Prefix) không sửa được — muốn đổi phải xoá rồi tạo lại."}
                 </p>
 
                 {formError && (
-                    <p className="mb-4 rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-3 py-2 text-sm text-[#930006]">
+                    <p className="mb-4 rounded-lg border border-brand-line bg-brand-tint px-3 py-2 text-sm text-danger">
                         {formError}
                     </p>
                 )}
@@ -284,7 +284,7 @@ export default function IpPrefixForm({ isOpen, mode, initial, loading = false, o
                             placeholder="Nhập mô tả..."
                             disabled={loading}
                             rows={3}
-                            className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                            className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                         />
                     </label>
 
@@ -293,7 +293,7 @@ export default function IpPrefixForm({ isOpen, mode, initial, loading = false, o
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             Huỷ
                         </button>

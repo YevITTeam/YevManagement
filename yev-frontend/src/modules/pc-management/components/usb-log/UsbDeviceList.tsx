@@ -28,7 +28,7 @@ import { TableScroll } from "@/components/ui/TableScroll";
 
 const PAGE_SIZE = 20;
 
-const fieldLabelClassName = "mb-1 block text-xs font-semibold text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1 block text-xs font-semibold text-fg-muted";
 const dialogFieldClassName = `${fieldClassName} w-full`;
 
 type ApprovalFilter = "" | "approved" | "notApproved";
@@ -222,7 +222,7 @@ export default function UsbDeviceList() {
         <div className="space-y-3">
             <UsbPolicyBar canEdit={canApprove} />
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <ListToolbar
                     actions={<UsbExportButton items={[{ label: t("devices.export"), fallbackFileName: "ThietBiUSB.xlsx", download: () => UsbLogApi.exportDevices(exportFilter()) }]} />}
                 >
@@ -275,12 +275,12 @@ export default function UsbDeviceList() {
                                 const isApproved = row.isApproved || row.approvedMachines.length > 0;
                                 return (
                                     <tr key={row.id} className={`${rowClassName} align-top`}>
-                                        <td className="px-3 py-2 text-[#191c1e]">
+                                        <td className="px-3 py-2 text-fg">
                                             <div className="flex items-center gap-1.5">
                                                 <span className="font-semibold">{usbLabel(row)}</span>
                                                 {row.isSharedSerial && <IconFlag icon={Layers} tone="warning" label={t("devices.sharedSerialTitle")} />}
                                             </div>
-                                            <div className="break-all text-xs text-[#5e3f3a]">
+                                            <div className="break-all text-xs text-fg-muted">
                                                 {[
                                                     row.alias ? row.friendlyName : null,
                                                     isDisk ? null : deviceClassLabel(t, row.deviceClass),
@@ -292,7 +292,7 @@ export default function UsbDeviceList() {
                                                     .join(" · ")}
                                             </div>
                                         </td>
-                                        <td className="hidden px-3 py-2 text-[#191c1e] md:table-cell">
+                                        <td className="hidden px-3 py-2 text-fg md:table-cell">
                                             <UsbOwnerCell branchName={row.branchName} departmentName={row.departmentName} />
                                         </td>
                                         <td className="px-3 py-2">
@@ -303,7 +303,7 @@ export default function UsbDeviceList() {
                                                         {row.accessLevel === USB_ACCESS_LEVEL.ReadOnly && <IconFlag icon={Lock} tone="warning" label={t("accessLevel.readOnly")} />}
                                                     </div>
                                                     {row.approvedMachines.length > 0 && (
-                                                        <div className="text-xs text-[#191c1e]" title={row.approvedMachines.map((m) => m.deviceCode).join(", ")}>
+                                                        <div className="text-xs text-fg" title={row.approvedMachines.map((m) => m.deviceCode).join(", ")}>
                                                             {row.approvedMachines
                                                                 .slice(0, 3)
                                                                 .map((m) => m.deviceCode)
@@ -311,19 +311,19 @@ export default function UsbDeviceList() {
                                                             {row.approvedMachines.length > 3 && ` +${row.approvedMachines.length - 3}`}
                                                         </div>
                                                     )}
-                                                    {row.approvalNote && <div className="text-xs text-[#5e3f3a]">{row.approvalNote}</div>}
+                                                    {row.approvalNote && <div className="text-xs text-fg-muted">{row.approvalNote}</div>}
                                                 </div>
                                             ) : approvable ? (
                                                 <Badge variant="neutral">{t("common.notApproved")}</Badge>
                                             ) : (
-                                                <span className="text-xs text-[#8a8f94]">{t("devices.logOnly")}</span>
+                                                <span className="text-xs text-fg-subtle">{t("devices.logOnly")}</span>
                                             )}
                                         </td>
-                                        <td className="hidden px-3 py-2 text-[#5e3f3a] lg:table-cell">
+                                        <td className="hidden px-3 py-2 text-fg-muted lg:table-cell">
                                             <div className="whitespace-nowrap tabular-nums">{formatDateTime(row.lastSeenAt)}</div>
                                             {row.lastMachineName && <div className="text-xs">{row.lastMachineName}</div>}
                                         </td>
-                                        <td className="hidden px-3 py-2 text-right tabular-nums text-[#191c1e] lg:table-cell">{row.sessionCount}</td>
+                                        <td className="hidden px-3 py-2 text-right tabular-nums text-fg lg:table-cell">{row.sessionCount}</td>
                                         {canApprove && (
                                             <td className="px-2 py-1.5">
                                                 {/* Alias last: it exists on every row, so it stays in one column while the approval icons vary. */}
@@ -360,7 +360,7 @@ export default function UsbDeviceList() {
                 submitLabel={t("common.approve")}
                 cancelLabel={t("common.cancel")}
             >
-                <p className="break-all text-sm text-[#5e3f3a]">
+                <p className="break-all text-sm text-fg-muted">
                     {approving && usbLabel(approving)} · {approving?.serialNumber}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -428,7 +428,7 @@ export default function UsbDeviceList() {
                 submitLabel={t("common.save")}
                 cancelLabel={t("common.cancel")}
             >
-                <p className="break-all text-sm text-[#5e3f3a]">
+                <p className="break-all text-sm text-fg-muted">
                     {naming?.friendlyName || `${naming?.vendorId}:${naming?.productId}`} · {naming?.serialNumber || t("common.noSerial")}
                 </p>
                 <input

@@ -187,7 +187,9 @@
     "notLoggedIn": "未ログイン",
     "language": "言語",
     "logout": "ログアウト",
-    "changePassword": "パスワード変更"
+    "changePassword": "パスワード変更",
+    "themeDark": "ダークモード",
+    "themeLight": "ライトモード"
   },
   "Attendance": {
     "Department": {

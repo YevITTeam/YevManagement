@@ -36,7 +36,7 @@ function EmptyDropZone() {
         <div
             ref={setNodeRef}
             className={`flex min-h-[160px] items-center justify-center rounded-lg border-2 border-dashed px-4 py-8 text-center text-sm transition ${
-                isOver ? "border-[#e3000f] bg-[#fff4f2] text-[#e3000f]" : "border-[#e0e3e5] text-[#8a8f94]"
+                isOver ? "border-brand bg-brand-tint text-brand" : "border-line text-fg-subtle"
             }`}
         >
             {t("dropZonePlaceholder")}
@@ -121,7 +121,7 @@ export default function FieldCanvas({ fields, onChange }: FieldCanvasProps) {
 
             <DragOverlay>
                 {activeDragLabel && (
-                    <div className="rounded-lg border border-[#e3000f] bg-white px-3 py-2.5 text-sm font-semibold text-[#191c1e] shadow-lg">
+                    <div className="rounded-lg border border-brand bg-card px-3 py-2.5 text-sm font-semibold text-fg shadow-lg">
                         {activeDragLabel}
                     </div>
                 )}

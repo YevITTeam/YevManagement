@@ -56,28 +56,28 @@ export default function SecondaryPasswordConfirmPage() {
 
     return (
         <div className="mx-auto max-w-lg px-4 py-12">
-            <div className="rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-sm">
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("title")}</h1>
+            <div className="rounded-xl border border-line bg-card p-6 shadow-sm">
+                <h1 className="text-xl font-semibold text-fg">{t("title")}</h1>
 
-                {isLoading && <p className="mt-4 text-sm text-[#5e3f3a]">{t("loading")}</p>}
+                {isLoading && <p className="mt-4 text-sm text-fg-muted">{t("loading")}</p>}
 
                 {!isLoading && loadError && (
-                    <p className="mt-4 rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">
+                    <p className="mt-4 rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">
                         {loadError}
                     </p>
                 )}
 
                 {!isLoading && !loadError && preview && !confirmed && (
                     <div className="mt-4 space-y-4">
-                        <p className="text-sm text-[#5e3f3a]">
+                        <p className="text-sm text-fg-muted">
                             {t("accountLabel", { userName: preview.userName })}
                         </p>
-                        <p className="flex items-center gap-1.5 text-xs text-[#5e3f3a]" title={new Date(preview.expiresAt).toLocaleString("vi-VN")}>
+                        <p className="flex items-center gap-1.5 text-xs text-fg-muted" title={new Date(preview.expiresAt).toLocaleString("vi-VN")}>
                             <Clock className="h-3.5 w-3.5 shrink-0" />
                             {t("expiresLabel", { expiresAt: formatShortDateTime(preview.expiresAt) })}
                         </p>
                         {confirmError && (
-                            <p className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">
+                            <p className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">
                                 {confirmError}
                             </p>
                         )}

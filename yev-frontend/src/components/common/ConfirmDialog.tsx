@@ -42,25 +42,25 @@ export default function ConfirmDialog({
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-            <div className="fixed inset-0 bg-black/40" onClick={() => onDenied?.()} />
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
+            <div className="fixed inset-0 bg-black/40 dark:bg-black/60" onClick={() => onDenied?.()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="confirm-title"
-                className="z-60 mx-4 w-full max-w-md rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 w-full max-w-md rounded-xl border border-line bg-card p-6 shadow-xl"
             >
-                <h3 id="confirm-title" className="mb-2 text-lg font-semibold text-[#191c1e]">
+                <h3 id="confirm-title" className="mb-2 text-lg font-semibold text-fg">
                     {title}
                 </h3>
 
-                <div className="mb-5 text-sm text-[#5e3f3a]">{message}</div>
+                <div className="mb-5 text-sm text-fg-muted">{message}</div>
 
                 <div className="flex justify-end gap-3">
                     <button
                         onClick={() => onDenied?.()}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         disabled={loading}
                     >
                         {deniedLabel}

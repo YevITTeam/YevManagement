@@ -22,7 +22,7 @@ import { EmptyState } from "@/components/common/EmptyState";
 // Icon + number; the meaning sits in the title.
 function IconCount({ icon: Icon, label, count }: { icon: LucideIcon; label: string; count: number }) {
     return (
-        <span className="inline-flex items-center gap-1 text-[#5e3f3a]" title={label} aria-label={label}>
+        <span className="inline-flex items-center gap-1 text-fg-muted" title={label} aria-label={label}>
             <Icon className="h-3.5 w-3.5" aria-hidden />
             {count}
         </span>
@@ -148,18 +148,18 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
     const rows: EmployeeIdentityLinkImportRowDto[] = preview?.rows ?? [];
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={handleClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="import-identity-link-title"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-6xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-6xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div className="flex items-center gap-1.5">
-                        <h3 id="import-identity-link-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="import-identity-link-title" className="text-lg font-semibold text-fg">
                             {t("identityLinkImportTitle")}
                         </h3>
                         <InfoTooltip text={t("identityLinkImportDescription")} />
@@ -168,7 +168,7 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -177,7 +177,7 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
 
                 {result ? (
                     <div className="flex-1 overflow-auto p-6">
-                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-sm">
+                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-line bg-sunken px-4 py-3 text-sm">
                             <span className="font-semibold text-emerald-600">
                                 {t("identityLinkConfirmSuccess", {
                                     success: result.successCount,
@@ -187,24 +187,24 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
                                 })}
                             </span>
                             {(result.jobTitleAssignedCount > 0 || result.coordinatorAddedCount > 0) && (
-                                <span className="text-[#5e3f3a]">
+                                <span className="text-fg-muted">
                                     {t("identityLinkConfirmSuccessExtra", {
                                         jobTitles: result.jobTitleAssignedCount,
                                         coordinators: result.coordinatorAddedCount,
                                     })}
                                 </span>
                             )}
-                            <span className={result.skippedCount > 0 ? "font-semibold text-[#930006]" : "text-[#5e3f3a]"}>
+                            <span className={result.skippedCount > 0 ? "font-semibold text-danger" : "text-fg-muted"}>
                                 {t("importSkippedCount", { count: result.skippedCount })}
                             </span>
                         </div>
 
                         {result.skippedRows.length > 0 && (
                             <div>
-                                <h4 className="mb-2 text-sm font-semibold text-[#930006]">{t("importSkippedRowsTitle")}</h4>
+                                <h4 className="mb-2 text-sm font-semibold text-danger">{t("importSkippedRowsTitle")}</h4>
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#fff4f2] font-semibold uppercase tracking-[0.1em] text-[#930006]">
+                                        <tr className="border-b border-line bg-brand-tint font-semibold uppercase tracking-[0.1em] text-danger">
                                             <th className="whitespace-nowrap px-3 py-2">{t("importColRow")}</th>
                                             <th className="whitespace-nowrap px-3 py-2">{t("importColCode")}</th>
                                             <th className="px-3 py-2">{t("importColError")}</th>
@@ -212,10 +212,10 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
                                     </thead>
                                     <tbody>
                                         {result.skippedRows.map((row) => (
-                                            <tr key={row.rowNumber} className="border-b border-[#f1f5f9]">
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.employeeCode}</td>
-                                                <td className="px-3 py-2 text-[#930006]">{row.errors.join("; ")}</td>
+                                            <tr key={row.rowNumber} className="border-b border-line-soft">
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.employeeCode}</td>
+                                                <td className="px-3 py-2 text-danger">{row.errors.join("; ")}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -225,20 +225,20 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
                     </div>
                 ) : (
                     <>
-                        <div className="flex flex-wrap items-center gap-3 border-b border-[#e0e3e5] p-4">
+                        <div className="flex flex-wrap items-center gap-3 border-b border-line p-4">
                             <input
                                 ref={fileInputRef}
                                 type="file"
                                 accept=".xlsx"
                                 onChange={handleFileChange}
                                 disabled={isBusy}
-                                className="flex-1 text-sm text-[#191c1e] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#f8fafc] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#191c1e] hover:file:bg-[#f2f4f6]"
+                                className="flex-1 text-sm text-fg file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sunken file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-fg hover:file:bg-fill"
                             />
                             <button
                                 type="button"
                                 onClick={handlePreview}
                                 disabled={!file || isBusy}
-                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isPreviewing && <Loader2 className="h-4 w-4 animate-spin" />}
                                 {t("importPreviewButton")}
@@ -248,11 +248,11 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
                         </div>
 
                         {preview && (
-                            <div className="flex flex-wrap items-center gap-4 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-xs font-semibold">
-                                <span className="text-[#191c1e]">{t("importSummaryTotal", { count: preview.totalRows })}</span>
+                            <div className="flex flex-wrap items-center gap-4 border-b border-line bg-sunken px-4 py-3 text-xs font-semibold">
+                                <span className="text-fg">{t("importSummaryTotal", { count: preview.totalRows })}</span>
                                 <span className="text-emerald-600">{t("importSummaryValid", { count: preview.validRows })}</span>
                                 <span
-                                    className={preview.invalidRows > 0 ? "text-[#930006]" : "text-[#5e3f3a]"}
+                                    className={preview.invalidRows > 0 ? "text-danger" : "text-fg-muted"}
                                     title={preview.invalidRows > 0 ? t("importSummaryHint") : undefined}
                                 >
                                     {t("importSummaryInvalid", { count: preview.invalidRows })}
@@ -278,7 +278,7 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
                             ) : (
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line bg-sunken font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                             <th className="whitespace-nowrap px-3 py-2">{t("importColRow")}</th>
                                             <th className="whitespace-nowrap px-3 py-2">{t("importColCode")}</th>
                                             <th className="whitespace-nowrap px-3 py-2">{t("identityLinkColUserName")}</th>
@@ -293,35 +293,35 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
                                         {rows.map((row) => (
                                             <tr
                                                 key={row.rowNumber}
-                                                className={`border-b border-[#f1f5f9] ${!row.isValid ? "bg-[#fff4f2]" : ""}`}
+                                                className={`border-b border-line-soft ${!row.isValid ? "bg-brand-tint" : ""}`}
                                             >
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">
                                                     {row.employeeCode} {row.resolvedEmployeeFullName ? `— ${row.resolvedEmployeeFullName}` : ""}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     <span className="inline-flex items-center gap-1.5">
                                                         {row.userName ?? "-"}
                                                         {!row.identityUserAlreadyExists && <IconFlag icon={UserPlus} label={t("identityLinkStatusNew")} tone="success" />}
                                                     </span>
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.email ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.resolvedJobTitleName ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.email ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.resolvedJobTitleName ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {row.isCoordinator
                                                         ? (row.coordinatorScopeDescription ?? (
                                                               <Check className="h-4 w-4 text-emerald-600" role="img" aria-label={t("identityLinkColCoordinator")} />
                                                           ))
                                                         : "-"}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                                     {row.hasSignatureImage ? (
                                                         <PenLine className="h-4 w-4 text-emerald-600" role="img" aria-label={t("identityLinkColSignature")} />
                                                     ) : (
                                                         "-"
                                                     )}
                                                 </td>
-                                                <td className="px-3 py-2 text-[#930006]">{row.errors.join("; ") || "-"}</td>
+                                                <td className="px-3 py-2 text-danger">{row.errors.join("; ") || "-"}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -331,12 +331,12 @@ export default function EmployeeIdentityLinkImportDialog({ isOpen, onClose, onIm
                     </>
                 )}
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {result ? tCommon("close") : tCommon("cancel")}
                     </button>

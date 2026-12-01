@@ -16,7 +16,7 @@ export default function OrgSettingsPage() {
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-lg font-semibold text-[#191c1e]">{t("title")}</h1>
+                <h1 className="text-lg font-semibold text-fg">{t("title")}</h1>
                 <Tabs
                     tabs={[
                         { key: "levels", label: t("tabLevels") },
@@ -27,7 +27,9 @@ export default function OrgSettingsPage() {
                 />
             </div>
 
-            {activeTab === "levels" ? <OrgLevelList embedded /> : <JobTitleList embedded />}
+            <div key={activeTab} className="motion-safe:animate-page-in">
+                {activeTab === "levels" ? <OrgLevelList embedded /> : <JobTitleList embedded />}
+            </div>
         </div>
     );
 }

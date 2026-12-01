@@ -237,7 +237,7 @@ const GroupList = forwardRef<ListHandle, ListToolbarProps>(function GroupList({ 
 
     return (
         <div className="space-y-4">
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <ListToolbar>
                     <SearchField value={keyword} onChange={setKeyword} onEnter={handleSearch} placeholder={t("searchPlaceholder")} wide />
                     <SearchableSelect
@@ -281,26 +281,26 @@ const GroupList = forwardRef<ListHandle, ListToolbarProps>(function GroupList({ 
                         <tbody>
                             <TableStatusRows loading={isLoading} empty={groups.length === 0} columns={columnCount} emptyText={t("noData")} />
                             {groups.map((group) => (
-                                <tr key={group.id} className="border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
-                                    <td className="px-3 py-2 text-sm font-semibold text-[#191c1e]">{group.groupCode}</td>
+                                <tr key={group.id} className="border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover">
+                                    <td className="px-3 py-2 text-sm font-semibold text-fg">{group.groupCode}</td>
                                     <td className="px-3 py-2 text-sm">
-                                        <div className="text-[#191c1e]">{group.groupNameVn}</div>
-                                        {group.groupNameJp && <div className="text-xs text-[#8a8f94]">{group.groupNameJp}</div>}
+                                        <div className="text-fg">{group.groupNameVn}</div>
+                                        {group.groupNameJp && <div className="text-xs text-fg-subtle">{group.groupNameJp}</div>}
                                     </td>
-                                    {showWorkshop && <td className="px-3 py-2 text-sm text-[#5e3f3a]">{group.workshopNameVn}</td>}
+                                    {showWorkshop && <td className="px-3 py-2 text-sm text-fg-muted">{group.workshopNameVn}</td>}
                                     {showDepartment && (
-                                        <td className="px-3 py-2 text-sm text-[#5e3f3a]">
+                                        <td className="px-3 py-2 text-sm text-fg-muted">
                                             {departmentById.has(group.departmentId) ? departmentName(departmentById.get(group.departmentId)!) : group.departmentNameVn}
                                         </td>
                                     )}
                                     <td className="px-3 py-2 text-sm" title={group.lines.map((l) => `${l.lineCode} · ${l.shiftTeamCode}`).join(", ")}>
                                         <div className="flex flex-wrap gap-1">
                                             {group.lines.slice(0, MAX_LINE_CHIPS).map((l) => (
-                                                <span key={`${l.productionLineId}-${l.shiftTeamId}`} className="whitespace-nowrap rounded bg-[#f2f4f6] px-1.5 py-0.5 text-xs text-[#5e3f3a]">
+                                                <span key={`${l.productionLineId}-${l.shiftTeamId}`} className="whitespace-nowrap rounded bg-fill px-1.5 py-0.5 text-xs text-fg-muted">
                                                     {l.lineCode} · {l.shiftTeamCode}
                                                 </span>
                                             ))}
-                                            {group.lines.length > MAX_LINE_CHIPS && <span className="px-1 py-0.5 text-xs text-[#8a8f94]">+{group.lines.length - MAX_LINE_CHIPS}</span>}
+                                            {group.lines.length > MAX_LINE_CHIPS && <span className="px-1 py-0.5 text-xs text-fg-subtle">+{group.lines.length - MAX_LINE_CHIPS}</span>}
                                         </div>
                                     </td>
                                     <td className="px-3 py-2 text-right">

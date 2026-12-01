@@ -88,7 +88,7 @@ export default function AttendanceMailLogList({ header }: { header?: ReactNode }
         <div className="space-y-4">
             {header}
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <ListToolbar actions={<FilterActions onSearch={handleSearch} onReset={handleReset} onRefresh={() => refetch()} disabled={isLoading} />}>
                     <SearchField value={filters.keyword} onChange={(keyword) => setFilters((f) => ({ ...f, keyword }))} onEnter={handleSearch} placeholder={t("keywordPlaceholder")} wide />
                     <StyledSelect
@@ -123,21 +123,21 @@ export default function AttendanceMailLogList({ header }: { header?: ReactNode }
                                 const sentAt = row.sentAt ? formatDateTime(row.sentAt) : null;
                                 return (
                                     <tr key={row.id} className={rowClassName}>
-                                        <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">
+                                        <td className="whitespace-nowrap px-3 py-2 text-fg-muted">
                                             {createdAt}
-                                            {sentAt && sentAt !== createdAt && <div className="text-xs text-[#8a8f94]">{t("sentAtLine", { time: sentAt })}</div>}
+                                            {sentAt && sentAt !== createdAt && <div className="text-xs text-fg-subtle">{t("sentAtLine", { time: sentAt })}</div>}
                                         </td>
-                                        <td className="px-3 py-2 font-semibold text-[#191c1e]" title={row.toEmail ?? undefined}>
+                                        <td className="px-3 py-2 font-semibold text-fg" title={row.toEmail ?? undefined}>
                                             {row.recipientUserName ?? row.toEmail ?? "-"}
                                         </td>
-                                        <td className="px-3 py-2 text-[#191c1e]">{row.subject}</td>
+                                        <td className="px-3 py-2 text-fg">{row.subject}</td>
                                         <td className="px-3 py-2">
                                             <span className="inline-flex items-center gap-1.5">
                                                 {meta && <Badge variant={meta.variant}>{retrying ? t("statusRetrying", { attempts: row.attempts }) : t(meta.key)}</Badge>}
                                                 {row.lastError && <IconFlag icon={AlertCircle} label={row.lastError} tone="danger" />}
                                             </span>
                                         </td>
-                                        <td className="hidden px-3 py-2 text-[#5e3f3a] lg:table-cell">{row.requestedBy}</td>
+                                        <td className="hidden px-3 py-2 text-fg-muted lg:table-cell">{row.requestedBy}</td>
                                     </tr>
                                 );
                             })}

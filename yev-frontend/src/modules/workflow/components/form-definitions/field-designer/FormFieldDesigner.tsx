@@ -123,7 +123,7 @@ export default function FormFieldDesigner({ formDefinitionId, layoutHtml, onLayo
     }
 
     if (error) {
-        return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>;
+        return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>;
     }
 
     const editingField = fields.find((f) => f.clientId === editingClientId) ?? null;
@@ -131,13 +131,13 @@ export default function FormFieldDesigner({ formDefinitionId, layoutHtml, onLayo
     return (
         <div className="space-y-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="min-w-0 text-sm text-[#5e3f3a]">{isDocumentMode ? t("documentFieldsHint") : t("fieldsHint")}</p>
+                <p className="min-w-0 text-sm text-fg-muted">{isDocumentMode ? t("documentFieldsHint") : t("fieldsHint")}</p>
                 <div className="flex shrink-0 items-center gap-2">
                     {!isDocumentMode && (
                         <button
                             type="button"
                             onClick={() => setIsImportOpen(true)}
-                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                         >
                             <FileInput className="h-3.5 w-3.5" /> {t("importDocxAction")}
                         </button>
@@ -148,7 +148,7 @@ export default function FormFieldDesigner({ formDefinitionId, layoutHtml, onLayo
                             onClick={() => setIsClearLayoutConfirmOpen(true)}
                             title={t("clearLayoutAction")}
                             aria-label={t("clearLayoutAction")}
-                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm font-semibold text-[#930006] transition hover:bg-[#fff4f2]"
+                            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold text-danger transition hover:bg-brand-tint"
                         >
                             <Trash2 className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{t("clearLayoutAction")}</span>
                         </button>

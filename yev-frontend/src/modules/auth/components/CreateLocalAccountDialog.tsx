@@ -107,7 +107,7 @@ export default function CreateLocalAccountDialog({ roles, onClose, onCreated }: 
                             }))}
                         />
                     </div>
-                    <span className="text-sm font-semibold text-[#5e3f3a]">\</span>
+                    <span className="text-sm font-semibold text-fg-muted">\</span>
                     <input
                         value={loginName}
                         onChange={(event) => setLoginName(event.target.value)}
@@ -119,7 +119,7 @@ export default function CreateLocalAccountDialog({ roles, onClose, onCreated }: 
                         className={dialogInputClassName}
                     />
                 </div>
-                {prefixes.length === 0 && <p className="mt-1 text-xs text-[#930006]">{t("noPrefix")}</p>}
+                {prefixes.length === 0 && <p className="mt-1 text-xs text-danger">{t("noPrefix")}</p>}
             </div>
 
             <label className="block">
@@ -170,9 +170,9 @@ export default function CreateLocalAccountDialog({ roles, onClose, onCreated }: 
                 <span className={dialogLabelClassName} title={t("rolesHint")}>
                     {t("roles")}
                 </span>
-                <div className="max-h-36 space-y-1.5 overflow-y-auto rounded-lg border border-[#e0e3e5] p-3">
+                <div className="max-h-36 space-y-1.5 overflow-y-auto rounded-lg border border-line p-3">
                     {roles.map((role) => (
-                        <label key={role.id} className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                        <label key={role.id} className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                             <input
                                 type="checkbox"
                                 checked={roleIds.includes(role.id)}

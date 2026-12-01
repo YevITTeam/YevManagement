@@ -7,9 +7,9 @@ export function auditActionLabel(t: { (key: string): string; has: (key: string) 
 
 export const auditActionClasses: Record<string, string> = {
     Create: "border border-emerald-200 bg-emerald-50 text-emerald-600",
-    Update: "border border-[#f5d0a9] bg-[#fff4e5] text-[#9a5b00]",
-    Delete: "border border-[#e9bcb6] bg-[#fff4f2] text-[#930006]",
-    Restore: "border border-[#cfe0fb] bg-[#eef4ff] text-[#1d4ed8]",
+    Update: "border border-warn-line bg-warn-tint text-warn",
+    Delete: "border border-brand-line bg-brand-tint text-danger",
+    Restore: "border border-[#cfe0fb] dark:border-line bg-[#eef4ff] dark:bg-fill text-[#1d4ed8] dark:text-blue-300",
 };
 
 export function parseAuditValues(json: string | null): Record<string, unknown> | null {

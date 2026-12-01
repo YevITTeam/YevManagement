@@ -109,7 +109,7 @@ export default function UsbMachineList() {
     const summary = isLoading ? t("common.loadingData") : t("common.shownMachines", { shown: rows.length, total: totalCount });
 
     return (
-        <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
             <ListToolbar
                 actions={
                     <>
@@ -176,26 +176,26 @@ export default function UsbMachineList() {
                                     <td className="px-3 py-2">
                                         <div className="flex items-center gap-1.5">
                                             <StatusDot tone={agentTone} label={agentLabel} />
-                                            <span className="whitespace-nowrap font-semibold text-[#191c1e]">{row.deviceCode ?? row.machineName}</span>
+                                            <span className="whitespace-nowrap font-semibold text-fg">{row.deviceCode ?? row.machineName}</span>
                                             {row.isConnectedNow && <IconFlag icon={Plug} tone="success" label={t("common.connectedNow")} />}
                                             {row.blockedCount > 0 && <IconFlag icon={ShieldX} tone="danger" label={t("machines.writeBlockedTitle")} />}
                                             {row.unpermittedCount > 0 && <IconFlag icon={ShieldAlert} tone="warning" label={t("common.unpermittedMachineTitle")} />}
                                         </div>
-                                        {row.deviceCode && <div className="pl-3.5 text-xs text-[#5e3f3a]">{row.machineName}</div>}
+                                        {row.deviceCode && <div className="pl-3.5 text-xs text-fg-muted">{row.machineName}</div>}
                                     </td>
-                                    <td className="hidden px-3 py-2 text-[#191c1e] md:table-cell">
+                                    <td className="hidden px-3 py-2 text-fg md:table-cell">
                                         <UsbOwnerCell branchName={row.branchName} departmentName={row.departmentName} />
                                     </td>
-                                    <td className="hidden px-3 py-2 text-[#5e3f3a] 2xl:table-cell">{row.lastWindowsUser || "-"}</td>
-                                    <td className="hidden px-3 py-2 tabular-nums text-[#5e3f3a] lg:table-cell">{row.agentVersion || "-"}</td>
-                                    <td className="hidden px-3 py-2 text-right tabular-nums text-[#191c1e] 2xl:table-cell">{row.usbDeviceCount}</td>
-                                    <td className={`px-3 py-2 text-right tabular-nums ${row.sessionCount === 0 ? "text-[#8a8f94]" : "text-[#191c1e]"}`}>{row.sessionCount}</td>
-                                    <td className="hidden px-3 py-2 text-[#191c1e] lg:table-cell">
+                                    <td className="hidden px-3 py-2 text-fg-muted 2xl:table-cell">{row.lastWindowsUser || "-"}</td>
+                                    <td className="hidden px-3 py-2 tabular-nums text-fg-muted lg:table-cell">{row.agentVersion || "-"}</td>
+                                    <td className="hidden px-3 py-2 text-right tabular-nums text-fg 2xl:table-cell">{row.usbDeviceCount}</td>
+                                    <td className={`px-3 py-2 text-right tabular-nums ${row.sessionCount === 0 ? "text-fg-subtle" : "text-fg"}`}>{row.sessionCount}</td>
+                                    <td className="hidden px-3 py-2 text-fg lg:table-cell">
                                         <UsbFileCount total={row.fileEventCount} sensitive={row.sensitiveFileCount} />
                                     </td>
-                                    <td className="hidden whitespace-nowrap px-3 py-2 tabular-nums text-[#5e3f3a] sm:table-cell">{formatDateTime(row.lastConnectedAt)}</td>
+                                    <td className="hidden whitespace-nowrap px-3 py-2 tabular-nums text-fg-muted sm:table-cell">{formatDateTime(row.lastConnectedAt)}</td>
                                     <td
-                                        className={`hidden whitespace-nowrap px-3 py-2 tabular-nums md:table-cell ${row.isStale ? "font-medium text-[#930006]" : "text-[#5e3f3a]"}`}
+                                        className={`hidden whitespace-nowrap px-3 py-2 tabular-nums md:table-cell ${row.isStale ? "font-medium text-danger" : "text-fg-muted"}`}
                                         title={row.isStale ? t("agents.staleTitle") : undefined}
                                     >
                                         {formatDateTime(row.agentLastSeenAt)}

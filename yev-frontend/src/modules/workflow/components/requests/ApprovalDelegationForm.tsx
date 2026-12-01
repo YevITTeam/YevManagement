@@ -7,6 +7,7 @@ import type { ApprovalDelegationDto } from "@/modules/workflow/types/approval-de
 import type { AvailableFormDto } from "@/modules/workflow/types/workflow-request.dto";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
 import { useDialogReset } from "@/modules/common/hooks/useDialogReset";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 
 export interface ApprovalDelegationFormValues {
     delegateEmployeeId: number | "";
@@ -33,8 +34,8 @@ function toDateInputValue(iso: string): string {
     return iso.slice(0, 10);
 }
 
-const fieldLabelClassName = "mb-1 block text-[11px] font-semibold uppercase text-[#8a8f94]";
-const fieldClassName = "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+const fieldLabelClassName = "mb-1 block text-[11px] font-semibold uppercase text-fg-subtle";
+const fieldClassName = "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 export default function ApprovalDelegationForm({ isOpen, mode, initial, employeeOptions, forms, loading = false, onClose, onSubmit }: ApprovalDelegationFormProps) {
     const t = useTranslations("Workflow.WorkflowRequest");
@@ -64,13 +65,13 @@ export default function ApprovalDelegationForm({ isOpen, mode, initial, employee
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && onClose()} />
 
-            <div role="dialog" aria-modal="true" className="z-60 flex max-h-full w-full max-w-md flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl">
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-5 py-4 sm:px-6">
-                    <h3 className="text-lg font-semibold text-[#191c1e]">{mode === "create" ? t("addDelegation") : t("editDelegation")}</h3>
-                    <button type="button" onClick={onClose} disabled={loading} className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]" aria-label={tCommon("close")}>
+            <div role="dialog" aria-modal="true" className="z-60 flex max-h-full w-full max-w-md flex-col rounded-xl border border-line bg-card shadow-xl">
+                <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
+                    <h3 className="text-lg font-semibold text-fg">{mode === "create" ? t("addDelegation") : t("editDelegation")}</h3>
+                    <button type="button" onClick={onClose} disabled={loading} className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill hover:text-fg" aria-label={tCommon("close")}>
                         <X className="h-5 w-5" />
                     </button>
                 </div>
@@ -89,18 +90,11 @@ export default function ApprovalDelegationForm({ isOpen, mode, initial, employee
 
                         <label className="block">
                             <span className={fieldLabelClassName}>{t("delegationFormLabel")}</span>
-                            <select
+                            <StyledSelect<number | "">
                                 value={values.formDefinitionId}
-                                onChange={(e) => setValues((c) => ({ ...c, formDefinitionId: e.target.value === "" ? "" : Number(e.target.value) }))}
-                                className={fieldClassName}
-                            >
-                                <option value="">{t("allFormTypes")}</option>
-                                {forms.map((f) => (
-                                    <option key={f.id} value={f.id}>
-                                        {f.nameVn}
-                                    </option>
-                                ))}
-                            </select>
+                                onChange={(formDefinitionId) => setValues((c) => ({ ...c, formDefinitionId }))}
+                                options={[{ value: "", label: t("allFormTypes") }, ...forms.map((f) => ({ value: f.id, label: f.nameVn }))]}
+                            />
                         </label>
 
                         <div className="flex flex-wrap gap-x-3 gap-y-4">
@@ -132,12 +126,12 @@ export default function ApprovalDelegationForm({ isOpen, mode, initial, employee
                         </label>
                     </div>
 
-                    <div className="flex justify-end gap-3 border-t border-[#e0e3e5] px-5 py-3 sm:px-6">
+                    <div className="flex justify-end gap-3 border-t border-line px-5 py-3 sm:px-6">
                         <button
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {tCommon("cancel")}
                         </button>

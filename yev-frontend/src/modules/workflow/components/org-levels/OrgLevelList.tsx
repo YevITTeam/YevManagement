@@ -101,13 +101,13 @@ export default function OrgLevelList({ embedded = false }: { embedded?: boolean 
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                {!embedded && <h1 className="text-lg font-semibold text-[#191c1e]">{t("title")}</h1>}
+                {!embedded && <h1 className="text-lg font-semibold text-fg">{t("title")}</h1>}
 
                 <div className="ml-auto flex flex-wrap items-center gap-2">
                     <button
                         onClick={() => fetchOrgLevels()}
                         disabled={isLoading}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                     >
                         <RefreshCw className="h-3.5 w-3.5" /> {tCommon("refresh")}
                     </button>
@@ -122,15 +122,15 @@ export default function OrgLevelList({ embedded = false }: { embedded?: boolean 
                 </div>
             </div>
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 {error && (
-                    <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 )}
 
                 <div className="overflow-x-auto">
                     <table className="min-w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.2em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted">
                                 <th className="whitespace-nowrap px-4 py-3" title={t("levelNumberHint")}>{t("colLevelNumber")}</th>
                                 <th className="px-4 py-3">{t("colNameVn")}</th>
                                 <th className="hidden px-4 py-3 md:table-cell">{t("colNameJp")}</th>
@@ -147,22 +147,22 @@ export default function OrgLevelList({ embedded = false }: { embedded?: boolean 
                                 </tr>
                             )}
                             {!isLoading && orgLevels.map((item) => (
-                                <tr key={item.id} className="border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
-                                    <td className="px-4 py-3 text-sm font-semibold text-[#191c1e]">{item.levelNumber}</td>
-                                    <td className="px-4 py-3 text-sm text-[#191c1e]">{item.nameVn}</td>
-                                    <td className="hidden px-4 py-3 text-sm text-[#5e3f3a] md:table-cell">{item.nameJp || "—"}</td>
+                                <tr key={item.id} className="border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover">
+                                    <td className="px-4 py-3 text-sm font-semibold text-fg">{item.levelNumber}</td>
+                                    <td className="px-4 py-3 text-sm text-fg">{item.nameVn}</td>
+                                    <td className="hidden px-4 py-3 text-sm text-fg-muted md:table-cell">{item.nameJp || "—"}</td>
                                     {canManage && (
                                         <td className="px-4 py-3 text-right text-sm">
                                             <div className="inline-flex items-center gap-1.5">
                                                 <button
                                                     onClick={() => setSuggestionsFor(item)}
-                                                    className="cursor-pointer whitespace-nowrap font-semibold text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                                    className="cursor-pointer whitespace-nowrap font-semibold text-fg-muted transition hover:text-fg"
                                                 >
                                                     {t("jobTitleSuggestionsButton")}
                                                 </button>
                                                 <button
                                                     onClick={() => openEditForm(item)}
-                                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#e0e3e5] text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-40"
+                                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-line text-fg-muted transition hover:bg-fill hover:text-fg disabled:cursor-not-allowed disabled:opacity-40"
                                                     title={tCommon("edit")}
                                                     aria-label={tCommon("edit")}
                                                 >
@@ -170,7 +170,7 @@ export default function OrgLevelList({ embedded = false }: { embedded?: boolean 
                                                 </button>
                                                 <button
                                                     onClick={() => setDeletingItem(item)}
-                                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#e9bcb6] text-[#930006] transition hover:bg-[#fff4f2] disabled:cursor-not-allowed disabled:opacity-40"
+                                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-brand-line text-danger transition hover:bg-brand-tint disabled:cursor-not-allowed disabled:opacity-40"
                                                     title={tCommon("delete")}
                                                     aria-label={tCommon("delete")}
                                                 >

@@ -6,6 +6,7 @@ import { GripVertical, Pencil, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FieldDataType } from "@/modules/workflow/types/form-field.dto";
 import { COLUMN_SPAN_CLASS, inputClassName, parseOptions } from "@/modules/workflow/components/requests/DynamicFormRenderer";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 import type { EditableField } from "./editableField";
 import { FIELD_TYPE_META } from "./fieldTypeMeta";
 
@@ -34,24 +35,23 @@ function FieldPreviewControl({ field, t }: { field: EditableField; t: ReturnType
         case FieldDataType.Dropdown: {
             const options = parseOptions(field.optionsJson);
             return (
-                <select disabled defaultValue="" className={inputClassName}>
-                    <option value="">{t("fieldPreviewSelectPlaceholder")}</option>
-                    {options.map((o) => (
-                        <option key={o.value} value={o.value}>
-                            {o.label}
-                        </option>
-                    ))}
-                </select>
+                <StyledSelect
+                    options={[{ value: "", label: t("fieldPreviewSelectPlaceholder") }, ...options]}
+                    value=""
+                    onChange={() => {}}
+                    disabled
+                    ariaLabel={field.labelVn}
+                />
             );
         }
         case FieldDataType.Radio:
         case FieldDataType.MultiSelect: {
             const options = parseOptions(field.optionsJson);
-            if (options.length === 0) return <p className="py-2 text-xs italic text-[#8a8f94]">{t("fieldPreviewNoOptions")}</p>;
+            if (options.length === 0) return <p className="py-2 text-xs italic text-fg-subtle">{t("fieldPreviewNoOptions")}</p>;
             return (
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-1.5">
                     {options.map((o) => (
-                        <label key={o.value} className="flex items-center gap-1.5 text-sm text-[#191c1e]">
+                        <label key={o.value} className="flex items-center gap-1.5 text-sm text-fg">
                             <input type={field.dataType === FieldDataType.Radio ? "radio" : "checkbox"} disabled />
                             {o.label}
                         </label>
@@ -88,16 +88,16 @@ export default function FieldRow({ field, onEdit, onDelete }: FieldRowProps) {
         <div
             ref={setNodeRef}
             style={style}
-            className={`${COLUMN_SPAN_CLASS[field.columnSpan] ?? COLUMN_SPAN_CLASS[1]} rounded-lg border border-[#e0e3e5] bg-white p-2.5 shadow-sm transition ${
-                isDragging ? "opacity-50" : "hover:border-[#e3000f]"
+            className={`${COLUMN_SPAN_CLASS[field.columnSpan] ?? COLUMN_SPAN_CLASS[1]} rounded-lg border border-line bg-card p-2.5 shadow-sm transition ${
+                isDragging ? "opacity-50" : "hover:border-brand"
             }`}
         >
-            <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-[#f1f5f9] pb-1.5">
+            <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-line-soft pb-1.5">
                 <button
                     type="button"
                     {...attributes}
                     {...listeners}
-                    className="flex min-w-0 cursor-grab items-center gap-1 text-[10px] font-medium text-[#8a8f94] hover:text-[#5e3f3a] active:cursor-grabbing"
+                    className="flex min-w-0 cursor-grab items-center gap-1 text-[10px] font-medium text-fg-subtle hover:text-fg-muted active:cursor-grabbing"
                     aria-label={t("dragHandle")}
                 >
                     <GripVertical className="h-3 w-3 shrink-0" />
@@ -110,7 +110,7 @@ export default function FieldRow({ field, onEdit, onDelete }: FieldRowProps) {
                     <button
                         type="button"
                         onClick={onEdit}
-                        className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[#5e3f3a] hover:bg-[#f2f4f6]"
+                        className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-fill"
                         aria-label={t("editField")}
                     >
                         <Pencil className="h-3 w-3" />
@@ -118,7 +118,7 @@ export default function FieldRow({ field, onEdit, onDelete }: FieldRowProps) {
                     <button
                         type="button"
                         onClick={onDelete}
-                        className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[#930006] hover:bg-[#fff4f2]"
+                        className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-danger hover:bg-brand-tint"
                         aria-label={t("deleteField")}
                     >
                         <Trash2 className="h-3 w-3" />
@@ -128,14 +128,14 @@ export default function FieldRow({ field, onEdit, onDelete }: FieldRowProps) {
 
             {field.dataType === FieldDataType.Label ? (
                 <div>
-                    <p className="text-sm font-semibold text-[#191c1e]">{field.labelVn || <em className="text-[#8a8f94]">{t("fieldPreviewLabelEmpty")}</em>}</p>
-                    {field.helpTextVn && <p className="mt-0.5 text-xs text-[#8a8f94]">{field.helpTextVn}</p>}
+                    <p className="text-sm font-semibold text-fg">{field.labelVn || <em className="text-fg-subtle">{t("fieldPreviewLabelEmpty")}</em>}</p>
+                    {field.helpTextVn && <p className="mt-0.5 text-xs text-fg-subtle">{field.helpTextVn}</p>}
                 </div>
             ) : (
                 <label className="block">
-                    <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase text-[#8a8f94]">
+                    <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase text-fg-subtle">
                         {field.labelVn}
-                        {field.isRequired && <span className="text-[#e3000f]">*</span>}
+                        {field.isRequired && <span className="text-brand">*</span>}
                     </span>
                     <FieldPreviewControl field={field} t={t} />
                 </label>

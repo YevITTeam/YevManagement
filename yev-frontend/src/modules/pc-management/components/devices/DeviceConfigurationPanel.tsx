@@ -54,9 +54,9 @@ const emptyComponentValues: ComponentFormValues = componentFieldDefs.reduce((acc
     return acc;
 }, {} as ComponentFormValues);
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 function toFormValues(source: DeviceComponentFields | null): ComponentFormValues {
     if (!source) return emptyComponentValues;
@@ -69,26 +69,26 @@ function toFormValues(source: DeviceComponentFields | null): ComponentFormValues
 function ReadOnlyComponentGrid({ source }: { source: DeviceComponentFields & { other: string | null; note: string | null } }) {
     const filled = componentFieldDefs.filter((field) => source[field.key]);
     if (filled.length === 0 && !source.other && !source.note) {
-        return <p className="py-4 text-center text-sm text-[#5e3f3a]">Không có dữ liệu.</p>;
+        return <p className="py-4 text-center text-sm text-fg-muted">Không có dữ liệu.</p>;
     }
     return (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {filled.map((field) => (
                 <div key={field.key}>
-                    <div className="text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">{field.label}</div>
-                    <div className="mt-1 text-sm text-[#191c1e]">{source[field.key]}</div>
+                    <div className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">{field.label}</div>
+                    <div className="mt-1 text-sm text-fg">{source[field.key]}</div>
                 </div>
             ))}
             {source.other && (
                 <div>
-                    <div className="text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">Khác</div>
-                    <div className="mt-1 text-sm text-[#191c1e]">{source.other}</div>
+                    <div className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">Khác</div>
+                    <div className="mt-1 text-sm text-fg">{source.other}</div>
                 </div>
             )}
             {source.note && (
                 <div>
-                    <div className="text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">Ghi chú</div>
-                    <div className="mt-1 text-sm text-[#191c1e]">{source.note}</div>
+                    <div className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">Ghi chú</div>
+                    <div className="mt-1 text-sm text-fg">{source.note}</div>
                 </div>
             )}
         </div>
@@ -205,13 +205,13 @@ export default function DeviceConfigurationPanel({ deviceId, deviceCode, configu
 
     return (
         <div className="space-y-6">
-            <section className="rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-sm">
+            <section className="rounded-xl border border-line bg-card p-6 shadow-sm">
                 <div className="mb-4 flex items-center justify-between">
                     <div>
-                        <h3 className="text-base font-semibold text-[#191c1e]">
+                        <h3 className="text-base font-semibold text-fg">
                             {configuration ? "Cấu hình phần cứng" : "Chưa có cấu hình phần cứng"}
                         </h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">
+                        <p className="mt-1 text-xs text-fg-muted">
                             {configuration
                                 ? `Cấu hình hiện tại của thiết bị ${deviceCode}.`
                                 : "Nhập cấu hình phần cứng lần đầu cho thiết bị này."}
@@ -221,7 +221,7 @@ export default function DeviceConfigurationPanel({ deviceId, deviceCode, configu
                         <button
                             type="button"
                             onClick={() => setDeletingConfig(true)}
-                            className="cursor-pointer text-sm font-semibold text-[#930006] transition hover:text-[#e3000f]"
+                            className="cursor-pointer text-sm font-semibold text-danger transition hover:text-brand"
                         >
                             Xoá cấu hình
                         </button>
@@ -255,7 +255,7 @@ export default function DeviceConfigurationPanel({ deviceId, deviceCode, configu
                             onChange={(event) => setNote(event.target.value)}
                             disabled={isSaving}
                             rows={2}
-                            className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                            className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                         />
                     </label>
 
@@ -273,14 +273,14 @@ export default function DeviceConfigurationPanel({ deviceId, deviceCode, configu
 
             {configuration && (
                 <>
-                    <section className="rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-sm">
+                    <section className="rounded-xl border border-line bg-card p-6 shadow-sm">
                         <div className="mb-4 flex items-center justify-between">
-                            <h3 className="text-base font-semibold text-[#191c1e]">Cấu hình ban đầu</h3>
+                            <h3 className="text-base font-semibold text-fg">Cấu hình ban đầu</h3>
                             {initialSnapshot && (
                                 <button
                                     type="button"
                                     onClick={() => setDeletingInitial(true)}
-                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-[#e9bcb6] text-[#930006] hover:bg-[#fff4f2]"
+                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-brand-line text-danger hover:bg-brand-tint"
                                     title="Xoá"
                                     aria-label="Xoá"
                                 >
@@ -289,22 +289,22 @@ export default function DeviceConfigurationPanel({ deviceId, deviceCode, configu
                             )}
                         </div>
                         {isLoadingInitial ? (
-                            <p className="py-4 text-center text-sm text-[#5e3f3a]">Đang tải...</p>
+                            <p className="py-4 text-center text-sm text-fg-muted">Đang tải...</p>
                         ) : initialSnapshot ? (
                             <ReadOnlyComponentGrid source={initialSnapshot} />
                         ) : (
-                            <p className="py-4 text-center text-sm text-[#5e3f3a]">Chưa có snapshot cấu hình ban đầu.</p>
+                            <p className="py-4 text-center text-sm text-fg-muted">Chưa có snapshot cấu hình ban đầu.</p>
                         )}
                     </section>
 
-                    <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                        <div className="border-b border-[#e0e3e5] bg-[#f8fafc] p-4">
-                            <h3 className="text-base font-semibold text-[#191c1e]">Lịch sử sửa chữa / thay thế</h3>
+                    <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                        <div className="border-b border-line bg-sunken p-4">
+                            <h3 className="text-base font-semibold text-fg">Lịch sử sửa chữa / thay thế</h3>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="min-w-full border-collapse text-left">
                                 <thead>
-                                    <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                                    <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                         <th className="whitespace-nowrap px-4 py-3">Thời gian</th>
                                         <th className="whitespace-nowrap px-4 py-3">Người sửa</th>
                                         <th className="px-4 py-3">Chi tiết thay đổi</th>
@@ -313,24 +313,24 @@ export default function DeviceConfigurationPanel({ deviceId, deviceCode, configu
                                 <tbody>
                                     {isLoadingHistory && (
                                         <tr>
-                                            <td colSpan={3} className="px-4 py-8 text-center text-sm text-[#5e3f3a]">
+                                            <td colSpan={3} className="px-4 py-8 text-center text-sm text-fg-muted">
                                                 Đang tải...
                                             </td>
                                         </tr>
                                     )}
                                     {!isLoadingHistory && history.length === 0 && (
                                         <tr>
-                                            <td colSpan={3} className="px-4 py-8 text-center text-sm text-[#5e3f3a]">
+                                            <td colSpan={3} className="px-4 py-8 text-center text-sm text-fg-muted">
                                                 Chưa có lịch sử sửa chữa.
                                             </td>
                                         </tr>
                                     )}
                                     {history.map((entry) => (
-                                        <tr key={entry.id} className="border-b border-[#f1f5f9] align-top">
-                                            <td className="whitespace-nowrap px-4 py-3 text-sm text-[#191c1e]">
+                                        <tr key={entry.id} className="border-b border-line-soft align-top">
+                                            <td className="whitespace-nowrap px-4 py-3 text-sm text-fg">
                                                 {new Date(entry.editedAt).toLocaleString("vi-VN")}
                                             </td>
-                                            <td className="whitespace-nowrap px-4 py-3 text-sm text-[#5e3f3a]">{entry.editedBy || "-"}</td>
+                                            <td className="whitespace-nowrap px-4 py-3 text-sm text-fg-muted">{entry.editedBy || "-"}</td>
                                             <td className="px-4 py-3">
                                                 <ReadOnlyComponentGrid source={entry} />
                                             </td>

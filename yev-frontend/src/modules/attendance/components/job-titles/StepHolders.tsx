@@ -24,11 +24,11 @@ interface HolderItem {
 }
 
 export const peopleListClassName = "pl-1.5 @2xl:pl-0";
-export const personMessageClassName = "flex min-h-8 items-center gap-1.5 text-xs italic text-[#8a8f94]";
+export const personMessageClassName = "flex min-h-8 items-center gap-1.5 text-xs italic text-fg-subtle";
 // The panel opens at least 240px wide, so the trigger can stay a short text link.
 export const addPersonRowClassName = "w-24";
 export const addPersonTriggerClassName =
-    "h-6 w-full rounded-md bg-transparent px-1.5 pr-6 text-xs! text-[#8a8f94] outline-none transition hover:bg-[#f2f4f6] hover:text-[#191c1e] focus:text-[#191c1e]";
+    "h-6 w-full rounded-md bg-transparent px-1.5 pr-6 text-xs! text-fg-subtle outline-none transition hover:bg-fill hover:text-fg focus:text-fg";
 export const personButtonClassName = "flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition";
 
 export function PersonRow({
@@ -49,10 +49,10 @@ export function PersonRow({
     children?: React.ReactNode;
 }) {
     return (
-        <li className="flex min-h-8 items-center gap-2 text-xs text-[#191c1e]">
-            <span className="min-w-16 shrink-0 whitespace-nowrap text-[11px] tabular-nums text-[#8a8f94]">{code}</span>
+        <li className="flex min-h-8 items-center gap-2 text-xs text-fg">
+            <span className="min-w-16 shrink-0 whitespace-nowrap text-[11px] tabular-nums text-fg-subtle">{code}</span>
             <span className="min-w-0">{name}</span>
-            {badge && <span className="whitespace-nowrap rounded bg-[#fff4f2] px-1.5 py-px text-[11px] text-[#930006]">{badge}</span>}
+            {badge && <span className="whitespace-nowrap rounded bg-brand-tint px-1.5 py-px text-[11px] text-danger">{badge}</span>}
             <span className="inline-flex shrink-0 items-center">
                 {children}
                 {onRemove && (
@@ -62,7 +62,7 @@ export function PersonRow({
                         disabled={removeDisabled}
                         title={removeLabel}
                         aria-label={removeLabel}
-                        className={`${personButtonClassName} text-[#8a8f94] hover:bg-[#fff4f2] hover:text-[#930006] disabled:cursor-not-allowed disabled:opacity-40`}
+                        className={`${personButtonClassName} text-fg-subtle hover:bg-brand-tint hover:text-danger disabled:cursor-not-allowed disabled:opacity-40`}
                     >
                         <X size={12} />
                     </button>
@@ -101,7 +101,7 @@ export default function StepHolders({
         <ul className={peopleListClassName} title={labels.holdersLabel}>
             {holders.length === 0 && (
                 <li className={personMessageClassName} title={labels.noHoldersHint}>
-                    <TriangleAlert className="h-3.5 w-3.5 not-italic text-[#9a5b00]" aria-label={labels.noHoldersHint} />
+                    <TriangleAlert className="h-3.5 w-3.5 not-italic text-warn" aria-label={labels.noHoldersHint} />
                     {labels.noHolders}
                 </li>
             )}

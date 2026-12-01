@@ -237,18 +237,18 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
         <div className="space-y-4">
             {/* Header Section */}
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <h1 className="text-2xl font-semibold text-[#191c1e]">Phân quyền người dùng</h1>
+                <h1 className="text-2xl font-semibold text-fg">Phân quyền người dùng</h1>
                 <div className="flex flex-wrap items-center gap-3">
-                    <div className="rounded-full border border-[#e0e3e5] bg-white px-3 py-1 text-xs font-semibold text-[#5e3f3a]">
-                        <span className="text-[#191c1e]">{users.length}</span> người dùng
+                    <div className="rounded-full border border-line bg-card px-3 py-1 text-xs font-semibold text-fg-muted">
+                        <span className="text-fg">{users.length}</span> người dùng
                     </div>
-                    <div className="rounded-full border border-[#e0e3e5] bg-white px-3 py-1 text-xs font-semibold text-[#5e3f3a]">
-                        <span className="text-[#191c1e]">{roles.length}</span> vai trò
+                    <div className="rounded-full border border-line bg-card px-3 py-1 text-xs font-semibold text-fg-muted">
+                        <span className="text-fg">{roles.length}</span> vai trò
                     </div>
                     {canManageLoginQr && selectedIds.size > 0 && (
                         <button
                             onClick={() => setIsPrintConfirmOpen(true)}
-                            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e3000f] bg-white px-4 py-2 text-sm font-semibold text-[#e3000f] transition hover:bg-[#fff4f2]"
+                            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-brand bg-card px-4 py-2 text-sm font-semibold text-brand transition hover:bg-brand-tint"
                         >
                             <Printer className="h-4 w-4" /> In QR ({selectedIds.size})
                         </button>
@@ -257,13 +257,13 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                         <>
                             <button
                                 onClick={() => setIsPrefixDialogOpen(true)}
-                                className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                                className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                             >
                                 <Tags className="h-4 w-4" /> {tLocal("prefixes")}
                             </button>
                             <button
                                 onClick={() => setIsCreateLocalOpen(true)}
-                                className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                                className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                             >
                                 <UserPlus className="h-4 w-4" /> {tLocal("createButton")}
                             </button>
@@ -280,7 +280,7 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                     {onClose && (
                         <button
                             onClick={onClose}
-                            className="rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                            className="rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                         >
                             Đóng
                         </button>
@@ -290,21 +290,21 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
 
             {/* Table Section */}
             {isLoading ? (
-                <div className="flex min-h-40 items-center justify-center border border-[#e0e3e5] bg-white text-sm text-[#5e3f3a]">
+                <div className="flex min-h-40 items-center justify-center border border-line bg-card text-sm text-fg-muted">
                     Đang tải dữ liệu...
                 </div>
             ) : (
-                <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+                <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                     {/* Search / Filter Bar */}
-                    <div className="flex flex-col gap-3 border-b border-[#e0e3e5] bg-[#f8fafc] p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-3 border-b border-line bg-sunken p-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                             <div className="relative w-full sm:max-w-sm">
-                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5e3f3a]" />
+                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
                                 <input
                                     value={searchTerm}
                                     onChange={(event) => setSearchTerm(event.target.value)}
                                     placeholder="Tìm tài khoản hoặc tên..."
-                                    className="h-10 w-full rounded-lg border border-[#e0e3e5] bg-white pl-9 pr-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                    className="h-10 w-full rounded-lg border border-line bg-card pl-9 pr-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                 />
                             </div>
                             <div className="w-full sm:w-52">
@@ -320,14 +320,14 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                 />
                             </div>
                         </div>
-                        <div className="text-sm font-medium text-[#5e3f3a]">
+                        <div className="text-sm font-medium text-fg-muted">
                             {filteredUsers.length} người dùng
                         </div>
                     </div>
 
                     <div>
                         {/* Table Header */}
-                        <div className={`hidden border-b border-[#e0e3e5] bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#8a8f94] md:grid ${selectCols}`}>
+                        <div className={`hidden border-b border-line bg-card px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-fg-subtle md:grid ${selectCols}`}>
                             {canManageLoginQr && (
                                 <input
                                     type="checkbox"
@@ -343,9 +343,9 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                         </div>
 
                         {/* Table Body */}
-                        <div className="divide-y divide-[#f1f5f9]">
+                        <div className="divide-y divide-line-soft">
                             {paginatedUsers.length === 0 ? (
-                                <div className="px-4 py-10 text-center text-sm text-[#5e3f3a]">
+                                <div className="px-4 py-10 text-center text-sm text-fg-muted">
                                     Không tìm thấy người dùng phù hợp.
                                 </div>
                             ) : (
@@ -357,8 +357,8 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                 return (
                                     <div
                                         key={user.id}
-                                        className={`grid items-center gap-3 px-4 py-3 transition hover:bg-[#f8fafc] ${selectCols} ${
-                                            isSelf ? "bg-[#fff4f2]/40" : "bg-white"
+                                        className={`grid items-center gap-3 px-4 py-3 transition hover:bg-sunken ${selectCols} ${
+                                            isSelf ? "bg-brand-tint/40" : "bg-card"
                                         }`}
                                     >
                                         {canManageLoginQr && (
@@ -373,23 +373,23 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                         <div className="flex min-w-0 items-center gap-3">
                                             <div
                                                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
-                                                    isSelf ? "bg-[#e3000f] text-white" : "bg-[#f2f4f6] text-[#5e3f3a]"
+                                                    isSelf ? "bg-[#e3000f] text-white" : "bg-fill text-fg-muted"
                                                 }`}
                                             >
                                                 {(user.fullName || user.userName).charAt(0).toUpperCase()}
                                             </div>
                                             <div className="min-w-0">
                                                 <div className="flex flex-wrap items-center gap-2">
-                                                    <span className="truncate text-sm font-semibold text-[#191c1e]">
+                                                    <span className="truncate text-sm font-semibold text-fg">
                                                         {user.fullName || user.userName}
                                                     </span>
                                                     {isSelf && (
-                                                        <span className="rounded-full border border-[#e9bcb6] bg-[#fff4f2] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#930006]">
+                                                        <span className="rounded-full border border-brand-line bg-brand-tint px-2 py-0.5 text-[10px] font-semibold tracking-wider text-danger">
                                                             BẠN
                                                         </span>
                                                     )}
                                                 </div>
-                                                <p className="truncate text-xs text-[#8a8f94]" title={user.email ?? "Chưa có email"}>
+                                                <p className="truncate text-xs text-fg-subtle" title={user.email ?? "Chưa có email"}>
                                                     {user.userName}
                                                     {user.email ? ` · ${user.email}` : ""}
                                                 </p>
@@ -401,7 +401,7 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                             disabled={isDisabled}
                                             title={isDisabled ? undefined : "Đổi vai trò"}
                                             className={`group flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left transition ${
-                                                isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:bg-[#fff4f2]"
+                                                isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:bg-brand-tint"
                                             }`}
                                         >
                                             <span className="flex min-w-0 flex-1 flex-wrap gap-1.5">
@@ -413,8 +413,8 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                                                 key={role.id}
                                                                 className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                                                                     role.roleName === "Admin"
-                                                                        ? "border-[#e9bcb6] bg-[#fff4f2] text-[#930006]"
-                                                                        : "border-[#e0e3e5] bg-[#f2f4f6] text-[#191c1e]"
+                                                                        ? "border-brand-line bg-brand-tint text-danger"
+                                                                        : "border-line bg-fill text-fg"
                                                                 }`}
                                                             >
                                                                 {role.roleName}
@@ -422,11 +422,11 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                                         ) : null;
                                                     })
                                                 ) : (
-                                                    <span className="text-xs text-[#8a8f94]">Chưa có vai trò</span>
+                                                    <span className="text-xs text-fg-subtle">Chưa có vai trò</span>
                                                 )}
                                             </span>
                                             {!isDisabled && (
-                                                <SquarePen className="h-4 w-4 shrink-0 text-[#8a8f94] transition group-hover:text-[#e3000f]" />
+                                                <SquarePen className="h-4 w-4 shrink-0 text-fg-subtle transition group-hover:text-brand" />
                                             )}
                                         </button>
 
@@ -436,7 +436,7 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                                     onClick={() => setResetPasswordUser(user)}
                                                     title={tLocal("resetTitle")}
                                                     aria-label={tLocal("resetTitle")}
-                                                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill hover:text-fg"
                                                 >
                                                     <KeyRound className="h-4 w-4" />
                                                 </button>
@@ -446,8 +446,8 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                                     onClick={() => setEmailUser(user)}
                                                     title={user.email ? "Quản lý email" : "Quản lý email (chưa có email)"}
                                                     aria-label="Quản lý email"
-                                                    className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition hover:bg-[#f2f4f6] ${
-                                                        user.email ? "text-[#5e3f3a] hover:text-[#191c1e]" : "text-[#b45309]"
+                                                    className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition hover:bg-fill ${
+                                                        user.email ? "text-fg-muted hover:text-fg" : "text-[#b45309] dark:text-warn"
                                                     }`}
                                                 >
                                                     <Mail className="h-4 w-4" />
@@ -458,8 +458,8 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                                     onClick={() => setQrUser(user)}
                                                     title={qrStatusByUser[user.id] ? "Quản lý mã QR đăng nhập (đang có mã)" : "Tạo mã QR đăng nhập"}
                                                     aria-label="Mã QR đăng nhập"
-                                                    className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition hover:bg-[#f2f4f6] ${
-                                                        qrStatusByUser[user.id] ? "text-[#e3000f]" : "text-[#5e3f3a] hover:text-[#191c1e]"
+                                                    className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition hover:bg-fill ${
+                                                        qrStatusByUser[user.id] ? "text-brand" : "text-fg-muted hover:text-fg"
                                                     }`}
                                                 >
                                                     <QrCode className="h-4 w-4" />
@@ -470,7 +470,7 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                                 disabled={!canUpdateFullName}
                                                 title="Sửa họ tên hiển thị"
                                                 aria-label="Sửa họ tên hiển thị"
-                                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-40"
+                                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill hover:text-fg disabled:cursor-not-allowed disabled:opacity-40"
                                             >
                                                 <Pencil className="h-4 w-4" />
                                             </button>
@@ -479,7 +479,7 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                                                 disabled={isSelf || !canDeleteUser}
                                                 title={isSelf ? "Không thể tự xoá chính mình" : "Xoá người dùng"}
                                                 aria-label="Xoá người dùng"
-                                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#930006] transition hover:bg-[#fff4f2] disabled:cursor-not-allowed disabled:text-[#5e3f3a] disabled:opacity-40 disabled:hover:bg-transparent"
+                                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-danger transition hover:bg-brand-tint disabled:cursor-not-allowed disabled:text-fg-muted disabled:opacity-40 disabled:hover:bg-transparent"
                                             >
                                                 <Trash2 className="h-4 w-4" />
                                             </button>
@@ -491,26 +491,26 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-[#e0e3e5] px-4 py-2.5">
+                    <div className="flex items-center justify-between border-t border-line px-4 py-2.5">
                         <button
                             type="button"
-                            className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-semibold text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-semibold text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40"
                             disabled={safePageIndex <= 1}
                             onClick={() => setPageIndex(Math.max(1, safePageIndex - 1))}
                         >
                             <ChevronLeft className="h-3.5 w-3.5" /> Trang trước
                         </button>
-                        <div className="text-xs text-[#5e3f3a]">
+                        <div className="text-xs text-fg-muted">
                             {filteredUsers.length === 0
                                 ? "0 người dùng"
                                 : `${(safePageIndex - 1) * PAGE_SIZE + 1}–${(safePageIndex - 1) * PAGE_SIZE + paginatedUsers.length} / ${filteredUsers.length}`}
-                            <span className="ml-2 font-semibold text-[#191c1e]">
+                            <span className="ml-2 font-semibold text-fg">
                                 Trang {safePageIndex}/{totalPages}
                             </span>
                         </div>
                         <button
                             type="button"
-                            className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-semibold text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-semibold text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40"
                             disabled={safePageIndex >= totalPages}
                             onClick={() => setPageIndex(Math.min(totalPages, safePageIndex + 1))}
                         >

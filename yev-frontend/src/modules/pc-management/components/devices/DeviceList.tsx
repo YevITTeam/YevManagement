@@ -29,11 +29,11 @@ const statusLabels: Record<number, string> = {
 };
 
 const statusClasses: Record<number, string> = {
-  0: "border border-[#cbd5e1] bg-[#eef2f6] text-[#475569]",
+  0: "border border-[#cbd5e1] dark:border-line bg-[#eef2f6] dark:bg-fill text-[#475569] dark:text-fg-soft",
   1: "border border-[#16a34a] bg-[#16a34a] text-white",
-  2: "border border-[#f59e0b] bg-[#fef3c7] text-[#b45309]",
+  2: "border border-[#f59e0b] bg-[#fef3c7] dark:bg-warn-tint text-[#b45309] dark:text-warn",
   3: "border border-[#dc2626] bg-[#dc2626] text-white",
-  4: "border border-[#8b5cf6] bg-[#ede9fe] text-[#6d28d9]",
+  4: "border border-[#8b5cf6] bg-[#ede9fe] dark:bg-fill text-[#6d28d9] dark:text-violet-300",
 };
 
 const defaultFilters: DeviceFilters = {
@@ -410,7 +410,7 @@ export default function DeviceList() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="whitespace-nowrap text-lg font-semibold text-[#191c1e]" title="Quản lý và theo dõi thiết bị phần cứng qua các văn phòng.">
+        <h1 className="whitespace-nowrap text-lg font-semibold text-fg" title="Quản lý và theo dõi thiết bị phần cứng qua các văn phòng.">
           Quản lý Thiết bị
         </h1>
 
@@ -418,7 +418,7 @@ export default function DeviceList() {
           <div ref={actionsMenuRef} className="relative">
             <button
               onClick={() => setIsActionsMenuOpen((current) => !current)}
-              className="cursor-pointer flex h-8 items-center gap-1.5 rounded-md border border-[#e0e3e5] bg-white px-3 text-xs! font-semibold! text-[#191c1e] transition hover:bg-[#f2f4f6]"
+              className="cursor-pointer flex h-8 items-center gap-1.5 rounded-md border border-line bg-card px-3 text-xs! font-semibold! text-fg transition hover:bg-fill"
               aria-haspopup="menu"
               aria-expanded={isActionsMenuOpen}
             >
@@ -429,7 +429,7 @@ export default function DeviceList() {
             {isActionsMenuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 top-full z-20 mt-1 w-max min-w-[200px] overflow-hidden rounded-lg border border-[#e0e3e5] bg-white py-1 shadow-lg"
+                className="motion-safe:animate-pop-in absolute right-0 top-full z-20 mt-1 w-max min-w-[200px] overflow-hidden rounded-lg border border-line bg-card py-1 shadow-lg"
               >
                 <button
                   role="menuitem"
@@ -437,7 +437,7 @@ export default function DeviceList() {
                     setIsActionsMenuOpen(false);
                     router.push("/pc/reports");
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! text-[#5e3f3a] transition hover:bg-[#f8fafc] hover:text-[#191c1e]"
+                  className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! text-fg-muted transition hover:bg-sunken hover:text-fg"
                 >
                   <FileBarChart className="h-3.5 w-3.5" /> Xem báo cáo
                 </button>
@@ -447,7 +447,7 @@ export default function DeviceList() {
                     setIsActionsMenuOpen(false);
                     setIsTaniumImportOpen(true);
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! text-[#5e3f3a] transition hover:bg-[#f8fafc] hover:text-[#191c1e]"
+                  className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! text-fg-muted transition hover:bg-sunken hover:text-fg"
                 >
                   <RefreshCw className="h-3.5 w-3.5" /> Đồng bộ từ Tanium
                 </button>
@@ -457,7 +457,7 @@ export default function DeviceList() {
                     setIsActionsMenuOpen(false);
                     setIsImportOpen(true);
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! text-[#5e3f3a] transition hover:bg-[#f8fafc] hover:text-[#191c1e]"
+                  className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! text-fg-muted transition hover:bg-sunken hover:text-fg"
                 >
                   <Upload className="h-3.5 w-3.5" /> Nhập từ Excel
                 </button>
@@ -467,7 +467,7 @@ export default function DeviceList() {
                     setIsActionsMenuOpen(false);
                     setIsLiquidationImportOpen(true);
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! text-[#5e3f3a] transition hover:bg-[#f8fafc] hover:text-[#191c1e]"
+                  className="flex w-full cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-left text-xs! font-semibold! text-fg-muted transition hover:bg-sunken hover:text-fg"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Nhập thanh lý hàng loạt
                 </button>
@@ -483,30 +483,30 @@ export default function DeviceList() {
         </div>
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-        <div className="border-b border-[#e0e3e5] bg-[#f8fafc] p-2.5">
+      <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+        <div className="border-b border-line bg-sunken p-2.5">
           <DeviceFilterBar initialFilters={filters} onFilter={changeFilters} />
         </div>
 
         {selectedIds.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 border-b border-[#e0e3e5] bg-white px-3 py-1.5">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line bg-card px-3 py-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-[#5e3f3a]">Đã chọn {selectedIds.length} thiết bị</span>
+              <span className="text-xs font-medium text-fg-muted">Đã chọn {selectedIds.length} thiết bị</span>
               <button
                 onClick={() => setSelectedDevices(new Map())}
-                className="cursor-pointer text-xs! font-semibold! text-[#5e3f3a] underline-offset-2 transition hover:text-[#191c1e] hover:underline"
+                className="cursor-pointer text-xs! font-semibold! text-fg-muted underline-offset-2 transition hover:text-fg hover:underline"
               >
                 Bỏ chọn tất cả
               </button>
               <button
                 onClick={handlePrintSelectedDevices}
-                className="flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-[#e0e3e5] bg-white px-2.5 text-xs! font-semibold! text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                className="flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-card px-2.5 text-xs! font-semibold! text-fg transition hover:bg-fill"
               >
                 <Printer className="h-3.5 w-3.5" /> In tem QR
               </button>
               <button
                 onClick={() => setIsBulkDeleteOpen(true)}
-                className="flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-[#930006] bg-white px-2.5 text-xs! font-semibold! text-[#930006] transition hover:bg-[#fff4f2]"
+                className="flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-danger bg-card px-2.5 text-xs! font-semibold! text-danger transition hover:bg-brand-tint"
               >
                 <Trash2 className="h-3.5 w-3.5" /> Xoá đã chọn
               </button>
@@ -516,17 +516,17 @@ export default function DeviceList() {
 
         {/* Selection persists across searches/pages, so show it as removable badges even when off-screen. */}
         {selectedIds.length > 0 && (
-          <div className="flex max-h-24 flex-wrap gap-1 overflow-y-auto border-b border-[#e0e3e5] bg-[#fff8f6] px-3 py-1.5">
+          <div className="flex max-h-24 flex-wrap gap-1 overflow-y-auto border-b border-line bg-[#fff8f6] dark:bg-brand-tint px-3 py-1.5">
             {Array.from(selectedDevices.entries()).map(([id, code]) => (
               <span
                 key={id}
-                className="inline-flex items-center gap-1 rounded-md border border-[#e0e3e5] bg-white px-2 py-0.5 text-xs font-medium text-[#191c1e]"
+                className="inline-flex items-center gap-1 rounded-md border border-line bg-card px-2 py-0.5 text-xs font-medium text-fg"
               >
                 {code}
                 <button
                   type="button"
                   onClick={() => removeSelectedDevice(id)}
-                  className="cursor-pointer text-[#8a8f94] transition hover:text-[#e3000f]"
+                  className="cursor-pointer text-fg-subtle transition hover:text-brand"
                   aria-label={`Bỏ chọn ${code}`}
                 >
                   <X className="h-3 w-3" />
@@ -537,12 +537,12 @@ export default function DeviceList() {
         )}
 
         {error && (
-          <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-3 py-2 text-xs text-[#930006]">{error}</div>
+          <div className="border-b border-brand-line bg-brand-tint px-3 py-2 text-xs text-danger">{error}</div>
         )}
 
-        <div className="divide-y divide-[#f1f5f9] lg:hidden">
+        <div className="divide-y divide-line-soft lg:hidden">
           {devices.length > 0 && (
-            <label className="flex cursor-pointer items-center gap-3 px-3 py-2 text-xs font-semibold text-[#5e3f3a]">
+            <label className="flex cursor-pointer items-center gap-3 px-3 py-2 text-xs font-semibold text-fg-muted">
               <input
                 type="checkbox"
                 className="h-4 w-4 cursor-pointer accent-[#e3000f]"
@@ -553,7 +553,7 @@ export default function DeviceList() {
             </label>
           )}
           {!isLoading && devices.length === 0 && (
-            <div className="px-4 py-8 text-center text-sm text-[#5e3f3a]">Không có dữ liệu thiết bị.</div>
+            <div className="px-4 py-8 text-center text-sm text-fg-muted">Không có dữ liệu thiết bị.</div>
           )}
           {devices.map((device) => (
             <div key={device.id} className="flex items-start gap-3 px-3 py-3">
@@ -566,7 +566,7 @@ export default function DeviceList() {
               />
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0 break-words text-sm font-semibold text-[#191c1e]">{device.deviceCode}</div>
+                  <div className="min-w-0 break-words text-sm font-semibold text-fg">{device.deviceCode}</div>
                   <span
                     className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold ${statusClasses[device.status] ?? statusClasses[0]}`}
                   >
@@ -574,30 +574,30 @@ export default function DeviceList() {
                     {statusLabels[device.status] ?? "Không xác định"}
                   </span>
                 </div>
-                <div className="break-words text-xs text-[#5e3f3a]">{device.deviceName}</div>
-                <div className="text-xs text-[#5e3f3a]">
+                <div className="break-words text-xs text-fg-muted">{device.deviceName}</div>
+                <div className="text-xs text-fg-muted">
                   {[device.deviceTypeName, device.supplierName, device.branchName, device.departmentName, device.groupName].filter(Boolean).join(" · ")}
                 </div>
                 {device.ipAddresses.length > 0 && (
                   <div className="flex flex-wrap gap-1">
                     {device.ipAddresses.map((ip, index) => (
-                      <span key={index} className="rounded-md border border-[#e0e3e5] bg-[#f8fafc] px-2 py-0.5 text-xs font-medium text-[#191c1e]">
+                      <span key={index} className="rounded-md border border-line bg-sunken px-2 py-0.5 text-xs font-medium text-fg">
                         {ip}
                       </span>
                     ))}
                   </div>
                 )}
                 {(device.manager || device.managerDomainAccount) && (
-                  <div className="text-xs text-[#191c1e]">
+                  <div className="text-xs text-fg">
                     {device.manager}
-                    {device.managerDomainAccount && <span className="text-[#8a8f94]"> · {device.managerDomainAccount}</span>}
+                    {device.managerDomainAccount && <span className="text-fg-subtle"> · {device.managerDomainAccount}</span>}
                   </div>
                 )}
-                {device.emails.length > 0 && <div className="break-all text-xs text-[#5e3f3a]">{device.emails.join(", ")}</div>}
-                <div className="text-xs text-[#5e3f3a]">
+                {device.emails.length > 0 && <div className="break-all text-xs text-fg-muted">{device.emails.join(", ")}</div>}
+                <div className="text-xs text-fg-muted">
                   Mua: {formatDate(device.purchaseDate)} · HSD: {formatDate(device.expirationDate)}
                 </div>
-                {device.note && <div className="line-clamp-2 text-xs text-[#5e3f3a]">{device.note}</div>}
+                {device.note && <div className="line-clamp-2 text-xs text-fg-muted">{device.note}</div>}
               </div>
               <RowActionsMenu actions={getRowActions(device)} />
             </div>
@@ -615,7 +615,7 @@ export default function DeviceList() {
         >
           <table className="w-auto border-collapse text-left">
             <thead className="sticky top-0 z-10">
-              <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+              <tr className="border-b border-line bg-sunken text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">
                 <th className="w-10 whitespace-nowrap px-3 py-1.5">
                   <input
                     type="checkbox"
@@ -629,7 +629,7 @@ export default function DeviceList() {
                   <button
                     type="button"
                     onClick={toggleSortDeviceCode}
-                    className="cursor-pointer inline-flex items-center gap-1.5 text-[11px]! font-semibold! uppercase tracking-[0.06em] text-[#5e3f3a] transition hover:text-[#191c1e]"
+                    className="cursor-pointer inline-flex items-center gap-1.5 text-[11px]! font-semibold! uppercase tracking-[0.06em] text-fg-muted transition hover:text-fg"
                     title="Sắp xếp theo mã thiết bị"
                   >
                     Thiết bị
@@ -644,7 +644,7 @@ export default function DeviceList() {
                   <button
                     type="button"
                     onClick={toggleSortIpAddress}
-                    className="cursor-pointer inline-flex items-center gap-1.5 text-[11px]! font-semibold! uppercase tracking-[0.06em] text-[#5e3f3a] transition hover:text-[#191c1e]"
+                    className="cursor-pointer inline-flex items-center gap-1.5 text-[11px]! font-semibold! uppercase tracking-[0.06em] text-fg-muted transition hover:text-fg"
                     title="Sắp xếp theo địa chỉ IP"
                   >
                     Địa chỉ IP
@@ -658,7 +658,7 @@ export default function DeviceList() {
                 <th className="whitespace-nowrap px-3 py-1.5">Mua / Hết hạn</th>
                 <th className="whitespace-nowrap px-3 py-1.5">Trạng thái</th>
                 <th className="w-full px-3 py-1.5">Ghi chú</th>
-                <th className="sticky right-0 z-10 w-10 whitespace-nowrap bg-[#f8fafc] px-2 py-1.5 text-right shadow-[-8px_0_8px_-8px_rgba(0,0,0,0.08)]">
+                <th className="sticky right-0 z-10 w-10 whitespace-nowrap bg-sunken px-2 py-1.5 text-right shadow-[-8px_0_8px_-8px_rgba(0,0,0,0.08)]">
                   <span className="sr-only">Hành động</span>
                 </th>
               </tr>
@@ -666,13 +666,13 @@ export default function DeviceList() {
             <tbody>
               {!isLoading && devices.length === 0 && (
                 <tr>
-                  <td colSpan={11} className="px-4 py-8 text-center text-sm text-[#5e3f3a]">
+                  <td colSpan={11} className="px-4 py-8 text-center text-sm text-fg-muted">
                     Không có dữ liệu thiết bị.
                   </td>
                 </tr>
               )}
               {devices.map((device) => (
-                <tr key={device.id} className="group border-b border-[#f1f5f9] bg-white even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
+                <tr key={device.id} className="group border-b border-line-soft bg-card even:bg-fill-alt hover:bg-hover">
                   <td className="w-10 whitespace-nowrap px-3 py-1.5 align-top">
                     <input
                       type="checkbox"
@@ -683,25 +683,25 @@ export default function DeviceList() {
                     />
                   </td>
                   <td className="whitespace-nowrap px-3 py-1.5 align-top">
-                    <div className="text-sm font-semibold text-[#191c1e]">{device.deviceCode}</div>
-                    <div className="max-w-[200px] truncate text-xs text-[#5e3f3a]" title={device.deviceName}>
+                    <div className="text-sm font-semibold text-fg">{device.deviceCode}</div>
+                    <div className="max-w-[200px] truncate text-xs text-fg-muted" title={device.deviceName}>
                       {device.deviceName}
                     </div>
                   </td>
                   <td className="whitespace-nowrap px-3 py-1.5 align-top">
-                    <div className="text-sm text-[#191c1e]">{device.deviceTypeName}</div>
-                    <div className="max-w-[160px] truncate text-xs text-[#5e3f3a]" title={device.supplierName}>
+                    <div className="text-sm text-fg">{device.deviceTypeName}</div>
+                    <div className="max-w-[160px] truncate text-xs text-fg-muted" title={device.supplierName}>
                       {device.supplierName}
                     </div>
                   </td>
                   <td className="px-3 py-1.5 align-top">
-                    <div className="max-w-[120px] truncate text-xs text-[#5e3f3a]" title={device.branchName}>
+                    <div className="max-w-[120px] truncate text-xs text-fg-muted" title={device.branchName}>
                       {device.branchName}
                     </div>
-                    <div className="max-w-[120px] truncate text-sm text-[#191c1e]" title={device.departmentName ?? undefined}>
+                    <div className="max-w-[120px] truncate text-sm text-fg" title={device.departmentName ?? undefined}>
                       {device.departmentName || "-"}
                     </div>
-                    <div className="max-w-[120px] truncate text-sm text-[#191c1e]" title={device.groupName ?? undefined}>
+                    <div className="max-w-[120px] truncate text-sm text-fg" title={device.groupName ?? undefined}>
                       {device.groupName || "-"}
                     </div>
                   </td>
@@ -711,20 +711,20 @@ export default function DeviceList() {
                         {device.ipAddresses.map((ip, index) => (
                           <span
                             key={index}
-                            className="whitespace-nowrap rounded-md border border-[#e0e3e5] bg-[#f8fafc] px-2 py-0.5 text-xs font-medium text-[#191c1e]"
+                            className="whitespace-nowrap rounded-md border border-line bg-sunken px-2 py-0.5 text-xs font-medium text-fg"
                           >
                             {ip}
                           </span>
                         ))}
                       </div>
                     ) : (
-                      <span className="text-sm text-[#5e3f3a]">-</span>
+                      <span className="text-sm text-fg-muted">-</span>
                     )}
                   </td>
                   <td className="whitespace-nowrap px-3 py-1.5 align-top">
-                    <div className="text-sm text-[#191c1e]">{device.manager || "-"}</div>
+                    <div className="text-sm text-fg">{device.manager || "-"}</div>
                     {device.managerDomainAccount && (
-                      <div className="max-w-[160px] truncate text-xs text-[#8a8f94]" title={`Tài khoản domain: ${device.managerDomainAccount}`}>
+                      <div className="max-w-[160px] truncate text-xs text-fg-subtle" title={`Tài khoản domain: ${device.managerDomainAccount}`}>
                         {device.managerDomainAccount}
                       </div>
                     )}
@@ -733,16 +733,16 @@ export default function DeviceList() {
                     {device.emails.length > 0 ? (
                       <div className="flex flex-col gap-0.5">
                         {device.emails.map((email, index) => (
-                          <div key={index} className="text-xs text-[#5e3f3a]">
+                          <div key={index} className="text-xs text-fg-muted">
                             {email}
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <span className="text-sm text-[#5e3f3a]">-</span>
+                      <span className="text-sm text-fg-muted">-</span>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-1.5 align-top text-xs text-[#5e3f3a]">
+                  <td className="whitespace-nowrap px-3 py-1.5 align-top text-xs text-fg-muted">
                     <div>Mua: {formatDate(device.purchaseDate)}</div>
                     <div>HSD: {formatDate(device.expirationDate)}</div>
                   </td>
@@ -755,7 +755,7 @@ export default function DeviceList() {
                     </span>
                   </td>
                   <td className="w-full px-3 py-1.5 align-top">
-                    <div className="line-clamp-2 text-xs text-[#5e3f3a]" title={device.note ?? undefined}>
+                    <div className="line-clamp-2 text-xs text-fg-muted" title={device.note ?? undefined}>
                       {device.note || "-"}
                     </div>
                   </td>

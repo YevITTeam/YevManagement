@@ -121,13 +121,13 @@ export default function JobTitleList({ embedded = false }: { embedded?: boolean 
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                {!embedded && <h1 className="text-lg font-semibold text-[#191c1e]">{t("title")}</h1>}
+                {!embedded && <h1 className="text-lg font-semibold text-fg">{t("title")}</h1>}
 
                 <div className="ml-auto flex flex-wrap items-center gap-2">
                     <button
                         onClick={() => fetchJobTitles()}
                         disabled={isLoading}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                     >
                         <RefreshCw className="h-3.5 w-3.5" /> {tCommon("refresh")}
                     </button>
@@ -142,22 +142,22 @@ export default function JobTitleList({ embedded = false }: { embedded?: boolean 
                 </div>
             </div>
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                <div className="border-b border-[#e0e3e5] bg-[#f8fafc] p-4">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                <div className="border-b border-line bg-sunken p-4">
                     <div className="flex gap-2">
                         <input
                             value={keyword}
                             onChange={(event) => setKeyword(event.target.value)}
                             onKeyDown={(event) => event.key === "Enter" && handleSearch()}
                             placeholder={t("searchPlaceholder")}
-                            className="h-9 w-64 rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                            className="h-9 w-64 rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                         />
                         <button
                             onClick={handleSearch}
                             disabled={isLoading}
                             title={tCommon("search")}
                             aria-label={tCommon("search")}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50 inline-flex h-9 w-9 shrink-0 items-center justify-center"
+                            className="cursor-pointer rounded-lg border border-line bg-card text-fg transition hover:bg-fill disabled:opacity-50 inline-flex h-9 w-9 shrink-0 items-center justify-center"
                         >
                             <Search className="h-4 w-4" />
                         </button>
@@ -165,13 +165,13 @@ export default function JobTitleList({ embedded = false }: { embedded?: boolean 
                 </div>
 
                 {error && (
-                    <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 )}
 
                 <TableScroll>
                     <table className="min-w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.2em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted">
                                 <th className="px-4 py-3">{t("colCode")}</th>
                                 <th className="px-4 py-3">{t("colNameVn")}</th>
                                 <th className="hidden px-4 py-3 lg:table-cell">{t("colNameJp")}</th>
@@ -190,11 +190,11 @@ export default function JobTitleList({ embedded = false }: { embedded?: boolean 
                                 </tr>
                             )}
                             {!isLoading && jobTitles.map((item) => (
-                                <tr key={item.id} className="border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
-                                    <td className="whitespace-nowrap px-4 py-3 text-sm font-semibold text-[#191c1e]">{item.code}</td>
-                                    <td className="px-4 py-3 text-sm text-[#191c1e]">{item.nameVn}</td>
-                                    <td className="hidden px-4 py-3 text-sm text-[#5e3f3a] lg:table-cell">{item.nameJp || "—"}</td>
-                                    <td className="hidden px-4 py-3 text-sm tabular-nums text-[#5e3f3a] md:table-cell">{item.rankOrder}</td>
+                                <tr key={item.id} className="border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover">
+                                    <td className="whitespace-nowrap px-4 py-3 text-sm font-semibold text-fg">{item.code}</td>
+                                    <td className="px-4 py-3 text-sm text-fg">{item.nameVn}</td>
+                                    <td className="hidden px-4 py-3 text-sm text-fg-muted lg:table-cell">{item.nameJp || "—"}</td>
+                                    <td className="hidden px-4 py-3 text-sm tabular-nums text-fg-muted md:table-cell">{item.rankOrder}</td>
                                     <td className="px-4 py-3 text-sm">
                                         <Badge variant={item.isUniquePerOrgUnit ? "info" : "neutral"} withDot>
                                             {item.isUniquePerOrgUnit ? t("uniqueYes") : t("uniqueNo")}
@@ -205,7 +205,7 @@ export default function JobTitleList({ embedded = false }: { embedded?: boolean 
                                             <div className="inline-flex items-center gap-1.5">
                                                 <button
                                                     onClick={() => openEditForm(item)}
-                                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#e0e3e5] text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-40"
+                                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-line text-fg-muted transition hover:bg-fill hover:text-fg disabled:cursor-not-allowed disabled:opacity-40"
                                                     title={tCommon("edit")}
                                                     aria-label={tCommon("edit")}
                                                 >
@@ -213,7 +213,7 @@ export default function JobTitleList({ embedded = false }: { embedded?: boolean 
                                                 </button>
                                                 <button
                                                     onClick={() => setDeletingItem(item)}
-                                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#e9bcb6] text-[#930006] transition hover:bg-[#fff4f2] disabled:cursor-not-allowed disabled:opacity-40"
+                                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-brand-line text-danger transition hover:bg-brand-tint disabled:cursor-not-allowed disabled:opacity-40"
                                                     title={tCommon("delete")}
                                                     aria-label={tCommon("delete")}
                                                 >

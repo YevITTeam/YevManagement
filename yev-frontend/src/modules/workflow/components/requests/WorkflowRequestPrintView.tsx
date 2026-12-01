@@ -38,11 +38,11 @@ export default function WorkflowRequestPrintView({ request, onClose }: WorkflowR
     }
 
     return (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f2f4f6] print:static print:bg-white">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-fill print:static print:bg-card">
             <style>{`@page { size: A4; margin: 15mm; }`}</style>
 
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#e0e3e5] bg-white px-4 py-3 sm:px-6 print:hidden">
-                <p className="min-w-0 truncate text-sm font-semibold text-[#191c1e]">{t("printPreviewTitle")}</p>
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-card px-4 py-3 sm:px-6 print:hidden">
+                <p className="min-w-0 truncate text-sm font-semibold text-fg">{t("printPreviewTitle")}</p>
                 <div className="flex shrink-0 items-center gap-2">
                     <button
                         onClick={() => window.print()}
@@ -50,16 +50,16 @@ export default function WorkflowRequestPrintView({ request, onClose }: WorkflowR
                     >
                         <Printer className="h-4 w-4" /> {t("printButton")}
                     </button>
-                    <button onClick={onClose} aria-label={tCommon("close")} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] hover:bg-[#f2f4f6]">
+                    <button onClick={onClose} aria-label={tCommon("close")} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-fg-muted hover:bg-fill">
                         <X className="h-5 w-5" />
                     </button>
                 </div>
             </div>
 
-            <div className="mx-auto max-w-3xl bg-white p-4 sm:my-6 sm:p-8 print:my-0 print:max-w-none print:p-0 print:shadow-none">
-                <div className="mb-6 break-inside-avoid border-b border-[#191c1e] pb-4">
-                    <h1 className="text-xl font-bold text-[#191c1e]">{request.formDefinitionNameVn}</h1>
-                    <div className="mt-2 grid grid-cols-1 gap-2 text-sm text-[#191c1e] sm:grid-cols-2 print:grid-cols-2">
+            <div className="light mx-auto max-w-3xl bg-card text-fg p-4 sm:my-6 sm:p-8 print:my-0 print:max-w-none print:p-0 print:shadow-none">
+                <div className="mb-6 break-inside-avoid border-b border-fg pb-4">
+                    <h1 className="text-xl font-bold text-fg">{request.formDefinitionNameVn}</h1>
+                    <div className="mt-2 grid grid-cols-1 gap-2 text-sm text-fg sm:grid-cols-2 print:grid-cols-2">
                         <p>
                             <span className="font-semibold">{t("printRequestCode")}:</span> {request.requestCode ?? "—"}
                         </p>
@@ -82,8 +82,8 @@ export default function WorkflowRequestPrintView({ request, onClose }: WorkflowR
 
                 {request.attachments.length > 0 && (
                     <div className="mb-8 break-inside-avoid">
-                        <p className="mb-1.5 text-xs font-semibold uppercase text-[#8a8f94]">{t("printAttachmentsLabel")}</p>
-                        <ul className="list-inside list-disc text-sm text-[#191c1e]">
+                        <p className="mb-1.5 text-xs font-semibold uppercase text-fg-subtle">{t("printAttachmentsLabel")}</p>
+                        <ul className="list-inside list-disc text-sm text-fg">
                             {request.attachments.map((a) => (
                                 <li key={a.id}>{a.originalFileName}</li>
                             ))}
@@ -96,8 +96,8 @@ export default function WorkflowRequestPrintView({ request, onClose }: WorkflowR
                         {sortedSteps.map((step) => {
                             const acted = approveHistoriesByStep.get(step.stepOrder) ?? [];
                             return (
-                                <div key={step.id} className="break-inside-avoid rounded border border-[#e0e3e5] p-3 text-center">
-                                    <p className="text-xs font-semibold uppercase text-[#8a8f94]">{step.stepNameSnapshot}</p>
+                                <div key={step.id} className="break-inside-avoid rounded border border-line p-3 text-center">
+                                    <p className="text-xs font-semibold uppercase text-fg-subtle">{step.stepNameSnapshot}</p>
                                     <div className="mt-2 flex h-20 items-center justify-center">
                                         {acted.length > 0 ? (
                                             <div className="flex flex-wrap items-center justify-center gap-2">
@@ -106,7 +106,7 @@ export default function WorkflowRequestPrintView({ request, onClose }: WorkflowR
                                                         // eslint-disable-next-line @next/next/no-img-element -- base64 data URI in print view
                                                         <img key={h.id} src={`data:image/png;base64,${h.signatureImageBase64}`} alt={h.actorNameSnapshot} className="h-16 object-contain" />
                                                     ) : (
-                                                        <p key={h.id} className="text-xs text-[#5e3f3a]">
+                                                        <p key={h.id} className="text-xs text-fg-muted">
                                                             {h.actorNameSnapshot}
                                                         </p>
                                                     )

@@ -457,12 +457,12 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
     // Old rows are hidden while a new search runs so the skeleton shows instead of stale data.
     const rows = isLoading ? [] : (report?.rows ?? []);
     const cellClassName = "px-3 py-1.5";
-    const numberCellClassName = `${cellClassName} text-right tabular-nums text-[#5e3f3a]`;
+    const numberCellClassName = `${cellClassName} text-right tabular-nums text-fg-muted`;
 
     return (
-        <section className="rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-            <div className="flex flex-wrap items-center gap-2 border-b border-[#e0e3e5] px-3 py-2.5">
-                <div role="radiogroup" aria-label={t("fieldDateLabel")} className="inline-flex h-9 shrink-0 rounded-lg border border-[#e0e3e5] bg-[#f2f4f6] p-0.5">
+        <section className="rounded-xl border border-line bg-card shadow-sm">
+            <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2.5">
+                <div role="radiogroup" aria-label={t("fieldDateLabel")} className="inline-flex h-9 shrink-0 rounded-lg border border-line bg-fill p-0.5">
                     {(["day", "month"] as const).map((value) => (
                         <button
                             key={value}
@@ -474,7 +474,7 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
                                 setReport(null);
                             }}
                             className={`cursor-pointer whitespace-nowrap rounded-md px-3 text-sm font-semibold transition ${
-                                period === value ? "bg-white text-[#e3000f] shadow-sm" : "text-[#5e3f3a] hover:text-[#191c1e]"
+                                period === value ? "bg-card text-brand shadow-sm" : "text-fg-muted hover:text-fg"
                             }`}
                         >
                             {value === "day" ? t("periodDay") : t("periodMonth")}
@@ -525,7 +525,7 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
                     />
                 </div>
                 <div className="flex items-center gap-1.5 sm:ml-auto">
-                    {exportProgress && <span className="whitespace-nowrap text-xs text-[#5e3f3a]">{exportProgress}</span>}
+                    {exportProgress && <span className="whitespace-nowrap text-xs text-fg-muted">{exportProgress}</span>}
                     {isDay && <IconButton icon={isLoading ? Loader2 : Search} label={t("searchButton")} onClick={handleSearch} disabled={isLoading || !date} variant="primary" />}
                     <ActionMenu
                         iconOnly
@@ -558,17 +558,17 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
                             {rows.map((row, index) => (
                                 <tr
                                     key={`${row.congDoan}-${row.ca}-${row.team}-${row.lineCa}-${row.startTime}-${index}`}
-                                    className="border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]"
+                                    className="border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover"
                                 >
-                                    <td className={`${cellClassName} text-[#191c1e]`}>{row.congDoan}</td>
-                                    <td className={`${cellClassName} text-[#191c1e]`}>{row.ca}</td>
-                                    <td className={`${cellClassName} text-[#191c1e]`}>{row.team}</td>
-                                    <td className={`${cellClassName} text-[#191c1e]`}>{row.lineCa}</td>
+                                    <td className={`${cellClassName} text-fg`}>{row.congDoan}</td>
+                                    <td className={`${cellClassName} text-fg`}>{row.ca}</td>
+                                    <td className={`${cellClassName} text-fg`}>{row.team}</td>
+                                    <td className={`${cellClassName} text-fg`}>{row.lineCa}</td>
                                     <td className={numberCellClassName}>{row.secondaryTicketCount}</td>
                                     <td className={numberCellClassName}>{row.mainTicketCount}</td>
                                     <td className={numberCellClassName}>{row.milkCount}</td>
                                     <td className={numberCellClassName}>{row.totalHour}</td>
-                                    <td className={`${cellClassName} whitespace-nowrap tabular-nums text-[#5e3f3a]`}>
+                                    <td className={`${cellClassName} whitespace-nowrap tabular-nums text-fg-muted`}>
                                         {row.startTime.slice(0, 5)}–{row.endTime.slice(0, 5)}
                                     </td>
                                 </tr>
@@ -576,7 +576,7 @@ const ProductionOtReportPanel = forwardRef<ListHandle, ListToolbarProps>(functio
                         </tbody>
                         {report && rows.length > 0 && (
                             <tfoot>
-                                <tr className="border-t border-[#e0e3e5] bg-[#f8fafc] font-semibold text-[#191c1e]">
+                                <tr className="border-t border-line bg-sunken font-semibold text-fg">
                                     <td colSpan={4} className={cellClassName}>
                                         {t("totalRow")}
                                     </td>

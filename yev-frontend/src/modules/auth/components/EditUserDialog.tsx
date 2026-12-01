@@ -18,10 +18,10 @@ interface Props {
 }
 
 const inputClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 const readOnlyClassName =
-    "flex h-10 w-full items-center rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-3 text-sm text-[#5e3f3a]";
+    "flex h-10 w-full items-center rounded-lg border border-line bg-sunken px-3 text-sm text-fg-muted";
 
 export default function EditUserDialog({ isOpen, user, onClose, onUpdated }: Props) {
     const [fullName, setFullName] = useState("");
@@ -58,12 +58,12 @@ export default function EditUserDialog({ isOpen, user, onClose, onUpdated }: Pro
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#191c1e]/60 backdrop-blur-sm">
-            <div className="w-full max-w-lg overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-lg">
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-6 py-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#191c1e]/60 backdrop-blur-sm dark:bg-black/60 motion-safe:dialog-in">
+            <div className="w-full max-w-lg overflow-hidden rounded-xl border border-line bg-card shadow-lg">
+                <div className="flex items-center justify-between border-b border-line px-6 py-4">
                     <div>
-                        <h3 className="text-lg font-semibold text-[#191c1e]">Sửa thông tin người dùng</h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">
+                        <h3 className="text-lg font-semibold text-fg">Sửa thông tin người dùng</h3>
+                        <p className="mt-1 text-xs text-fg-muted">
                             Chỉ có thể sửa Họ tên hiển thị. Tên đăng nhập Windows và các thông tin khác không thể thay đổi.
                         </p>
                     </div>
@@ -71,7 +71,7 @@ export default function EditUserDialog({ isOpen, user, onClose, onUpdated }: Pro
                         type="button"
                         onClick={resetAndClose}
                         disabled={isSaving}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#e3000f] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer text-fg-muted transition hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -80,7 +80,7 @@ export default function EditUserDialog({ isOpen, user, onClose, onUpdated }: Pro
 
                 <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5">
                     <label className="block">
-                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                             Tên đăng nhập Windows
                         </span>
                         <div className={readOnlyClassName}>{user.userName}</div>
@@ -88,7 +88,7 @@ export default function EditUserDialog({ isOpen, user, onClose, onUpdated }: Pro
 
                     {user.deviceName && (
                         <label className="block">
-                            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                 Tên máy (Device Name)
                             </span>
                             <div className={readOnlyClassName}>{user.deviceName}</div>
@@ -96,7 +96,7 @@ export default function EditUserDialog({ isOpen, user, onClose, onUpdated }: Pro
                     )}
 
                     <label className="block">
-                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                             Họ tên<RequiredMark />
                         </span>
                         <input
@@ -110,12 +110,12 @@ export default function EditUserDialog({ isOpen, user, onClose, onUpdated }: Pro
                         />
                     </label>
 
-                    <div className="flex justify-end gap-2 border-t border-[#e0e3e5] pt-4">
+                    <div className="flex justify-end gap-2 border-t border-line pt-4">
                         <button
                             type="button"
                             onClick={resetAndClose}
                             disabled={isSaving}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             Huỷ
                         </button>

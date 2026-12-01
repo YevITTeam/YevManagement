@@ -19,7 +19,7 @@ import { SearchableSelect } from "@/components/ui/SearchableSelect";
 const SCAN_ROLE_NAME = "Kiểm tra Server";
 
 const selectClass =
-    "h-10 min-w-[14rem] rounded-lg border border-[#e0e3e5] bg-white px-3 pr-9 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-10 min-w-[14rem] rounded-lg border border-line bg-card px-3 pr-9 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 // One branch per user; re-picking an assigned user changes their branch (BE upserts by userId).
 export default function ServerCheckAssignmentPage() {
@@ -89,15 +89,15 @@ export default function ServerCheckAssignmentPage() {
             <div>
                 <Link
                     href="/pc/server-check"
-                    className="mb-1 inline-flex items-center gap-1.5 py-1 text-sm font-medium text-[#5e3f3a] transition hover:text-[#191c1e]"
+                    className="mb-1 inline-flex items-center gap-1.5 py-1 text-sm font-medium text-fg-muted transition hover:text-fg"
                 >
                     <ArrowLeft className="h-3.5 w-3.5" /> {t("backToReport")}
                 </Link>
-                <h1 className="text-lg font-semibold text-[#191c1e]">{t("assignmentTitle")}</h1>
+                <h1 className="text-lg font-semibold text-fg">{t("assignmentTitle")}</h1>
             </div>
 
-            <section className="flex flex-wrap items-end gap-3 rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm">
-                <label className="flex flex-col gap-1 text-xs font-semibold text-[#5e3f3a]">
+            <section className="flex flex-wrap items-end gap-3 rounded-xl border border-line bg-card p-4 shadow-sm">
+                <label className="flex flex-col gap-1 text-xs font-semibold text-fg-muted">
                     {t("assignmentUserLabel")}
                     <SearchableSelect
                         value={userId}
@@ -112,7 +112,7 @@ export default function ServerCheckAssignmentPage() {
                         })}
                     />
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-semibold text-[#5e3f3a]">
+                <label className="flex flex-col gap-1 text-xs font-semibold text-fg-muted">
                     {t("assignmentBranchLabel")}
                     <SearchableSelect
                         value={branchId}
@@ -132,42 +132,42 @@ export default function ServerCheckAssignmentPage() {
                 </button>
             </section>
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <div className="overflow-x-auto">
                 <table className="min-w-[36rem] w-full text-left text-sm">
                     <thead>
-                        <tr className="bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
-                            <th className="border-b border-[#e0e3e5] px-4 py-3">{t("assignmentColUser")}</th>
-                            <th className="border-b border-[#e0e3e5] px-4 py-3">{t("assignmentColBranch")}</th>
-                            <th className="w-16 border-b border-[#e0e3e5] px-4 py-3" />
+                        <tr className="bg-sunken text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
+                            <th className="border-b border-line px-4 py-3">{t("assignmentColUser")}</th>
+                            <th className="border-b border-line px-4 py-3">{t("assignmentColBranch")}</th>
+                            <th className="w-16 border-b border-line px-4 py-3" />
                         </tr>
                     </thead>
                     <tbody>
                         {isLoading ? (
                             <tr>
-                                <td colSpan={3} className="px-4 py-8 text-center text-[#5e3f3a]">
+                                <td colSpan={3} className="px-4 py-8 text-center text-fg-muted">
                                     <Loader2 className="mr-2 inline h-4 w-4 animate-spin" /> {t("loading")}
                                 </td>
                             </tr>
                         ) : assignments.length === 0 ? (
                             <tr>
-                                <td colSpan={3} className="px-4 py-8 text-center text-[#8a8f94]">{t("assignmentEmpty")}</td>
+                                <td colSpan={3} className="px-4 py-8 text-center text-fg-subtle">{t("assignmentEmpty")}</td>
                             </tr>
                         ) : (
                             assignments.map((a) => (
-                                <tr key={a.id} className="border-b border-[#f1f5f9] last:border-0">
+                                <tr key={a.id} className="border-b border-line-soft last:border-0">
                                     <td className="px-4 py-3">
-                                        <div className="font-semibold text-[#191c1e]">{a.fullName ?? a.userName}</div>
-                                        {a.fullName && <div className="text-xs text-[#8a8f94]">{a.userName}</div>}
+                                        <div className="font-semibold text-fg">{a.fullName ?? a.userName}</div>
+                                        {a.fullName && <div className="text-xs text-fg-subtle">{a.userName}</div>}
                                     </td>
-                                    <td className="px-4 py-3 text-[#191c1e]">{a.branchName}</td>
+                                    <td className="px-4 py-3 text-fg">{a.branchName}</td>
                                     <td className="px-4 py-3 text-right">
                                         <button
                                             onClick={() => handleRemove(a.id)}
                                             disabled={removingId === a.id}
                                             title={t("assignmentRemove")}
                                             aria-label={t("assignmentRemove")}
-                                            className="cursor-pointer rounded-lg p-2 text-[#930006] transition hover:bg-[#fff4f2] disabled:opacity-50"
+                                            className="cursor-pointer rounded-lg p-2 text-danger transition hover:bg-brand-tint disabled:opacity-50"
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </button>

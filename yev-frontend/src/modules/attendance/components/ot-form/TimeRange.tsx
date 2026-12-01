@@ -6,11 +6,11 @@ export function TimeRange({ start, end, hours }: { start: string; end: string; h
     <span className="inline-flex items-center gap-1 whitespace-nowrap tabular-nums">
       {start}–{end}
       {end < start && (
-        <span title={t("nextDay")} className="text-xs font-semibold text-[#9a5b00]">
+        <span title={t("nextDay")} className="text-xs font-semibold text-warn">
           +1
         </span>
       )}
-      {hours !== undefined && <span className="ml-0.5 text-[#5e3f3a]">({hours}h)</span>}
+      {hours !== undefined && <span className="ml-0.5 text-fg-muted">({hours}h)</span>}
     </span>
   );
 }

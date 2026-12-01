@@ -17,7 +17,7 @@ interface Props {
 }
 
 const inputClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 export default function CreateUserDialog({ isOpen, roles, onClose, onCreated }: Props) {
     const [userName, setUserName] = useState("");
@@ -66,12 +66,12 @@ export default function CreateUserDialog({ isOpen, roles, onClose, onCreated }: 
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#191c1e]/60 backdrop-blur-sm">
-            <div className="w-full max-w-lg overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-lg">
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-6 py-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#191c1e]/60 backdrop-blur-sm dark:bg-black/60 motion-safe:dialog-in">
+            <div className="w-full max-w-lg overflow-hidden rounded-xl border border-line bg-card shadow-lg">
+                <div className="flex items-center justify-between border-b border-line px-6 py-4">
                     <div>
-                        <h3 className="text-lg font-semibold text-[#191c1e]">Tạo user thủ công</h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">
+                        <h3 className="text-lg font-semibold text-fg">Tạo user thủ công</h3>
+                        <p className="mt-1 text-xs text-fg-muted">
                             Chuẩn bị trước tài khoản cho 1 nhân viên/máy cụ thể, trước khi họ đăng nhập Windows lần đầu.
                         </p>
                     </div>
@@ -79,7 +79,7 @@ export default function CreateUserDialog({ isOpen, roles, onClose, onCreated }: 
                         type="button"
                         onClick={resetAndClose}
                         disabled={isSaving}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#e3000f] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer text-fg-muted transition hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -88,7 +88,7 @@ export default function CreateUserDialog({ isOpen, roles, onClose, onCreated }: 
 
                 <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5">
                     <label className="block">
-                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                             Tên đăng nhập Windows<RequiredMark />
                         </span>
                         <input
@@ -102,7 +102,7 @@ export default function CreateUserDialog({ isOpen, roles, onClose, onCreated }: 
                     </label>
 
                     <label className="block">
-                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                             Tên máy (Device Name)
                         </span>
                         <input
@@ -112,14 +112,14 @@ export default function CreateUserDialog({ isOpen, roles, onClose, onCreated }: 
                             placeholder="YDC2341-1PCDIT.yev.vn (tuỳ chọn)"
                             className={inputClassName}
                         />
-                        <p className="mt-1 text-xs text-[#5e3f3a]">
+                        <p className="mt-1 text-xs text-fg-muted">
                             Chỉ để tham khảo/hiển thị, không ảnh hưởng việc khớp tài khoản lúc đăng nhập thật
                             (server chỉ khớp theo Tên đăng nhập Windows).
                         </p>
                     </label>
 
                     <label className="block">
-                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                             Họ tên
                         </span>
                         <input
@@ -132,15 +132,15 @@ export default function CreateUserDialog({ isOpen, roles, onClose, onCreated }: 
                     </label>
 
                     <div>
-                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                             Vai trò (để trống = mặc định &quot;Basic&quot; khi đăng nhập)
                         </span>
-                        <div className="max-h-40 space-y-1.5 overflow-y-auto rounded-lg border border-[#e0e3e5] p-3">
+                        <div className="max-h-40 space-y-1.5 overflow-y-auto rounded-lg border border-line p-3">
                             {roles.length === 0 ? (
-                                <p className="text-sm text-[#5e3f3a]">Không có vai trò nào.</p>
+                                <p className="text-sm text-fg-muted">Không có vai trò nào.</p>
                             ) : (
                                 roles.map((role) => (
-                                    <label key={role.id} className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                                    <label key={role.id} className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                                         <input
                                             type="checkbox"
                                             checked={roleIds.includes(role.id)}
@@ -155,12 +155,12 @@ export default function CreateUserDialog({ isOpen, roles, onClose, onCreated }: 
                         </div>
                     </div>
 
-                    <div className="flex justify-end gap-2 border-t border-[#e0e3e5] pt-4">
+                    <div className="flex justify-end gap-2 border-t border-line pt-4">
                         <button
                             type="button"
                             onClick={resetAndClose}
                             disabled={isSaving}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             Huỷ
                         </button>

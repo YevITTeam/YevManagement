@@ -60,7 +60,7 @@ export default function OtManagerSidebar() {
 
     return (
         <aside
-            className={`print:hidden fixed left-0 top-0 z-40 flex h-screen flex-col border-r border-[#e0e3e5] bg-[#f7f9fb] py-4 transition-[width,transform] duration-200 ${sidebarDrawerClass(mobileOpen)} ${collapsed ? "w-[4.5rem]" : "w-[13.75rem]"
+            className={`print:hidden fixed left-0 top-0 z-40 flex h-screen flex-col border-r border-line bg-page py-4 transition-[width,transform] duration-200 ${sidebarDrawerClass(mobileOpen)} ${collapsed ? "w-[4.5rem]" : "w-[13.75rem]"
                 }`}
         >
             <div className={`flex items-center ${collapsed ? "justify-center px-2" : "justify-between px-5"}`}>
@@ -79,8 +79,8 @@ export default function OtManagerSidebar() {
                         <div className="flex items-center gap-3">
                             <BrandLogo className="h-8 w-10" />
                             <div>
-                                <div className="text-base font-semibold leading-tight text-[#191c1e]">YEV IT</div>
-                                <div className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.12em] text-[#5e3f3a]">{t("otManagerTagline")}</div>
+                                <div className="text-base font-semibold leading-tight text-fg">YEV IT</div>
+                                <div className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.12em] text-fg-muted">{t("otManagerTagline")}</div>
                             </div>
                         </div>
                         <button
@@ -88,7 +88,7 @@ export default function OtManagerSidebar() {
                             onClick={toggle}
                             title={t("collapseSidebar")}
                             aria-label={t("collapseSidebar")}
-                            className="cursor-pointer flex h-8 w-8 shrink-0 items-center justify-center text-[#5e3f3a] transition hover:bg-[#eceef0] hover:text-[#191c1e]"
+                            className="cursor-pointer flex h-8 w-8 shrink-0 items-center justify-center text-fg-muted transition hover:bg-fill-strong hover:text-fg"
                         >
                             <PanelLeftClose size={18} />
                         </button>
@@ -110,14 +110,14 @@ export default function OtManagerSidebar() {
                                 // Prefetch off: with static export + [locale] routing the RSC prefetch URL always 404s.
                                 prefetch={false}
                                 title={badgeCount > 0 ? `${t(item.key)} (${badgeCount})` : t(item.key)}
-                                className={`flex min-w-0 items-center gap-3 border-l-4 py-3.5 text-[15px] font-medium transition ${collapsed ? "justify-center px-0" : "px-5"
+                                className={`flex min-w-0 items-center gap-3 border-l-4 py-3.5 text-[15px] font-medium transition group active:bg-fill-deep ${collapsed ? "justify-center px-0" : "px-5"
                                     } ${isActive
-                                        ? "border-[#e3000f] bg-[#eceef0] text-[#191c1e]"
-                                        : "border-transparent text-[#5e3f3a] hover:bg-[#eceef0] hover:text-[#191c1e]"
+                                        ? "border-brand bg-fill-strong text-fg"
+                                        : "border-transparent text-fg-muted hover:bg-fill-strong hover:text-fg"
                                     }`}
                             >
                                 <span className="relative shrink-0">
-                                    <item.icon size={20} className={isActive ? "text-[#e3000f]" : "text-[#5e3f3a]"} />
+                                    <item.icon size={20} className={`transition-transform duration-200 motion-safe:group-hover:scale-110 ${isActive ? "text-brand" : "text-fg-muted"}`} />
                                     {badgeCount > 0 && collapsed && (
                                         <span className="absolute -right-1.5 -top-1.5 h-2.5 w-2.5 rounded-full bg-[#e3000f]" />
                                     )}
@@ -134,15 +134,15 @@ export default function OtManagerSidebar() {
             </nav>
 
             {user && (
-                <div className={`mt-2 border-t border-[#e0e3e5] pt-3 ${collapsed ? "px-2" : "px-4"}`}>
+                <div className={`mt-2 border-t border-line pt-3 ${collapsed ? "px-2" : "px-4"}`}>
                     <div className={`flex items-center gap-2.5 ${collapsed ? "justify-center" : ""}`} title={user.fullName ?? user.userName}>
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#191c1e] text-xs font-semibold text-white">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#191c1e] text-xs font-semibold text-white dark:bg-fill-deep">
                             {user.fullName?.charAt(0)?.toUpperCase() ?? "U"}
                         </div>
                         {!collapsed && (
                             <div className="min-w-0 leading-tight">
-                                <p className="truncate text-xs font-semibold text-[#191c1e]">{user.fullName}</p>
-                                <p className="truncate text-[11px] text-[#5e3f3a]">{user.userName}</p>
+                                <p className="truncate text-xs font-semibold text-fg">{user.fullName}</p>
+                                <p className="truncate text-[11px] text-fg-muted">{user.userName}</p>
                             </div>
                         )}
                     </div>

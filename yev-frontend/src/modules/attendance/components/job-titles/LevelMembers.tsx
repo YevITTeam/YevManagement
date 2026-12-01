@@ -60,7 +60,7 @@ export default function LevelMembers({
                         title={member.receivesMail ? labels.receivesMailOn : labels.receivesMailOff}
                         aria-label={member.receivesMail ? labels.receivesMailOn : labels.receivesMailOff}
                         aria-pressed={member.receivesMail}
-                        className={`${personButtonClassName} hover:bg-[#f2f4f6] disabled:cursor-default disabled:hover:bg-transparent ${member.receivesMail ? "text-[#191c1e]" : "text-[#8a8f94]"}`}
+                        className={`${personButtonClassName} hover:bg-fill disabled:cursor-default disabled:hover:bg-transparent ${member.receivesMail ? "text-fg" : "text-fg-subtle"}`}
                     >
                         {member.receivesMail ? <Mail size={13} /> : <MailX size={13} />}
                     </button>

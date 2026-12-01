@@ -23,15 +23,19 @@ export default function AttendanceAuditTrailPage() {
         />
     );
 
-    return tab === "data" ? (
-        <AuditTrailList
-            fetchPage={AttendanceAuditTrailApi.getAuditTrailPageNation}
-            cacheKey="attendance-audit-trail"
-            header={header}
-            tablePlaceholder={t("tablePlaceholder")}
-            recordPlaceholder={t("recordPlaceholder")}
-        />
-    ) : (
-        <AttendanceMailLogList header={header} />
+    return (
+        <div key={tab} className="motion-safe:animate-page-in">
+            {tab === "data" ? (
+                <AuditTrailList
+                    fetchPage={AttendanceAuditTrailApi.getAuditTrailPageNation}
+                    cacheKey="attendance-audit-trail"
+                    header={header}
+                    tablePlaceholder={t("tablePlaceholder")}
+                    recordPlaceholder={t("recordPlaceholder")}
+                />
+            ) : (
+                <AttendanceMailLogList header={header} />
+            )}
+        </div>
     );
 }

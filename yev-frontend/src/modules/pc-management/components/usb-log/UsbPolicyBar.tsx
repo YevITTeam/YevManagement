@@ -12,9 +12,9 @@ import type { UsbPolicySettingDto } from "@/modules/pc-management/types/usb-log.
 import { fieldClassName } from "@/components/ui/ListToolbar";
 
 const MODES = [
-    { value: 0, key: "off", activeClassName: "text-[#191c1e]" },
-    { value: 1, key: "audit", activeClassName: "text-[#9a5b00]" },
-    { value: 2, key: "enforce", activeClassName: "text-[#e3000f]" },
+    { value: 0, key: "off", activeClassName: "text-fg" },
+    { value: 1, key: "audit", activeClassName: "text-warn" },
+    { value: 2, key: "enforce", activeClassName: "text-brand" },
 ];
 
 // Block mode of the whole fleet; Enforce applies only to the listed machines (empty = every machine), the rest run as Audit.
@@ -56,13 +56,13 @@ export default function UsbPolicyBar({ canEdit }: { canEdit: boolean }) {
     };
 
     return (
-        <section className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-[#e0e3e5] bg-white px-3 py-2 shadow-sm">
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#191c1e]">
-                <Shield className="h-4 w-4 text-[#5e3f3a]" />
+        <section className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-line bg-card px-3 py-2 shadow-sm">
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-fg">
+                <Shield className="h-4 w-4 text-fg-muted" />
                 {t("policyBar.label")}
                 <InfoTooltip text={t("policyBar.modeTitle")} />
             </span>
-            <div role="radiogroup" aria-label={t("policyBar.modeAria")} className="inline-flex rounded-lg border border-[#e0e3e5] bg-[#f2f4f6] p-0.5">
+            <div role="radiogroup" aria-label={t("policyBar.modeAria")} className="inline-flex rounded-lg border border-line bg-fill p-0.5">
                 {MODES.map((option) => {
                     const active = mode === option.value;
                     return (
@@ -74,7 +74,7 @@ export default function UsbPolicyBar({ canEdit }: { canEdit: boolean }) {
                             disabled={locked}
                             onClick={() => setMode(option.value)}
                             className={`cursor-pointer rounded-md px-3 py-1 text-sm font-semibold transition disabled:cursor-not-allowed ${
-                                active ? `bg-white shadow-sm ${option.activeClassName}` : "text-[#5e3f3a] hover:text-[#191c1e] disabled:hover:text-[#5e3f3a]"
+                                active ? `bg-card shadow-sm ${option.activeClassName}` : "text-fg-muted hover:text-fg disabled:hover:text-fg-muted"
                             }`}
                         >
                             {t(`policyBar.modes.${option.key}`)}

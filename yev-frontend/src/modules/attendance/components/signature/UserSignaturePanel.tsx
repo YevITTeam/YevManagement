@@ -52,16 +52,16 @@ export default function UserSignaturePanel() {
     return (
         <div className="space-y-4">
             <div>
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("title")}</h1>
+                <h1 className="text-xl font-semibold text-fg">{t("title")}</h1>
             </div>
 
-            <section className="max-w-xl space-y-4 rounded-xl border border-[#e0e3e5] bg-white p-5 shadow-sm">
+            <section className="max-w-xl space-y-4 rounded-xl border border-line bg-card p-5 shadow-sm">
                 {isLoading ? (
                     <Skeleton className="h-24 w-full" />
                 ) : (
                     <>
                         <div>
-                            <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                            <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                 {t("currentSignatureLabel")}
                             </div>
                             {signature ? (
@@ -70,7 +70,7 @@ export default function UserSignaturePanel() {
                                     <img
                                         src={`data:image/png;base64,${signature.signatureImage}`}
                                         alt={t("currentSignatureAlt")}
-                                        className="h-24 w-full rounded-lg border border-[#e0e3e5] bg-white object-contain"
+                                        className="h-24 w-full rounded-lg border border-line bg-white object-contain"
                                     />
                                     <p className="mt-1.5 flex items-center gap-1 text-xs text-emerald-600" title={new Date(signature.updatedAt).toLocaleString(locale)}>
                                         <Check className="h-3.5 w-3.5 shrink-0" />
@@ -78,7 +78,7 @@ export default function UserSignaturePanel() {
                                     </p>
                                 </>
                             ) : (
-                                <p className="flex items-center gap-1.5 rounded-lg border border-[#f5d0a9] bg-[#fff4e5] px-3 py-2 text-sm text-[#9a5b00]">
+                                <p className="flex items-center gap-1.5 rounded-lg border border-warn-line bg-warn-tint px-3 py-2 text-sm text-warn">
                                     <AlertTriangle className="h-4 w-4 shrink-0" />
                                     {t("notRegistered")}
                                 </p>
@@ -86,14 +86,14 @@ export default function UserSignaturePanel() {
                         </div>
 
                         {confirmationSent ? (
-                            <div title={t("confirmationSentHint")} className="flex items-center gap-1.5 rounded-lg border border-[#f5d0a9] bg-[#fff4e5] px-3 py-2 text-sm text-[#9a5b00]">
+                            <div title={t("confirmationSentHint")} className="flex items-center gap-1.5 rounded-lg border border-warn-line bg-warn-tint px-3 py-2 text-sm text-warn">
                                 <Clock className="h-4 w-4 shrink-0" />
                                 {t("confirmationSentMessage")}
                             </div>
                         ) : (
                             <>
                                 <div>
-                                    <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                                    <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                         {t("uploadNewLabel")}
                                     </div>
                                     <SignatureUpload key="draft" onChange={setDraftBase64} disabled={isSaving} />

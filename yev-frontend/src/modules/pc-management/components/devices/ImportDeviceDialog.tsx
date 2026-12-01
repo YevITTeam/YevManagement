@@ -146,21 +146,21 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
 
     return (
         <>
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={handleClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="import-device-title"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-5xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-5xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div>
-                        <h3 id="import-device-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="import-device-title" className="text-lg font-semibold text-fg">
                             Nhập thiết bị từ Excel
                         </h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">
+                        <p className="mt-1 text-xs text-fg-muted">
                             Chọn file theo mẫu công ty, xem trước để kiểm tra lỗi trước khi xác nhận import. MQL đã
                             tồn tại và đang &quot;Chờ sử dụng&quot; sẽ được cập nhật thay vì báo lỗi trùng.
                         </p>
@@ -169,7 +169,7 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -178,23 +178,23 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
 
                 {result ? (
                     <div className="flex-1 overflow-auto p-6">
-                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-sm">
-                            <span className="font-semibold text-[#16a34a]">Đã tạo {result.createdCount} thiết bị</span>
-                            <span className="font-semibold text-[#2563eb]">Đã cập nhật {result.updatedCount} thiết bị</span>
-                            <span className="text-[#5e3f3a]">
+                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-line bg-sunken px-4 py-3 text-sm">
+                            <span className="font-semibold text-[#16a34a] dark:text-ok">Đã tạo {result.createdCount} thiết bị</span>
+                            <span className="font-semibold text-[#2563eb] dark:text-blue-300">Đã cập nhật {result.updatedCount} thiết bị</span>
+                            <span className="text-fg-muted">
                                 Cấu hình: tạo mới {result.createdConfigCount} / cập nhật {result.updatedConfigCount}
                             </span>
-                            <span className={result.skippedCount > 0 ? "font-semibold text-[#930006]" : "text-[#5e3f3a]"}>
+                            <span className={result.skippedCount > 0 ? "font-semibold text-danger" : "text-fg-muted"}>
                                 Bỏ qua (lỗi): {result.skippedCount}
                             </span>
                         </div>
 
                         {result.skippedRows.length > 0 && (
                             <div className="mb-6">
-                                <h4 className="mb-2 text-sm font-semibold text-[#930006]">Dòng bị bỏ qua</h4>
+                                <h4 className="mb-2 text-sm font-semibold text-danger">Dòng bị bỏ qua</h4>
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#fff4f2] font-semibold uppercase tracking-[0.1em] text-[#930006]">
+                                        <tr className="border-b border-line bg-brand-tint font-semibold uppercase tracking-[0.1em] text-danger">
                                             <th className="whitespace-nowrap px-3 py-2">Dòng</th>
                                             <th className="whitespace-nowrap px-3 py-2">MQL</th>
                                             <th className="px-3 py-2">Lỗi</th>
@@ -202,10 +202,10 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                                     </thead>
                                     <tbody>
                                         {result.skippedRows.map((row) => (
-                                            <tr key={row.rowNumber} className="border-b border-[#f1f5f9]">
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.deviceCode}</td>
-                                                <td className="px-3 py-2 text-[#930006]">{row.errors.join("; ")}</td>
+                                            <tr key={row.rowNumber} className="border-b border-line-soft">
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.deviceCode}</td>
+                                                <td className="px-3 py-2 text-danger">{row.errors.join("; ")}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -216,18 +216,18 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                         {createdRows.length > 0 && (
                             <div className="mb-6">
                                 <div className="mb-2 flex items-center justify-between gap-3">
-                                    <h4 className="text-sm font-semibold text-[#191c1e]">Thiết bị đã tạo</h4>
+                                    <h4 className="text-sm font-semibold text-fg">Thiết bị đã tạo</h4>
                                     <button
                                         type="button"
                                         onClick={() => setQrPrintDeviceIds(result?.createdDeviceIds ?? [])}
-                                        className="cursor-pointer rounded-md border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                                        className="cursor-pointer rounded-md border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill"
                                     >
                                          In tất cả nhãn
                                     </button>
                                 </div>
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line bg-sunken font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                             <th className="whitespace-nowrap px-3 py-2">MQL</th>
                                             <th className="whitespace-nowrap px-3 py-2">Serial</th>
                                             <th className="whitespace-nowrap px-3 py-2 text-right">Thao tác</th>
@@ -235,14 +235,14 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                                     </thead>
                                     <tbody>
                                         {createdRows.map((row, index) => (
-                                            <tr key={row.rowNumber} className="border-b border-[#f1f5f9]">
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.deviceCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.serialNumber ?? "-"}</td>
+                                            <tr key={row.rowNumber} className="border-b border-line-soft">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.deviceCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.serialNumber ?? "-"}</td>
                                                 <td className="whitespace-nowrap px-3 py-2 text-right">
                                                     <button
                                                         type="button"
                                                         onClick={() => setQrPrintDeviceIds([createdRowDeviceIds[index]])}
-                                                        className="cursor-pointer font-semibold text-[#e3000f] transition hover:text-[#b40009]"
+                                                        className="cursor-pointer font-semibold text-brand transition hover:text-[#b40009] dark:hover:text-red-300"
                                                     >
                                                         In nhãn
                                                     </button>
@@ -256,12 +256,12 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
 
                         {updatedRows.length > 0 && (
                             <div className="mb-6">
-                                <h4 className="mb-2 text-sm font-semibold text-[#191c1e]">
+                                <h4 className="mb-2 text-sm font-semibold text-fg">
                                     Thiết bị đã cập nhật (MQL đã tồn tại, đang &quot;Chờ sử dụng&quot;)
                                 </h4>
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line bg-sunken font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                             <th className="whitespace-nowrap px-3 py-2">MQL</th>
                                             <th className="whitespace-nowrap px-3 py-2">Mã Xưởng</th>
                                             <th className="whitespace-nowrap px-3 py-2">Mã Loại TB</th>
@@ -271,12 +271,12 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                                     </thead>
                                     <tbody>
                                         {updatedRows.map((row) => (
-                                            <tr key={row.rowNumber} className="border-b border-[#f1f5f9]">
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.deviceCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.branchCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.deviceTypeCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.supplierCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{formatDate(row.purchaseDate)}</td>
+                                            <tr key={row.rowNumber} className="border-b border-line-soft">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.deviceCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.branchCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.deviceTypeCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.supplierCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{formatDate(row.purchaseDate)}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -286,12 +286,12 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
 
                         {result.pendingTransfers.length > 0 && (
                             <div>
-                                <h4 className="mb-2 text-sm font-semibold text-[#191c1e]">
+                                <h4 className="mb-2 text-sm font-semibold text-fg">
                                     Gợi ý chuyển máy (từ cột &quot;MQL Cũ&quot;) — chưa thực hiện, bấm &quot;Chuyển máy&quot; để xác nhận
                                 </h4>
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line bg-sunken font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                             <th className="whitespace-nowrap px-3 py-2">Máy cũ</th>
                                             <th className="whitespace-nowrap px-3 py-2">Máy mới</th>
                                             <th className="whitespace-nowrap px-3 py-2 text-right">Thao tác</th>
@@ -299,9 +299,9 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                                     </thead>
                                     <tbody>
                                         {result.pendingTransfers.map((transfer) => (
-                                            <tr key={transfer.newDeviceId} className="border-b border-[#f1f5f9]">
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{transfer.oldDeviceCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{transfer.newDeviceCode}</td>
+                                            <tr key={transfer.newDeviceId} className="border-b border-line-soft">
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{transfer.oldDeviceCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{transfer.newDeviceCode}</td>
                                                 <td className="whitespace-nowrap px-3 py-2 text-right">
                                                     <button
                                                         type="button"
@@ -312,7 +312,7 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                                                                 newDeviceId: transfer.newDeviceId,
                                                             })
                                                         }
-                                                        className="cursor-pointer font-semibold text-[#e3000f] transition hover:text-[#b40009]"
+                                                        className="cursor-pointer font-semibold text-brand transition hover:text-[#b40009] dark:hover:text-red-300"
                                                     >
                                                         Chuyển máy
                                                     </button>
@@ -326,19 +326,19 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                     </div>
                 ) : (
                     <>
-                        <div className="flex flex-wrap items-center gap-3 border-b border-[#e0e3e5] p-4">
+                        <div className="flex flex-wrap items-center gap-3 border-b border-line p-4">
                             <input
                                 ref={fileInputRef}
                                 type="file"
                                 accept=".xlsx,.xls,.csv"
                                 onChange={handleFileChange}
                                 disabled={isBusy}
-                                className="flex-1 text-sm text-[#191c1e] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#f8fafc] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#191c1e] hover:file:bg-[#f2f4f6]"
+                                className="flex-1 text-sm text-fg file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sunken file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-fg hover:file:bg-fill"
                             />
                             <a
                                 href="/assets/file-samples/ImportDeviceSample.xlsx"
                                 download="ImportDeviceSample.xlsx"
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                                className="cursor-pointer rounded-lg border border-line bg-sunken px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
                             >
                                 Tải file mẫu
                             </a>
@@ -346,37 +346,37 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                                 type="button"
                                 onClick={handlePreview}
                                 disabled={!file || isBusy}
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isPreviewing ? "Đang xem trước..." : "Xem trước"}
                             </button>
                         </div>
 
                         {summary && (
-                            <div className="flex flex-wrap items-center gap-4 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 text-xs font-semibold">
-                                <span className="text-[#191c1e]">Tổng: {summary.totalRows} dòng</span>
-                                <span className="text-[#16a34a]">Hợp lệ: {summary.validRows}</span>
-                                <span className={summary.invalidRows > 0 ? "text-[#930006]" : "text-[#5e3f3a]"}>
+                            <div className="flex flex-wrap items-center gap-4 border-b border-line bg-sunken px-4 py-3 text-xs font-semibold">
+                                <span className="text-fg">Tổng: {summary.totalRows} dòng</span>
+                                <span className="text-[#16a34a] dark:text-ok">Hợp lệ: {summary.validRows}</span>
+                                <span className={summary.invalidRows > 0 ? "text-danger" : "text-fg-muted"}>
                                     Lỗi: {summary.invalidRows}
                                 </span>
-                                <span className="text-[#2563eb]">
+                                <span className="text-[#2563eb] dark:text-blue-300">
                                     Sẽ cập nhật: {rows.filter((row) => row.isUpdate).length} (MQL đã tồn tại, &quot;Chờ sử dụng&quot;)
                                 </span>
                                 {summary.invalidRows > 0 && (
-                                    <span className="text-[#930006]">— Các dòng lỗi sẽ tự bị bỏ qua khi xác nhận import.</span>
+                                    <span className="text-danger">— Các dòng lỗi sẽ tự bị bỏ qua khi xác nhận import.</span>
                                 )}
                             </div>
                         )}
 
                         <div className="flex-1 overflow-auto p-2">
                             {rows.length === 0 ? (
-                                <div className="px-4 py-12 text-center text-sm text-[#5e3f3a]">
+                                <div className="px-4 py-12 text-center text-sm text-fg-muted">
                                     {isPreviewing ? "Đang đọc file..." : "Chưa có dữ liệu xem trước. Chọn file rồi bấm \"Xem trước\"."}
                                 </div>
                             ) : (
                                 <table className="min-w-full border-collapse text-left text-xs">
                                     <thead>
-                                        <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] font-semibold uppercase tracking-[0.1em] text-[#5e3f3a]">
+                                        <tr className="border-b border-line bg-sunken font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                             <th className="whitespace-nowrap px-3 py-2">Dòng</th>
                                             <th className="whitespace-nowrap px-3 py-2">Loại dòng</th>
                                             <th className="whitespace-nowrap px-3 py-2">MQL</th>
@@ -399,34 +399,34 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                                         {rows.map((row) => (
                                             <tr
                                                 key={row.rowNumber}
-                                                className={`border-b border-[#f1f5f9] ${row.isValid ? "" : "bg-[#fff4f2]"}`}
+                                                className={`border-b border-line-soft ${row.isValid ? "" : "bg-brand-tint"}`}
                                             >
-                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#191c1e]">{row.rowNumber}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-fg">{row.rowNumber}</td>
                                                 <td className="whitespace-nowrap px-3 py-2">
                                                     <span
                                                         className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${
-                                                            row.isUpdate ? "bg-[#dbeafe] text-[#2563eb]" : "bg-[#dcfce7] text-[#16a34a]"
+                                                            row.isUpdate ? "bg-[#dbeafe] dark:bg-fill text-[#2563eb] dark:text-blue-300" : "bg-[#dcfce7] dark:bg-ok-tint text-[#16a34a] dark:text-ok"
                                                         }`}
                                                     >
                                                         {row.isUpdate ? "Cập nhật" : "Tạo mới"}
                                                     </span>
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#191c1e]">{row.deviceCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.branchCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.deviceTypeCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.supplierCode}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{formatDate(row.purchaseDate)}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.serialNumber ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.maker ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.model ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.cpu ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.ram ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.hardDrive ?? "-"}</td>
-                                                <td className="whitespace-nowrap px-3 py-2 text-[#5e3f3a]">{row.oldDeviceCode ?? "-"}</td>
-                                                <td className="max-w-[200px] truncate px-3 py-2 text-[#5e3f3a]" title={row.note ?? undefined}>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg">{row.deviceCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.branchCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.deviceTypeCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.supplierCode}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{formatDate(row.purchaseDate)}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.serialNumber ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.maker ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.model ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.cpu ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.ram ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.hardDrive ?? "-"}</td>
+                                                <td className="whitespace-nowrap px-3 py-2 text-fg-muted">{row.oldDeviceCode ?? "-"}</td>
+                                                <td className="max-w-[200px] truncate px-3 py-2 text-fg-muted" title={row.note ?? undefined}>
                                                     {row.note ?? "-"}
                                                 </td>
-                                                <td className="px-3 py-2 text-[#930006]">
+                                                <td className="px-3 py-2 text-danger">
                                                     {row.isValid ? "-" : row.errors.join("; ")}
                                                 </td>
                                             </tr>
@@ -438,12 +438,12 @@ export default function ImportDeviceDialog({ isOpen, onClose, onImported, onRequ
                     </>
                 )}
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={handleClose}
                         disabled={isBusy}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {result ? "Đóng" : "Huỷ"}
                     </button>

@@ -41,8 +41,8 @@ export default function SignatureUpload({ initialImage, onChange, disabled = fal
         <div className="relative">
             <label
                 title={t("uploadHint")}
-                className={`flex h-24 cursor-pointer items-center justify-center rounded-lg border text-xs text-[#5e3f3a] transition focus-within:border-[#e3000f] focus-within:ring-2 focus-within:ring-[#ffe0e3] ${
-                    preview ? "border-[#e0e3e5] bg-white" : "border-dashed border-[#e0e3e5] bg-[#f8fafc] hover:border-[#e3000f] hover:text-[#e3000f]"
+                className={`flex h-24 cursor-pointer items-center justify-center rounded-lg border text-xs text-fg-muted transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring ${
+                    preview ? "border-line bg-white" : "border-dashed border-line bg-sunken hover:border-brand hover:text-brand"
                 } ${disabled ? "pointer-events-none opacity-50" : ""}`}
             >
                 {preview ? (
@@ -63,7 +63,7 @@ export default function SignatureUpload({ initialImage, onChange, disabled = fal
                     disabled={disabled}
                     title={tCommon("delete")}
                     aria-label={tCommon("delete")}
-                    className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#e0e3e5] bg-white text-[#930006] transition hover:bg-[#fff4f2] hover:text-[#e3000f] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-line bg-card text-danger transition hover:bg-brand-tint hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <X className="h-3.5 w-3.5" />
                 </button>

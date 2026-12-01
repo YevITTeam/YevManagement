@@ -187,7 +187,9 @@
     "notLoggedIn": "Chưa đăng nhập",
     "language": "Ngôn ngữ",
     "logout": "Đăng xuất",
-    "changePassword": "Đổi mật khẩu"
+    "changePassword": "Đổi mật khẩu",
+    "themeDark": "Giao diện tối",
+    "themeLight": "Giao diện sáng"
   },
   "Attendance": {
     "Department": {

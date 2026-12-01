@@ -76,21 +76,21 @@ export default function LocalAccountPrefixDialog({ onClose }: { onClose: () => v
                     className={dialogInputClassName}
                 />
 
-                <div className="max-h-60 divide-y divide-[#f1f5f9] overflow-y-auto rounded-lg border border-[#e0e3e5]">
+                <div className="max-h-60 divide-y divide-line-soft overflow-y-auto rounded-lg border border-line">
                     {prefixes.length === 0 ? (
-                        <p className="px-3 py-6 text-center text-sm text-[#5e3f3a]">{isLoading ? t("loading") : t("noPrefix")}</p>
+                        <p className="px-3 py-6 text-center text-sm text-fg-muted">{isLoading ? t("loading") : t("noPrefix")}</p>
                     ) : (
                         prefixes.map((item) => (
                             <div key={item.id} className="flex items-center gap-3 px-3 py-2">
-                                <span className="flex-1 text-sm font-semibold text-[#191c1e]">{item.prefix}</span>
-                                <span className="whitespace-nowrap text-xs text-[#5e3f3a]">{t("accountCount", { count: item.accountCount })}</span>
+                                <span className="flex-1 text-sm font-semibold text-fg">{item.prefix}</span>
+                                <span className="whitespace-nowrap text-xs text-fg-muted">{t("accountCount", { count: item.accountCount })}</span>
                                 <button
                                     type="button"
                                     onClick={() => setDeleting(item)}
                                     disabled={item.accountCount > 0}
                                     title={item.accountCount > 0 ? t("prefixInUse") : t("deletePrefix")}
                                     aria-label={t("deletePrefix")}
-                                    className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-[#930006] transition hover:bg-[#fff4f2] disabled:cursor-not-allowed disabled:text-[#5e3f3a] disabled:opacity-40 disabled:hover:bg-transparent"
+                                    className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-danger transition hover:bg-brand-tint disabled:cursor-not-allowed disabled:text-fg-muted disabled:opacity-40 disabled:hover:bg-transparent"
                                 >
                                     <Trash2 className="h-3.5 w-3.5" />
                                 </button>

@@ -22,7 +22,7 @@ const ROLE_PAGE_SIZE = 8;
 type RoleDialogState = { mode: "create" } | { mode: "edit"; role: RoleDto } | null;
 
 const roleActionClassName =
-    "flex size-7 cursor-pointer items-center justify-center rounded-md text-[#5e3f3a] transition hover:bg-[#e6e9ec] hover:text-[#191c1e]";
+    "flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-muted transition hover:bg-fill-deep hover:text-fg";
 
 // Roles and their permissions share one screen: the left list creates / renames / deletes roles,
 // the right tree edits the permissions of the selected role.
@@ -193,18 +193,18 @@ export default function RolePermissionManager() {
 
     return (
         <div className="space-y-4">
-            <h1 className="text-2xl font-semibold text-[#191c1e]">Phân quyền theo vai trò</h1>
+            <h1 className="text-2xl font-semibold text-fg">Phân quyền theo vai trò</h1>
 
             {isLoadingBase ? (
-                <div className="flex min-h-40 items-center justify-center rounded-xl border border-[#e0e3e5] bg-white text-sm text-[#5e3f3a]">
+                <div className="flex min-h-40 items-center justify-center rounded-xl border border-line bg-card text-sm text-fg-muted">
                     Đang tải dữ liệu...
                 </div>
             ) : (
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-[280px_1fr]">
-                    <section className="h-fit rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                        <div className="flex items-center justify-between gap-2 rounded-t-xl border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-2.5">
-                            <span className="text-sm font-semibold text-[#191c1e]">
-                                Vai trò <span className="font-normal text-[#8a8f94]">({roles.length})</span>
+                    <section className="h-fit rounded-xl border border-line bg-card shadow-sm">
+                        <div className="flex items-center justify-between gap-2 rounded-t-xl border-b border-line bg-sunken px-4 py-2.5">
+                            <span className="text-sm font-semibold text-fg">
+                                Vai trò <span className="font-normal text-fg-subtle">({roles.length})</span>
                             </span>
                             {canCreateRole && (
                                 <button
@@ -218,22 +218,22 @@ export default function RolePermissionManager() {
                         </div>
 
                         {showRoleTools && (
-                            <div className="relative border-b border-[#e0e3e5] p-2">
-                                <Search className="pointer-events-none absolute left-5 top-1/2 size-4 -translate-y-1/2 text-[#8a8f94]" />
+                            <div className="relative border-b border-line p-2">
+                                <Search className="pointer-events-none absolute left-5 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" />
                                 <input
                                     type="text"
                                     value={roleSearch}
                                     onChange={(event) => setRoleSearch(event.target.value)}
                                     placeholder="Tìm vai trò"
                                     aria-label="Tìm vai trò"
-                                    className="h-8 w-full rounded-lg border border-[#e0e3e5] bg-white pl-9 pr-8 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                    className="h-8 w-full rounded-lg border border-line bg-card pl-9 pr-8 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                 />
                                 {roleSearch && (
                                     <button
                                         type="button"
                                         onClick={() => setRoleSearch("")}
                                         aria-label="Xoá tìm kiếm"
-                                        className="absolute right-3.5 top-1/2 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-[#5e3f3a] transition hover:bg-[#eceef0] hover:text-[#191c1e]"
+                                        className="absolute right-3.5 top-1/2 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-fg-muted transition hover:bg-fill-strong hover:text-fg"
                                     >
                                         <X className="size-3.5" />
                                     </button>
@@ -242,9 +242,9 @@ export default function RolePermissionManager() {
                         )}
 
                         {roles.length === 0 ? (
-                            <p className="px-4 py-8 text-center text-sm text-[#5e3f3a]">Chưa có vai trò nào.</p>
+                            <p className="px-4 py-8 text-center text-sm text-fg-muted">Chưa có vai trò nào.</p>
                         ) : filteredRoles.length === 0 ? (
-                            <p className="px-4 py-8 text-center text-sm text-[#5e3f3a]">Không có vai trò phù hợp.</p>
+                            <p className="px-4 py-8 text-center text-sm text-fg-muted">Không có vai trò phù hợp.</p>
                         ) : (
                             <div className="p-2">
                                 {pagedRoles.map((role) => {
@@ -253,7 +253,7 @@ export default function RolePermissionManager() {
                                         <div
                                             key={role.id}
                                             className={`group relative flex items-center gap-1 rounded-lg pr-1 transition ${
-                                                isSelected ? "bg-[#fff4f2]" : "hover:bg-[#f8fafc]"
+                                                isSelected ? "bg-brand-tint" : "hover:bg-sunken"
                                             }`}
                                         >
                                             <button
@@ -261,7 +261,7 @@ export default function RolePermissionManager() {
                                                 onClick={() => setSelectedRoleId(role.id)}
                                                 aria-current={isSelected ? "true" : undefined}
                                                 className={`min-w-0 flex-1 cursor-pointer truncate px-3 py-2 text-left text-sm ${
-                                                    isSelected ? "font-semibold text-[#e3000f]" : "text-[#191c1e]"
+                                                    isSelected ? "font-semibold text-brand" : "text-fg"
                                                 }`}
                                             >
                                                 {role.roleName}
@@ -271,16 +271,16 @@ export default function RolePermissionManager() {
                                                     <button
                                                         type="button"
                                                         aria-label={`Mô tả vai trò ${role.roleName}`}
-                                                        className="flex size-6 cursor-help items-center justify-center rounded-full text-[#8a8f94] transition hover:text-[#191c1e] focus-visible:text-[#191c1e]"
+                                                        className="flex size-6 cursor-help items-center justify-center rounded-full text-fg-subtle transition hover:text-fg focus-visible:text-fg"
                                                     >
                                                         <CircleHelp className="size-3.5" />
                                                     </button>
                                                     <span
                                                         role="tooltip"
-                                                        className="pointer-events-none absolute left-full top-1/2 z-30 ml-3 w-72 -translate-y-1/2 rounded-lg bg-[#191c1e] px-4 py-3 text-left opacity-0 shadow-lg transition-opacity duration-150 group-focus-within/info:opacity-100 group-hover/info:opacity-100"
+                                                        className="pointer-events-none absolute left-full top-1/2 z-30 ml-3 w-72 -translate-y-1/2 rounded-lg bg-[#191c1e] px-4 py-3 text-left opacity-0 dark:bg-fill-deep shadow-lg transition-opacity duration-150 group-focus-within/info:opacity-100 group-hover/info:opacity-100"
                                                     >
                                                         <span className="block text-sm font-semibold text-white">{role.roleName}</span>
-                                                        <span className="mt-2 block text-xs font-semibold text-[#c9cdd1]">Mô tả</span>
+                                                        <span className="mt-2 block text-xs font-semibold text-fg-faint dark:text-fg-soft">Mô tả</span>
                                                         <span className="block whitespace-pre-line text-sm leading-relaxed text-white">
                                                             {role.description}
                                                         </span>
@@ -306,7 +306,7 @@ export default function RolePermissionManager() {
                                                             onClick={() => setDeletingRole(role)}
                                                             title="Xoá"
                                                             aria-label="Xoá"
-                                                            className="flex size-7 cursor-pointer items-center justify-center rounded-md text-[#930006] transition hover:bg-[#fff4f2]"
+                                                            className="flex size-7 cursor-pointer items-center justify-center rounded-md text-danger transition hover:bg-brand-tint"
                                                         >
                                                             <Trash2 className="size-3.5" />
                                                         </button>
@@ -320,8 +320,8 @@ export default function RolePermissionManager() {
                         )}
 
                         {showRoleTools && roleTotalPages > 1 && (
-                            <div className="flex items-center justify-between gap-2 rounded-b-xl border-t border-[#e0e3e5] px-4 py-2">
-                                <span className="text-xs tabular-nums text-[#5e3f3a]">
+                            <div className="flex items-center justify-between gap-2 rounded-b-xl border-t border-line px-4 py-2">
+                                <span className="text-xs tabular-nums text-fg-muted">
                                     {(currentRolePage - 1) * ROLE_PAGE_SIZE + 1}–{(currentRolePage - 1) * ROLE_PAGE_SIZE + pagedRoles.length} / {filteredRoles.length}
                                 </span>
                                 <div className="flex items-center gap-1">
@@ -330,11 +330,11 @@ export default function RolePermissionManager() {
                                         onClick={() => setRolePage(currentRolePage - 1)}
                                         disabled={currentRolePage <= 1}
                                         aria-label="Trang trước"
-                                        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                                        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
                                     >
                                         <ChevronLeft className="size-4" />
                                     </button>
-                                    <span className="px-1 text-sm font-medium tabular-nums text-[#191c1e]">
+                                    <span className="px-1 text-sm font-medium tabular-nums text-fg">
                                         {currentRolePage} / {roleTotalPages}
                                     </span>
                                     <button
@@ -342,7 +342,7 @@ export default function RolePermissionManager() {
                                         onClick={() => setRolePage(currentRolePage + 1)}
                                         disabled={currentRolePage >= roleTotalPages}
                                         aria-label="Trang sau"
-                                        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                                        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
                                     >
                                         <ChevronRight className="size-4" />
                                     </button>
@@ -351,14 +351,14 @@ export default function RolePermissionManager() {
                         )}
                     </section>
 
-                    <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                        <div className="flex items-center justify-between gap-3 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-2.5">
+                    <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                        <div className="flex items-center justify-between gap-3 border-b border-line bg-sunken px-4 py-2.5">
                             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-                                <div className="text-sm font-semibold text-[#191c1e]">
+                                <div className="text-sm font-semibold text-fg">
                                     {selectedRole ? `Quyền của "${selectedRole.roleName}"` : "Chọn 1 vai trò"}
                                 </div>
                                 {selectedRole && !isLoadingRolePermissions && (
-                                    <span className="text-xs tabular-nums text-[#5e3f3a]">
+                                    <span className="text-xs tabular-nums text-fg-muted">
                                         Đã chọn {selectedPermissionIds.size}/{totalPermissionCount} quyền
                                     </span>
                                 )}
@@ -380,9 +380,9 @@ export default function RolePermissionManager() {
                         </div>
 
                         {selectedRole === null ? (
-                            <div className="px-4 py-10 text-center text-sm text-[#5e3f3a]">Chưa chọn vai trò nào.</div>
+                            <div className="px-4 py-10 text-center text-sm text-fg-muted">Chưa chọn vai trò nào.</div>
                         ) : isLoadingRolePermissions ? (
-                            <div className="px-4 py-10 text-center text-sm text-[#5e3f3a]">Đang tải quyền...</div>
+                            <div className="px-4 py-10 text-center text-sm text-fg-muted">Đang tải quyền...</div>
                         ) : (
                             <PermissionTree
                                 moduleGroups={moduleGroups}
@@ -395,17 +395,17 @@ export default function RolePermissionManager() {
             )}
 
             {roleDialog && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center">
-                    <div className="fixed inset-0 bg-black/40" onClick={closeRoleDialog} />
-                    <div role="dialog" aria-modal="true" className="z-60 mx-4 w-full max-w-md rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl">
-                        <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                            <h3 className="text-lg font-semibold text-[#191c1e]">
+                <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
+                    <div className="fixed inset-0 bg-black/40 dark:bg-black/60" onClick={closeRoleDialog} />
+                    <div role="dialog" aria-modal="true" className="z-60 mx-4 w-full max-w-md rounded-xl border border-line bg-card p-6 shadow-xl">
+                        <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                            <h3 className="text-lg font-semibold text-fg">
                                 {roleDialog.mode === "edit" ? "Cập nhật vai trò" : "Thêm vai trò"}
                             </h3>
                             <button
                                 type="button"
                                 onClick={closeRoleDialog}
-                                className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                className="cursor-pointer text-fg-muted transition hover:text-fg"
                                 aria-label="Đóng"
                             >
                                 <X className="h-5 w-5" />

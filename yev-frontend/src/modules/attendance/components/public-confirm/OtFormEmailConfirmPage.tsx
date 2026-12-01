@@ -230,13 +230,13 @@ export default function OtFormEmailConfirmPage() {
     };
 
     if (isLoading) {
-        return <div className="py-16 text-center text-sm text-[#5e3f3a]">{tCommon("loading")}</div>;
+        return <div className="py-16 text-center text-sm text-fg-muted">{tCommon("loading")}</div>;
     }
 
     if (loadError || !form) {
         return (
             <div className="mx-auto max-w-2xl px-4 py-12">
-                <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{loadError}</div>
+                <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{loadError}</div>
             </div>
         );
     }
@@ -255,8 +255,8 @@ export default function OtFormEmailConfirmPage() {
         <div className="mx-auto max-w-[1600px] space-y-6 px-4 py-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                    <h1 className="text-2xl font-semibold text-[#191c1e]">{t("titleWithId", { id: form.id })}</h1>
-                    <p className="mt-1 text-[15px] text-[#5e3f3a]">
+                    <h1 className="text-2xl font-semibold text-fg">{t("titleWithId", { id: form.id })}</h1>
+                    <p className="mt-1 text-[15px] text-fg-muted">
                         {bilingualText(form.departmentNameVn, form.departmentNameJp)} — {bilingualText(form.groupNameVn, form.groupNameJp)}
                     </p>
                 </div>
@@ -267,9 +267,9 @@ export default function OtFormEmailConfirmPage() {
                 </span>
             </div>
 
-            <section className="rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm">
+            <section className="rounded-xl border border-line bg-card p-4 shadow-sm">
                 {form.approvalChainWarning && (
-                    <div className="mb-4 rounded-lg border border-[#f5d0a9] bg-[#fff4e5] px-3 py-2 text-xs text-[#9a5b00]">
+                    <div className="mb-4 rounded-lg border border-warn-line bg-warn-tint px-3 py-2 text-xs text-warn">
                         {form.approvalChainWarning}
                     </div>
                 )}
@@ -280,8 +280,8 @@ export default function OtFormEmailConfirmPage() {
                         <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-emerald-500 bg-emerald-500 text-white">
                             <Check size={16} />
                         </div>
-                        <div className="mt-2 text-center text-xs font-semibold text-[#191c1e]">{t("createdByLabel")}</div>
-                        <div className="mt-0.5 text-center text-[11px] leading-tight text-[#5e3f3a]">
+                        <div className="mt-2 text-center text-xs font-semibold text-fg">{t("createdByLabel")}</div>
+                        <div className="mt-0.5 text-center text-[11px] leading-tight text-fg-muted">
                             {form.createdByFullName ?? form.createdByUserName}
                             <br />
                             <span title={formatDateTime(form.createdAt)}>{formatShortDateTime(form.createdAt)}</span>
@@ -291,7 +291,7 @@ export default function OtFormEmailConfirmPage() {
                             <img
                                 src={`data:image/png;base64,${form.creatorSignatureImage}`}
                                 alt={t("signatureAlt", { name: form.createdByFullName ?? form.createdByUserName })}
-                                className="mt-1 h-10 w-24 rounded border border-[#e0e3e5] bg-white object-contain"
+                                className="mt-1 h-10 w-24 rounded border border-line bg-white object-contain"
                             />
                         )}
                     </div>
@@ -299,13 +299,13 @@ export default function OtFormEmailConfirmPage() {
                         <div key={view.step.id} className="relative flex min-w-[6.5rem] flex-1 flex-col items-center">
                             <div
                                 className={`absolute left-0 top-4 h-0.5 w-1/2 -translate-y-1/2 ${
-                                    index === 0 || approvalStepViews[index - 1].state === "done" ? "bg-emerald-500" : "bg-[#e0e3e5]"
+                                    index === 0 || approvalStepViews[index - 1].state === "done" ? "bg-emerald-500" : "bg-line"
                                 }`}
                             />
                             {index < approvalStepViews.length - 1 && (
                                 <div
                                     className={`absolute right-0 top-4 h-0.5 w-1/2 -translate-y-1/2 ${
-                                        view.state === "done" ? "bg-emerald-500" : "bg-[#e0e3e5]"
+                                        view.state === "done" ? "bg-emerald-500" : "bg-line"
                                     }`}
                                 />
                             )}
@@ -314,10 +314,10 @@ export default function OtFormEmailConfirmPage() {
                                     view.state === "done"
                                         ? "border-emerald-500 bg-emerald-500 text-white"
                                         : view.state === "rejected"
-                                        ? "border-[#930006] bg-[#930006] text-white"
+                                        ? "border-danger bg-[#930006] text-white"
                                         : view.state === "current"
-                                        ? "border-[#9a5b00] bg-[#fff4e5] text-[#9a5b00]"
-                                        : "border-[#e0e3e5] bg-white text-[#8a8f94]"
+                                        ? "border-warn bg-warn-tint text-warn"
+                                        : "border-line bg-card text-fg-subtle"
                                 }`}
                             >
                                 {view.state === "done" && <Check size={16} />}
@@ -327,20 +327,20 @@ export default function OtFormEmailConfirmPage() {
                             </div>
                             <div
                                 className={`mt-2 text-center text-xs font-semibold ${
-                                    view.state === "upcoming" || view.state === "skipped" ? "text-[#8a8f94]" : "text-[#191c1e]"
+                                    view.state === "upcoming" || view.state === "skipped" ? "text-fg-subtle" : "text-fg"
                                 }`}
                             >
                                 {view.step.jobTitleNameSnapshot}
                             </div>
                             {view.history ? (
                                 <>
-                                    <div className="mt-0.5 text-center text-[11px] leading-tight text-[#5e3f3a]">
+                                    <div className="mt-0.5 text-center text-[11px] leading-tight text-fg-muted">
                                         {view.history.approverFullName ?? view.history.approverUserName}
                                         <br />
                                         <span title={formatDateTime(view.history.actionAt)}>{formatShortDateTime(view.history.actionAt)}</span>
                                     </div>
                                     {view.history.comment && (
-                                        <div title={view.history.comment} className="mt-1 line-clamp-3 max-w-[10rem] text-center text-[11px] italic text-[#191c1e]">
+                                        <div title={view.history.comment} className="mt-1 line-clamp-3 max-w-[10rem] text-center text-[11px] italic text-fg">
                                             &quot;{view.history.comment}&quot;
                                         </div>
                                     )}
@@ -349,13 +349,13 @@ export default function OtFormEmailConfirmPage() {
                                         <img
                                             src={`data:image/png;base64,${view.history.signatureImage}`}
                                             alt={t("signatureAlt", { name: view.history.approverFullName ?? view.history.approverUserName })}
-                                            className="mt-1 h-10 w-24 rounded border border-[#e0e3e5] bg-white object-contain"
+                                            className="mt-1 h-10 w-24 rounded border border-line bg-white object-contain"
                                         />
                                     )}
                                 </>
                             ) : view.state === "current" ? (
                                 <div
-                                    className="mt-0.5 text-center text-[11px] text-[#9a5b00]"
+                                    className="mt-0.5 text-center text-[11px] text-warn"
                                     title={
                                         view.step.candidates.length > 1
                                             ? t("waitingCandidatesTooltip", {
@@ -367,24 +367,24 @@ export default function OtFormEmailConfirmPage() {
                                     {t("waitingShort")}
                                 </div>
                             ) : view.state === "skipped" ? (
-                                <div className="mt-0.5 text-center text-[11px] text-[#8a8f94]">{t("skippedShort")}</div>
+                                <div className="mt-0.5 text-center text-[11px] text-fg-subtle">{t("skippedShort")}</div>
                             ) : null}
                         </div>
                     ))}
                 </div>
             </section>
 
-            <section className="space-y-2 rounded-xl border border-[#e0e3e5] bg-white px-4 py-3 shadow-sm">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#191c1e]">
+            <section className="space-y-2 rounded-xl border border-line bg-card px-4 py-3 shadow-sm">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-fg">
                     <span className="inline-flex flex-wrap items-center gap-x-1.5" title={t("timeLabel")}>
                         {formatDate(form.date)}
-                        <span className="text-[#8a8f94]">·</span>
+                        <span className="text-fg-subtle">·</span>
                         <TimeRange start={formatTime(form.startTime)} end={formatTime(form.endTime)} hours={form.totalHour} />
                     </span>
                     <OtCaseBadge code={form.otCaseCode} description={form.otCaseDescription} descriptionJp={form.otCaseDescriptionJp} showAll={false} />
                     <span title={t("reasonLabel")}>{bilingualText(form.reasonNameVn, form.reasonNameJp)}</span>
                     {form.subReason && (
-                        <span className="text-[#5e3f3a]" title={t("subReasonLabel")}>
+                        <span className="text-fg-muted" title={t("subReasonLabel")}>
                             {form.subReason}
                         </span>
                     )}
@@ -405,10 +405,10 @@ export default function OtFormEmailConfirmPage() {
                         activeLabel={bilingualYesNo(true)}
                         inactiveLabel={bilingualYesNo(false)}
                     />
-                    {mealCounts && <span className="text-xs font-semibold text-[#191c1e]">{mealCounts}</span>}
+                    {mealCounts && <span className="text-xs font-semibold text-fg">{mealCounts}</span>}
                 </div>
                 {form.processPart?.anotherSuggestionVn && (
-                    <div className="flex items-start gap-2 rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-3 py-2 text-xs text-[#5e3f3a]">
+                    <div className="flex items-start gap-2 rounded-lg border border-line bg-sunken px-3 py-2 text-xs text-fg-muted">
                         <span
                             role="img"
                             title={processPartFieldLabelsBilingual.anotherSuggestion}
@@ -422,34 +422,34 @@ export default function OtFormEmailConfirmPage() {
                 )}
             </section>
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e0e3e5] bg-[#f8fafc] px-6 py-3">
-                    <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-sunken px-6 py-3">
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-fg-muted">
                         {t("employeeListTitle", { count: form.numberOfEmployee })}
                     </h2>
                     <span
                         title={t("totalWorkedHoursLabel")}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#e0e3e5] bg-white px-3 py-1 text-xs font-semibold tabular-nums text-[#191c1e]"
+                        className="inline-flex items-center gap-1 rounded-full border border-line bg-card px-3 py-1 text-xs font-semibold tabular-nums text-fg"
                     >
-                        <Clock className="h-3.5 w-3.5 text-[#8a8f94]" aria-hidden />
+                        <Clock className="h-3.5 w-3.5 text-fg-subtle" aria-hidden />
                         {formatHours(totalWorkedHours)}
                     </span>
                 </div>
                 <div className="relative overflow-x-auto">
                     <table className="min-w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                 <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom">{t("colEmployee")}</th>
                                 <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom">{t("colTime")}</th>
                                 <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 text-center align-bottom">{t("colHours")}</th>
-                                <th colSpan={2} className="whitespace-nowrap border-b border-[#e0e3e5] px-3 py-1.5 text-center">{t("colAccumulation")}</th>
+                                <th colSpan={2} className="whitespace-nowrap border-b border-line px-3 py-1.5 text-center">{t("colAccumulation")}</th>
                                 <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 text-center align-bottom">{t("colMeal")}</th>
                                 {/* Production-line forms always eat (DidEat true), so this column doesn't apply. */}
                                 {!form.isProductionForm && <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 text-center align-bottom">{t("colDidEat")}</th>}
                                 {hasNotes && <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom">{t("colNote")}</th>}
                                 {!actionResult && <th rowSpan={2} className="whitespace-nowrap px-3 py-2.5 align-bottom" />}
                             </tr>
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                 <th className="whitespace-nowrap px-3 py-1.5 text-center">{t("colMonth")}</th>
                                 <th className="whitespace-nowrap px-3 py-1.5 text-center">{t("colYear")}</th>
                             </tr>
@@ -459,19 +459,19 @@ export default function OtFormEmailConfirmPage() {
                                 // Removed via the app before this link was opened; the email channel can't remove but must reflect it.
                                 const employeeCell = (
                                     <>
-                                        <div className="font-semibold text-[#191c1e]">{employee.fullName}</div>
-                                        <div className="text-xs tabular-nums text-[#5e3f3a]">{employee.employeeCode}</div>
+                                        <div className="font-semibold text-fg">{employee.fullName}</div>
+                                        <div className="text-xs tabular-nums text-fg-muted">{employee.employeeCode}</div>
                                     </>
                                 );
                                 if (employee.isRemoved) {
                                     const level = stepNameByOrder(form, employee.removedAtLevel);
                                     return (
-                                        <tr key={employee.employeeId} className="border-b border-[#f1f5f9] bg-[#f8fafc] opacity-60">
+                                        <tr key={employee.employeeId} className="border-b border-line-soft bg-sunken opacity-60">
                                             <td className="whitespace-nowrap px-3 py-2.5 text-sm line-through">{employeeCell}</td>
                                             <td
                                                 colSpan={removedColSpan}
                                                 title={[removedByLabelBilingual, employee.removeReason && removedReasonLabelBilingual].filter(Boolean).join(" · ")}
-                                                className="px-3 py-2.5 text-sm text-[#930006]"
+                                                className="px-3 py-2.5 text-sm text-danger"
                                             >
                                                 <span className="inline-flex flex-wrap items-center gap-x-1.5">
                                                     <UserX className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -479,7 +479,7 @@ export default function OtFormEmailConfirmPage() {
                                                     {level && ` (${level})`}
                                                     {employee.removeReason && <> · {employee.removeReason}</>}
                                                     {employee.removedAt && (
-                                                        <span className="text-[#8a8f94]" title={formatDateTime(employee.removedAt)}>
+                                                        <span className="text-fg-subtle" title={formatDateTime(employee.removedAt)}>
                                                             · {formatShortDateTime(employee.removedAt)}
                                                         </span>
                                                     )}
@@ -493,15 +493,15 @@ export default function OtFormEmailConfirmPage() {
                                 return (
                                     <tr
                                         key={employee.employeeId}
-                                        className={`border-b border-[#f1f5f9] transition-colors ${
-                                            isOverLimit ? "bg-[#fff4f2] hover:bg-[#ffe9e6]" : "bg-white even:bg-[#f2f4f7] hover:bg-[#e8ecf1]"
+                                        className={`border-b border-line-soft transition-colors ${
+                                            isOverLimit ? "bg-brand-tint hover:bg-[#ffe9e6] dark:hover:bg-brand-ring" : "bg-card even:bg-fill-alt hover:bg-hover"
                                         }`}
                                     >
                                         <td className="whitespace-nowrap px-3 py-2.5 text-sm">{employeeCell}</td>
-                                        <td className="px-3 py-2.5 text-sm whitespace-nowrap text-[#5e3f3a]">
+                                        <td className="px-3 py-2.5 text-sm whitespace-nowrap text-fg-muted">
                                             <TimeRange start={formatTime(employee.startTime)} end={formatTime(employee.endTime)} />
                                         </td>
-                                        <td className="px-3 py-2.5 text-center text-sm font-semibold tabular-nums text-[#191c1e]">
+                                        <td className="px-3 py-2.5 text-center text-sm font-semibold tabular-nums text-fg">
                                             {formatHours(employee.actualHours)}
                                         </td>
                                         <td className="whitespace-nowrap px-3 py-2.5 text-center text-sm">
@@ -530,7 +530,7 @@ export default function OtFormEmailConfirmPage() {
                                                 </span>
                                             </td>
                                         )}
-                                        {hasNotes && <td className="px-3 py-2.5 text-sm text-[#5e3f3a]">{bilingualText(employee.noteVn, employee.noteJp)}</td>}
+                                        {hasNotes && <td className="px-3 py-2.5 text-sm text-fg-muted">{bilingualText(employee.noteVn, employee.noteJp)}</td>}
                                         {!actionResult && (
                                             <td className="px-3 py-2.5 text-right">
                                                 {activeEmployees.length > 1 && (
@@ -539,7 +539,7 @@ export default function OtFormEmailConfirmPage() {
                                                         onClick={() => openRemove(employee)}
                                                         title={tConfirm("removeEmployeeButton")}
                                                         aria-label={tConfirm("removeEmployeeButton")}
-                                                        className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-[#e9bcb6] bg-white p-1.5 text-[#930006] transition hover:bg-[#fff4f2]"
+                                                        className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-brand-line bg-card p-1.5 text-danger transition hover:bg-brand-tint"
                                                     >
                                                         <UserX className="h-3.5 w-3.5" />
                                                     </button>
@@ -559,11 +559,11 @@ export default function OtFormEmailConfirmPage() {
                     {actionResult === "approved" ? tConfirm("approvedResultMessage") : tConfirm("rejectedResultMessage")}
                 </div>
             ) : (
-                <div className="sticky bottom-0 z-20 flex justify-end gap-3 border-t border-[#e0e3e5] bg-white py-3">
+                <div className="sticky bottom-0 z-20 flex justify-end gap-3 border-t border-line bg-card py-3">
                         <button
                             onClick={openRejectModal}
                             disabled={isSubmitting}
-                            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#930006] bg-white px-4 py-2 text-sm font-semibold text-[#930006] transition hover:bg-[#fff4f2] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-danger bg-card px-4 py-2 text-sm font-semibold text-danger transition hover:bg-brand-tint disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <X className="h-4 w-4" />
                             {t("rejectButton")}
@@ -580,18 +580,18 @@ export default function OtFormEmailConfirmPage() {
             )}
 
             {isApproveModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto py-8">
+                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto py-8 motion-safe:dialog-in">
                     <div className="fixed inset-0 bg-black/40" onClick={closeApproveModal} />
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="z-60 mx-4 w-full max-w-lg rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                        className="z-60 mx-4 w-full max-w-lg rounded-xl border border-line bg-card p-6 shadow-xl"
                     >
-                        <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                            <h3 className="text-lg font-semibold text-[#191c1e]">{t("modalTitleApprove")}</h3>
+                        <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                            <h3 className="text-lg font-semibold text-fg">{t("modalTitleApprove")}</h3>
                             <button
                                 onClick={closeApproveModal}
-                                className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                className="cursor-pointer text-fg-muted transition hover:text-fg"
                                 aria-label={tCommon("close")}
                             >
                                 <X className="h-5 w-5" />
@@ -600,7 +600,7 @@ export default function OtFormEmailConfirmPage() {
 
                         <div className="space-y-4">
                             <label className="block">
-                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                                     {tConfirm("commentOptionalLabel")}
                                 </span>
                                 <textarea
@@ -608,13 +608,13 @@ export default function OtFormEmailConfirmPage() {
                                     onChange={(event) => setComment(event.target.value)}
                                     disabled={isSubmitting}
                                     rows={3}
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                                 />
                             </label>
 
                             <label className="block">
-                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
-                                    {tConfirm("secondaryPasswordLabel")} <span className="text-[#930006]">*</span>
+                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
+                                    {tConfirm("secondaryPasswordLabel")} <span className="text-danger">*</span>
                                 </span>
                                 <input
                                     type="password"
@@ -622,12 +622,12 @@ export default function OtFormEmailConfirmPage() {
                                     onChange={(event) => setSecondaryPassword(event.target.value)}
                                     disabled={isSubmitting}
                                     autoComplete="off"
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                                 />
                             </label>
 
                             {actionError && (
-                                <p className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{actionError}</p>
+                                <p className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{actionError}</p>
                             )}
 
                             <div className="flex justify-end gap-3 pt-2">
@@ -635,7 +635,7 @@ export default function OtFormEmailConfirmPage() {
                                     type="button"
                                     onClick={closeApproveModal}
                                     disabled={isSubmitting}
-                                    className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {tCommon("cancel")}
                                 </button>
@@ -654,18 +654,18 @@ export default function OtFormEmailConfirmPage() {
             )}
 
             {isRejectModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto py-8">
+                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto py-8 motion-safe:dialog-in">
                     <div className="fixed inset-0 bg-black/40" onClick={closeRejectModal} />
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="z-60 mx-4 w-full max-w-lg rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                        className="z-60 mx-4 w-full max-w-lg rounded-xl border border-line bg-card p-6 shadow-xl"
                     >
-                        <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                            <h3 className="text-lg font-semibold text-[#191c1e]">{tConfirm("rejectModalTitle")}</h3>
+                        <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                            <h3 className="text-lg font-semibold text-fg">{tConfirm("rejectModalTitle")}</h3>
                             <button
                                 onClick={closeRejectModal}
-                                className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                className="cursor-pointer text-fg-muted transition hover:text-fg"
                                 aria-label={tCommon("close")}
                             >
                                 <X className="h-5 w-5" />
@@ -674,8 +674,8 @@ export default function OtFormEmailConfirmPage() {
 
                         <div className="space-y-4">
                             <label className="block">
-                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
-                                    {tConfirm("rejectReasonLabel")} <span className="text-[#930006]">*</span>
+                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
+                                    {tConfirm("rejectReasonLabel")} <span className="text-danger">*</span>
                                 </span>
                                 <textarea
                                     value={rejectComment}
@@ -683,13 +683,13 @@ export default function OtFormEmailConfirmPage() {
                                     disabled={isSubmitting}
                                     rows={3}
                                     required
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                                 />
                             </label>
 
                             <label className="block">
-                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
-                                    {tConfirm("secondaryPasswordLabel")} <span className="text-[#930006]">*</span>
+                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
+                                    {tConfirm("secondaryPasswordLabel")} <span className="text-danger">*</span>
                                 </span>
                                 <input
                                     type="password"
@@ -697,12 +697,12 @@ export default function OtFormEmailConfirmPage() {
                                     onChange={(event) => setRejectSecondaryPassword(event.target.value)}
                                     disabled={isSubmitting}
                                     autoComplete="off"
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                                 />
                             </label>
 
                             {actionError && (
-                                <p className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{actionError}</p>
+                                <p className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{actionError}</p>
                             )}
 
                             <div className="flex justify-end gap-3 pt-2">
@@ -710,7 +710,7 @@ export default function OtFormEmailConfirmPage() {
                                     type="button"
                                     onClick={closeRejectModal}
                                     disabled={isSubmitting}
-                                    className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {tCommon("cancel")}
                                 </button>
@@ -729,18 +729,18 @@ export default function OtFormEmailConfirmPage() {
             )}
 
             {removeTarget && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto py-8">
+                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto py-8 motion-safe:dialog-in">
                     <div className="fixed inset-0 bg-black/40" onClick={closeRemove} />
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="z-60 mx-4 w-full max-w-lg rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                        className="z-60 mx-4 w-full max-w-lg rounded-xl border border-line bg-card p-6 shadow-xl"
                     >
-                        <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
-                            <h3 className="text-lg font-semibold text-[#191c1e]">{t("removeModalTitle", { name: removeTarget.fullName })}</h3>
+                        <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                            <h3 className="text-lg font-semibold text-fg">{t("removeModalTitle", { name: removeTarget.fullName })}</h3>
                             <button
                                 onClick={closeRemove}
-                                className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                                className="cursor-pointer text-fg-muted transition hover:text-fg"
                                 aria-label={tCommon("close")}
                             >
                                 <X className="h-5 w-5" />
@@ -748,13 +748,13 @@ export default function OtFormEmailConfirmPage() {
                         </div>
 
                         <div className="space-y-4">
-                            <p className="text-sm text-[#5e3f3a]" title={t("removeModalHint")}>
+                            <p className="text-sm text-fg-muted" title={t("removeModalHint")}>
                                 {t("removeModalDesc")}
                             </p>
 
                             <label className="block">
-                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
-                                    {t("removeReasonLabel")} <span className="text-[#930006]">*</span>
+                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
+                                    {t("removeReasonLabel")} <span className="text-danger">*</span>
                                 </span>
                                 <textarea
                                     value={removeReason}
@@ -762,13 +762,13 @@ export default function OtFormEmailConfirmPage() {
                                     disabled={isRemovingEmployee}
                                     rows={3}
                                     required
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                                 />
                             </label>
 
                             <label className="block">
-                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
-                                    {tConfirm("secondaryPasswordLabel")} <span className="text-[#930006]">*</span>
+                                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
+                                    {tConfirm("secondaryPasswordLabel")} <span className="text-danger">*</span>
                                 </span>
                                 <input
                                     type="password"
@@ -776,12 +776,12 @@ export default function OtFormEmailConfirmPage() {
                                     onChange={(event) => setRemoveSecondaryPassword(event.target.value)}
                                     disabled={isRemovingEmployee}
                                     autoComplete="off"
-                                    className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                                    className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                                 />
                             </label>
 
                             {actionError && (
-                                <p className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{actionError}</p>
+                                <p className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{actionError}</p>
                             )}
 
                             <div className="flex justify-end gap-3 pt-2">
@@ -789,7 +789,7 @@ export default function OtFormEmailConfirmPage() {
                                     type="button"
                                     onClick={closeRemove}
                                     disabled={isRemovingEmployee}
-                                    className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {tCommon("cancel")}
                                 </button>

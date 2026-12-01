@@ -99,10 +99,10 @@ function buildReportPdf(session: InventorySessionDto, items: InventorySessionIte
 function StatusBadge({ item, label }: { item: InventorySessionItemDto; label: string }) {
     const style =
         item.status === 1
-            ? { icon: <CheckCircle2 className="h-3.5 w-3.5" />, className: "bg-[#e6f4ea] text-[#1a7f37]" }
+            ? { icon: <CheckCircle2 className="h-3.5 w-3.5" />, className: "bg-ok-tint text-ok" }
             : item.status === 2
-                ? { icon: <XCircle className="h-3.5 w-3.5" />, className: "bg-[#fff4f2] text-[#930006]" }
-                : { icon: <Circle className="h-3.5 w-3.5" />, className: "bg-[#f2f4f6] text-[#5e3f3a]" };
+                ? { icon: <XCircle className="h-3.5 w-3.5" />, className: "bg-brand-tint text-danger" }
+                : { icon: <Circle className="h-3.5 w-3.5" />, className: "bg-fill text-fg-muted" };
     return (
         <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${style.className}`}>
             {style.icon} {label}
@@ -193,10 +193,10 @@ export default function InventoryReportPage() {
 
     const summary: { label: string; value: number; icon: LucideIcon; iconClassName: string; valueClassName: string }[] = session
         ? [
-            { label: t("summaryTotal"), value: session.totalCount, icon: ClipboardList, iconClassName: "bg-[#f2f4f6] text-[#5e3f3a]", valueClassName: "text-[#191c1e]" },
-            { label: t("summaryFound"), value: session.foundCount, icon: CheckCircle2, iconClassName: "bg-[#e6f4ea] text-[#1a7f37]", valueClassName: "text-[#1a7f37]" },
-            { label: t("summaryPending"), value: session.items.filter((i) => i.status === 0).length, icon: Circle, iconClassName: "bg-[#f2f4f6] text-[#5e3f3a]", valueClassName: "text-[#5e3f3a]" },
-            { label: t("summaryMissing"), value: session.missingCount, icon: XCircle, iconClassName: "bg-[#fff4f2] text-[#930006]", valueClassName: "text-[#930006]" },
+            { label: t("summaryTotal"), value: session.totalCount, icon: ClipboardList, iconClassName: "bg-fill text-fg-muted", valueClassName: "text-fg" },
+            { label: t("summaryFound"), value: session.foundCount, icon: CheckCircle2, iconClassName: "bg-ok-tint text-ok", valueClassName: "text-ok" },
+            { label: t("summaryPending"), value: session.items.filter((i) => i.status === 0).length, icon: Circle, iconClassName: "bg-fill text-fg-muted", valueClassName: "text-fg-muted" },
+            { label: t("summaryMissing"), value: session.missingCount, icon: XCircle, iconClassName: "bg-brand-tint text-danger", valueClassName: "text-danger" },
         ]
         : [];
 
@@ -204,16 +204,16 @@ export default function InventoryReportPage() {
         <div className="space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#fff4f2] text-[#e3000f]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand">
                         <ClipboardList className="h-4.5 w-4.5" />
                     </div>
-                    <h1 className="text-lg font-semibold text-[#191c1e]">{t("reportTitle")}</h1>
+                    <h1 className="text-lg font-semibold text-fg">{t("reportTitle")}</h1>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                     {canScan && (
                         <Link
                             href="/pc/inventory/scan"
-                            className="flex h-9 items-center gap-1.5 rounded-md border border-[#e0e3e5] bg-white px-3.5 text-sm! font-semibold! text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                            className="flex h-9 items-center gap-1.5 rounded-md border border-line bg-card px-3.5 text-sm! font-semibold! text-fg transition hover:bg-fill"
                         >
                             <ClipboardCheck className="h-3.5 w-3.5" /> {t("startButton")}
                         </Link>
@@ -221,7 +221,7 @@ export default function InventoryReportPage() {
                     {canAssign && (
                         <Link
                             href="/pc/inventory/assignments"
-                            className="flex h-9 items-center gap-1.5 rounded-md border border-[#e0e3e5] bg-white px-3.5 text-sm! font-semibold! text-[#191c1e] transition hover:bg-[#f2f4f6]"
+                            className="flex h-9 items-center gap-1.5 rounded-md border border-line bg-card px-3.5 text-sm! font-semibold! text-fg transition hover:bg-fill"
                         >
                             <Users className="h-3.5 w-3.5" /> {t("assignmentsButton")}
                         </Link>
@@ -229,7 +229,7 @@ export default function InventoryReportPage() {
                 </div>
             </div>
 
-            <section className="rounded-lg border border-[#e0e3e5] bg-white p-2.5 shadow-sm">
+            <section className="rounded-lg border border-line bg-card p-2.5 shadow-sm">
                 <div className="flex flex-wrap items-center gap-2">
                     <div className="w-full sm:w-52">
                         <IconSelect
@@ -254,7 +254,7 @@ export default function InventoryReportPage() {
                         disabled={sessionId === null || isLoadingItems}
                         title={tCommon("refresh")}
                         aria-label={tCommon("refresh")}
-                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#e0e3e5] bg-white text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line bg-card text-fg-muted transition hover:bg-fill disabled:opacity-50"
                     >
                         <RefreshCw className={`h-4 w-4 ${isLoadingItems ? "animate-spin" : ""}`} />
                     </button>
@@ -262,7 +262,7 @@ export default function InventoryReportPage() {
                         <button
                             onClick={handleExportExcel}
                             disabled={isExportingExcel || session === null}
-                            className="flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-[#e0e3e5] bg-white px-3.5 text-sm! font-semibold! text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-card px-3.5 text-sm! font-semibold! text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isExportingExcel ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileSpreadsheet className="h-3.5 w-3.5" />}
                             {t("exportExcelButton")}
@@ -281,12 +281,12 @@ export default function InventoryReportPage() {
             {session && (
                 <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
                     {summary.map((card) => (
-                        <div key={card.label} className="flex items-center gap-3 rounded-lg border border-[#e0e3e5] bg-white px-3.5 py-3 shadow-sm">
+                        <div key={card.label} className="flex items-center gap-3 rounded-lg border border-line bg-card px-3.5 py-3 shadow-sm">
                             <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${card.iconClassName}`}>
                                 <card.icon className="h-4.5 w-4.5" />
                             </div>
                             <div className="min-w-0">
-                                <div className="truncate text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">{card.label}</div>
+                                <div className="truncate text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">{card.label}</div>
                                 <div className={`text-xl font-semibold ${card.valueClassName}`}>{card.value}</div>
                             </div>
                         </div>
@@ -294,8 +294,8 @@ export default function InventoryReportPage() {
                 </div>
             )}
 
-            <section className="overflow-hidden rounded-lg border border-[#e0e3e5] bg-white shadow-sm">
-                <div className="flex flex-wrap items-center gap-2 border-b border-[#e0e3e5] bg-[#f8fafc] p-2.5">
+            <section className="overflow-hidden rounded-lg border border-line bg-card shadow-sm">
+                <div className="flex flex-wrap items-center gap-2 border-b border-line bg-sunken p-2.5">
                     <div className="w-full sm:w-48">
                         <StatusFilterSelect
                             value={statusFilter}
@@ -312,7 +312,7 @@ export default function InventoryReportPage() {
                         <IconInput icon={Search} value={keyword} onChange={setKeyword} placeholder={t("searchPlaceholder")} />
                     </div>
                     {session && (
-                        <span className="ml-auto rounded-full border border-[#e0e3e5] bg-white px-3 py-1 text-xs text-[#5e3f3a]">
+                        <span className="ml-auto rounded-full border border-line bg-card px-3 py-1 text-xs text-fg-muted">
                             {t("sessionInfo", { started: formatDateTime(session.startedAt), ended: formatDateTime(session.endedAt), status: session.statusText })}
                         </span>
                     )}
@@ -320,54 +320,54 @@ export default function InventoryReportPage() {
                 <div className="min-h-[280px] overflow-auto md:max-h-[calc(100vh-420px)]">
                     <table className="w-full text-left text-sm">
                         <thead className="sticky top-0 z-10">
-                            <tr className="bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
-                                <th className="border-b border-[#e0e3e5] px-4 py-2.5">{t("colDeviceCode")}</th>
-                                <th className="hidden border-b border-[#e0e3e5] px-4 py-2.5 sm:table-cell">{t("colDeviceName")}</th>
-                                <th className="hidden lg:table-cell border-b border-[#e0e3e5] px-4 py-2.5">{t("colDeviceType")}</th>
-                                <th className="hidden lg:table-cell border-b border-[#e0e3e5] px-4 py-2.5">{t("colManager")}</th>
-                                <th className="hidden lg:table-cell border-b border-[#e0e3e5] px-4 py-2.5">{t("colLocation")}</th>
-                                <th className="hidden lg:table-cell border-b border-[#e0e3e5] px-4 py-2.5">{t("colSerial")}</th>
-                                <th className="border-b border-[#e0e3e5] px-4 py-2.5">{t("colStatus")}</th>
-                                <th className="hidden lg:table-cell border-b border-[#e0e3e5] px-4 py-2.5">{t("colCheckedBy")}</th>
-                                <th className="hidden lg:table-cell border-b border-[#e0e3e5] px-4 py-2.5">{t("colCheckedAt")}</th>
-                                <th className="hidden lg:table-cell border-b border-[#e0e3e5] px-4 py-2.5">{t("colNote")}</th>
+                            <tr className="bg-sunken text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
+                                <th className="border-b border-line px-4 py-2.5">{t("colDeviceCode")}</th>
+                                <th className="hidden border-b border-line px-4 py-2.5 sm:table-cell">{t("colDeviceName")}</th>
+                                <th className="hidden lg:table-cell border-b border-line px-4 py-2.5">{t("colDeviceType")}</th>
+                                <th className="hidden lg:table-cell border-b border-line px-4 py-2.5">{t("colManager")}</th>
+                                <th className="hidden lg:table-cell border-b border-line px-4 py-2.5">{t("colLocation")}</th>
+                                <th className="hidden lg:table-cell border-b border-line px-4 py-2.5">{t("colSerial")}</th>
+                                <th className="border-b border-line px-4 py-2.5">{t("colStatus")}</th>
+                                <th className="hidden lg:table-cell border-b border-line px-4 py-2.5">{t("colCheckedBy")}</th>
+                                <th className="hidden lg:table-cell border-b border-line px-4 py-2.5">{t("colCheckedAt")}</th>
+                                <th className="hidden lg:table-cell border-b border-line px-4 py-2.5">{t("colNote")}</th>
                             </tr>
                         </thead>
                         <tbody>
                             {isLoadingItems && (
                                 <tr>
                                     <td colSpan={10} className="px-4 py-10 text-center">
-                                        <Loader2 className="mx-auto h-5 w-5 animate-spin text-[#5e3f3a]" />
+                                        <Loader2 className="mx-auto h-5 w-5 animate-spin text-fg-muted" />
                                     </td>
                                 </tr>
                             )}
                             {!isLoadingItems && visibleItems.length === 0 && (
                                 <tr>
                                     <td colSpan={10} className="px-4 py-10 text-center">
-                                        <div className="flex flex-col items-center gap-1.5 text-[#8a8f94]">
+                                        <div className="flex flex-col items-center gap-1.5 text-fg-subtle">
                                             <PackageSearch className="h-6 w-6" />
-                                            <span className="text-sm text-[#5e3f3a]">{t("noReportData")}</span>
+                                            <span className="text-sm text-fg-muted">{t("noReportData")}</span>
                                         </div>
                                     </td>
                                 </tr>
                             )}
                             {visibleItems.map((item) => (
-                                <tr key={item.id} className="border-b border-[#f1f5f9] last:border-0 bg-white even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
-                                    <td className="whitespace-nowrap px-4 py-2.5 font-semibold text-[#191c1e]">
+                                <tr key={item.id} className="border-b border-line-soft last:border-0 bg-card even:bg-fill-alt hover:bg-hover">
+                                    <td className="whitespace-nowrap px-4 py-2.5 font-semibold text-fg">
                                         {item.deviceCode}
-                                        <div className="whitespace-normal text-xs font-normal text-[#5e3f3a] sm:hidden">{item.deviceName}</div>
+                                        <div className="whitespace-normal text-xs font-normal text-fg-muted sm:hidden">{item.deviceName}</div>
                                     </td>
-                                    <td className="hidden px-4 py-2.5 text-[#191c1e] sm:table-cell">{item.deviceName}</td>
-                                    <td className="hidden lg:table-cell px-4 py-2.5 text-[#5e3f3a]">{item.deviceTypeName ?? "—"}</td>
-                                    <td className="hidden lg:table-cell px-4 py-2.5 text-[#5e3f3a]">{item.manager ?? "—"}</td>
-                                    <td className="hidden lg:table-cell px-4 py-2.5 text-[#5e3f3a]">{location(item) || "—"}</td>
-                                    <td className="hidden lg:table-cell px-4 py-2.5 text-[#5e3f3a]">{item.serialNumber ?? "—"}</td>
+                                    <td className="hidden px-4 py-2.5 text-fg sm:table-cell">{item.deviceName}</td>
+                                    <td className="hidden lg:table-cell px-4 py-2.5 text-fg-muted">{item.deviceTypeName ?? "—"}</td>
+                                    <td className="hidden lg:table-cell px-4 py-2.5 text-fg-muted">{item.manager ?? "—"}</td>
+                                    <td className="hidden lg:table-cell px-4 py-2.5 text-fg-muted">{location(item) || "—"}</td>
+                                    <td className="hidden lg:table-cell px-4 py-2.5 text-fg-muted">{item.serialNumber ?? "—"}</td>
                                     <td className="whitespace-nowrap px-4 py-2.5">
                                         <StatusBadge item={item} label={item.status === 1 ? t("statusFound") : item.status === 2 ? t("statusMissing") : t("statusPending")} />
                                     </td>
-                                    <td className="hidden lg:table-cell px-4 py-2.5 text-[#5e3f3a]">{item.scannedBy ?? "—"}</td>
-                                    <td className="hidden lg:table-cell px-4 py-2.5 text-[#5e3f3a]">{formatDateTime(item.scannedAt)}</td>
-                                    <td className="hidden lg:table-cell px-4 py-2.5 text-[#5e3f3a]">{item.note ?? "—"}</td>
+                                    <td className="hidden lg:table-cell px-4 py-2.5 text-fg-muted">{item.scannedBy ?? "—"}</td>
+                                    <td className="hidden lg:table-cell px-4 py-2.5 text-fg-muted">{formatDateTime(item.scannedAt)}</td>
+                                    <td className="hidden lg:table-cell px-4 py-2.5 text-fg-muted">{item.note ?? "—"}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -388,7 +388,7 @@ function SessionStatusBadge({ status, statusText }: { status: number; statusText
         );
     }
     return (
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#fff8e6] px-2 py-0.5 text-[11px] font-semibold text-[#8a6d00]">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#fff8e6] dark:bg-warn-tint px-2 py-0.5 text-[11px] font-semibold text-[#8a6d00] dark:text-warn">
             <Circle className="h-3 w-3" /> {statusText}
         </span>
     );
@@ -454,26 +454,26 @@ function SessionPickerField({
                 }}
                 className={`${fieldClassName} relative flex cursor-pointer items-center gap-2 pl-8 pr-8 text-left`}
             >
-                <ClipboardList className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8a8f94]" />
+                <ClipboardList className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-subtle" />
                 {value ? (
                     <>
                         <span className="min-w-0 flex-1 truncate">
-                            <span className="font-semibold text-[#191c1e]">{value.branchName ?? ""}</span>
-                            <span className="text-[#8a8f94]"> · {formatDateTime(value.startedAt)}</span>
+                            <span className="font-semibold text-fg">{value.branchName ?? ""}</span>
+                            <span className="text-fg-subtle"> · {formatDateTime(value.startedAt)}</span>
                         </span>
                         <SessionStatusBadge status={value.status} statusText={value.statusText} />
                     </>
                 ) : (
-                    <span className="flex-1 truncate text-[#8a8f94]">{placeholder}</span>
+                    <span className="flex-1 truncate text-fg-subtle">{placeholder}</span>
                 )}
-                <ChevronDown className={`pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8a8f94] transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                <ChevronDown className={`pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-subtle transition-transform ${isOpen ? "rotate-180" : ""}`} />
             </button>
 
             {isOpen && (
-                <div className="absolute z-50 mt-1 w-full min-w-[min(380px,calc(100vw-2rem))] overflow-hidden rounded-lg border border-[#e0e3e5] bg-white shadow-lg">
-                    <div className="flex flex-wrap items-center gap-1.5 border-b border-[#f1f5f9] p-2">
+                <div className="motion-safe:animate-pop-in absolute z-50 mt-1 w-full min-w-[min(380px,calc(100vw-2rem))] overflow-hidden rounded-lg border border-line bg-card shadow-lg">
+                    <div className="flex flex-wrap items-center gap-1.5 border-b border-line-soft p-2">
                         <div className="relative flex-1">
-                            <Calendar className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8a8f94]" />
+                            <Calendar className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-subtle" />
                             <input
                                 type="date"
                                 value={fromDate}
@@ -482,12 +482,12 @@ function SessionPickerField({
                                     setPageIndex(1);
                                 }}
                                 aria-label="Từ ngày"
-                                className="h-8 w-full rounded-md border border-[#e0e3e5] bg-white pl-7 pr-2 text-xs! text-[#191c1e] outline-none transition focus:border-[#e3000f]"
+                                className="h-8 w-full rounded-md border border-line bg-card pl-7 pr-2 text-xs! text-fg outline-none transition focus:border-brand"
                             />
                         </div>
-                        <span className="text-xs text-[#8a8f94]">{tCommon("to")}</span>
+                        <span className="text-xs text-fg-subtle">{tCommon("to")}</span>
                         <div className="relative flex-1">
-                            <Calendar className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8a8f94]" />
+                            <Calendar className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-subtle" />
                             <input
                                 type="date"
                                 value={toDate}
@@ -496,7 +496,7 @@ function SessionPickerField({
                                     setPageIndex(1);
                                 }}
                                 aria-label="Đến ngày"
-                                className="h-8 w-full rounded-md border border-[#e0e3e5] bg-white pl-7 pr-2 text-xs! text-[#191c1e] outline-none transition focus:border-[#e3000f]"
+                                className="h-8 w-full rounded-md border border-line bg-card pl-7 pr-2 text-xs! text-fg outline-none transition focus:border-brand"
                             />
                         </div>
                         {(fromDate || toDate) && (
@@ -509,7 +509,7 @@ function SessionPickerField({
                                 }}
                                 title="Xóa lọc ngày"
                                 aria-label="Xóa lọc ngày"
-                                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#8a8f94] transition hover:bg-[#f2f4f6]"
+                                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-subtle transition hover:bg-fill"
                             >
                                 <X className="h-3.5 w-3.5" />
                             </button>
@@ -519,7 +519,7 @@ function SessionPickerField({
                             onClick={() => refetch()}
                             title={tCommon("refresh")}
                             aria-label={tCommon("refresh")}
-                            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#8a8f94] transition hover:bg-[#f2f4f6]"
+                            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-subtle transition hover:bg-fill"
                         >
                             <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
                         </button>
@@ -528,10 +528,10 @@ function SessionPickerField({
                     <div className="max-h-64 overflow-y-auto">
                         {isLoading ? (
                             <div className="flex items-center justify-center py-8">
-                                <Loader2 className="h-4 w-4 animate-spin text-[#5e3f3a]" />
+                                <Loader2 className="h-4 w-4 animate-spin text-fg-muted" />
                             </div>
                         ) : rows.length === 0 ? (
-                            <p className="px-3 py-6 text-center text-xs text-[#8a8f94]">{noSessionsLabel}</p>
+                            <p className="px-3 py-6 text-center text-xs text-fg-subtle">{noSessionsLabel}</p>
                         ) : (
                             rows.map((row) => (
                                 <button
@@ -541,15 +541,15 @@ function SessionPickerField({
                                         onSelect(row);
                                         setIsOpen(false);
                                     }}
-                                    className={`flex w-full flex-col gap-0.5 border-b border-[#f8fafc] px-3 py-2 text-left transition last:border-0 hover:bg-[#fff4f2] ${
-                                        value?.id === row.id ? "bg-[#fff4f2]" : ""
+                                    className={`flex w-full flex-col gap-0.5 border-b border-[#f8fafc] dark:border-line-soft px-3 py-2 text-left transition last:border-0 hover:bg-brand-tint ${
+                                        value?.id === row.id ? "bg-brand-tint" : ""
                                     }`}
                                 >
                                     <span className="flex items-center justify-between gap-2">
-                                        <span className="truncate text-sm font-semibold text-[#191c1e]">{row.branchName ?? ""}</span>
+                                        <span className="truncate text-sm font-semibold text-fg">{row.branchName ?? ""}</span>
                                         <SessionStatusBadge status={row.status} statusText={row.statusText} />
                                     </span>
-                                    <span className="text-xs text-[#5e3f3a]">
+                                    <span className="text-xs text-fg-muted">
                                         {formatDateTime(row.startedAt)} · {t("summaryTotal")} {row.totalCount} · {t("summaryFound")} {row.foundCount} · {t("summaryMissing")} {row.missingCount}
                                     </span>
                                 </button>
@@ -557,21 +557,21 @@ function SessionPickerField({
                         )}
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-[#f1f5f9] px-2.5 py-1.5">
+                    <div className="flex items-center justify-between border-t border-line-soft px-2.5 py-1.5">
                         <button
                             type="button"
                             onClick={() => setPageIndex((current) => Math.max(1, current - 1))}
                             disabled={pageIndex <= 1}
-                            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             <ChevronLeft className="h-3.5 w-3.5" />
                         </button>
-                        <span className="text-xs text-[#5e3f3a]">{tCommon("pageOf", { current: pageIndex, total: Math.max(1, totalPages) })}</span>
+                        <span className="text-xs text-fg-muted">{tCommon("pageOf", { current: pageIndex, total: Math.max(1, totalPages) })}</span>
                         <button
                             type="button"
                             onClick={() => setPageIndex((current) => Math.min(totalPages, current + 1))}
                             disabled={pageIndex >= totalPages}
-                            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-[#5e3f3a] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             <ChevronRight className="h-3.5 w-3.5" />
                         </button>
@@ -586,7 +586,7 @@ function SessionPickerField({
 // treatment as the rest of the Asset module (see DeviceFilterBar.tsx for the original pattern).
 
 const fieldClassName =
-    "h-9 w-full rounded-md border border-[#e0e3e5] bg-white px-2.5 text-sm! text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]";
+    "h-9 w-full rounded-md border border-line bg-card px-2.5 text-sm! text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
 function IconInput({
     icon: Icon,
@@ -601,7 +601,7 @@ function IconInput({
 }) {
     return (
         <div className="relative">
-            <Icon className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8a8f94]" />
+            <Icon className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-subtle" />
             <input
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
@@ -628,7 +628,7 @@ function IconSelect({
 }) {
     return (
         <div className="relative">
-            <Icon className="pointer-events-none absolute left-2.5 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-[#8a8f94]" />
+            <Icon className="pointer-events-none absolute left-2.5 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-fg-subtle" />
             <SearchableSelect
                 options={options}
                 value={value === "" ? "" : Number(value)}
@@ -642,10 +642,10 @@ function IconSelect({
 
 // Dots match StatusBadge colors; custom-built because native <option> elements can't be styled.
 const statusFilterDotClassName: Record<StatusFilter, string> = {
-    all: "bg-[#8a8f94]",
+    all: "bg-fg-subtle",
     found: "bg-[#1a7f37]",
-    pending: "bg-[#8a8f94]",
-    missing: "bg-[#930006]",
+    pending: "bg-fg-subtle",
+    missing: "bg-[#930006] dark:bg-danger",
 };
 
 function StatusFilterSelect({
@@ -681,11 +681,11 @@ function StatusFilterSelect({
             >
                 <span className={`h-2 w-2 shrink-0 rounded-full ${statusFilterDotClassName[value]}`} />
                 <span className="flex-1 truncate">{selected?.label}</span>
-                <ChevronDown className={`pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8a8f94] transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                <ChevronDown className={`pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-subtle transition-transform ${isOpen ? "rotate-180" : ""}`} />
             </button>
 
             {isOpen && (
-                <div className="absolute z-50 mt-1 w-full overflow-hidden rounded-lg border border-[#e0e3e5] bg-white shadow-lg">
+                <div className="motion-safe:animate-pop-in absolute z-50 mt-1 w-full overflow-hidden rounded-lg border border-line bg-card shadow-lg">
                     {options.map((option) => (
                         <button
                             key={option.value}
@@ -694,8 +694,8 @@ function StatusFilterSelect({
                                 onChange(option.value);
                                 setIsOpen(false);
                             }}
-                            className={`flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-sm! transition hover:bg-[#fff4f2] ${
-                                option.value === value ? "bg-[#fff4f2] font-semibold! text-[#e3000f]" : "text-[#191c1e]"
+                            className={`flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-sm! transition hover:bg-brand-tint ${
+                                option.value === value ? "bg-brand-tint font-semibold! text-brand" : "text-fg"
                             }`}
                         >
                             <span className={`h-2 w-2 shrink-0 rounded-full ${statusFilterDotClassName[option.value]}`} />

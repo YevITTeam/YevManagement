@@ -12,8 +12,8 @@ const round = (value: number) => Math.round(value * 100) / 100;
 
 export function ChartCard({ title, hint, className = "", children }: { title: string; hint?: string; className?: string; children: React.ReactNode }) {
     return (
-        <section className={`rounded-xl border border-[#e0e3e5] bg-white p-4 shadow-sm ${className}`}>
-            <h2 className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-[#191c1e]">
+        <section className={`rounded-xl border border-line bg-card p-4 shadow-sm ${className}`}>
+            <h2 className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-fg">
                 {title}
                 {hint && <InfoTooltip text={hint} />}
             </h2>
@@ -23,7 +23,7 @@ export function ChartCard({ title, hint, className = "", children }: { title: st
 }
 
 export function EmptyChart({ text }: { text: string }) {
-    return <div className="flex h-32 items-center justify-center text-sm text-[#8a8f94]">{text}</div>;
+    return <div className="flex h-32 items-center justify-center text-sm text-fg-subtle">{text}</div>;
 }
 
 // Vertical bars; `limit` draws a dashed reference line. Labels are thinned out when there are many bars.
@@ -35,7 +35,7 @@ export function BarChart({ data, color = "#3b82f6", highlightIndex, limit }: { d
         <div>
             <div className="relative flex h-40 items-end gap-0.5">
                 {limit !== undefined && (
-                    <div className="pointer-events-none absolute inset-x-0 border-t border-dashed border-[#e3000f]" style={{ bottom: `${(limit / max) * 100}%` }} />
+                    <div className="pointer-events-none absolute inset-x-0 border-t border-dashed border-brand" style={{ bottom: `${(limit / max) * 100}%` }} />
                 )}
                 {data.map((d, i) => (
                     <div key={d.label} title={`${d.label}: ${round(d.value)}h`} className="flex h-full min-w-0 flex-1 items-end">
@@ -52,7 +52,7 @@ export function BarChart({ data, color = "#3b82f6", highlightIndex, limit }: { d
             </div>
             <div className="mt-1 flex gap-0.5">
                 {data.map((d, i) => (
-                    <div key={d.label} className="min-w-0 flex-1 text-center text-[10px] text-[#8a8f94]">
+                    <div key={d.label} className="min-w-0 flex-1 text-center text-[10px] text-fg-subtle">
                         {i % labelEvery === 0 || i === data.length - 1 ? d.label : ""}
                     </div>
                 ))}
@@ -69,15 +69,15 @@ export function HBarList({ rows, color = "#3b82f6" }: { rows: (ChartDatum & { ba
         <div className="space-y-2">
             {rows.map((row) => (
                 <div key={row.label} className="grid grid-cols-[minmax(0,14rem)_1fr_auto] items-center gap-2 text-xs">
-                    <span className="truncate text-[#191c1e]" title={row.label}>
+                    <span className="truncate text-fg" title={row.label}>
                         {row.label}
                     </span>
-                    <div className="h-2.5 rounded-full bg-[#f2f4f6]">
+                    <div className="h-2.5 rounded-full bg-fill">
                         <div className="h-full rounded-full" style={{ width: `${(row.value / max) * 100}%`, backgroundColor: color }} />
                     </div>
-                    <span className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-[#191c1e]">
+                    <span className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-fg">
                         {round(row.value)}h
-                        {row.badge && <span className="rounded-full bg-[#fff4f2] px-1.5 py-0.5 text-[10px] font-semibold text-[#930006]">{row.badge}</span>}
+                        {row.badge && <span className="rounded-full bg-brand-tint px-1.5 py-0.5 text-[10px] font-semibold text-danger">{row.badge}</span>}
                     </span>
                 </div>
             ))}
@@ -107,18 +107,18 @@ export function Donut({ slices }: { slices: DonutSlice[] }) {
         <div className="flex items-center gap-4">
             <div
                 className="relative h-28 w-28 shrink-0 rounded-full"
-                style={{ background: total > 0 ? `conic-gradient(${stops})` : "#f2f4f6" }}
+                style={{ background: total > 0 ? `conic-gradient(${stops})` : "var(--fill)" }}
                 role="img"
                 aria-label={slices.map((s) => `${s.label}: ${s.value}`).join(", ")}
             >
-                <div className="absolute inset-4 flex items-center justify-center rounded-full bg-white text-lg font-semibold text-[#191c1e]">{total}</div>
+                <div className="absolute inset-4 flex items-center justify-center rounded-full bg-card text-lg font-semibold text-fg">{total}</div>
             </div>
             <ul className="min-w-0 space-y-1.5 text-xs">
                 {slices.map((s) => (
                     <li key={s.label} className="flex items-center gap-2">
                         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
-                        <span className="truncate text-[#5e3f3a]">{s.label}</span>
-                        <span className="font-semibold text-[#191c1e]">{s.value}</span>
+                        <span className="truncate text-fg-muted">{s.label}</span>
+                        <span className="font-semibold text-fg">{s.value}</span>
                     </li>
                 ))}
             </ul>

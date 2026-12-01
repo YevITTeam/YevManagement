@@ -28,14 +28,14 @@ export default function SoftwareManagement() {
         <div className="space-y-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                    <h1 className="text-lg font-semibold text-[#191c1e]">Quản lý phần mềm</h1>
+                    <h1 className="text-lg font-semibold text-fg">Quản lý phần mềm</h1>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                     <button
                         onClick={() => activeRef.current?.refresh()}
                         disabled={loading}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#e0e3e5] bg-white px-3 py-1.5 text-xs font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                     >
                         <RefreshCw className="h-3.5 w-3.5" /> Làm mới
                     </button>
@@ -48,7 +48,7 @@ export default function SoftwareManagement() {
                 </div>
             </div>
 
-            <div className="flex gap-1 border-b border-[#e0e3e5]">
+            <div className="flex gap-1 border-b border-line">
                 {tabs.map((tab) => {
                     const isActive = activeTab === tab.key;
                     return (
@@ -57,8 +57,8 @@ export default function SoftwareManagement() {
                             onClick={() => setActiveTab(tab.key)}
                             className={`cursor-pointer border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
                                 isActive
-                                    ? "border-[#e3000f] text-[#191c1e]"
-                                    : "border-transparent text-[#5e3f3a] hover:text-[#191c1e]"
+                                    ? "border-brand text-fg"
+                                    : "border-transparent text-fg-muted hover:text-fg"
                             }`}
                         >
                             {tab.label}

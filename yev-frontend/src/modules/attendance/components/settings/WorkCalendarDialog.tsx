@@ -14,7 +14,7 @@ import WorkCalendarView from "./WorkCalendarView";
 
 const WORKING_DAY = 0;
 const fieldClassName =
-    "h-9 rounded-md border border-[#e0e3e5] bg-white px-2.5 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-9 rounded-md border border-line bg-card px-2.5 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 type EditingDay = { date: string; dayType: number; note: string };
 
@@ -86,23 +86,23 @@ export default function WorkCalendarDialog({
     ];
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={onClose} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="work-calendar-dialog-title"
-                className="z-60 mx-4 flex max-h-[90vh] w-full max-w-6xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[90vh] w-full max-w-6xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-6 py-4">
-                    <h3 id="work-calendar-dialog-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="flex items-center justify-between border-b border-line px-6 py-4">
+                    <h3 id="work-calendar-dialog-title" className="text-lg font-semibold text-fg">
                         {t("calendarDialogTitle", { workshop: workshopName, year })}
                     </h3>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={t("calendarClose")}
                     >
                         <X className="h-5 w-5" />

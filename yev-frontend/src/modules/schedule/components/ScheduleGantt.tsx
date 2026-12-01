@@ -68,7 +68,7 @@ export default function ScheduleGantt({ plans, onChangeDates }: ScheduleGanttPro
 
   if (dated.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-[#e0e3e5] bg-white p-6 text-center text-sm text-[#5e3f3a]">
+      <div className="rounded-xl border border-dashed border-line bg-card p-6 text-center text-sm text-fg-muted">
         Thêm <strong>ngày bắt đầu</strong> và <strong>ngày kết thúc</strong> cho kế hoạch để xem biểu đồ thời gian.
       </div>
     );
@@ -98,13 +98,13 @@ export default function ScheduleGantt({ plans, onChangeDates }: ScheduleGanttPro
   const todayInRange = todayOffset >= 0 && todayOffset < totalDays;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-      <div className="flex flex-col gap-2 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+      <div className="flex flex-col gap-2 border-b border-line bg-sunken px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-[#191c1e]">
-            <CalendarClock className="h-4 w-4 text-[#e3000f]" /> Biểu đồ thời gian
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
+            <CalendarClock className="h-4 w-4 text-brand" /> Biểu đồ thời gian
           </h2>
-          <div className="flex items-center gap-3 text-xs text-[#5e3f3a]">
+          <div className="flex items-center gap-3 text-xs text-fg-muted">
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-4 rounded-sm bg-[#e3000f]" /> Dự tính
             </span>
@@ -113,19 +113,19 @@ export default function ScheduleGantt({ plans, onChangeDates }: ScheduleGanttPro
             </span>
           </div>
         </div>
-        <span className="hidden text-xs text-[#5e3f3a] lg:block">Kéo thân bar để dời, kéo hai mép để đổi ngày</span>
+        <span className="hidden text-xs text-fg-muted lg:block">Kéo thân bar để dời, kéo hai mép để đổi ngày</span>
       </div>
 
       <div className="overflow-x-auto">
         <div className="min-w-[640px]">
-          <div className="flex border-b border-[#e0e3e5]">
-            <div className="shrink-0 border-r border-[#e0e3e5]" style={{ width: LABEL_WIDTH }} />
+          <div className="flex border-b border-line">
+            <div className="shrink-0 border-r border-line" style={{ width: LABEL_WIDTH }} />
             <div ref={trackRef} className="relative h-8 flex-1">
               {dayWidth > 0 &&
                 ticks.map((tick) => (
                   <div
                     key={tick.offset}
-                    className="absolute top-0 flex h-full items-center border-l border-[#eef1f3] pl-1 text-[11px] text-[#5e3f3a]"
+                    className="absolute top-0 flex h-full items-center border-l border-[#eef1f3] dark:border-line-soft pl-1 text-[11px] text-fg-muted"
                     style={{ left: tick.offset * dayWidth }}
                   >
                     {tick.label}
@@ -133,7 +133,7 @@ export default function ScheduleGantt({ plans, onChangeDates }: ScheduleGanttPro
                 ))}
               {dayWidth > 0 && todayInRange && (
                 <div
-                  className="absolute top-0 h-full border-l-2 border-[#e3000f]/50"
+                  className="absolute top-0 h-full border-l-2 border-brand/50"
                   style={{ left: todayOffset * dayWidth }}
                   title="Hôm nay"
                 />
@@ -148,9 +148,9 @@ export default function ScheduleGantt({ plans, onChangeDates }: ScheduleGanttPro
             const actualEnd = getActualEnd(plan);
 
             return (
-              <div key={plan.id} className="flex border-b border-[#f1f5f9] last:border-b-0">
+              <div key={plan.id} className="flex border-b border-line-soft last:border-b-0">
                 <div
-                  className="flex shrink-0 items-center border-r border-[#e0e3e5] px-3 text-sm font-medium text-[#191c1e]"
+                  className="flex shrink-0 items-center border-r border-line px-3 text-sm font-medium text-fg"
                   style={{ width: LABEL_WIDTH, height: ROW_HEIGHT }}
                 >
                   <span className="truncate" title={plan.name}>
@@ -160,7 +160,7 @@ export default function ScheduleGantt({ plans, onChangeDates }: ScheduleGanttPro
                 <div className="relative flex-1" style={{ height: ROW_HEIGHT }}>
                   {dayWidth > 0 && todayInRange && (
                     <div
-                      className="pointer-events-none absolute top-0 h-full border-l-2 border-[#e3000f]/20"
+                      className="pointer-events-none absolute top-0 h-full border-l-2 border-brand/20"
                       style={{ left: todayOffset * dayWidth }}
                     />
                   )}
@@ -200,7 +200,7 @@ export default function ScheduleGantt({ plans, onChangeDates }: ScheduleGanttPro
                       )}
                     </>
                   ) : (
-                    <div className="flex h-full items-center pl-2 text-xs italic text-[#9aa0a6]">Chưa đặt ngày</div>
+                    <div className="flex h-full items-center pl-2 text-xs italic text-[#9aa0a6] dark:text-fg-subtle">Chưa đặt ngày</div>
                   )}
                 </div>
               </div>

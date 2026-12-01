@@ -13,6 +13,7 @@ import type { OrgLevelJobTitleSuggestionDto } from "@/modules/workflow/types/org
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
 import { Tabs } from "@/components/ui/Tabs";
 import { getApiErrorMessage } from "@/lib/apiError";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 
 interface AssignEmployeeDialogProps {
@@ -127,33 +128,33 @@ export default function AssignEmployeeDialog({ orgUnit, onClose, onSaved }: Assi
         }
     };
 
-    const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+    const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
     const selectClassName =
-        "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+        "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !isSaving && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="assign-employee-title"
-                className="z-60 mx-4 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-line bg-card p-6 shadow-xl"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
+                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
                     <div>
-                        <h3 id="assign-employee-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="assign-employee-title" className="text-lg font-semibold text-fg">
                             {t("assignMemberTitle")}
                         </h3>
-                        <p className="mt-1 text-sm text-[#5e3f3a]">
+                        <p className="mt-1 text-sm text-fg-muted">
                             {orgUnit.nameVn} ({orgUnit.code})
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={() => !isSaving && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -161,9 +162,9 @@ export default function AssignEmployeeDialog({ orgUnit, onClose, onSaved }: Assi
                 </div>
 
                 {isLoading ? (
-                    <div className="py-10 text-center text-sm text-[#5e3f3a]">{tCommon("loading")}</div>
+                    <div className="py-10 text-center text-sm text-fg-muted">{tCommon("loading")}</div>
                 ) : error ? (
-                    <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 ) : (
                     <div className="space-y-4">
                         <Tabs
@@ -176,7 +177,7 @@ export default function AssignEmployeeDialog({ orgUnit, onClose, onSaved }: Assi
                         />
 
                         {mode === "existing" ? (
-                            <label className="block">
+                            <label className="block motion-safe:animate-page-in">
                                 <span className={fieldLabelClassName}>{t("assignMemberFieldEmployee")}</span>
                                 <SearchableSelect
                                     options={employeeOptions}
@@ -187,7 +188,7 @@ export default function AssignEmployeeDialog({ orgUnit, onClose, onSaved }: Assi
                                 />
                             </label>
                         ) : (
-                            <div className="space-y-4">
+                            <div className="space-y-4 motion-safe:animate-page-in">
                                 <label className="block">
                                     <span className={fieldLabelClassName}>{t("assignMemberFieldCode")}</span>
                                     <input
@@ -221,33 +222,16 @@ export default function AssignEmployeeDialog({ orgUnit, onClose, onSaved }: Assi
 
                         <label className="block">
                             <span className={fieldLabelClassName}>{t("assignMemberFieldJobTitle")}</span>
-                            <select
+                            <StyledSelect
                                 value={jobTitleId ?? NO_JOB_TITLE}
-                                onChange={(event) => {
-                                    const v = Number(event.target.value);
-                                    setJobTitleId(v === NO_JOB_TITLE ? null : v);
-                                }}
+                                onChange={(v) => setJobTitleId(v === NO_JOB_TITLE ? null : v)}
                                 disabled={isSaving}
-                                className={selectClassName}
-                            >
-                                <option value={NO_JOB_TITLE}>{t("assignMemberFieldJobTitleNoJobTitle")}</option>
-                                {suggestions.length > 0 && (
-                                    <optgroup label={t("assignMemberFieldJobTitleSuggestedGroup")}>
-                                        {suggestions.map((s) => (
-                                            <option key={s.jobTitleId} value={s.jobTitleId}>
-                                                {s.jobTitleNameVn}
-                                            </option>
-                                        ))}
-                                    </optgroup>
-                                )}
-                                <optgroup label={t("assignMemberFieldJobTitleAllGroup")}>
-                                    {otherJobTitles.map((jt) => (
-                                        <option key={jt.id} value={jt.id}>
-                                            {jt.nameVn}
-                                        </option>
-                                    ))}
-                                </optgroup>
-                            </select>
+                                options={[
+                                    { value: NO_JOB_TITLE, label: t("assignMemberFieldJobTitleNoJobTitle") },
+                                    ...suggestions.map((s) => ({ value: s.jobTitleId, label: s.jobTitleNameVn, group: t("assignMemberFieldJobTitleSuggestedGroup") })),
+                                    ...otherJobTitles.map((jt) => ({ value: jt.id, label: jt.nameVn, group: t("assignMemberFieldJobTitleAllGroup") })),
+                                ]}
+                            />
                         </label>
 
                         <label className="flex items-center gap-2">
@@ -256,17 +240,17 @@ export default function AssignEmployeeDialog({ orgUnit, onClose, onSaved }: Assi
                                 checked={isPrimary}
                                 onChange={(event) => setIsPrimary(event.target.checked)}
                                 disabled={isSaving}
-                                className="h-4 w-4 rounded border-[#e0e3e5] text-[#e3000f] focus:ring-[#e3000f]"
+                                className="h-4 w-4 rounded border-line text-brand focus:ring-[#e3000f]"
                             />
-                            <span className="text-sm text-[#191c1e]">{t("assignMemberFieldPrimary")}</span>
+                            <span className="text-sm text-fg">{t("assignMemberFieldPrimary")}</span>
                         </label>
 
-                        <div className="flex justify-end gap-3 border-t border-[#e0e3e5] pt-4">
+                        <div className="flex justify-end gap-3 border-t border-line pt-4">
                             <button
                                 type="button"
                                 onClick={onClose}
                                 disabled={isSaving}
-                                className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {tCommon("cancel")}
                             </button>

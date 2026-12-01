@@ -119,37 +119,37 @@ const SoftwareGroupList = forwardRef<ListHandle, ListToolbarProps>(function Soft
 
     return (
         <div className="space-y-4">
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                <div className="flex flex-col gap-3 border-b border-[#e0e3e5] bg-[#f8fafc] p-4 md:flex-row md:items-center md:justify-between">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                <div className="flex flex-col gap-3 border-b border-line bg-sunken p-4 md:flex-row md:items-center md:justify-between">
                     <div className="flex gap-2">
                         <input
                             value={keyword}
                             onChange={(event) => setKeyword(event.target.value)}
                             onKeyDown={(event) => event.key === "Enter" && handleSearch()}
                             placeholder="Tìm theo mã hoặc tên nhóm phần mềm..."
-                            className="h-9 w-64 rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                            className="h-9 w-64 rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                         />
                         <button
                             onClick={handleSearch}
                             disabled={isLoading}
-                            className="cursor-pointer h-9 rounded-lg border border-[#e0e3e5] bg-white px-4 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:opacity-50"
+                            className="cursor-pointer h-9 rounded-lg border border-line bg-card px-4 text-sm font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
                         >
                             Tìm kiếm
                         </button>
                     </div>
-                    <div className="text-sm text-[#5e3f3a]">
+                    <div className="text-sm text-fg-muted">
                         {isLoading ? "Đang tải dữ liệu..." : `Hiển thị ${groups.length} / ${totalCount} bản ghi`}
                     </div>
                 </div>
 
                 {error && (
-                    <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{error}</div>
+                    <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 )}
 
                 <div className="overflow-x-auto">
                     <table className="min-w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-xs font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                            <tr className="border-b border-line bg-sunken text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                 <th className="px-3 py-2">ID</th>
                                 <th className="px-3 py-2">Mã nhóm</th>
                                 <th className="px-3 py-2">Tên nhóm</th>
@@ -159,21 +159,21 @@ const SoftwareGroupList = forwardRef<ListHandle, ListToolbarProps>(function Soft
                         <tbody>
                             {!isLoading && groups.length === 0 && (
                                 <tr>
-                                    <td colSpan={4} className="px-6 py-8 text-center text-sm text-[#5e3f3a]">
+                                    <td colSpan={4} className="px-6 py-8 text-center text-sm text-fg-muted">
                                         Không có dữ liệu nhóm phần mềm.
                                     </td>
                                 </tr>
                             )}
                             {groups.map((group) => (
-                                <tr key={group.id} className="border-b border-[#f1f5f9] bg-white transition-colors even:bg-[#f2f4f7] hover:bg-[#e8ecf1]">
-                                    <td className="px-3 py-2 text-sm font-semibold text-[#191c1e]">{group.id}</td>
-                                    <td className="px-3 py-2 text-sm text-[#191c1e]">{group.groupCode}</td>
-                                    <td className="px-3 py-2 text-sm text-[#5e3f3a]">{group.groupName}</td>
+                                <tr key={group.id} className="border-b border-line-soft bg-card transition-colors even:bg-fill-alt hover:bg-hover">
+                                    <td className="px-3 py-2 text-sm font-semibold text-fg">{group.id}</td>
+                                    <td className="px-3 py-2 text-sm text-fg">{group.groupCode}</td>
+                                    <td className="px-3 py-2 text-sm text-fg-muted">{group.groupName}</td>
                                     <td className="px-3 py-2 text-right text-sm">
                                         <div className="inline-flex items-center gap-1.5">
                                             <button
                                                 onClick={() => openEditForm(group)}
-                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-[#e0e3e5] text-[#5e3f3a] hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-line text-fg-muted hover:bg-fill hover:text-fg"
                                                 title="Sửa"
                                                 aria-label="Sửa"
                                             >
@@ -181,7 +181,7 @@ const SoftwareGroupList = forwardRef<ListHandle, ListToolbarProps>(function Soft
                                             </button>
                                             <button
                                                 onClick={() => setDeletingGroup(group)}
-                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-[#e9bcb6] text-[#930006] hover:bg-[#fff4f2]"
+                                                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-40 border-brand-line text-danger hover:bg-brand-tint"
                                                 title="Xoá"
                                                 aria-label="Xoá"
                                             >
@@ -195,19 +195,19 @@ const SoftwareGroupList = forwardRef<ListHandle, ListToolbarProps>(function Soft
                     </table>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[#e0e3e5] p-4">
+                <div className="flex items-center justify-between border-t border-line p-4">
                     <button
-                        className="cursor-pointer text-sm text-[#5e3f3a] disabled:opacity-50"
+                        className="cursor-pointer text-sm text-fg-muted disabled:opacity-50"
                         disabled={!hasPreviousPage || isLoading}
                         onClick={() => setPageIndex((current) => Math.max(1, current - 1))}
                     >
                         Trang trước
                     </button>
-                    <div className="flex h-8 items-center px-3 text-sm font-semibold text-[#191c1e]">
+                    <div className="flex h-8 items-center px-3 text-sm font-semibold text-fg">
                         Trang {pageIndex} / {totalPages}
                     </div>
                     <button
-                        className="cursor-pointer text-sm text-[#5e3f3a] disabled:opacity-50"
+                        className="cursor-pointer text-sm text-fg-muted disabled:opacity-50"
                         disabled={!hasNextPage || isLoading}
                         onClick={() => setPageIndex((current) => current + 1)}
                     >

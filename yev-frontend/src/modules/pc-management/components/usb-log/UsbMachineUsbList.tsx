@@ -81,7 +81,7 @@ export default function UsbMachineUsbList({ machineName, deviceId }: UsbMachineU
     };
 
     return (
-        <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
             <ErrorBar message={error} />
 
             <div className="relative overflow-x-auto">
@@ -124,7 +124,7 @@ export default function UsbMachineUsbList({ machineName, deviceId }: UsbMachineU
                                             if (!onButton && (event.detail > 1 || window.getSelection()?.toString())) return;
                                             setExpandedId(expanded ? null : row.usbDeviceId);
                                         }}
-                                        className={`${rowClassName} cursor-pointer align-top ${expanded ? "bg-[#f8fafc]" : ""}`}
+                                        className={`${rowClassName} cursor-pointer align-top ${expanded ? "bg-sunken" : ""}`}
                                     >
                                         <td className="py-2 pl-2">
                                             <button
@@ -132,12 +132,12 @@ export default function UsbMachineUsbList({ machineName, deviceId }: UsbMachineU
                                                 aria-expanded={expanded}
                                                 aria-label={expanded ? t("common.collapse") : t("machineUsbs.viewSessions")}
                                                 title={expanded ? t("common.collapse") : t("machineUsbs.viewSessions")}
-                                                className="flex h-6 w-6 cursor-pointer items-center justify-center rounded text-[#5e3f3a] hover:bg-[#f2f4f6]"
+                                                className="flex h-6 w-6 cursor-pointer items-center justify-center rounded text-fg-muted hover:bg-fill"
                                             >
                                                 <ChevronRight className={`h-4 w-4 transition-transform ${expanded ? "rotate-90" : ""}`} />
                                             </button>
                                         </td>
-                                        <td className="px-3 py-2 text-[#191c1e]">
+                                        <td className="px-3 py-2 text-fg">
                                             <div className="flex flex-wrap items-center gap-1.5">
                                                 <StatusDot tone={row.isConnectedNow ? "online" : "idle"} label={row.isConnectedNow ? t("common.connectedNow") : t("common.notConnected")} />
                                                 <span className="font-semibold">{usbName(row)}</span>
@@ -148,7 +148,7 @@ export default function UsbMachineUsbList({ machineName, deviceId }: UsbMachineU
                                                     </span>
                                                 )}
                                             </div>
-                                            <div className="break-all pl-3.5 text-xs text-[#5e3f3a]">
+                                            <div className="break-all pl-3.5 text-xs text-fg-muted">
                                                 {[
                                                     row.alias ? row.friendlyName : null,
                                                     row.deviceClass === "DiskDrive" ? null : deviceClassLabel(t, row.deviceClass),
@@ -160,11 +160,11 @@ export default function UsbMachineUsbList({ machineName, deviceId }: UsbMachineU
                                                     .join(" · ")}
                                             </div>
                                         </td>
-                                        <td className="px-3 py-2 text-right tabular-nums text-[#191c1e]">{row.sessionCount}</td>
-                                        <td className="hidden px-3 py-2 text-[#191c1e] sm:table-cell">
+                                        <td className="px-3 py-2 text-right tabular-nums text-fg">{row.sessionCount}</td>
+                                        <td className="hidden px-3 py-2 text-fg sm:table-cell">
                                             <UsbFileCount total={row.fileEventCount} sensitive={row.sensitiveFileCount} />
                                         </td>
-                                        <td className="hidden whitespace-nowrap px-3 py-2 tabular-nums text-[#5e3f3a] md:table-cell">{formatDateTime(row.lastConnectedAt)}</td>
+                                        <td className="hidden whitespace-nowrap px-3 py-2 tabular-nums text-fg-muted md:table-cell">{formatDateTime(row.lastConnectedAt)}</td>
                                         {canApprove && (
                                             <td className="px-2 py-1.5 text-right" onClick={(event) => event.stopPropagation()}>
                                                 {approvable &&
@@ -177,7 +177,7 @@ export default function UsbMachineUsbList({ machineName, deviceId }: UsbMachineU
                                         )}
                                     </tr>
                                     {expanded && (
-                                        <tr className="border-b border-[#f1f5f9] bg-[#f8fafc]">
+                                        <tr className="border-b border-line-soft bg-sunken">
                                             <td colSpan={columnCount} className="px-3 pb-3 pt-1 sm:pl-10">
                                                 <UsbLogList machineName={machineName} usbDeviceId={row.usbDeviceId} />
                                             </td>

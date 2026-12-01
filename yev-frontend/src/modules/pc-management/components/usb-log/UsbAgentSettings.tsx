@@ -17,13 +17,13 @@ import type { UsbAgentReleaseDto, UsbAgentSettingDto } from "@/modules/pc-manage
 import { IconButton, fieldClassName } from "@/components/ui/ListToolbar";
 import { formatBytes, formatDateTime } from "./usb-log-format";
 
-const linkButtonClassName = "cursor-pointer text-sm font-semibold text-[#5e3f3a] transition hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-50";
+const linkButtonClassName = "cursor-pointer text-sm font-semibold text-fg-muted transition hover:text-fg disabled:cursor-not-allowed disabled:opacity-50";
 
 // One config row (DESIGN_SYSTEM §4.7): name on the left, long explanation behind the info icon.
 function SettingRow({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
     return (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 py-2.5">
-            <span className="flex w-48 shrink-0 items-center gap-1.5 text-sm font-medium text-[#191c1e]">
+            <span className="flex w-48 shrink-0 items-center gap-1.5 text-sm font-medium text-fg">
                 {label}
                 {hint && <InfoTooltip text={hint} />}
             </span>
@@ -187,7 +187,7 @@ export default function UsbAgentSettings({ canEdit, onPurged }: { canEdit: boole
                 cancelLabel={t("common.cancel")}
                 maxWidthClassName="max-w-xl"
             >
-                <div className="divide-y divide-[#f1f5f9]">
+                <div className="divide-y divide-line-soft">
                     <SettingRow label={t("settings.trackCopyIn")} hint={t("settings.trackCopyInTitle")}>
                         <input
                             type="checkbox"
@@ -209,7 +209,7 @@ export default function UsbAgentSettings({ canEdit, onPurged }: { canEdit: boole
                             aria-label={t("settings.syncSeconds")}
                             className={`${fieldClassName} w-24`}
                         />
-                        <span className="text-xs text-[#8a8f94]">{t("settings.seconds")}</span>
+                        <span className="text-xs text-fg-subtle">{t("settings.seconds")}</span>
                     </SettingRow>
                     <SettingRow label={t("settings.purgeAfter")} hint={t("settings.purgeAfterTitle")}>
                         <input
@@ -223,7 +223,7 @@ export default function UsbAgentSettings({ canEdit, onPurged }: { canEdit: boole
                             aria-label={t("settings.daysAria")}
                             className={`${fieldClassName} w-24`}
                         />
-                        <span className="text-xs text-[#8a8f94]">{t("settings.days")}</span>
+                        <span className="text-xs text-fg-subtle">{t("settings.days")}</span>
                     </SettingRow>
                     <SettingRow label={t("settings.autoUpdate")}>
                         <div className="w-44">
@@ -256,7 +256,7 @@ export default function UsbAgentSettings({ canEdit, onPurged }: { canEdit: boole
                                     {saved.hasUninstallPassword ? t("settings.change") : t("settings.set")}
                                 </button>
                                 {saved.hasUninstallPassword && (
-                                    <button type="button" onClick={() => setClearingPassword(true)} disabled={busy} className={`${linkButtonClassName} text-[#930006]! hover:text-[#e3000f]!`}>
+                                    <button type="button" onClick={() => setClearingPassword(true)} disabled={busy} className={`${linkButtonClassName} text-danger! hover:text-brand!`}>
                                         {t("settings.clear")}
                                     </button>
                                 )}
@@ -316,7 +316,7 @@ export default function UsbAgentSettings({ canEdit, onPurged }: { canEdit: boole
                         accept=".exe"
                         onChange={(event) => setExeFile(event.target.files?.[0] ?? null)}
                         aria-label="YevUsbAgent.exe"
-                        className="block text-sm file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-[#e0e3e5] file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-[#191c1e] hover:file:bg-[#f2f4f6]"
+                        className="block text-sm file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-line file:bg-card file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-fg hover:file:bg-fill"
                     />
                     <input
                         value={releaseNote}
@@ -327,17 +327,17 @@ export default function UsbAgentSettings({ canEdit, onPurged }: { canEdit: boole
                         className={`${fieldClassName} min-w-0 flex-1`}
                     />
                 </div>
-                <div className="max-h-64 overflow-y-auto rounded-lg border border-[#e0e3e5]">
+                <div className="max-h-64 overflow-y-auto rounded-lg border border-line">
                     <table className="min-w-full text-left text-sm">
                         <tbody>
                             {releases.length === 0 && (
                                 <tr>
-                                    <td className="px-3 py-3 text-center text-[#8a8f94]">{t("settings.noReleases")}</td>
+                                    <td className="px-3 py-3 text-center text-fg-subtle">{t("settings.noReleases")}</td>
                                 </tr>
                             )}
                             {releases.map((r) => (
-                                <tr key={r.id} className="border-b border-[#f1f5f9] last:border-0">
-                                    <td className="whitespace-nowrap px-3 py-1.5 font-semibold text-[#191c1e]">
+                                <tr key={r.id} className="border-b border-line-soft last:border-0">
+                                    <td className="whitespace-nowrap px-3 py-1.5 font-semibold text-fg">
                                         {r.version}
                                         {r.version === saved?.targetVersion && (
                                             <span className="ml-2">
@@ -345,7 +345,7 @@ export default function UsbAgentSettings({ canEdit, onPurged }: { canEdit: boole
                                             </span>
                                         )}
                                     </td>
-                                    <td className="px-3 py-1.5 text-xs text-[#5e3f3a]">
+                                    <td className="px-3 py-1.5 text-xs text-fg-muted">
                                         {[formatDateTime(r.uploadedAt), r.uploadedBy, formatBytes(r.sizeBytes), r.note].filter(Boolean).join(" · ")}
                                     </td>
                                     <td className="px-2 py-1 text-right">
@@ -374,11 +374,11 @@ export default function UsbAgentSettings({ canEdit, onPurged }: { canEdit: boole
                 submitLabel={t("common.delete")}
                 cancelLabel={t("common.cancel")}
             >
-                <label className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                     <input type="checkbox" checked={purgeUninstalled} onChange={(event) => setPurgeUninstalled(event.target.checked)} className="h-4 w-4 accent-[#e3000f]" />
                     {t("agents.purgeUninstalled")}
                 </label>
-                <label className="flex cursor-pointer flex-wrap items-center gap-2 text-sm text-[#191c1e]">
+                <label className="flex cursor-pointer flex-wrap items-center gap-2 text-sm text-fg">
                     <input type="checkbox" checked={purgeOffline} onChange={(event) => setPurgeOffline(event.target.checked)} className="h-4 w-4 accent-[#e3000f]" />
                     {t("agents.purgeOffline")}
                     <input
@@ -392,7 +392,7 @@ export default function UsbAgentSettings({ canEdit, onPurged }: { canEdit: boole
                     />
                     {t("agents.purgeOfflineDays")}
                 </label>
-                <p className="text-xs text-[#5e3f3a]">{t("agents.purgeNote")}</p>
+                <p className="text-xs text-fg-muted">{t("agents.purgeNote")}</p>
             </FormDialog>
 
             <ConfirmDialog

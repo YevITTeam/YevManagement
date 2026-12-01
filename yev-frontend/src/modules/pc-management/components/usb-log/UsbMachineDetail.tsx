@@ -28,7 +28,7 @@ interface UsbMachineDetailProps {
     backTab?: string;
 }
 
-const headerIconClassName = "flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#e0e3e5] bg-white text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]";
+const headerIconClassName = "flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-card text-fg-muted transition hover:bg-fill hover:text-fg";
 
 export default function UsbMachineDetail({ machineName, deviceId, agentId, backTab }: UsbMachineDetailProps) {
     const t = useTranslations("usbLog");
@@ -39,8 +39,8 @@ export default function UsbMachineDetail({ machineName, deviceId, agentId, backT
                     <ArrowLeft className="h-4 w-4" />
                 </Link>
                 <div className="min-w-0 flex-1">
-                    <p className="text-xs text-[#5e3f3a]">{t("machineDetail.title")}</p>
-                    <h1 className="break-all text-lg font-semibold leading-tight text-[#191c1e]">{machineName}</h1>
+                    <p className="text-xs text-fg-muted">{t("machineDetail.title")}</p>
+                    <h1 className="break-all text-lg font-semibold leading-tight text-fg">{machineName}</h1>
                 </div>
                 {deviceId && (
                     <Link
@@ -98,10 +98,10 @@ function UsbAgentLog({ machineName, agentId }: { machineName: string; agentId?: 
     };
 
     return (
-        <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-            <div className="flex items-center gap-2 border-b border-[#e0e3e5] px-3 py-2">
-                <History className="h-4 w-4 text-[#5e3f3a]" />
-                <h2 className="flex-1 text-sm font-semibold text-[#191c1e]">{t("agents.logTitle")}</h2>
+        <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+            <div className="flex items-center gap-2 border-b border-line px-3 py-2">
+                <History className="h-4 w-4 text-fg-muted" />
+                <h2 className="flex-1 text-sm font-semibold text-fg">{t("agents.logTitle")}</h2>
                 {canEdit && agentId && (
                     <IconButton icon={Trash2} label={t("agents.removeMachineAria", { machine: machineName })} size="sm" variant="danger" onClick={() => setDeleting(true)} />
                 )}
@@ -110,19 +110,19 @@ function UsbAgentLog({ machineName, agentId }: { machineName: string; agentId?: 
                 {events === null ? (
                     <Skeleton className="h-12 w-full max-w-xl" />
                 ) : events.length === 0 ? (
-                    <p className="py-1 text-sm text-[#8a8f94]">{t("agents.noEvents")}</p>
+                    <p className="py-1 text-sm text-fg-subtle">{t("agents.noEvents")}</p>
                 ) : (
-                    <ol className="divide-y divide-[#f1f5f9]">
+                    <ol className="divide-y divide-line-soft">
                         {events.map((ev, index) => (
                             <li key={index} className="flex flex-wrap items-center gap-x-3 gap-y-0.5 py-1.5 text-sm">
-                                <span className="w-32 shrink-0 whitespace-nowrap text-xs tabular-nums text-[#5e3f3a]">{formatDateTime(ev.occurredAt)}</span>
+                                <span className="w-32 shrink-0 whitespace-nowrap text-xs tabular-nums text-fg-muted">{formatDateTime(ev.occurredAt)}</span>
                                 <span className="w-36 shrink-0">
                                     <Badge variant={AGENT_EVENT_META[ev.eventType]?.variant ?? "neutral"}>
                                         {AGENT_EVENT_META[ev.eventType] ? t(`agentEvent.${AGENT_EVENT_META[ev.eventType].key}`) : ev.eventType}
                                     </Badge>
                                 </span>
-                                {ev.detail && <span className="break-all text-[#191c1e]">{ev.detail}</span>}
-                                {ev.actor && <span className="text-xs text-[#8a8f94]">{ev.actor}</span>}
+                                {ev.detail && <span className="break-all text-fg">{ev.detail}</span>}
+                                {ev.actor && <span className="text-xs text-fg-subtle">{ev.actor}</span>}
                             </li>
                         ))}
                     </ol>

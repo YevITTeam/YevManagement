@@ -98,15 +98,15 @@ const DOMAIN_ACCOUNT_REGEX = /^[^\\\s]+\\[^\\\s]+$/;
 const DOMAIN_ACCOUNT_HINT = "Nhập theo dạng DOMAIN\\username, vd YEV\\nam.nguyen";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-medium text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-medium text-fg-muted";
 const fieldClassName =
-    "h-9 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-9 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 const selectTriggerClassName = `${fieldClassName} pr-9`;
 // Borderless until hovered or focused, so the email list reads as a list rather than a stack of boxes.
 const ghostInputClassName =
-    "h-8 rounded-md border border-transparent bg-transparent px-2 text-[13px] text-[#191c1e] outline-none transition hover:border-[#e0e3e5] focus:border-[#e3000f] focus:bg-white focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed";
+    "h-8 rounded-md border border-transparent bg-transparent px-2 text-[13px] text-fg outline-none transition hover:border-line focus:border-brand focus:bg-card focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed";
 const linkButtonClassName =
-    "inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#e3000f] transition hover:text-[#b40009] disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-brand transition hover:text-[#b40009] dark:hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50";
 
 export default function DeviceForm({ isOpen, mode, initial, loading = false, onClose, onSubmit }: DeviceFormProps) {
     const [values, setValues] = useState<DeviceFormValues>(emptyValues);
@@ -420,23 +420,23 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
 
     return (
         <>
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={closeIfIdle} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="device-form-title"
-                className="z-60 flex max-h-full w-full max-w-5xl flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 flex max-h-full w-full max-w-5xl flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] px-6 py-4">
-                    <h3 id="device-form-title" className="text-lg font-semibold text-[#191c1e]">
+                <div className="flex items-center justify-between border-b border-line px-6 py-4">
+                    <h3 id="device-form-title" className="text-lg font-semibold text-fg">
                         {mode === "create" ? "Thêm thiết bị" : "Cập nhật thiết bị"}
                     </h3>
                     <button
                         type="button"
                         onClick={closeIfIdle}
-                        className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e]"
+                        className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill hover:text-fg"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
@@ -444,7 +444,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                 </div>
 
                 <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-                    <div className="min-h-0 flex-1 divide-y divide-[#f1f5f9] overflow-y-auto px-6 py-5">
+                    <div className="min-h-0 flex-1 divide-y divide-line-soft overflow-y-auto px-6 py-5">
                         <FormSection title="Thông tin chung">
                             <label className="block">
                                 <span className={fieldLabelClassName}>Mã thiết bị<RequiredMark /></span>
@@ -532,28 +532,28 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                 <span className={fieldLabelClassName}>Địa chỉ IP</span>
                                 {isLiquidationStatus ? (
                                     <div
-                                        className={`${fieldClassName} flex items-center bg-[#f8fafc] text-[#8a8f94]`}
+                                        className={`${fieldClassName} flex items-center bg-sunken text-fg-subtle`}
                                         title="Thiết bị Chờ thanh lý/Đã thanh lý không giữ địa chỉ IP — hệ thống tự gỡ để cấp cho thiết bị khác."
                                     >
                                         Tự gỡ khi thanh lý
                                     </div>
                                 ) : (
                                     <div
-                                        className={`flex min-h-9 w-full flex-wrap items-center gap-1 rounded-lg border bg-white py-1 pl-1.5 pr-1 transition ${
-                                            ipDropdownOpen ? "border-[#e3000f] ring-2 ring-[#ffe0e3]" : "border-[#e0e3e5]"
+                                        className={`flex min-h-9 w-full flex-wrap items-center gap-1 rounded-lg border bg-card py-1 pl-1.5 pr-1 transition ${
+                                            ipDropdownOpen ? "border-brand ring-2 ring-brand-ring" : "border-line"
                                         }`}
                                     >
                                         {selectedIps.map((ip) => (
                                             <span
                                                 key={ip.id}
-                                                className="inline-flex h-6 items-center gap-1 rounded-md bg-[#f2f4f6] pl-2 pr-0.5 text-xs font-medium tabular-nums text-[#191c1e]"
+                                                className="inline-flex h-6 items-center gap-1 rounded-md bg-fill pl-2 pr-0.5 text-xs font-medium tabular-nums text-fg"
                                             >
                                                 {ip.ipAddress}
                                                 <button
                                                     type="button"
                                                     onClick={() => !loading && handleRemoveIp(ip.id)}
                                                     disabled={loading}
-                                                    className="flex size-5 cursor-pointer items-center justify-center rounded text-[#5e3f3a] transition hover:bg-[#e6e9ec] hover:text-[#e3000f] disabled:cursor-not-allowed"
+                                                    className="flex size-5 cursor-pointer items-center justify-center rounded text-fg-muted transition hover:bg-fill-deep hover:text-brand disabled:cursor-not-allowed"
                                                     aria-label={`Gỡ IP ${ip.ipAddress}`}
                                                 >
                                                     <X size={12} />
@@ -566,7 +566,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                             disabled={loading}
                                             aria-label="Thêm địa chỉ IP"
                                             aria-expanded={ipDropdownOpen}
-                                            className="flex h-6 min-w-16 flex-1 cursor-pointer items-center justify-between gap-1 px-1 text-left text-sm text-[#8a8f94] disabled:cursor-not-allowed"
+                                            className="flex h-6 min-w-16 flex-1 cursor-pointer items-center justify-between gap-1 px-1 text-left text-sm text-fg-subtle disabled:cursor-not-allowed"
                                         >
                                             <span>{selectedIps.length === 0 ? "Chọn IP" : ""}</span>
                                             <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${ipDropdownOpen ? "rotate-180" : ""}`} />
@@ -575,20 +575,20 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                 )}
 
                                 {ipDropdownOpen && !isLiquidationStatus && (
-                                    <div className="absolute left-0 top-full z-70 mt-1 w-full overflow-hidden rounded-lg border border-[#e0e3e5] bg-white shadow-lg">
-                                        <div className="border-b border-[#f1f5f9] p-1.5">
-                                            <div className="flex items-center gap-1.5 rounded-md bg-[#f8fafc] px-2">
-                                                <Search className="h-3.5 w-3.5 shrink-0 text-[#8a8f94]" />
+                                    <div className="motion-safe:animate-pop-in absolute left-0 top-full z-70 mt-1 w-full overflow-hidden rounded-lg border border-line bg-card shadow-lg">
+                                        <div className="border-b border-line-soft p-1.5">
+                                            <div className="flex items-center gap-1.5 rounded-md bg-sunken px-2">
+                                                <Search className="h-3.5 w-3.5 shrink-0 text-fg-subtle" />
                                                 <input
                                                     value={ipSearch}
                                                     onChange={(event) => setIpSearch(event.target.value)}
                                                     placeholder="Tìm IP"
                                                     autoFocus
-                                                    className="h-7 w-full min-w-0 bg-transparent text-sm text-[#191c1e] outline-none"
+                                                    className="h-7 w-full min-w-0 bg-transparent text-sm text-fg outline-none"
                                                 />
                                             </div>
                                         </div>
-                                        <ul className="max-h-44 overflow-y-auto py-1 text-sm text-[#191c1e]">
+                                        <ul className="max-h-44 overflow-y-auto py-1 text-sm text-fg">
                                             {availableIps
                                                 .filter((ip) => !values.ipAddressIds.includes(ip.id))
                                                 .map((ip) => (
@@ -596,14 +596,14 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                                         <button
                                                             type="button"
                                                             onClick={() => handleAddIp({ id: ip.id, ipAddress: ip.ipAddress })}
-                                                            className="w-full cursor-pointer px-3 py-1.5 text-left tabular-nums transition hover:bg-[#fff4f2] hover:text-[#e3000f]"
+                                                            className="w-full cursor-pointer px-3 py-1.5 text-left tabular-nums transition hover:bg-brand-tint hover:text-brand"
                                                         >
                                                             {ip.ipAddress}
                                                         </button>
                                                     </li>
                                                 ))}
                                             {availableIps.filter((ip) => !values.ipAddressIds.includes(ip.id)).length === 0 && (
-                                                <li className="px-3 py-2 text-xs text-[#5e3f3a]">
+                                                <li className="px-3 py-2 text-xs text-fg-muted">
                                                     {(() => {
                                                         const trimmedSearch = ipSearch.trim();
                                                         const isFullIpFormat = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(trimmedSearch);
@@ -672,7 +672,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                         required
                                         className={fieldClassName.replace("w-full", "w-24")}
                                     />
-                                    <span className="text-xs text-[#8a8f94]">tháng</span>
+                                    <span className="text-xs text-fg-subtle">tháng</span>
                                 </span>
                             </label>
                         </FormSection>
@@ -738,13 +738,13 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                     </div>
                                 )}
 
-                                <ul className="divide-y divide-[#f1f5f9] rounded-lg border border-[#e0e3e5]">
+                                <ul className="divide-y divide-line-soft rounded-lg border border-line">
                                     {values.emails.map((item, index) => {
                                         const identityEmail = canSyncIdentity ? findIdentityEmail(item.email) : undefined;
                                         return (
                                             <li key={index} className="flex flex-wrap items-center gap-x-1 gap-y-1 px-1.5 py-1">
                                                 {identityEmail?.isPrimary ? (
-                                                    <span className="flex size-8 shrink-0 items-center justify-center text-[#e3000f]" title="Email chính">
+                                                    <span className="flex size-8 shrink-0 items-center justify-center text-brand" title="Email chính">
                                                         <Star className="h-4 w-4 fill-current" />
                                                     </span>
                                                 ) : identityEmail ? (
@@ -754,12 +754,12 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                                         disabled={loading || isSyncingIdentity}
                                                         title="Đặt làm email chính"
                                                         aria-label="Đặt làm email chính"
-                                                        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#c9cdd1] transition hover:bg-[#fff4f2] hover:text-[#e3000f] disabled:cursor-not-allowed"
+                                                        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-faint transition hover:bg-brand-tint hover:text-brand disabled:cursor-not-allowed"
                                                     >
                                                         <Star className="h-4 w-4" />
                                                     </button>
                                                 ) : (
-                                                    <span className="flex size-8 shrink-0 items-center justify-center text-[#c9cdd1]">
+                                                    <span className="flex size-8 shrink-0 items-center justify-center text-fg-faint">
                                                         <Mail className="h-4 w-4" />
                                                     </span>
                                                 )}
@@ -777,12 +777,12 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                                     placeholder="Ghi chú"
                                                     aria-label="Ghi chú email"
                                                     disabled={loading}
-                                                    className={`${ghostInputClassName} w-36 shrink-0 text-[#5e3f3a]`}
+                                                    className={`${ghostInputClassName} w-36 shrink-0 text-fg-muted`}
                                                 />
                                                 {canSyncIdentity &&
                                                     (identityEmail && currentOverview ? (
                                                         <span className="flex shrink-0 items-center gap-1">
-                                                            <Bell className="mx-1 h-3.5 w-3.5 text-[#8a8f94]" aria-label="Nhận thông báo" />
+                                                            <Bell className="mx-1 h-3.5 w-3.5 text-fg-subtle" aria-label="Nhận thông báo" />
                                                             {currentOverview.modules.map((module) => {
                                                                 const isAssigned = module.userEmailId === identityEmail.id;
                                                                 const isImplicitPrimary = module.userEmailId === null && identityEmail.isPrimary;
@@ -795,10 +795,10 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                                                                 ? `${module.moduleName}: đang gửi về email chính — chọn ở email khác để đổi`
                                                                                 : `${module.moduleName}: ${checked ? "gửi thông báo về email này" : "bấm để gửi thông báo về email này"}${module.isApplied ? "" : " (module chưa áp dụng)"}`
                                                                         }
-                                                                        className={`inline-flex h-7 items-center rounded-full border px-2.5 text-xs font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#ffe0e3] ${
+                                                                        className={`inline-flex h-7 items-center rounded-full border px-2.5 text-xs font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-ring ${
                                                                             checked
-                                                                                ? "border-[#e9bcb6] bg-[#fff4f2] text-[#e3000f]"
-                                                                                : "border-[#e0e3e5] text-[#8a8f94] hover:border-[#c9cdd1] hover:text-[#191c1e]"
+                                                                                ? "border-brand-line bg-brand-tint text-brand"
+                                                                                : "border-line text-fg-subtle hover:border-fg-faint hover:text-fg"
                                                                         } ${isImplicitPrimary ? "cursor-default" : "cursor-pointer"} ${module.isApplied ? "" : "opacity-60"}`}
                                                                     >
                                                                         <input
@@ -814,7 +814,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                                             })}
                                                         </span>
                                                     ) : isEmailOnIdentity(item.email) ? (
-                                                        <span className="flex size-8 shrink-0 items-center justify-center text-[#16a34a]" title="Đã có trên Identity">
+                                                        <span className="flex size-8 shrink-0 items-center justify-center text-[#16a34a] dark:text-ok" title="Đã có trên Identity">
                                                             <CheckCircle2 className="h-4 w-4" />
                                                         </span>
                                                     ) : (
@@ -823,7 +823,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                                             onClick={() => handleSyncEmails([item])}
                                                             disabled={loading || isSyncingIdentity || !hasValidDomainAccount || !EMAIL_REGEX.test(item.email.trim())}
                                                             title={hasValidDomainAccount ? "Thêm email này vào tài khoản trên Identity" : "Cần nhập Tài khoản domain hợp lệ trước"}
-                                                            className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-dashed border-[#c9cdd1] px-2.5 text-xs font-medium text-[#5e3f3a] transition hover:border-[#e3000f] hover:text-[#e3000f] disabled:cursor-not-allowed disabled:opacity-40"
+                                                            className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-dashed border-fg-faint px-2.5 text-xs font-medium text-fg-muted transition hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
                                                         >
                                                             <Link2 className="h-3 w-3" />
                                                             Đồng bộ
@@ -834,7 +834,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                                         type="button"
                                                         onClick={() => setPendingIdentityDelete({ id: identityEmail.id, email: identityEmail.email })}
                                                         disabled={loading || isSyncingIdentity}
-                                                        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#8a8f94] transition hover:bg-[#fff4f2] hover:text-[#930006] disabled:cursor-not-allowed disabled:opacity-50"
+                                                        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-subtle transition hover:bg-brand-tint hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
                                                         title="Xoá email khỏi Identity (không xoá khỏi thiết bị)"
                                                         aria-label="Xoá email khỏi Identity"
                                                     >
@@ -845,7 +845,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                                     type="button"
                                                     onClick={() => handleRemoveEmail(index)}
                                                     disabled={loading}
-                                                    className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#8a8f94] transition hover:bg-[#fff4f2] hover:text-[#930006] disabled:cursor-not-allowed disabled:opacity-50"
+                                                    className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-subtle transition hover:bg-brand-tint hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
                                                     title="Xoá email"
                                                     aria-label="Xoá email"
                                                 >
@@ -858,17 +858,17 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                     {canSyncIdentity &&
                                         currentOverview &&
                                         identityOnlyEmails.map((identityEmail) => (
-                                            <li key={`identity-${identityEmail.id}`} className="flex items-center gap-x-1 bg-[#f8fafc] px-1.5 py-1">
-                                                <span className="flex size-8 shrink-0 items-center justify-center text-[#c9cdd1]">
+                                            <li key={`identity-${identityEmail.id}`} className="flex items-center gap-x-1 bg-sunken px-1.5 py-1">
+                                                <span className="flex size-8 shrink-0 items-center justify-center text-fg-faint">
                                                     <Mail className="h-4 w-4" />
                                                 </span>
-                                                <span className="min-w-0 flex-1 truncate px-2 text-[13px] text-[#8a8f94]">{identityEmail.email}</span>
-                                                <span className="hidden shrink-0 text-xs text-[#8a8f94] sm:inline">Có trên Identity</span>
+                                                <span className="min-w-0 flex-1 truncate px-2 text-[13px] text-fg-subtle">{identityEmail.email}</span>
+                                                <span className="hidden shrink-0 text-xs text-fg-subtle sm:inline">Có trên Identity</span>
                                                 <button
                                                     type="button"
                                                     onClick={() => handlePullIdentityEmails([identityEmail.email])}
                                                     disabled={loading}
-                                                    className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold text-[#e3000f] transition hover:bg-[#fff4f2] disabled:cursor-not-allowed disabled:opacity-50"
+                                                    className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold text-brand transition hover:bg-brand-tint disabled:cursor-not-allowed disabled:opacity-50"
                                                 >
                                                     <Plus className="h-3.5 w-3.5" />
                                                     Thêm
@@ -877,7 +877,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                                     type="button"
                                                     onClick={() => setPendingIdentityDelete({ id: identityEmail.id, email: identityEmail.email })}
                                                     disabled={loading || isSyncingIdentity}
-                                                    className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#8a8f94] transition hover:bg-[#fff4f2] hover:text-[#930006] disabled:cursor-not-allowed disabled:opacity-50"
+                                                    className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-subtle transition hover:bg-brand-tint hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
                                                     title="Xoá email khỏi Identity"
                                                     aria-label="Xoá email khỏi Identity"
                                                 >
@@ -887,7 +887,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                         ))}
 
                                     <li className="flex items-center gap-x-1 px-1.5 py-1">
-                                        <span className="flex size-8 shrink-0 items-center justify-center text-[#8a8f94]">
+                                        <span className="flex size-8 shrink-0 items-center justify-center text-fg-subtle">
                                             <Plus className="h-4 w-4" />
                                         </span>
                                         <input
@@ -922,7 +922,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
 
                         <FormSection title="Tuỳ chọn" titleClassName="lg:pt-0">
                             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:col-span-2 lg:col-span-4">
-                                <label className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                                <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                                     <input
                                         type="checkbox"
                                         checked={values.isOutsourced}
@@ -932,7 +932,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                     />
                                     Thiết bị thuê ngoài
                                 </label>
-                                <label className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]">
+                                <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
                                     <input
                                         type="checkbox"
                                         checked={values.isUseUsb}
@@ -943,7 +943,7 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                     Sử dụng USB
                                 </label>
                                 <label
-                                    className="flex cursor-pointer items-center gap-2 text-sm text-[#191c1e]"
+                                    className="flex cursor-pointer items-center gap-2 text-sm text-fg"
                                     title="Thiết bị nằm trong phòng server, có dán mã QR và phải quét mỗi ngày"
                                 >
                                     <input
@@ -966,17 +966,17 @@ export default function DeviceForm({ isOpen, mode, initial, loading = false, onC
                                 disabled={loading}
                                 required
                                 rows={2}
-                                className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc] sm:col-span-2 lg:col-span-4"
+                                className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken sm:col-span-2 lg:col-span-4"
                             />
                         </FormSection>
                     </div>
 
-                    <div className="flex justify-end gap-3 border-t border-[#e0e3e5] px-6 py-3">
+                    <div className="flex justify-end gap-3 border-t border-line px-6 py-3">
                         <button
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             Huỷ
                         </button>
@@ -1024,7 +1024,7 @@ function FormSection({
 }) {
     return (
         <section className="grid gap-x-6 gap-y-3 py-5 first:pt-0 last:pb-0 lg:grid-cols-[8rem_1fr]">
-            <h4 className={`text-sm font-semibold text-[#191c1e] ${titleClassName}`}>
+            <h4 className={`text-sm font-semibold text-fg ${titleClassName}`}>
                 {title}
                 {required && <RequiredMark />}
             </h4>
@@ -1050,20 +1050,20 @@ function IdentityStatus({
 }) {
     if (!hasValidDomainAccount) {
         return (
-            <span className="text-xs text-[#8a8f94]" title="Nhập Tài khoản domain để đồng bộ email lên Identity">
+            <span className="text-xs text-fg-subtle" title="Nhập Tài khoản domain để đồng bộ email lên Identity">
                 Cần tài khoản domain
             </span>
         );
     }
-    if (!status) return <span className="text-xs text-[#8a8f94]">Đang kiểm tra...</span>;
+    if (!status) return <span className="text-xs text-fg-subtle">Đang kiểm tra...</span>;
     return status.userExists ? (
-        <span className="inline-flex items-center gap-1.5 text-xs text-[#5e3f3a]" title={`Tài khoản ${domainAccount} đã có trên Identity`}>
+        <span className="inline-flex items-center gap-1.5 text-xs text-fg-muted" title={`Tài khoản ${domainAccount} đã có trên Identity`}>
             <span className="size-1.5 rounded-full bg-emerald-500" />
             Identity · {status.emails.length} email
         </span>
     ) : (
         <span
-            className="inline-flex items-center gap-1.5 text-xs text-[#9a5b00]"
+            className="inline-flex items-center gap-1.5 text-xs text-warn"
             title={`Tài khoản ${domainAccount} sẽ được tạo trên Identity khi đồng bộ`}
         >
             <span className="size-1.5 rounded-full bg-amber-500" />

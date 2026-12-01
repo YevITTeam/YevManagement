@@ -141,74 +141,74 @@ export default function TransferDeviceDialog({ isOpen, oldDevice, initialNewDevi
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !isSaving && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="transfer-device-title"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div>
-                        <h3 id="transfer-device-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="transfer-device-title" className="text-lg font-semibold text-fg">
                             Chuyển máy
                         </h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">
+                        <p className="mt-1 text-xs text-fg-muted">
                             Chuyển IP và phần mềm từ <strong>{oldDevice.deviceCode}</strong> sang máy mới đã có sẵn trong hệ thống.
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={() => !isSaving && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
                     </button>
                 </div>
 
-                <div className="border-b border-[#e0e3e5] p-4">
-                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                <div className="border-b border-line p-4">
+                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                         Máy cũ
                     </span>
-                    <div className="rounded-lg border border-[#e0e3e5] bg-[#f8fafc] px-3 py-2 text-sm">
-                        <div className="font-semibold text-[#191c1e]">{oldDevice.deviceCode}</div>
-                        <div className="text-xs text-[#5e3f3a]">{oldDevice.deviceName}</div>
+                    <div className="rounded-lg border border-line bg-sunken px-3 py-2 text-sm">
+                        <div className="font-semibold text-fg">{oldDevice.deviceCode}</div>
+                        <div className="text-xs text-fg-muted">{oldDevice.deviceName}</div>
                     </div>
                 </div>
 
                 {suggestion && selectedDeviceId === suggestion.id && (
-                    <div className="border-b border-[#e9bcb6] bg-[#fff4f2] px-4 py-2.5 text-xs text-[#930006]">
+                    <div className="border-b border-brand-line bg-brand-tint px-4 py-2.5 text-xs text-danger">
                         Đã tự điền gợi ý từ lúc import Excel (cột &quot;MQL Cũ&quot;): <strong>{suggestion.deviceCode}</strong> — vẫn có thể đổi sang máy khác bên dưới.
                     </div>
                 )}
 
-                <div className="border-b border-[#e0e3e5] p-4">
-                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                <div className="border-b border-line p-4">
+                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                         Máy mới
                     </span>
 
                     {selectedDeviceId !== null && (
-                        <div className="mb-2 flex items-center justify-between gap-3 rounded-lg border border-[#bbf0cf] bg-[#f0fdf4] px-3 py-2">
+                        <div className="mb-2 flex items-center justify-between gap-3 rounded-lg border border-[#bbf0cf] dark:border-line bg-[#f0fdf4] dark:bg-ok-tint px-3 py-2">
                             <div className="min-w-0">
-                                <span className="block text-[10px] font-semibold uppercase tracking-[0.15em] text-[#16a34a]">
+                                <span className="block text-[10px] font-semibold uppercase tracking-[0.15em] text-[#16a34a] dark:text-ok">
                                     Đã chọn
                                 </span>
                                 {knownSelectedDevice ? (
                                     <div className="truncate text-sm">
-                                        <span className="font-semibold text-[#191c1e]">{knownSelectedDevice.deviceCode}</span>
-                                        <span className="text-[#5e3f3a]"> — {knownSelectedDevice.deviceName}</span>
+                                        <span className="font-semibold text-fg">{knownSelectedDevice.deviceCode}</span>
+                                        <span className="text-fg-muted"> — {knownSelectedDevice.deviceName}</span>
                                     </div>
                                 ) : (
-                                    <div className="text-sm text-[#5e3f3a]">Đang tải thông tin máy #{selectedDeviceId}...</div>
+                                    <div className="text-sm text-fg-muted">Đang tải thông tin máy #{selectedDeviceId}...</div>
                                 )}
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setSelectedDeviceId(null)}
-                                className="shrink-0 cursor-pointer text-xs font-semibold text-[#5e3f3a] transition hover:text-[#930006]"
+                                className="shrink-0 cursor-pointer text-xs font-semibold text-fg-muted transition hover:text-danger"
                             >
                                 Bỏ chọn
                             </button>
@@ -219,23 +219,23 @@ export default function TransferDeviceDialog({ isOpen, oldDevice, initialNewDevi
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
                         placeholder="Tìm theo mã thiết bị..."
-                        className="h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                        className="h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                     />
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-2">
                     {isLoading ? (
-                        <div className="px-4 py-8 text-center text-sm text-[#5e3f3a]">Đang tải...</div>
+                        <div className="px-4 py-8 text-center text-sm text-fg-muted">Đang tải...</div>
                     ) : candidates.length === 0 ? (
-                        <div className="px-4 py-8 text-center text-sm text-[#5e3f3a]">Không có thiết bị phù hợp.</div>
+                        <div className="px-4 py-8 text-center text-sm text-fg-muted">Không có thiết bị phù hợp.</div>
                     ) : (
                         candidates.map((device) => {
                             const checked = selectedDeviceId === device.id;
                             return (
                                 <label
                                     key={device.id}
-                                    className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-[#f8fafc] ${
-                                        checked ? "bg-[#fff4f2]" : ""
+                                    className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-sunken ${
+                                        checked ? "bg-brand-tint" : ""
                                     }`}
                                 >
                                     <input
@@ -246,18 +246,18 @@ export default function TransferDeviceDialog({ isOpen, oldDevice, initialNewDevi
                                         className="h-4 w-4 cursor-pointer accent-[#e3000f]"
                                     />
                                     <div className="min-w-0 flex-1">
-                                        <div className="text-sm font-semibold text-[#191c1e]">{device.deviceCode}</div>
-                                        <div className="truncate text-xs text-[#5e3f3a]">{device.deviceName}</div>
+                                        <div className="text-sm font-semibold text-fg">{device.deviceCode}</div>
+                                        <div className="truncate text-xs text-fg-muted">{device.deviceName}</div>
                                     </div>
-                                    <span className="shrink-0 text-xs text-[#5e3f3a]">{device.statusText}</span>
+                                    <span className="shrink-0 text-xs text-fg-muted">{device.statusText}</span>
                                 </label>
                             );
                         })
                     )}
                 </div>
 
-                <div className="border-t border-[#e0e3e5] p-4">
-                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
+                <div className="border-t border-line p-4">
+                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
                         Ghi chú
                     </span>
                     <textarea
@@ -265,16 +265,16 @@ export default function TransferDeviceDialog({ isOpen, oldDevice, initialNewDevi
                         onChange={(event) => setNote(event.target.value)}
                         rows={2}
                         placeholder="Lý do chuyển máy (tuỳ chọn)..."
-                        className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                        className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                     />
                 </div>
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={onClose}
                         disabled={isSaving}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         Huỷ
                     </button>

@@ -43,7 +43,7 @@ export default function ExportFilteredButton({ download, fallbackFileName }: Exp
             disabled={isExporting}
             title={t("exportFilteredHint")}
             aria-label={t("exportFilteredButton")}
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#e0e3e5] bg-white text-[#5e3f3a] transition hover:bg-[#f2f4f6] hover:text-[#191c1e] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line bg-card text-fg-muted transition hover:bg-fill hover:text-fg disabled:cursor-not-allowed disabled:opacity-40"
         >
             <Icon className={`h-4 w-4 ${isExporting ? "animate-spin" : ""}`} />
         </button>

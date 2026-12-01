@@ -43,7 +43,7 @@ export default function ResetLocalPasswordDialog({ user, onClose }: { user: User
             submitLabel={t("save")}
             cancelLabel={t("cancel")}
         >
-            <p className="text-sm font-semibold text-[#191c1e]">{user.fullName || user.userName}</p>
+            <p className="text-sm font-semibold text-fg">{user.fullName || user.userName}</p>
             <label className="block">
                 <span className={dialogLabelClassName}>{t("newPassword")}</span>
                 <input

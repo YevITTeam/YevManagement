@@ -180,7 +180,7 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
     }
 
     if (loadError || !batch) {
-        return <div className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{loadError}</div>;
+        return <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{loadError}</div>;
     }
 
     const isDone = processedResult || batch.status === 1;
@@ -202,8 +202,8 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
     return (
         <div className="mx-auto max-w-[1400px] space-y-4 px-4 py-5 md:px-6">
             <div>
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("titleWithId", { id: batch.id })}</h1>
-                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#5e3f3a]">
+                <h1 className="text-xl font-semibold text-fg">{t("titleWithId", { id: batch.id })}</h1>
+                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-muted">
                     <span>
                         {bilingualText(batch.scopeNameVn, batch.scopeNameJp)} — {t("batchDateLabel", { date: formatDate(batch.batchDate) })}
                     </span>
@@ -233,28 +233,28 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
             </div>
 
             {isDone ? (
-                <section className="rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+                <section className="rounded-xl border border-line bg-card shadow-sm">
                     <EmptyState icon={CheckCircle2} title={t("statusProcessed")} />
                 </section>
             ) : batch.otForms.length === 0 ? (
-                <section className="rounded-xl border border-[#e0e3e5] bg-white shadow-sm" title={t("noFormsLeftHint")}>
+                <section className="rounded-xl border border-line bg-card shadow-sm" title={t("noFormsLeftHint")}>
                     <EmptyState icon={Inbox} title={t("noFormsLeft")} />
                 </section>
             ) : (
                 <>
-                    <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
-                        <div className="flex flex-wrap items-center gap-2 border-b border-[#e0e3e5] bg-[#f8fafc] px-4 py-2.5 text-xs font-semibold text-[#5e3f3a]">
+                    <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+                        <div className="flex flex-wrap items-center gap-2 border-b border-line bg-sunken px-4 py-2.5 text-xs font-semibold text-fg-muted">
                             <span>{t("summaryForms", { count: batch.otForms.length })}</span>
-                            <span className="text-[#8a8f94]">·</span>
+                            <span className="text-fg-subtle">·</span>
                             <span>{t("summaryEmployees", { count: totalEmployees })}</span>
-                            <span className="text-[#8a8f94]">·</span>
+                            <span className="text-fg-subtle">·</span>
                             <span>{formatHours(totalHours)}</span>
                         </div>
 
                         <div className="relative overflow-x-auto">
                             <table className="min-w-full border-collapse text-left">
                                 <thead>
-                                    <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                                    <tr className="border-b border-line bg-sunken text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                         <th className="w-8 px-2 py-2" />
                                         <th className="px-3 py-2">{t("colForm")}</th>
                                         {showGroupCol && <th className="px-3 py-2">{t("colGroup")}</th>}
@@ -282,43 +282,43 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                                             <Fragment key={form.otFormId}>
                                                 <tr
                                                     onClick={() => toggleExpanded(form.otFormId)}
-                                                    className={`cursor-pointer border-b border-[#f1f5f9] transition ${
-                                                        isReject ? "bg-[#fff4f2] hover:bg-[#ffe9e6]" : "bg-white hover:bg-[#f8fafc]"
+                                                    className={`cursor-pointer border-b border-line-soft transition ${
+                                                        isReject ? "bg-brand-tint hover:bg-[#ffe9e6] dark:hover:bg-brand-ring" : "bg-card hover:bg-sunken"
                                                     }`}
                                                 >
-                                                    <td className="px-2 py-2.5 text-[#8a8f94]">
+                                                    <td className="px-2 py-2.5 text-fg-subtle">
                                                         <ChevronDown className={`h-4 w-4 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
                                                     </td>
-                                                    <td className="whitespace-nowrap px-3 py-2.5 text-sm font-semibold text-[#191c1e]">
+                                                    <td className="whitespace-nowrap px-3 py-2.5 text-sm font-semibold text-fg">
                                                         {t("formTitle", { id: form.otFormId })}
                                                     </td>
-                                                    {showGroupCol && <td className="px-3 py-2.5 text-sm text-[#191c1e]">{groups[formIndex] ?? "—"}</td>}
-                                                    <td className="px-3 py-2.5 text-sm text-[#191c1e]">
-                                                        <span className="mr-1.5 inline-flex rounded-md border border-[#e0e3e5] bg-white px-1.5 py-0.5 text-[11px] font-semibold text-[#5e3f3a]">
+                                                    {showGroupCol && <td className="px-3 py-2.5 text-sm text-fg">{groups[formIndex] ?? "—"}</td>}
+                                                    <td className="px-3 py-2.5 text-sm text-fg">
+                                                        <span className="mr-1.5 inline-flex rounded-md border border-line bg-card px-1.5 py-0.5 text-[11px] font-semibold text-fg-muted">
                                                             <OtCaseBadge code={form.otCaseCode} description={form.otCaseDescription} descriptionJp={form.otCaseDescriptionJp} />
                                                         </span>
                                                         {bilingualText(form.reasonNameVn, form.reasonNameJp)}
                                                     </td>
-                                                    <td className="whitespace-nowrap px-3 py-2.5 text-sm tabular-nums text-[#5e3f3a]">
+                                                    <td className="whitespace-nowrap px-3 py-2.5 text-sm tabular-nums text-fg-muted">
                                                         {showDateCol && `${formatDate(form.date)} · `}
                                                         {formatTime(form.startTime)}–{formatTime(form.endTime)}
                                                     </td>
-                                                    {showCreatorCol && <td className="px-3 py-2.5 text-sm text-[#5e3f3a]">{creators[formIndex]}</td>}
-                                                    <td className="whitespace-nowrap px-3 py-2.5 text-center text-sm text-[#191c1e]">
+                                                    {showCreatorCol && <td className="px-3 py-2.5 text-sm text-fg-muted">{creators[formIndex]}</td>}
+                                                    <td className="whitespace-nowrap px-3 py-2.5 text-center text-sm text-fg">
                                                         {t("employeeSummary", { count: isReject ? form.employees.length : included.length, total: form.employees.length })}
                                                     </td>
-                                                    <td className="whitespace-nowrap px-3 py-2.5 text-center text-sm tabular-nums text-[#191c1e]">
+                                                    <td className="whitespace-nowrap px-3 py-2.5 text-center text-sm tabular-nums text-fg">
                                                         {formatHours(isReject ? 0 : includedHours)}
                                                     </td>
                                                     <td className="px-3 py-2.5 text-center" onClick={(event) => event.stopPropagation()}>
-                                                        <div className="inline-flex overflow-hidden rounded-lg border border-[#e0e3e5]">
+                                                        <div className="inline-flex overflow-hidden rounded-lg border border-line">
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setDecision(form.otFormId, 0)}
                                                                 title={t("decisionApprove")}
                                                                 aria-pressed={!isReject}
                                                                 className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap px-2.5 py-1 text-xs! font-semibold! transition ${
-                                                                    !isReject ? "bg-emerald-50 text-emerald-700" : "bg-white text-[#8a8f94] hover:bg-[#f2f4f6]"
+                                                                    !isReject ? "bg-emerald-50 text-emerald-700" : "bg-card text-fg-subtle hover:bg-fill"
                                                                 }`}
                                                             >
                                                                 <Check className="h-3.5 w-3.5" />
@@ -332,8 +332,8 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                                                                 }}
                                                                 title={t("decisionReject")}
                                                                 aria-pressed={isReject}
-                                                                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap border-l border-[#e0e3e5] px-2.5 py-1 text-xs! font-semibold! transition ${
-                                                                    isReject ? "bg-[#fff4f2] text-[#930006]" : "bg-white text-[#8a8f94] hover:bg-[#f2f4f6]"
+                                                                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap border-l border-line px-2.5 py-1 text-xs! font-semibold! transition ${
+                                                                    isReject ? "bg-brand-tint text-danger" : "bg-card text-fg-subtle hover:bg-fill"
                                                                 }`}
                                                             >
                                                                 <X className="h-3.5 w-3.5" />
@@ -344,12 +344,12 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                                                 </tr>
 
                                                 {(isExpanded || isReject) && (
-                                                    <tr className="border-b border-[#e0e3e5] bg-[#f8fafc]">
+                                                    <tr className="border-b border-line bg-sunken">
                                                         <td colSpan={formColCount} className="p-0">
                                                             <div className="space-y-3 px-4 py-3">
                                                                 {form.subReason && (
-                                                                    <div className="text-xs text-[#5e3f3a]">
-                                                                        <span className="font-semibold text-[#191c1e]">{tDetail("subReasonLabel")}:</span> {form.subReason}
+                                                                    <div className="text-xs text-fg-muted">
+                                                                        <span className="font-semibold text-fg">{tDetail("subReasonLabel")}:</span> {form.subReason}
                                                                     </div>
                                                                 )}
 
@@ -368,11 +368,11 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                                                                         activeLabel={tDetail("yes")}
                                                                         inactiveLabel={tDetail("no")}
                                                                     />
-                                                                    {mealCounts && <span className="text-xs font-semibold text-[#191c1e]">{mealCounts}</span>}
+                                                                    {mealCounts && <span className="text-xs font-semibold text-fg">{mealCounts}</span>}
                                                                 </div>
 
                                                                 {form.processPart?.anotherSuggestionVn && (
-                                                                    <div className="flex items-start gap-2 rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-xs text-[#5e3f3a]">
+                                                                    <div className="flex items-start gap-2 rounded-lg border border-line bg-card px-3 py-2 text-xs text-fg-muted">
                                                                         <span
                                                                             role="img"
                                                                             title={tDetail("anotherSuggestionFieldLabel")}
@@ -387,14 +387,14 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
 
                                                                 {isReject && (
                                                                     <label className="block">
-                                                                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
-                                                                            {t("rejectReasonLabel")} <span className="text-[#930006]">*</span>
+                                                                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
+                                                                            {t("rejectReasonLabel")} <span className="text-danger">*</span>
                                                                         </span>
                                                                         <textarea
                                                                             value={state.rejectReason}
                                                                             onChange={(event) => setRejectReason(form.otFormId, event.target.value)}
                                                                             rows={2}
-                                                                            className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                                                                            className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                                                         />
                                                                     </label>
                                                                 )}
@@ -404,7 +404,7 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                                                                 <div className="relative overflow-x-auto">
                                                                     <table className="min-w-full border-collapse text-left">
                                                                         <thead>
-                                                                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                                                                            <tr className="border-b border-line bg-sunken text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                                                                 <th rowSpan={2} className="h-px p-0 align-bottom">
                                                                                     <label className="flex h-full cursor-pointer items-end px-3 py-1.5">
                                                                                         <input
@@ -424,11 +424,11 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                                                                                 <th rowSpan={2} className="px-3 py-1.5 align-bottom">{tDetail("colEmployee")}</th>
                                                                                 <th rowSpan={2} className="px-3 py-1.5 align-bottom">{t("colTime")}</th>
                                                                                 <th rowSpan={2} className="px-3 py-1.5 text-center align-bottom">{t("colHours")}</th>
-                                                                                <th colSpan={2} className="border-b border-[#e0e3e5] px-3 py-1.5 text-center">{tDetail("colAccumulation")}</th>
+                                                                                <th colSpan={2} className="border-b border-line px-3 py-1.5 text-center">{tDetail("colAccumulation")}</th>
                                                                                 <th rowSpan={2} className="px-3 py-1.5 text-center align-bottom">{tDetail("colMeal")}</th>
                                                                                 {hasNotes && <th rowSpan={2} className="px-3 py-1.5 align-bottom">{tDetail("colNote")}</th>}
                                                                             </tr>
-                                                                            <tr className="border-b border-[#e0e3e5] bg-[#f8fafc] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5e3f3a]">
+                                                                            <tr className="border-b border-line bg-sunken text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                                                                 <th className="px-3 py-1.5 text-center">{tDetail("colMonth")}</th>
                                                                                 <th className="px-3 py-1.5 text-center">{tDetail("colYear")}</th>
                                                                             </tr>
@@ -444,7 +444,7 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                                                                                             if ((event.target as HTMLElement).closest("input, button, select, textarea, a, label")) return;
                                                                                             toggleEmployee(form.otFormId, employee.employeeId);
                                                                                         }}
-                                                                                        className={`cursor-pointer border-b border-[#f1f5f9] bg-white even:bg-[#f2f4f7] hover:bg-[#e8ecf1] ${isExcluded ? "opacity-50" : ""}`}
+                                                                                        className={`cursor-pointer border-b border-line-soft bg-card even:bg-fill-alt hover:bg-hover ${isExcluded ? "opacity-50" : ""}`}
                                                                                     >
                                                                                         <td className="h-px p-0">
                                                                                             <label className="flex h-full cursor-pointer items-center px-3 py-1.5">
@@ -458,13 +458,13 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                                                                                             </label>
                                                                                         </td>
                                                                                         <td className="whitespace-nowrap px-3 py-1.5 text-sm">
-                                                                                            <span className="mr-2 tabular-nums text-[#5e3f3a]">{employee.employeeCode}</span>
-                                                                                            <span className="font-medium text-[#191c1e]">{employee.fullName}</span>
+                                                                                            <span className="mr-2 tabular-nums text-fg-muted">{employee.employeeCode}</span>
+                                                                                            <span className="font-medium text-fg">{employee.fullName}</span>
                                                                                         </td>
-                                                                                        <td className="px-3 py-1.5 text-sm text-[#5e3f3a]">
+                                                                                        <td className="px-3 py-1.5 text-sm text-fg-muted">
                                                                                             <TimeRange start={formatTime(employee.startTime)} end={formatTime(employee.endTime)} />
                                                                                         </td>
-                                                                                        <td className="px-3 py-1.5 text-center text-sm font-semibold tabular-nums text-[#191c1e]">
+                                                                                        <td className="px-3 py-1.5 text-center text-sm font-semibold tabular-nums text-fg">
                                                                                             {formatHours(employee.actualHours)}
                                                                                         </td>
                                                                                         <td className="whitespace-nowrap px-3 py-1.5 text-center text-sm">
@@ -488,7 +488,7 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                                                                                             </span>
                                                                                         </td>
                                                                                         {hasNotes && (
-                                                                                            <td className="px-3 py-1.5 text-sm text-[#5e3f3a]">{bilingualText(employee.noteVn, employee.noteJp)}</td>
+                                                                                            <td className="px-3 py-1.5 text-sm text-fg-muted">{bilingualText(employee.noteVn, employee.noteJp)}</td>
                                                                                         )}
                                                                                     </tr>
                                                                                 );
@@ -508,13 +508,13 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                         </div>
                     </section>
 
-                    <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e0e3e5] bg-white px-4 py-3 shadow-md">
+                    <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card px-4 py-3 shadow-md">
                         <div className="flex items-center gap-4 text-sm font-semibold tabular-nums">
                             <span title={t("decisionApprove")} className="inline-flex items-center gap-1 text-emerald-700">
                                 <Check className="h-4 w-4" aria-hidden />
                                 {approveCount}
                             </span>
-                            <span title={t("decisionReject")} className="inline-flex items-center gap-1 text-[#930006]">
+                            <span title={t("decisionReject")} className="inline-flex items-center gap-1 text-danger">
                                 <X className="h-4 w-4" aria-hidden />
                                 {rejectCount}
                             </span>
@@ -541,8 +541,8 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                 maxWidthClassName="max-w-lg"
             >
                 <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]">
-                        {t("secondaryPasswordLabel")} <span className="text-[#930006]">*</span>
+                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted">
+                        {t("secondaryPasswordLabel")} <span className="text-danger">*</span>
                     </span>
                     <input
                         type="password"
@@ -550,11 +550,11 @@ export default function OtFormBatchDetail({ token }: OtFormBatchDetailProps) {
                         onChange={(event) => setSecondaryPassword(event.target.value)}
                         disabled={isSubmitting}
                         autoComplete="off"
-                        className="w-full rounded-lg border border-[#e0e3e5] bg-white px-3 py-2 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]"
+                        className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken"
                     />
                 </label>
 
-                {actionError && <p className="rounded-lg border border-[#e9bcb6] bg-[#fff4f2] px-4 py-3 text-sm text-[#930006]">{actionError}</p>}
+                {actionError && <p className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{actionError}</p>}
             </FormDialog>
         </div>
     );

@@ -17,9 +17,9 @@ interface CloneFormDefinitionDialogProps {
     onSubmit: (values: CloneFormDefinitionValues) => void | Promise<void>;
 }
 
-const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a]";
+const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted";
 const fieldClassName =
-    "h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3] disabled:cursor-not-allowed disabled:bg-[#f8fafc]";
+    "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
 // Clone only takes new Code/Names; category, prefix and route condition are inherited from the source.
 export default function CloneFormDefinitionDialog({ sourceNameVn, loading = false, onClose, onSubmit }: CloneFormDefinitionDialogProps) {
@@ -36,7 +36,7 @@ export default function CloneFormDefinitionDialog({ sourceNameVn, loading = fals
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !loading && onClose()} />
 
             <form
@@ -44,19 +44,19 @@ export default function CloneFormDefinitionDialog({ sourceNameVn, loading = fals
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="clone-form-definition-title"
-                className="z-60 mx-4 w-full max-w-md rounded-xl border border-[#e0e3e5] bg-white p-6 shadow-xl"
+                className="z-60 mx-4 w-full max-w-md rounded-xl border border-line bg-card p-6 shadow-xl"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-[#e0e3e5] pb-4">
+                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
                     <div>
-                        <h3 id="clone-form-definition-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="clone-form-definition-title" className="text-lg font-semibold text-fg">
                             {t("cloneTitle")}
                         </h3>
-                        <p className="mt-1 text-sm text-[#5e3f3a]">{t("cloneFrom", { name: sourceNameVn })}</p>
+                        <p className="mt-1 text-sm text-fg-muted">{t("cloneFrom", { name: sourceNameVn })}</p>
                     </div>
                     <button
                         type="button"
                         onClick={() => !loading && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label={tCommon("close")}
                     >
                         <X className="h-5 w-5" />
@@ -78,12 +78,12 @@ export default function CloneFormDefinitionDialog({ sourceNameVn, loading = fals
                     </div>
                 </div>
 
-                <div className="mt-6 flex justify-end gap-3 border-t border-[#e0e3e5] pt-4">
+                <div className="mt-6 flex justify-end gap-3 border-t border-line pt-4">
                     <button
                         type="button"
                         onClick={onClose}
                         disabled={loading}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {tCommon("cancel")}
                     </button>

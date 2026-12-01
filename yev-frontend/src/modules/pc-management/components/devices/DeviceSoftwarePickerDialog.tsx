@@ -138,45 +138,45 @@ export default function DeviceSoftwarePickerDialog({ isOpen, deviceId, onClose, 
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center motion-safe:dialog-in">
             <div className="fixed inset-0 bg-black/40" onClick={() => !isSaving && onClose()} />
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="software-picker-title"
-                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border border-[#e0e3e5] bg-white shadow-xl"
+                className="z-60 mx-4 flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border border-line bg-card shadow-xl"
             >
-                <div className="flex items-center justify-between border-b border-[#e0e3e5] p-6 pb-4">
+                <div className="flex items-center justify-between border-b border-line p-6 pb-4">
                     <div>
-                        <h3 id="software-picker-title" className="text-lg font-semibold text-[#191c1e]">
+                        <h3 id="software-picker-title" className="text-lg font-semibold text-fg">
                             Cập nhật phần mềm
                         </h3>
-                        <p className="mt-1 text-xs text-[#5e3f3a]">Tick chọn phần mềm cần cài trên thiết bị.</p>
+                        <p className="mt-1 text-xs text-fg-muted">Tick chọn phần mềm cần cài trên thiết bị.</p>
                     </div>
                     <button
                         type="button"
                         onClick={() => !isSaving && onClose()}
-                        className="cursor-pointer text-[#5e3f3a] transition hover:text-[#191c1e]"
+                        className="cursor-pointer text-fg-muted transition hover:text-fg"
                         aria-label="Đóng"
                     >
                         <X className="h-5 w-5" />
                     </button>
                 </div>
 
-                <div className="border-b border-[#e0e3e5] p-4">
+                <div className="border-b border-line p-4">
                     <input
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
                         placeholder="Tìm theo mã hoặc tên phần mềm..."
-                        className="h-10 w-full rounded-lg border border-[#e0e3e5] bg-white px-3 text-sm text-[#191c1e] outline-none transition focus:border-[#e3000f] focus:ring-2 focus:ring-[#ffe0e3]"
+                        className="h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                     />
                     <div className="mt-3 flex items-center justify-between">
-                        <span className="text-xs text-[#5e3f3a]">Đã chọn {selectedIds.size} phần mềm</span>
+                        <span className="text-xs text-fg-muted">Đã chọn {selectedIds.size} phần mềm</span>
                         <button
                             type="button"
                             onClick={togglePrioritySort}
-                            className="cursor-pointer inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#5e3f3a] transition hover:text-[#191c1e]"
+                            className="cursor-pointer inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.15em] text-fg-muted transition hover:text-fg"
                             title="Sắp xếp theo mức độ ưu tiên"
                         >
                             Ưu tiên
@@ -188,15 +188,15 @@ export default function DeviceSoftwarePickerDialog({ isOpen, deviceId, onClose, 
 
                 <div className="flex-1 overflow-y-auto p-2">
                     {isLoading ? (
-                        <div className="px-4 py-8 text-center text-sm text-[#5e3f3a]">Đang tải...</div>
+                        <div className="px-4 py-8 text-center text-sm text-fg-muted">Đang tải...</div>
                     ) : filteredItems.length === 0 ? (
-                        <div className="px-4 py-8 text-center text-sm text-[#5e3f3a]">Không có phần mềm phù hợp.</div>
+                        <div className="px-4 py-8 text-center text-sm text-fg-muted">Không có phần mềm phù hợp.</div>
                     ) : (
                         filteredItems.map((item) => {
                             const checked = selectedIds.has(item.softwareId);
                             const isNewlyTicked = checked && !originalSelectedIds.has(item.softwareId);
                             return (
-                                <div key={item.softwareId} className={`rounded-lg px-3 py-2.5 transition ${checked ? "bg-[#fff4f2]" : ""}`}>
+                                <div key={item.softwareId} className={`rounded-lg px-3 py-2.5 transition ${checked ? "bg-brand-tint" : ""}`}>
                                     <label className="flex cursor-pointer items-center gap-3">
                                         <input
                                             type="checkbox"
@@ -205,10 +205,10 @@ export default function DeviceSoftwarePickerDialog({ isOpen, deviceId, onClose, 
                                             className="h-4 w-4 cursor-pointer accent-[#e3000f]"
                                         />
                                         <div className="min-w-0 flex-1">
-                                            <div className="text-sm font-semibold text-[#191c1e]">{item.softwareName}</div>
-                                            <div className="truncate text-xs text-[#5e3f3a]">{item.softwareCode}</div>
+                                            <div className="text-sm font-semibold text-fg">{item.softwareName}</div>
+                                            <div className="truncate text-xs text-fg-muted">{item.softwareCode}</div>
                                         </div>
-                                        <span className="shrink-0 text-xs text-[#5e3f3a]">
+                                        <span className="shrink-0 text-xs text-fg-muted">
                                             Ưu tiên: {item.softwarePriority ?? "—"}
                                         </span>
                                     </label>
@@ -218,13 +218,13 @@ export default function DeviceSoftwarePickerDialog({ isOpen, deviceId, onClose, 
                                                 value={newItemDetails[item.softwareId]?.licenseKey ?? ""}
                                                 onChange={(event) => updateNewItemDetail(item.softwareId, "licenseKey", event.target.value)}
                                                 placeholder="License key (tuỳ chọn)"
-                                                className="h-9 rounded-lg border border-[#e0e3e5] bg-white px-2 text-xs text-[#191c1e] outline-none focus:border-[#e3000f]"
+                                                className="h-9 rounded-lg border border-line bg-card px-2 text-xs text-fg outline-none focus:border-brand"
                                             />
                                             <input
                                                 type="date"
                                                 value={newItemDetails[item.softwareId]?.installDate ?? ""}
                                                 onChange={(event) => updateNewItemDetail(item.softwareId, "installDate", event.target.value)}
-                                                className="h-9 rounded-lg border border-[#e0e3e5] bg-white px-2 text-xs text-[#191c1e] outline-none focus:border-[#e3000f]"
+                                                className="h-9 rounded-lg border border-line bg-card px-2 text-xs text-fg outline-none focus:border-brand"
                                             />
                                         </div>
                                     )}
@@ -234,12 +234,12 @@ export default function DeviceSoftwarePickerDialog({ isOpen, deviceId, onClose, 
                     )}
                 </div>
 
-                <div className="flex justify-end gap-3 border-t border-[#e0e3e5] p-4">
+                <div className="flex justify-end gap-3 border-t border-line p-4">
                     <button
                         type="button"
                         onClick={onClose}
                         disabled={isSaving}
-                        className="cursor-pointer rounded-lg border border-[#e0e3e5] bg-white px-4 py-2 text-sm font-semibold text-[#191c1e] transition hover:bg-[#f2f4f6] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         Huỷ
                     </button>

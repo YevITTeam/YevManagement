@@ -8,6 +8,7 @@ import { FieldDataType } from "@/modules/workflow/types/form-field.dto";
 import type { FormFieldConditionDto } from "@/modules/workflow/types/form-field-condition.dto";
 import type { JsonValue } from "@/modules/workflow/types/workflow-request.dto";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 import { parseOptions, inputClassName, evaluateFlags, toDateTimeLocalValue } from "./DynamicFormRenderer";
 
 interface DocumentFormRendererProps {
@@ -133,34 +134,28 @@ export default function DocumentFormRenderer({
             case FieldDataType.Dropdown: {
                 const opts = parseOptions(field.optionsJson);
                 if (opts.length === 0 && field.formDataSourceId) {
-                    return <span className="text-xs italic text-[#8a8f94]">{t("dynamicSourceNotSupported")}</span>;
+                    return <span className="text-xs italic text-fg-subtle">{t("dynamicSourceNotSupported")}</span>;
                 }
                 return (
                     <span className={`${wrapperClassName} min-w-[10rem]`}>
-                        <select
+                        <StyledSelect
+                            options={[{ value: "", label: t("selectPlaceholder") }, ...opts]}
                             value={typeof raw === "string" ? raw : ""}
-                            onChange={(e) => setValue(field.fieldKey, e.target.value === "" ? null : e.target.value)}
+                            onChange={(v) => setValue(field.fieldKey, v === "" ? null : v)}
                             disabled={isDisabled}
-                            className={inputClassName}
-                        >
-                            <option value="">{t("selectPlaceholder")}</option>
-                            {opts.map((o) => (
-                                <option key={o.value} value={o.value}>
-                                    {o.label}
-                                </option>
-                            ))}
-                        </select>
+                            ariaLabel={field.labelVn}
+                        />
                     </span>
                 );
             }
 
             case FieldDataType.Radio: {
                 const opts = parseOptions(field.optionsJson);
-                if (opts.length === 0) return <span className="text-xs italic text-[#8a8f94]">{t("dynamicSourceNotSupported")}</span>;
+                if (opts.length === 0) return <span className="text-xs italic text-fg-subtle">{t("dynamicSourceNotSupported")}</span>;
                 return (
                     <span className={`${wrapperClassName} flex flex-wrap items-center gap-x-3 gap-y-1`}>
                         {opts.map((o) => (
-                            <label key={o.value} className="flex cursor-pointer items-center gap-1 text-sm text-[#191c1e]">
+                            <label key={o.value} className="flex cursor-pointer items-center gap-1 text-sm text-fg">
                                 <input
                                     type="radio"
                                     name={field.fieldKey}
@@ -178,11 +173,11 @@ export default function DocumentFormRenderer({
             case FieldDataType.MultiSelect: {
                 const opts = parseOptions(field.optionsJson);
                 const selected = Array.isArray(raw) ? (raw as JsonValue[]).map(String) : [];
-                if (opts.length === 0) return <span className="text-xs italic text-[#8a8f94]">{t("dynamicSourceNotSupported")}</span>;
+                if (opts.length === 0) return <span className="text-xs italic text-fg-subtle">{t("dynamicSourceNotSupported")}</span>;
                 return (
                     <span className={`${wrapperClassName} flex flex-wrap items-center gap-x-3 gap-y-1`}>
                         {opts.map((o) => (
-                            <label key={o.value} className="flex cursor-pointer items-center gap-1 text-sm text-[#191c1e]">
+                            <label key={o.value} className="flex cursor-pointer items-center gap-1 text-sm text-fg">
                                 <input
                                     type="checkbox"
                                     checked={selected.includes(o.value)}
@@ -259,5 +254,5 @@ export default function DocumentFormRenderer({
         },
     };
 
-    return <div className="workflow-document-canvas overflow-x-auto text-sm text-[#191c1e]">{parse(layoutHtml, parserOptions)}</div>;
+    return <div className="light workflow-document-canvas overflow-x-auto bg-card text-sm text-fg">{parse(layoutHtml, parserOptions)}</div>;
 }

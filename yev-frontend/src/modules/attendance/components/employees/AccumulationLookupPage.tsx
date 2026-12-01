@@ -59,10 +59,10 @@ export default function AccumulationLookupPage() {
     return (
         <div className="space-y-4">
             <div>
-                <h1 className="text-xl font-semibold text-[#191c1e]">{t("pageTitle")}</h1>
+                <h1 className="text-xl font-semibold text-fg">{t("pageTitle")}</h1>
             </div>
 
-            <section className="overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <ListToolbar>
                     <SearchField value={keyword} onChange={setKeyword} onEnter={handleSearch} placeholder={t("searchPlaceholder")} wide />
                     <IconButton icon={Search} label={tCommon("search")} onClick={handleSearch} disabled={isLoading} variant="primary" />
@@ -84,13 +84,13 @@ export default function AccumulationLookupPage() {
                             <TableStatusRows loading={isLoading} empty={employees.length === 0} columns={4} emptyText={t("noEmployees")} />
                             {employees.map((employee) => (
                                 <tr key={employee.id} onClick={() => setSelectedEmployee(employee)} className={`${rowClassName} cursor-pointer`}>
-                                    <td className="px-3 py-2 font-semibold text-[#191c1e]">{employee.code}</td>
-                                    <td className="px-3 py-2 text-[#5e3f3a]">
+                                    <td className="px-3 py-2 font-semibold text-fg">{employee.code}</td>
+                                    <td className="px-3 py-2 text-fg-muted">
                                         {employee.lastName} {employee.firstName}
                                     </td>
-                                    <td className="px-3 py-2 text-[#5e3f3a]">
+                                    <td className="px-3 py-2 text-fg-muted">
                                         {employee.groupNameVn ?? employee.departmentNameVn ?? (
-                                            <span className="text-xs italic text-[#8a8f94]">{t("orgUnitCompanyWide")}</span>
+                                            <span className="text-xs italic text-fg-subtle">{t("orgUnitCompanyWide")}</span>
                                         )}
                                     </td>
                                     <td className="px-3 py-1 text-right">
