@@ -101,12 +101,17 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
         normalizedQuery === ""
             ? sorted
             : sorted.filter((o) => (o.searchText ?? o.label.toLowerCase()).includes(normalizedQuery));
+    // Picked options lead the list, snapshotted on open so a row doesn't jump away when ticked.
+    const [pinned, setPinned] = useState<number[]>([]);
+    const listed = [...filtered.filter((o) => pinned.includes(o.value)), ...filtered.filter((o) => !pinned.includes(o.value))];
+    const pinnedShown = listed.filter((o) => pinned.includes(o.value)).length;
     const selectedOptions = sorted.filter((o) => values.includes(o.value));
     const allSelected = options.length > 1 && selectedOptions.length === options.length;
 
     function open() {
         if (disabled) return;
         setPanelPosition(computePosition());
+        setPinned(values);
         setIsOpen(true);
         setQuery("");
         setTimeout(() => inputRef.current?.focus(), 0);
@@ -142,9 +147,15 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                         {values.length === 0 || (compact && allSelected)
                             ? placeholder
                             : compact
-                              ? selectedOptions.map((opt) => opt.label).join(", ")
+                              ? (selectedOptions[0]?.label ?? "")
                               : t("selectedCount", { count: values.length })}
                     </span>
+                    {/* A cut-off comma list hides how many are picked; the full list stays in title. */}
+                    {compact && !allSelected && selectedOptions.length > 1 && (
+                        <span className="ml-1.5 shrink-0 rounded-full bg-fill px-1.5 text-xs font-semibold text-fg-muted">
+                            +{selectedOptions.length - 1}
+                        </span>
+                    )}
                     <ChevronDown
                         className={`pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
                     />
@@ -163,7 +174,7 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                                 width: panelPosition.width,
                                 maxHeight: panelPosition.maxHeight,
                             }}
-                            className="z-[100] flex flex-col overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-lg"
+                            className="motion-safe:animate-pop-in z-[100] flex flex-col overflow-hidden rounded-xl border border-line bg-card shadow-lg"
                         >
                             <div className="shrink-0 border-b border-line-soft p-2">
                                 <input
@@ -191,12 +202,13 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                                 </button>
                             )}
 
-                            <ul id={listboxId} role="listbox" aria-multiselectable="true" className="flex-1 overflow-y-auto">
+                            <ul id={listboxId} role="listbox" aria-multiselectable="true" className="flex-1 overflow-y-auto [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin] dark:[scrollbar-color:var(--fg-faint)_transparent]">
                                 {filtered.length === 0 ? (
                                     <li className="px-3 py-4 text-center text-sm text-fg-subtle">{t("noResults")}</li>
                                 ) : (
-                                    filtered.slice(0, maxVisible).map((opt) => {
+                                    listed.slice(0, maxVisible).map((opt, index) => {
                                         const isSelected = values.includes(opt.value);
+                                        const startsRest = index === pinnedShown && pinnedShown > 0;
                                         return (
                                             <li
                                                 key={opt.value}
@@ -206,7 +218,9 @@ export function MultiSelect({ options, values, onChange, placeholder = "", ariaL
                                                     e.preventDefault();
                                                     toggle(opt.value);
                                                 }}
-                                                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm text-[#191c1e] transition-colors hover:bg-[#f2f4f6]"
+                                                className={`flex cursor-pointer items-center gap-2 px-3 py-2 text-sm text-fg transition-colors hover:bg-fill ${
+                                                    startsRest ? "border-t border-line" : ""
+                                                }`}
                                             >
                                                 <span
                                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${

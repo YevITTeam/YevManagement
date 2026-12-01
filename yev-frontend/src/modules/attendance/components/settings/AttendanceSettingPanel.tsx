@@ -298,24 +298,48 @@ const AttendanceSettingPanel = forwardRef<ListHandle, ListToolbarProps>(function
                             <TimePicker24h value={toTimeInputValue(values.generalAffairsSendTime)} onChange={setTime("generalAffairsSendTime")} disabled={isSaving} />
                         </Row>
                         <Row label={t("fieldGeneralAffairsWorkshop")}>
-                            <StyledSelect
-                                value={selectedGaWorkshopId}
-                                onChange={setGaWorkshopId}
-                                options={gaWorkshops.map((w) => ({
-                                    value: w.workshopId,
-                                    label: w.missing > 0 ? t("generalAffairsWorkshopMissing", { workshop: w.workshopName, count: w.missing }) : w.workshopName,
-                                }))}
-                                triggerClassName={`${fieldClassName} w-56 pr-8`}
-                            />
+                            <div role="radiogroup" aria-label={t("fieldGeneralAffairsWorkshop")} className="inline-flex rounded-lg border border-line bg-fill p-0.5">
+                                {gaWorkshops.map((w) => (
+                                    <button
+                                        key={w.workshopId}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={selectedGaWorkshopId === w.workshopId}
+                                        onClick={() => setGaWorkshopId(w.workshopId)}
+                                        className={`inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-semibold transition ${
+                                            selectedGaWorkshopId === w.workshopId ? "bg-card text-brand shadow-sm" : "text-fg-muted hover:text-fg"
+                                        }`}
+                                    >
+                                        {w.workshopName}
+                                        {w.missing > 0 && (
+                                            <span title={t("generalAffairsWorkshopMissing", { count: w.missing })} className="rounded-full bg-warn-tint px-1.5 text-xs text-warn">
+                                                {w.missing}
+                                            </span>
+                                        )}
+                                    </button>
+                                ))}
+                            </div>
                         </Row>
                         {values.generalAffairsRecipients
                             .filter((item) => item.workshopId === selectedGaWorkshopId)
                             .map((recipient) => (
-                                <Row key={recipient.departmentId} label={recipient.departmentName} hint={t("fieldGeneralAffairsEmailsHint")} muted>
+                                <Row
+                                    key={recipient.departmentId}
+                                    label={
+                                        <span className="inline-flex items-center gap-2">
+                                            {/* A dot instead of a repeated placeholder: mail for this department is held until filled. */}
+                                            {!recipient.emails?.trim() && (
+                                                <span title={t("fieldGeneralAffairsEmailsPlaceholder")} className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9a5b00] dark:bg-warn" />
+                                            )}
+                                            {recipient.departmentName}
+                                        </span>
+                                    }
+                                    hint={t("fieldGeneralAffairsEmailsHint")}
+                                    muted
+                                >
                                     <input
                                         value={recipient.emails ?? ""}
                                         onChange={(event) => setRecipientEmails(recipient.workshopId, recipient.departmentId, event.target.value)}
-                                        placeholder={t("fieldGeneralAffairsEmailsPlaceholder")}
                                         aria-label={recipient.departmentName}
                                         disabled={isSaving}
                                         className={`${fieldClassName} w-72 max-w-full`}
@@ -505,7 +529,7 @@ function Panel({
 }
 
 // Label left, control right; a field hint rides the label as a tooltip.
-function Row({ label, hint, muted, children }: { label: string; hint?: string; muted?: boolean; children: React.ReactNode }) {
+function Row({ label, hint, muted, children }: { label: React.ReactNode; hint?: string; muted?: boolean; children: React.ReactNode }) {
     return (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2">
             <span

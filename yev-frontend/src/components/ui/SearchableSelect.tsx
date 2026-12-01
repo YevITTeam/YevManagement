@@ -172,7 +172,7 @@ export function SearchableSelect({ options, value, onChange, placeholder = "", a
                             width: panelPosition.width,
                             maxHeight: panelPosition.maxHeight,
                         }}
-                        className="z-[100] flex flex-col overflow-hidden rounded-xl border border-[#e0e3e5] bg-white shadow-lg"
+                        className="motion-safe:animate-pop-in z-[100] flex flex-col overflow-hidden rounded-xl border border-line bg-card shadow-lg"
                     >
                         <div className="shrink-0 border-b border-line-soft p-2">
                             <input
@@ -197,7 +197,7 @@ export function SearchableSelect({ options, value, onChange, placeholder = "", a
                             </button>
                         )}
 
-                        <ul id={listboxId} role="listbox" className="flex-1 overflow-y-auto">
+                        <ul id={listboxId} role="listbox" className="flex-1 overflow-y-auto [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin] dark:[scrollbar-color:var(--fg-faint)_transparent]">
                             {filtered.length === 0 ? (
                                 <li className="px-3 py-4 text-center text-sm text-fg-subtle">
                                     Không tìm thấy kết quả
