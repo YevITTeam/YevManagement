@@ -5,6 +5,8 @@ export interface GroupLineDto {
     lineCode?: string | null;
     teamCode?: string | null;
     shiftTeamCode?: string | null;
+    // Working members on the pair; only GroupApi.getAllGroups fills it.
+    employeeCount?: number | null;
 }
 
 export interface GroupDto {

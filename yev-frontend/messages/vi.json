@@ -719,7 +719,8 @@
       "tabProductionLines": "Line",
       "tabProductionTeams": "Team",
       "tabProductionShiftTeams": "Nhóm ca",
-      "tabProductionTasks": "Công việc"
+      "tabProductionTasks": "Công việc",
+      "tabOrgChart": "Sơ đồ"
     },
     "AttendanceSetting": {
       "loadError": "Không thể tải cấu hình chấm công.",
@@ -1451,6 +1452,40 @@
       "connectError": "Không gọi được trợ lý AI (quyền hoặc kết nối).",
       "emptyAnswer": "AI không trả về nội dung nào cho câu hỏi này.",
       "copyError": "Không thể sao chép nội dung."
+    },
+    "OrgChart": {
+      "workshop": "Xưởng",
+      "searchPlaceholder": "Tìm Bộ phận, Nhóm, Line…",
+      "clearSearch": "Xoá tìm kiếm",
+      "viewOrganization": "Theo tổ chức",
+      "viewProduction": "Theo dây chuyền",
+      "expandAll": "Mở hết",
+      "collapseAll": "Thu gọn",
+      "noTeam": "Chưa có Team",
+      "peopleTitle": "{count} người đang làm",
+      "dragHandle": "Kéo để chuyển",
+      "addGroup": "Thêm Nhóm",
+      "editGroup": "Sửa Nhóm",
+      "editLine": "Sửa Line",
+      "editTeam": "Sửa Team",
+      "moveGroupTitle": "Chuyển Nhóm",
+      "moveGroupMessage": "Chuyển Nhóm {group} ({count} người) sang Bộ phận {department}? Nhóm chưa có cây duyệt riêng sẽ duyệt theo cây của Bộ phận mới; đơn đã lập giữ nguyên.",
+      "movePairTitle": "Chuyển Line × Ca",
+      "movePairMessage": "Chuyển {pair} ({count} người) từ Nhóm {from} sang Nhóm {to}?",
+      "movePairRetire": "Nhóm {from} không còn Line × Ca nào nên mọi người còn lại cũng chuyển sang và Nhóm {from} bị xoá.",
+      "moveLineTitle": "Chuyển Line",
+      "moveLineMessage": "Chuyển Line {line} ({count} người) sang Team {team}? Team của nhân viên trên Line đổi theo.",
+      "moveApprove": "Chuyển",
+      "moveSuccess": "Đã chuyển.",
+      "moveError": "Không chuyển được.",
+      "groupClash": "Bộ phận {department} đã có {pairs}. Chuyển hoặc gộp cặp đó trước.",
+      "saveSuccess": "Đã lưu.",
+      "saveError": "Lưu thất bại.",
+      "loadError": "Không tải được sơ đồ.",
+      "noData": "Chưa có dữ liệu",
+      "noSearchResult": "Không tìm thấy",
+      "statsOrg": "{branches} Bộ phận · {cards} Nhóm · {people} người",
+      "statsLine": "{branches} Team · {cards} Line · {people} người"
     }
   },
   "Home": {

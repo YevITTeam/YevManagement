@@ -719,7 +719,8 @@
       "tabProductionLines": "Line",
       "tabProductionTeams": "Team",
       "tabProductionShiftTeams": "シフトグループ",
-      "tabProductionTasks": "作業"
+      "tabProductionTasks": "作業",
+      "tabOrgChart": "組織図"
     },
     "AttendanceSetting": {
       "loadError": "勤怠設定を読み込めませんでした。",
@@ -1451,6 +1452,40 @@
       "connectError": "AIアシスタントに接続できません（権限または接続）。",
       "emptyAnswer": "この質問に対するAIの回答がありません。",
       "copyError": "コピーできませんでした。"
+    },
+    "OrgChart": {
+      "workshop": "工場",
+      "searchPlaceholder": "部署・グループ・ラインを検索…",
+      "clearSearch": "検索をクリア",
+      "viewOrganization": "組織別",
+      "viewProduction": "ライン別",
+      "expandAll": "すべて展開",
+      "collapseAll": "折りたたむ",
+      "noTeam": "チーム未設定",
+      "peopleTitle": "在籍 {count} 名",
+      "dragHandle": "ドラッグして移動",
+      "addGroup": "グループ追加",
+      "editGroup": "グループ編集",
+      "editLine": "ライン編集",
+      "editTeam": "チーム編集",
+      "moveGroupTitle": "グループ移動",
+      "moveGroupMessage": "グループ {group}（{count} 名）を部署 {department} へ移動しますか？専用の承認ルートがないグループは新しい部署のルートで承認されます。作成済みの申請は変わりません。",
+      "movePairTitle": "ライン × シフト移動",
+      "movePairMessage": "{pair}（{count} 名）をグループ {from} から {to} へ移動しますか？",
+      "movePairRetire": "グループ {from} にライン × シフトが残らないため、残りの全員も移動し、{from} は削除されます。",
+      "moveLineTitle": "ライン移動",
+      "moveLineMessage": "ライン {line}（{count} 名）をチーム {team} へ移動しますか？ライン上の従業員のチームも変わります。",
+      "moveApprove": "移動",
+      "moveSuccess": "移動しました。",
+      "moveError": "移動できませんでした。",
+      "groupClash": "部署 {department} には既に {pairs} があります。先にそのペアを移動または統合してください。",
+      "saveSuccess": "保存しました。",
+      "saveError": "保存に失敗しました。",
+      "loadError": "組織図を読み込めませんでした。",
+      "noData": "データがありません",
+      "noSearchResult": "見つかりません",
+      "statsOrg": "部署 {branches} · グループ {cards} · {people} 名",
+      "statsLine": "チーム {branches} · ライン {cards} · {people} 名"
     }
   },
   "Home": {

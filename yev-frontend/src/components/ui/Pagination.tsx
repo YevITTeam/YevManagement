@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 interface PaginationProps {
@@ -20,6 +20,7 @@ interface PaginationProps {
 
 // Matches GenericRepository.MaxPageSize on the BE.
 const MAX_PAGE_SIZE = 1000;
+const PAGE_SIZE_PRESETS = [20, 50, 100];
 
 // Page window of at most 7 slots ("…" included) so the pager keeps a fixed width.
 function buildPageItems(current: number, total: number): (number | "…")[] {
@@ -36,6 +37,29 @@ const arrowClassName =
 // `‹ 2 / 9 ›` below `sm`, and the nav is omitted when there is a single page.
 export function Pagination({ pageIndex, totalPages, onPageChange, disabled, summary, compactSummary, pageSize, onPageSizeChange }: PaginationProps) {
     const tCommon = useTranslations("Common");
+    const pageSizeId = useId();
+    const [presetsOpen, setPresetsOpen] = useState(false);
+    const pageSizeRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!presetsOpen) return;
+        const close = (event: MouseEvent | KeyboardEvent) => {
+            if (event instanceof KeyboardEvent ? event.key === "Escape" : !pageSizeRef.current?.contains(event.target as Node)) setPresetsOpen(false);
+        };
+        document.addEventListener("mousedown", close);
+        document.addEventListener("keydown", close);
+        return () => {
+            document.removeEventListener("mousedown", close);
+            document.removeEventListener("keydown", close);
+        };
+    }, [presetsOpen]);
+
+    const applyPageSize = (next: number) => {
+        setPresetsOpen(false);
+        if (next === pageSize) return;
+        onPageChange(1);
+        onPageSizeChange?.(next);
+    };
 
     // Applied on Enter/blur, not per keystroke, so typing "100" doesn't fetch for "1" and "10" first.
     const commitPageSize = (input: HTMLInputElement) => {
@@ -44,8 +68,7 @@ export function Pagination({ pageIndex, totalPages, onPageChange, disabled, summ
             input.value = String(pageSize);
             return;
         }
-        onPageChange(1);
-        onPageSizeChange?.(next);
+        applyPageSize(next);
     };
 
     return (
@@ -56,20 +79,51 @@ export function Pagination({ pageIndex, totalPages, onPageChange, disabled, summ
             </p>
             <div className="flex items-center gap-3">
                 {onPageSizeChange && pageSize !== undefined && (
-                    <label className="flex items-center gap-2 whitespace-nowrap text-sm text-fg-muted" title={tCommon("rowsPerPageTitle")}>
-                        {tCommon("rowsPerPage")}
-                        <input
-                            key={pageSize}
-                            type="number"
-                            inputMode="numeric"
-                            min={1}
-                            max={MAX_PAGE_SIZE}
-                            defaultValue={pageSize}
-                            onBlur={(event) => commitPageSize(event.currentTarget)}
-                            onKeyDown={(event) => event.key === "Enter" && commitPageSize(event.currentTarget)}
-                            className="h-9 w-16 rounded-md border border-line bg-card px-2 text-right text-sm tabular-nums text-fg outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
-                        />
-                    </label>
+                    <div className="flex items-center gap-2 whitespace-nowrap text-sm text-fg-muted" title={tCommon("rowsPerPageTitle")}>
+                        <label htmlFor={pageSizeId}>{tCommon("rowsPerPage")}</label>
+                        {/* Typed sizes stay possible; the presets just save typing the common ones. */}
+                        <div ref={pageSizeRef} className="relative">
+                            <input
+                                id={pageSizeId}
+                                key={pageSize}
+                                type="number"
+                                inputMode="numeric"
+                                min={1}
+                                max={MAX_PAGE_SIZE}
+                                defaultValue={pageSize}
+                                onBlur={(event) => commitPageSize(event.currentTarget)}
+                                onKeyDown={(event) => event.key === "Enter" && commitPageSize(event.currentTarget)}
+                                className="h-9 w-20 rounded-md border border-line bg-card pl-2 pr-7 text-right text-sm tabular-nums text-fg outline-none [appearance:textfield] focus:border-brand focus:ring-2 focus:ring-brand-ring [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setPresetsOpen((open) => !open)}
+                                aria-label={tCommon("rowsPerPage")}
+                                aria-expanded={presetsOpen}
+                                className="absolute inset-y-0 right-0 flex w-7 cursor-pointer items-center justify-center rounded-r-md text-fg-subtle transition hover:text-fg"
+                            >
+                                <ChevronDown className={`size-3.5 transition-transform duration-150 ${presetsOpen ? "rotate-180" : ""}`} />
+                            </button>
+                            {presetsOpen && (
+                                <ul role="listbox" className="absolute bottom-full right-0 z-30 mb-1 w-20 overflow-hidden rounded-lg border border-line bg-card py-1 shadow-lg motion-safe:animate-pop-in">
+                                    {PAGE_SIZE_PRESETS.map((size) => (
+                                        <li key={size} role="option" aria-selected={size === pageSize}>
+                                            <button
+                                                type="button"
+                                                onClick={() => applyPageSize(size)}
+                                                className={`flex w-full cursor-pointer items-center justify-between px-2.5 py-1.5 text-sm tabular-nums transition hover:bg-fill ${
+                                                    size === pageSize ? "font-semibold text-brand" : "text-fg"
+                                                }`}
+                                            >
+                                                {size}
+                                                {size === pageSize && <Check className="size-3.5" />}
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    </div>
                 )}
                 {totalPages > 1 && (
                     <nav

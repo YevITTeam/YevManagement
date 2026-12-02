@@ -70,7 +70,9 @@ namespace Attendance.Application.Services
                         ShiftTeamId = l.ShiftTeamId,
                         LineCode = l.ProductionLine.LineCode,
                         TeamCode = l.ProductionLine.Team != null ? l.ProductionLine.Team.Code : null,
-                        ShiftTeamCode = l.ShiftTeam.Code
+                        ShiftTeamCode = l.ShiftTeam.Code,
+                        EmployeeCount = x.Employees.Count(e => !e.IsDeleted && e.ResignedAt == null
+                            && e.ProductionLineId == l.ProductionLineId && e.ShiftTeamId == l.ShiftTeamId)
                     }).ToList()
                 }
             );
@@ -174,12 +176,13 @@ namespace Attendance.Application.Services
                 workshop.OrThrowNotFound("Xưởng", request.WorkshopId);
             }
 
+            var keyChanged = group.DepartmentId != request.DepartmentId || group.WorkshopId != request.WorkshopId;
             group.GroupNameVn = request.GroupNameVn;
             group.GroupNameJp = request.GroupNameJp;
             group.DepartmentId = request.DepartmentId;
             group.WorkshopId = request.WorkshopId;
             group.AllowEatLater = request.AllowEatLater;
-            await ApplyLinesAsync(group, request.Lines, request.TakeOverLines);
+            await ApplyLinesAsync(group, request.Lines, request.TakeOverLines, keyChanged);
             await GroupLineDefaults.EnsureLinesAsync(_unitOfWork, group);
             await GroupLineDefaults.AssignCodeAsync(_unitOfWork, group);
 
@@ -192,7 +195,7 @@ namespace Attendance.Application.Services
             await _unitOfWork.SaveChangesAsync();
         }
 
-        private async Task ApplyLinesAsync(Group group, List<GroupLineDto> requested, bool takeOver)
+        private async Task ApplyLinesAsync(Group group, List<GroupLineDto> requested, bool takeOver, bool keyChanged = false)
         {
             var pairs = requested.Select(x => (x.ProductionLineId, x.ShiftTeamId)).Distinct().ToList();
             if (pairs.Count == 0)
@@ -211,8 +214,11 @@ namespace Attendance.Application.Services
                 throw new DomainException("Ca không có trong danh mục.");
 
             // The import resolves an employee's group from (workshop, department, Line × Ca), so that key must be unique.
-            // Only pairs this save introduces count, so groups that already clash stay editable until Admin merges them.
-            var introduced = pairs.Where(p => !group.GroupLines.Any(x => x.ProductionLineId == p.ProductionLineId && x.ShiftTeamId == p.ShiftTeamId)).ToList();
+            // Only pairs this save introduces count, so groups that already clash stay editable until Admin merges them;
+            // moving the group to another department or workshop introduces all of them there.
+            var introduced = keyChanged
+                ? pairs
+                : pairs.Where(p => !group.GroupLines.Any(x => x.ProductionLineId == p.ProductionLineId && x.ShiftTeamId == p.ShiftTeamId)).ToList();
             var introducedLineIds = introduced.Select(p => p.ProductionLineId).ToList();
             var owners = await _unitOfWork.Groups.FindWithIncludesAsync(
                 x => !x.IsDeleted && x.Id != group.Id && x.WorkshopId == group.WorkshopId && x.DepartmentId == group.DepartmentId

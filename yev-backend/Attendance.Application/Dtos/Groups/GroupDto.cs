@@ -23,5 +23,7 @@ namespace Attendance.Application.Dtos.Groups
         // The line's team; an employee on the line takes it.
         public string? TeamCode { get; set; }
         public string? ShiftTeamCode { get; set; }
+        // Working members on this pair; only GET /Group/all fills it (the org chart).
+        public int? EmployeeCount { get; set; }
     }
 }

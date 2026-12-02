@@ -9,6 +9,7 @@ import WorkshopList from "./workshops/WorkshopList";
 import DepartmentList from "./departments/DepartmentList";
 import GroupList from "./groups/GroupList";
 import ProductionCatalogList from "./production-catalogs/ProductionCatalogList";
+import OrgChartPanel from "./org-chart/OrgChartPanel";
 import ReasonList from "./reasons/ReasonList";
 import OtCaseList from "./ot-cases/OtCaseList";
 import JobTitleList from "./job-titles/JobTitleList";
@@ -23,6 +24,7 @@ import { IconButton } from "@/components/ui/ListToolbar";
 import { usePersistedTab } from "@/modules/common/hooks/usePersistedTab";
 
 type CategoryTab =
+    | "org-chart"
     | "workshops"
     | "departments"
     | "groups"
@@ -57,6 +59,13 @@ export default function CategoryManagement() {
     // "settings" is not a CRUD list, so it has no add button.
     const canManageProductionCatalog = hasPermission(user, "Attendance.ProductionCatalog.Manage");
     const allTabs: { key: CategoryTab; label: string; canAdd: boolean; visible: boolean; group?: CategoryTabGroup }[] = [
+        {
+            key: "org-chart",
+            label: t("tabOrgChart"),
+            canAdd: false,
+            visible: hasAnyPermission(user, ["Attendance.Group.Update", "Attendance.ProductionCatalog.Manage"]),
+            group: "organization",
+        },
         { key: "workshops", label: t("tabWorkshops"), canAdd: true, visible: hasPermission(user, "Attendance.Workshop.Create"), group: "organization" },
         { key: "departments", label: t("tabDepartments"), canAdd: true, visible: hasPermission(user, "Attendance.Department.Create"), group: "organization" },
         { key: "groups", label: t("tabGroups"), canAdd: true, visible: hasPermission(user, "Attendance.Group.Create"), group: "organization" },
@@ -104,6 +113,7 @@ export default function CategoryManagement() {
     const isMounted = (key: CategoryTab) => key === activeTab || visitedTabs.has(key);
     // Per-tab loading slots: with one shared boolean, whichever mounted tab finishes last would overwrite the visible tab's state.
     const [loadingByTab, setLoadingByTab] = useState<Record<CategoryTab, boolean>>({
+        "org-chart": false,
         workshops: false,
         departments: false,
         groups: false,
@@ -128,6 +138,7 @@ export default function CategoryManagement() {
         setVisitedTabs((current) => (current.has(key) ? current : new Set(current).add(key)));
     };
 
+    const orgChartRef = useRef<ListHandle>(null);
     const workshopRef = useRef<ListHandle>(null);
     const departmentRef = useRef<ListHandle>(null);
     const groupRef = useRef<ListHandle>(null);
@@ -141,6 +152,7 @@ export default function CategoryManagement() {
     const settingRef = useRef<ListHandle>(null);
 
     const refByTab: Record<CategoryTab, React.RefObject<ListHandle | null>> = {
+        "org-chart": orgChartRef,
         workshops: workshopRef,
         departments: departmentRef,
         groups: groupRef,
@@ -163,6 +175,10 @@ export default function CategoryManagement() {
 
     // Must keep a stable identity: an inline arrow would retrigger each List's effect and loop forever
     // ("Maximum update depth exceeded").
+    const handleOrgChartLoadingChange = useCallback(
+        (value: boolean) => setLoadingByTab((current) => ({ ...current, "org-chart": value })),
+        []
+    );
     const handleWorkshopLoadingChange = useCallback(
         (value: boolean) => setLoadingByTab((current) => ({ ...current, workshops: value })),
         []
@@ -257,6 +273,12 @@ export default function CategoryManagement() {
             {groupTabs.length > 1 && <Tabs tabs={groupTabs} activeKey={activeTab} onChange={selectTab} />}
 
             {/* Lazy mount, then keep mounted (hidden) so switching back is instant without refetching. */}
+            {/* Not kept mounted: it should show moves and edits made in the other tabs. */}
+            {activeTab === "org-chart" && (
+                <div className="motion-safe:animate-page-in">
+                    <OrgChartPanel ref={orgChartRef} onLoadingChange={handleOrgChartLoadingChange} />
+                </div>
+            )}
             {isMounted("workshops") && (
                 <div className={activeTab === "workshops" ? "motion-safe:animate-page-in" : "hidden"}>
                     <WorkshopList ref={workshopRef} onLoadingChange={handleWorkshopLoadingChange} />
