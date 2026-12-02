@@ -428,6 +428,8 @@ public partial class AssetDbContext : DbContext
             entity.Property(e => e.MachineName).HasMaxLength(100);
             entity.Property(e => e.AgentVersion).HasMaxLength(20);
             entity.Property(e => e.WindowsUser).HasMaxLength(150);
+            entity.Property(e => e.UninstallRequestedBy).HasMaxLength(150);
+            entity.Property(e => e.UninstallSignature).HasMaxLength(1024);
 
             entity.HasOne(d => d.Device).WithMany()
                 .HasForeignKey(d => d.DeviceId)

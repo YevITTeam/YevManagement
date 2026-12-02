@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, History, Monitor, Trash2 } from "lucide-react";
+import { ArrowLeft, History, Monitor, PowerOff, Trash2, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
@@ -13,7 +13,7 @@ import { useAuth } from "@/modules/auth/context/AuthContext";
 import { hasPermission } from "@/modules/auth/lib/permissions";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 import { UsbLogApi } from "@/modules/pc-management/api/usb-log.api";
-import type { UsbAgentEventDto } from "@/modules/pc-management/types/usb-log.dto";
+import type { UsbAgentEventDto, UsbAgentInfoDto } from "@/modules/pc-management/types/usb-log.dto";
 import { Link, useRouter } from "@/navigation";
 import { IconButton } from "@/components/ui/ListToolbar";
 import UsbMachineUsbList from "./UsbMachineUsbList";
@@ -61,14 +61,16 @@ export default function UsbMachineDetail({ machineName, deviceId, agentId, backT
     );
 }
 
-// Agent lifecycle events of the PC (latest 100) and removal from the agent list.
+// Agent lifecycle events of the PC (latest 100), remote uninstall and removal from the agent list.
 function UsbAgentLog({ machineName, agentId }: { machineName: string; agentId?: number }) {
     const t = useTranslations("usbLog");
     const router = useRouter();
     const { user } = useAuth();
     const canEdit = hasPermission(user, "Asset.UsbLog.Approve");
     const [events, setEvents] = useState<UsbAgentEventDto[] | null>(null);
+    const [agent, setAgent] = useState<UsbAgentInfoDto | null>(null);
     const [deleting, setDeleting] = useState(false);
+    const [uninstalling, setUninstalling] = useState(false);
     const [busy, setBusy] = useState(false);
 
     useFetchEffect(
@@ -81,6 +83,28 @@ function UsbAgentLog({ machineName, agentId }: { machineName: string; agentId?: 
             toast.error(message);
         }
     );
+
+    useFetchEffect(
+        () => (canEdit && agentId ? UsbLogApi.getAgent(agentId) : Promise.resolve(null)),
+        [agentId, canEdit],
+        setAgent,
+        t("agents.eventsLoadError")
+    );
+
+    const runUninstall = async (cancel: boolean) => {
+        if (!agentId) return;
+        setBusy(true);
+        try {
+            setAgent(cancel ? await UsbLogApi.cancelUninstall(agentId) : await UsbLogApi.requestUninstall(agentId));
+            setUninstalling(false);
+            toast.success(t(cancel ? "agents.uninstallCancelSuccess" : "agents.uninstallSuccess"));
+        } catch (err) {
+            console.error(err);
+            toast.error(getApiErrorMessage(err, t(cancel ? "agents.uninstallCancelFailed" : "agents.uninstallFailed")));
+        } finally {
+            setBusy(false);
+        }
+    };
 
     const handleDelete = async () => {
         if (!agentId) return;
@@ -102,6 +126,26 @@ function UsbAgentLog({ machineName, agentId }: { machineName: string; agentId?: 
             <div className="flex items-center gap-2 border-b border-line px-3 py-2">
                 <History className="h-4 w-4 text-fg-muted" />
                 <h2 className="flex-1 text-sm font-semibold text-fg">{t("agents.logTitle")}</h2>
+                {agent?.uninstallRequestedAt ? (
+                    <>
+                        <span title={t("agents.uninstallPendingTitle", { by: agent.uninstallRequestedBy ?? "-", at: formatDateTime(agent.uninstallRequestedAt) })}>
+                            <Badge variant="warning">{t("agents.uninstallPending")}</Badge>
+                        </span>
+                        <IconButton icon={Undo2} label={t("agents.uninstallCancelAria")} size="sm" disabled={busy} onClick={() => runUninstall(true)} />
+                    </>
+                ) : (
+                    agent && (
+                        <IconButton
+                            icon={PowerOff}
+                            label={t("agents.uninstallAria")}
+                            title={agent.supportsRemoteUninstall ? undefined : t("agents.uninstallUnsupported", { version: agent.agentVersion ?? "-" })}
+                            size="sm"
+                            variant="danger"
+                            disabled={!agent.supportsRemoteUninstall}
+                            onClick={() => setUninstalling(true)}
+                        />
+                    )
+                )}
                 {canEdit && agentId && (
                     <IconButton icon={Trash2} label={t("agents.removeMachineAria", { machine: machineName })} size="sm" variant="danger" onClick={() => setDeleting(true)} />
                 )}
@@ -136,6 +180,16 @@ function UsbAgentLog({ machineName, agentId }: { machineName: string; agentId?: 
                 onApprove={handleDelete}
                 onDenied={() => setDeleting(false)}
                 approveLabel={t("common.delete")}
+                deniedLabel={t("common.cancel")}
+                loading={busy}
+            />
+            <ConfirmDialog
+                isOpen={uninstalling}
+                title={t("agents.uninstallTitle")}
+                message={t("agents.uninstallMessage", { machine: machineName })}
+                onApprove={() => runUninstall(false)}
+                onDenied={() => setUninstalling(false)}
+                approveLabel={t("agents.uninstallConfirm")}
                 deniedLabel={t("common.cancel")}
                 loading={busy}
             />

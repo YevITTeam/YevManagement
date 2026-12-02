@@ -2794,7 +2794,8 @@
       "crash": "異常停止",
       "uninstall": "アンインストール済み",
       "uninstallDenied": "アンインストール失敗（パスワード誤り）",
-      "updateFailed": "更新エラー"
+      "updateFailed": "更新エラー",
+      "remoteUninstall": "リモートアンインストール受信"
     },
     "deviceClass": {
       "DiskDrive": "ストレージ",
@@ -2943,6 +2944,18 @@
       "logTitle": "エージェントログ"
     },
     "settings": {
+      "uninstallAria": "エージェントをリモートでアンインストール",
+      "uninstallUnsupported": "エージェント {version} はリモートアンインストール非対応です。1.7以上に更新してください",
+      "uninstallTitle": "リモートアンインストール",
+      "uninstallMessage": "{machine} のエージェントをアンインストールしますか？次回同期時に残りのログを送信し、ブロックしたデバイスを有効に戻してから自動でアンインストールします。電源オフのPCは次回起動時に実行されます。",
+      "uninstallConfirm": "アンインストール",
+      "uninstallSuccess": "アンインストール指示を送信しました",
+      "uninstallFailed": "アンインストール指示を送信できませんでした",
+      "uninstallPending": "アンインストール待ち",
+      "uninstallPendingTitle": "エージェントの受信待ち（{by}、{at}）",
+      "uninstallCancelAria": "アンインストール指示を取り消す",
+      "uninstallCancelSuccess": "アンインストール指示を取り消しました",
+      "uninstallCancelFailed": "アンインストール指示を取り消せませんでした",
       "loadError": "エージェント設定を読み込めませんでした。",
       "saveSuccess": "エージェント設定を保存しました。",
       "saveFailed": "エージェント設定の保存に失敗しました。",

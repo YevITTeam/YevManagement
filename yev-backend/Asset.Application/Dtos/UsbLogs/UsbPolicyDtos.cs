@@ -205,6 +205,25 @@ namespace Asset.Application.Dtos.UsbLogs
         public int SyncSeconds { get; set; }
         // Set only when this machine should run another version.
         public UsbAgentUpdateDto? Update { get; set; }
+        // Set once, on the sync that hands over a remote uninstall; agents before 1.7 ignore it.
+        public UsbAgentUninstallCommandDto? Uninstall { get; set; }
+    }
+
+    // Payload "uninstall|<MachineName>|<requested yyyyMMddHHmmss>", signed with the agent update key.
+    public class UsbAgentUninstallCommandDto
+    {
+        public string Payload { get; set; } = null!;
+        public string Signature { get; set; } = null!;
+    }
+
+    public class UsbAgentInfoDto
+    {
+        public int Id { get; set; }
+        public string MachineName { get; set; } = null!;
+        public string? AgentVersion { get; set; }
+        public bool SupportsRemoteUninstall { get; set; }
+        public DateTime? UninstallRequestedAt { get; set; }
+        public string? UninstallRequestedBy { get; set; }
     }
 
     public class UsbAgentUpdateDto

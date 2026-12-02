@@ -31,7 +31,8 @@ internal static class Installer
         var options = ReadInstalledOptions(installDir);
         var blocked = uninstall ? UsbMonitor.LoadBlocked(UsbMonitor.BlockedPathIn(dataDir)) : new List<BlockedDisk>();
 
-        if (uninstall && !CheckPassword(args, dataDir, silent, options)) return Finish(WrongPasswordExitCode, silent);
+        var remote = uninstall && RemoteUninstall.IsValid(Option(args, "--remote"), Option(args, "--signature"));
+        if (uninstall && !remote && !CheckPassword(args, dataDir, silent, options)) return Finish(WrongPasswordExitCode, silent);
 
         var workDir = Path.Combine(Path.GetTempPath(), "YevUsbAgent-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(workDir);
@@ -74,7 +75,7 @@ internal static class Installer
         {
             // The service is gone, so nothing would ever re-enable the USB sticks it disabled.
             foreach (var disk in blocked) DeviceBlock.Enable(disk.PnpId, Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance);
-            Report(options, AgentEventTypes.Uninstalled, null);
+            Report(options, AgentEventTypes.Uninstalled, remote ? "Gỡ từ xa" : null);
         }
 
         return Finish(exitCode, silent);

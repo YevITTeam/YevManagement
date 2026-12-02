@@ -10,6 +10,8 @@ public sealed class Uploader : BackgroundService
     private readonly AgentOptions _options;
     private readonly ILogger<Uploader> _logger;
     private readonly HttpClient _http;
+    // Peek and Remove must pair up: a flush racing the timer loop would drop lines the other just sent.
+    private readonly SemaphoreSlim _sending = new(1, 1);
 
     public Uploader(EventQueue queue, IOptions<AgentOptions> options, ILogger<Uploader> logger)
     {
@@ -31,8 +33,21 @@ public sealed class Uploader : BackgroundService
         }
     }
 
-    // Returns true when a full batch was accepted and more may be waiting.
+    // Sends everything queued so far; used before a remote uninstall purges the queue file.
+    public async Task FlushAsync(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested && await SendBatchAsync(ct)) { }
+    }
+
     private async Task<bool> SendBatchAsync(CancellationToken ct)
+    {
+        await _sending.WaitAsync(ct);
+        try { return await SendOneBatchAsync(ct); }
+        finally { _sending.Release(); }
+    }
+
+    // Returns true when a full batch was accepted and more may be waiting.
+    private async Task<bool> SendOneBatchAsync(CancellationToken ct)
     {
         var (events, lineCount) = _queue.Peek(_options.BatchSize);
         if (lineCount == 0) return false;

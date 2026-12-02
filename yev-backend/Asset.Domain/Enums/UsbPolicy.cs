@@ -33,5 +33,7 @@ public enum UsbAgentEventType
     AbnormalStop = 4,
     Uninstalled = 5,
     UninstallDenied = 6,
-    UpdateFailed = 7
+    UpdateFailed = 7,
+    // Server-side only: logged when a sync hands the remote uninstall command to the agent.
+    RemoteUninstall = 8
 }

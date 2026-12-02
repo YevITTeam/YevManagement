@@ -1,6 +1,7 @@
 import { api, getForBlob } from "@/lib/client";
 import type {
     UsbAgentEventDto,
+    UsbAgentInfoDto,
     UsbAgentPurgeRequest,
     UsbAgentReleaseDto,
     UsbAgentSettingDto,
@@ -37,6 +38,7 @@ const ENDPOINTS = {
         policy: "/UsbLog/policy",
         agentEvents: (machineName: string) => `/UsbLog/agents/${encodeURIComponent(machineName)}/events`,
         agent: (id: number) => `/UsbLog/agents/${id}`,
+        agentUninstall: (id: number) => `/UsbLog/agents/${id}/uninstall`,
         purgeAgents: "/UsbLog/agents/purge",
         stats: "/UsbLog/stats",
         agentSettings: "/UsbLog/agent-settings",
@@ -191,6 +193,18 @@ export const UsbLogApi = {
     },
     deleteAgent: async (id: number) => {
         const response = await api.delete<ApiResponse<boolean>>(ENDPOINTS.USB_LOG.agent(id));
+        return response.data;
+    },
+    getAgent: async (id: number) => {
+        const response = await api.get<ApiResponse<UsbAgentInfoDto>>(ENDPOINTS.USB_LOG.agent(id));
+        return response.data;
+    },
+    requestUninstall: async (id: number) => {
+        const response = await api.post<ApiResponse<UsbAgentInfoDto>>(ENDPOINTS.USB_LOG.agentUninstall(id));
+        return response.data;
+    },
+    cancelUninstall: async (id: number) => {
+        const response = await api.delete<ApiResponse<UsbAgentInfoDto>>(ENDPOINTS.USB_LOG.agentUninstall(id));
         return response.data;
     },
     purgeAgents: async (body: UsbAgentPurgeRequest) => {

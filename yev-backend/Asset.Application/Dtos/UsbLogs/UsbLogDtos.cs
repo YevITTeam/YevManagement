@@ -89,6 +89,8 @@ namespace Asset.Application.Dtos.UsbLogs
         public DateTime? AgentFirstSeenAt { get; set; }
         public DateTime? AgentLastSeenAt { get; set; }
         public bool IsStale { get; set; }
+        // Set while a remote uninstall waits for the agent's next sync.
+        public DateTime? UninstallRequestedAt { get; set; }
         // UsbAgentEventType of the latest lifecycle event; null for agents before 1.3.
         public int? LastEventType { get; set; }
         public DateTime? LastEventAt { get; set; }

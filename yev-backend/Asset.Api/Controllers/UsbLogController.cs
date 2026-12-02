@@ -147,6 +147,27 @@ namespace Asset.Api.Controllers
             return Success(true, "Đã xoá máy khỏi danh sách agent.");
         }
 
+        [RequirePermission("Asset.UsbLog.View")]
+        [HttpGet("agents/{id:int}")]
+        public async Task<ActionResult<ApiResponse<UsbAgentInfoDto>>> GetAgent(int id)
+            => Success(await _usbPolicyService.GetAgentAsync(id));
+
+        [RequirePermission("Asset.UsbLog.Approve")]
+        [HttpPost("agents/{id:int}/uninstall")]
+        public async Task<ActionResult<ApiResponse<UsbAgentInfoDto>>> RequestUninstall(int id)
+        {
+            var key = await ReadSigningKeyAsync();
+            if (key == null) return Fail<UsbAgentInfoDto>("Server chưa có khoá ký của agent (App_Data/usb-agent-update-key.xml).");
+
+            var result = await _usbPolicyService.RequestUninstallAsync(id, key);
+            return Success(result, "Đã gửi lệnh gỡ; agent sẽ tự gỡ ở lần đồng bộ kế tiếp.");
+        }
+
+        [RequirePermission("Asset.UsbLog.Approve")]
+        [HttpDelete("agents/{id:int}/uninstall")]
+        public async Task<ActionResult<ApiResponse<UsbAgentInfoDto>>> CancelUninstall(int id)
+            => Success(await _usbPolicyService.CancelUninstallAsync(id), "Đã huỷ lệnh gỡ.");
+
         [RequirePermission("Asset.UsbLog.Approve")]
         [HttpPost("agents/purge")]
         public async Task<ActionResult<ApiResponse<int>>> PurgeAgents([FromBody] UsbAgentPurgeRequest request)
@@ -199,15 +220,21 @@ namespace Asset.Api.Controllers
         {
             if (file is null || file.Length == 0) return Fail<UsbAgentReleaseDto>("Chọn file YevUsbAgent.exe.");
 
-            // App_Data survives deploys (AutoDeploy keeps it); the key file is copied there once per server.
+            var key = await ReadSigningKeyAsync();
+            if (key == null) return Fail<UsbAgentReleaseDto>("Server chưa có khoá ký bản agent (App_Data/usb-agent-update-key.xml).");
+
+            await using var stream = file.OpenReadStream();
+            var result = await _usbPolicyService.UploadReleaseAsync(stream, file.FileName, key, note);
+            return Success(result, $"Đã tải lên bản {result.Version}.");
+        }
+
+        // App_Data survives deploys (AutoDeploy keeps it); the key file is copied there once per server.
+        private async Task<string?> ReadSigningKeyAsync()
+        {
             var configured = _configuration["UsbAgent:SigningKeyPath"];
             var keyPath = string.IsNullOrWhiteSpace(configured) ? "App_Data/usb-agent-update-key.xml" : configured;
             if (!Path.IsPathRooted(keyPath)) keyPath = Path.Combine(AppContext.BaseDirectory, keyPath);
-            if (!System.IO.File.Exists(keyPath)) return Fail<UsbAgentReleaseDto>("Server chưa có khoá ký bản agent (App_Data/usb-agent-update-key.xml).");
-
-            await using var stream = file.OpenReadStream();
-            var result = await _usbPolicyService.UploadReleaseAsync(stream, file.FileName, await System.IO.File.ReadAllTextAsync(keyPath), note);
-            return Success(result, $"Đã tải lên bản {result.Version}.");
+            return System.IO.File.Exists(keyPath) ? await System.IO.File.ReadAllTextAsync(keyPath) : null;
         }
 
         [RequirePermission("Asset.UsbLog.Approve")]

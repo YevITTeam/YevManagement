@@ -2794,7 +2794,8 @@
       "crash": "Dừng đột ngột",
       "uninstall": "Đã gỡ",
       "uninstallDenied": "Gỡ sai mật khẩu",
-      "updateFailed": "Cập nhật lỗi"
+      "updateFailed": "Cập nhật lỗi",
+      "remoteUninstall": "Nhận lệnh gỡ từ xa"
     },
     "deviceClass": {
       "DiskDrive": "Ổ lưu trữ",
@@ -2943,6 +2944,18 @@
       "logTitle": "Nhật ký agent"
     },
     "settings": {
+      "uninstallAria": "Gỡ agent từ xa",
+      "uninstallUnsupported": "Agent {version} chưa hỗ trợ gỡ từ xa, cần cập nhật lên 1.7 trở lên",
+      "uninstallTitle": "Gỡ agent từ xa",
+      "uninstallMessage": "Gỡ agent trên {machine}? Ở lần đồng bộ kế tiếp agent sẽ gửi nốt log, bật lại các thiết bị đã chặn rồi tự gỡ. Máy đang tắt sẽ gỡ khi bật lại.",
+      "uninstallConfirm": "Gỡ",
+      "uninstallSuccess": "Đã gửi lệnh gỡ",
+      "uninstallFailed": "Không gửi được lệnh gỡ",
+      "uninstallPending": "Chờ gỡ",
+      "uninstallPendingTitle": "Chờ agent nhận lệnh gỡ ({by}, {at})",
+      "uninstallCancelAria": "Huỷ lệnh gỡ",
+      "uninstallCancelSuccess": "Đã huỷ lệnh gỡ",
+      "uninstallCancelFailed": "Không huỷ được lệnh gỡ",
       "loadError": "Không thể tải cài đặt agent.",
       "saveSuccess": "Đã lưu cài đặt agent.",
       "saveFailed": "Lưu cài đặt agent thất bại.",

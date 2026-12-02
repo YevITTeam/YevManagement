@@ -1312,6 +1312,17 @@ namespace Asset.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<DateTime?>("UninstallRequestedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UninstallRequestedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("UninstallSignature")
+                        .HasMaxLength(1024)
+                        .HasColumnType("nvarchar(1024)");
+
                     b.Property<string>("WindowsUser")
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");

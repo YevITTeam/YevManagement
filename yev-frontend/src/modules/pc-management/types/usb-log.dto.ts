@@ -21,6 +21,8 @@ export interface UsbMachineDto {
     agentFirstSeenAt: string | null;
     agentLastSeenAt: string | null;
     isStale: boolean;
+    // Set while a remote uninstall waits for the agent's next sync.
+    uninstallRequestedAt: string | null;
     // AGENT_EVENT_META key of the latest lifecycle event; null for agents before 1.3.
     lastEventType: number | null;
     lastEventAt: string | null;
@@ -147,6 +149,16 @@ export interface UsbAgentEventDto {
     occurredAt: string;
     actor: string | null;
     detail: string | null;
+}
+
+// Remote uninstall needs agent 1.7+; uninstallRequestedAt is cleared once the agent takes the command.
+export interface UsbAgentInfoDto {
+    id: number;
+    machineName: string;
+    agentVersion: string | null;
+    supportsRemoteUninstall: boolean;
+    uninstallRequestedAt: string | null;
+    uninstallRequestedBy: string | null;
 }
 
 export interface UsbAgentSettingDto {

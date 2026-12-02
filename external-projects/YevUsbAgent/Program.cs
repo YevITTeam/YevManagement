@@ -22,7 +22,8 @@ builder.Services.AddSingleton<Updater>();
 builder.Services.AddHostedService<Lifecycle>();
 builder.Services.AddHostedService<UsbMonitor>();
 builder.Services.AddHostedService<BluetoothMonitor>();
-builder.Services.AddHostedService<Uploader>();
+builder.Services.AddSingleton<Uploader>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<Uploader>());
 builder.Services.AddHostedService<PolicySync>();
 
 builder.Build().Run();

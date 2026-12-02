@@ -62,6 +62,7 @@ namespace Asset.Application.Services
             (int)UsbAgentEventType.Uninstalled => "Đã gỡ",
             (int)UsbAgentEventType.UninstallDenied => "Gỡ sai mật khẩu",
             (int)UsbAgentEventType.UpdateFailed => "Cập nhật lỗi",
+            (int)UsbAgentEventType.RemoteUninstall => "Nhận lệnh gỡ từ xa",
             _ => null
         };
 

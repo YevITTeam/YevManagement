@@ -51,7 +51,8 @@ namespace Asset.Application.Services
         public async Task<UsbAgentSyncResponse> SyncAgentAsync(UsbAgentSyncRequest request)
         {
             var machineName = UsbLogService.NormalizeMachineName(request.MachineName);
-            await TouchAgentAsync(machineName, Trunc(request.AgentVersion?.Trim(), 20), Trunc(request.WindowsUser?.Trim(), 150));
+            var agent = await TouchAgentAsync(machineName, Trunc(request.AgentVersion?.Trim(), 20), Trunc(request.WindowsUser?.Trim(), 150));
+            var uninstall = await TakeUninstallCommandAsync(agent, request.AgentVersion);
 
             var snapshot = await GetSnapshotAsync();
             if (snapshot.PurgeUninstalledDays is { } days && DateTime.UtcNow - _lastPurgeAt > PurgeEvery)
@@ -85,18 +86,92 @@ namespace Asset.Application.Services
                 TrackCopyIn = snapshot.TrackCopyIn,
                 UninstallPasswordHash = snapshot.PasswordHash,
                 SyncSeconds = snapshot.SyncSeconds,
-                Update = wantsUpdate ? update : null
+                Update = wantsUpdate ? update : null,
+                Uninstall = uninstall
             };
         }
 
+        private static readonly Version RemoteUninstallSince = new(1, 7);
+
+        public static bool SupportsRemoteUninstall(string? agentVersion)
+            => Version.TryParse(agentVersion, out var version) && version >= RemoteUninstallSince;
+
+        // Handed over once: clearing it here keeps a later reinstall on this PC from being removed again.
+        private async Task<UsbAgentUninstallCommandDto?> TakeUninstallCommandAsync(UsbAgent agent, string? agentVersion)
+        {
+            if (agent.UninstallRequestedAt is not { } requestedAt || agent.UninstallSignature == null || !SupportsRemoteUninstall(agentVersion))
+                return null;
+
+            var command = new UsbAgentUninstallCommandDto { Payload = UninstallPayload(agent.MachineName, requestedAt), Signature = agent.UninstallSignature };
+            await _unitOfWork.UsbAgentEvents.AddAsync(new UsbAgentEvent
+            {
+                EventId = Guid.NewGuid(),
+                MachineName = agent.MachineName,
+                EventType = (int)UsbAgentEventType.RemoteUninstall,
+                OccurredAt = Now(),
+                Actor = agent.UninstallRequestedBy,
+                Detail = $"Yêu cầu lúc {requestedAt:dd/MM/yyyy HH:mm}"
+            });
+            agent.UninstallRequestedAt = null;
+            agent.UninstallRequestedBy = null;
+            agent.UninstallSignature = null;
+            _unitOfWork.UsbAgents.Update(agent);
+            await _unitOfWork.SaveChangesAsync();
+            return command;
+        }
+
+        private static string UninstallPayload(string machineName, DateTime requestedAt) => $"uninstall|{machineName}|{requestedAt:yyyyMMddHHmmss}";
+
+        public async Task<UsbAgentInfoDto> GetAgentAsync(int id)
+            => ToAgentInfo((await _unitOfWork.UsbAgents.GetByIdAsync(id)).OrThrowNotFound("Agent", id));
+
+        public async Task<UsbAgentInfoDto> RequestUninstallAsync(int id, string signingKeyXml)
+        {
+            var agent = (await _unitOfWork.UsbAgents.GetByIdAsync(id)).OrThrowNotFound("Agent", id);
+            if (!SupportsRemoteUninstall(agent.AgentVersion))
+                throw new DomainException("Agent trên máy này chưa hỗ trợ gỡ từ xa (cần bản 1.7 trở lên). Hãy cập nhật agent trước.");
+
+            var requestedAt = Now();
+            agent.UninstallSignature = UsbAgentReleaseKey.Sign(Encoding.UTF8.GetBytes(UninstallPayload(agent.MachineName, requestedAt)), signingKeyXml)
+                ?? throw new DomainException("Khoá ký trên server không khớp khoá của agent.");
+            agent.UninstallRequestedAt = requestedAt;
+            agent.UninstallRequestedBy = Trunc(CurrentUser(), 150);
+            _unitOfWork.UsbAgents.Update(agent);
+            await _unitOfWork.SaveChangesAsync();
+            return ToAgentInfo(agent);
+        }
+
+        public async Task<UsbAgentInfoDto> CancelUninstallAsync(int id)
+        {
+            var agent = (await _unitOfWork.UsbAgents.GetByIdAsync(id)).OrThrowNotFound("Agent", id);
+            if (agent.UninstallRequestedAt == null) throw new DomainException("Agent đã nhận lệnh gỡ hoặc không có lệnh nào đang chờ.");
+
+            agent.UninstallRequestedAt = null;
+            agent.UninstallRequestedBy = null;
+            agent.UninstallSignature = null;
+            _unitOfWork.UsbAgents.Update(agent);
+            await _unitOfWork.SaveChangesAsync();
+            return ToAgentInfo(agent);
+        }
+
+        private static UsbAgentInfoDto ToAgentInfo(UsbAgent agent) => new()
+        {
+            Id = agent.Id,
+            MachineName = agent.MachineName,
+            AgentVersion = agent.AgentVersion,
+            SupportsRemoteUninstall = SupportsRemoteUninstall(agent.AgentVersion),
+            UninstallRequestedAt = agent.UninstallRequestedAt,
+            UninstallRequestedBy = agent.UninstallRequestedBy
+        };
+
         // Writes at most every HeartbeatInterval per PC unless the version or user changed.
-        private async Task TouchAgentAsync(string machineName, string? version, string? windowsUser)
+        private async Task<UsbAgent> TouchAgentAsync(string machineName, string? version, string? windowsUser)
         {
             var now = DateTime.UtcNow.AddHours(7);
             var agent = await _unitOfWork.UsbAgents.FirstOrDefaultAsync(a => a.MachineName == machineName);
             if (agent != null && now - agent.LastSeenAt < HeartbeatInterval && agent.AgentVersion == version
                 && (windowsUser == null || agent.WindowsUser == windowsUser))
-                return;
+                return agent;
 
             // Sessions opened before this agent went silent or was (re)installed can never get their unplug event
             // (a reinstall wipes the agent's session file); the agent's own sessions all start after the cutoff.
@@ -104,15 +179,18 @@ namespace Asset.Application.Services
             var cutoff = agent == null ? now - window
                 : now - agent.LastSeenAt >= window ? agent.LastSeenAt
                 : agent.FirstSeenAt - window;
-            foreach (var stale in await _unitOfWork.UsbSessions.FindAsync(
-                         s => s.MachineName == machineName && s.DisconnectedAt == null && s.ConnectedAt < cutoff))
-                stale.DisconnectedAt = cutoff;
+            foreach (var open in await _unitOfWork.UsbSessions.FindAsync(s => s.MachineName == machineName && s.DisconnectedAt == null))
+            {
+                if (open.ConnectedAt < cutoff) open.DisconnectedAt = cutoff;
+                // Plugged at the logon screen (e.g. left in across a reboot): credit whoever logged on later.
+                else if (open.WindowsUser == null && windowsUser != null) open.WindowsUser = windowsUser;
+            }
 
             // Re-matched on every write so a PC added to (or renamed in) asset Devices later still gets linked.
             var deviceId = (await _unitOfWork.Devices.FirstOrDefaultAsync(UsbLogService.MatchesMachine(machineName)))?.Id;
             if (agent == null)
             {
-                await _unitOfWork.UsbAgents.AddAsync(new UsbAgent
+                agent = new UsbAgent
                 {
                     MachineName = machineName,
                     AgentVersion = version,
@@ -120,7 +198,8 @@ namespace Asset.Application.Services
                     FirstSeenAt = now,
                     LastSeenAt = now,
                     DeviceId = deviceId
-                });
+                };
+                await _unitOfWork.UsbAgents.AddAsync(agent);
             }
             else
             {
@@ -131,6 +210,7 @@ namespace Asset.Application.Services
             }
 
             await _unitOfWork.SaveChangesAsync();
+            return agent;
         }
 
         private async Task<PolicySnapshot> GetSnapshotAsync()

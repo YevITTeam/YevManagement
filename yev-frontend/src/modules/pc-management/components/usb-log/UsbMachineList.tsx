@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MonitorX, Plug, ShieldAlert, ShieldX, TriangleAlert, Unplug } from "lucide-react";
+import { MonitorX, Plug, PowerOff, ShieldAlert, ShieldX, TriangleAlert, Unplug } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
@@ -180,6 +180,7 @@ export default function UsbMachineList() {
                                             {row.isConnectedNow && <IconFlag icon={Plug} tone="success" label={t("common.connectedNow")} />}
                                             {row.blockedCount > 0 && <IconFlag icon={ShieldX} tone="danger" label={t("machines.writeBlockedTitle")} />}
                                             {row.unpermittedCount > 0 && <IconFlag icon={ShieldAlert} tone="warning" label={t("common.unpermittedMachineTitle")} />}
+                                            {row.uninstallRequestedAt && <IconFlag icon={PowerOff} tone="warning" label={t("agents.uninstallPending")} />}
                                         </div>
                                         {row.deviceCode && <div className="pl-3.5 text-xs text-fg-muted">{row.machineName}</div>}
                                     </td>

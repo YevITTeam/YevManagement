@@ -30,6 +30,9 @@ namespace Asset.Application.Interfaces.Service
         Task<List<UsbAgentEventDto>> GetAgentEventsAsync(string machineName);
 
         Task DeleteAgentAsync(int id);
+        Task<UsbAgentInfoDto> GetAgentAsync(int id);
+        Task<UsbAgentInfoDto> RequestUninstallAsync(int id, string signingKeyXml);
+        Task<UsbAgentInfoDto> CancelUninstallAsync(int id);
 
         Task<int> PurgeAgentsAsync(UsbAgentPurgeRequest request);
 

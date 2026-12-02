@@ -11,14 +11,16 @@ public sealed class PolicySync : BackgroundService
 
     private readonly PolicyStore _store;
     private readonly Updater _updater;
+    private readonly Uploader _uploader;
     private readonly AgentOptions _options;
     private readonly ILogger<PolicySync> _logger;
     private readonly HttpClient _http;
 
-    public PolicySync(PolicyStore store, Updater updater, IOptions<AgentOptions> options, ILogger<PolicySync> logger)
+    public PolicySync(PolicyStore store, Updater updater, Uploader uploader, IOptions<AgentOptions> options, ILogger<PolicySync> logger)
     {
         _store = store;
         _updater = updater;
+        _uploader = uploader;
         _options = options.Value;
         _logger = logger;
         _http = AgentHttp.Create(_options);
@@ -28,8 +30,9 @@ public sealed class PolicySync : BackgroundService
     {
         while (!stoppingToken.IsCancellationRequested)
         {
-            var update = await SyncAsync(stoppingToken);
-            if (update != null) await _updater.InstallAsync(update, stoppingToken);
+            var data = await SyncAsync(stoppingToken);
+            if (data?.Uninstall is { } uninstall) await UninstallAsync(uninstall, stoppingToken);
+            else if (data?.Update is { } update) await _updater.InstallAsync(update, stoppingToken);
 
             // The server's interval wins once known; agents that never synced use their own setting.
             var seconds = _store.Current.SyncSeconds > 0 ? _store.Current.SyncSeconds : _options.SyncSeconds;
@@ -38,7 +41,31 @@ public sealed class PolicySync : BackgroundService
         }
     }
 
-    private async Task<UpdateInfo?> SyncAsync(CancellationToken ct)
+    // The uninstaller purges the data folder, so the queued log goes up first; it then stops this service.
+    private async Task UninstallAsync(UninstallCommand command, CancellationToken ct)
+    {
+        if (!RemoteUninstall.IsValid(command.Payload, command.Signature))
+        {
+            _logger.LogWarning("Ignored a remote uninstall command with a bad signature or for another PC.");
+            return;
+        }
+
+        _logger.LogInformation("Remote uninstall requested ({Payload}).", command.Payload);
+        await _uploader.FlushAsync(ct);
+        try
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false, CreateNoWindow = true };
+            foreach (var arg in new[] { "--uninstall", "--silent", "--purge", "--remote", command.Payload, "--signature", command.Signature })
+                psi.ArgumentList.Add(arg);
+            System.Diagnostics.Process.Start(psi)?.Dispose();
+        }
+        catch (System.ComponentModel.Win32Exception ex)
+        {
+            _logger.LogError("Could not start the remote uninstall: {Message}", ex.Message);
+        }
+    }
+
+    private async Task<SyncResponse?> SyncAsync(CancellationToken ct)
     {
         try
         {
@@ -54,7 +81,7 @@ public sealed class PolicySync : BackgroundService
             if (envelope?.Data is not { } data) return null;
 
             _store.Update(data);
-            return data.Update;
+            return data;
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
         {

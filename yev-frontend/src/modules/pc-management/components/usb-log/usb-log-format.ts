@@ -33,6 +33,7 @@ export const AGENT_EVENT_META: Record<number, { key: string; variant: "success" 
     5: { key: "uninstall", variant: "danger" },
     6: { key: "uninstallDenied", variant: "danger" },
     7: { key: "updateFailed", variant: "warning" },
+    8: { key: "remoteUninstall", variant: "danger" },
 };
 
 export function saveBlob(blob: Blob, fileName: string) {

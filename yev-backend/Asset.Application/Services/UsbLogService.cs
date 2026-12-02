@@ -274,7 +274,7 @@ namespace Asset.Application.Services
             var agentQuery = _unitOfWork.UsbAgents.GetQueryable(false);
             if (filter.BranchId.HasValue) agentQuery = agentQuery.Where(a => a.Device != null && a.Device.BranchId == filter.BranchId.Value);
             if (filter.DepartmentId.HasValue) agentQuery = agentQuery.Where(a => a.Device != null && a.Device.DepartmentId == filter.DepartmentId.Value);
-            var agents = await _unitOfWork.UsbAgents.ToListAsync(agentQuery, a => new { a.Id, a.MachineName, a.AgentVersion, a.WindowsUser, a.FirstSeenAt, a.LastSeenAt, a.DeviceId });
+            var agents = await _unitOfWork.UsbAgents.ToListAsync(agentQuery, a => new { a.Id, a.MachineName, a.AgentVersion, a.WindowsUser, a.FirstSeenAt, a.LastSeenAt, a.DeviceId, a.UninstallRequestedAt });
             foreach (var agent in agents)
             {
                 if (!byName.TryGetValue(agent.MachineName, out var machine))
@@ -288,6 +288,7 @@ namespace Asset.Application.Services
                 machine.AgentFirstSeenAt = agent.FirstSeenAt;
                 machine.AgentLastSeenAt = agent.LastSeenAt;
                 machine.IsStale = agent.LastSeenAt < staleBefore;
+                machine.UninstallRequestedAt = agent.UninstallRequestedAt;
                 machine.DeviceId ??= agent.DeviceId;
                 machine.LastWindowsUser ??= agent.WindowsUser;
             }

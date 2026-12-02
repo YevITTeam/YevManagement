@@ -18,5 +18,13 @@ public partial class UsbAgent
     // Matched the way ingest matches a PC; null when the computer name is in no Device.
     public int? DeviceId { get; set; }
 
+    // Pending remote uninstall; cleared once handed to the agent so a later reinstall is not removed again.
+    public DateTime? UninstallRequestedAt { get; set; }
+
+    public string? UninstallRequestedBy { get; set; }
+
+    // Server signature over the command payload, checked by the agent against its embedded update key.
+    public string? UninstallSignature { get; set; }
+
     public virtual Device? Device { get; set; }
 }

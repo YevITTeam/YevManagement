@@ -92,6 +92,13 @@ public sealed class SyncResponse
     public string? UninstallPasswordHash { get; set; }
     public int SyncSeconds { get; set; }
     public UpdateInfo? Update { get; set; }
+    public UninstallCommand? Uninstall { get; set; }
+}
+
+public sealed class UninstallCommand
+{
+    public string Payload { get; set; } = "";
+    public string Signature { get; set; } = "";
 }
 
 public sealed class UpdateInfo
