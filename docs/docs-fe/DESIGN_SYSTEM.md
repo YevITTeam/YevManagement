@@ -60,7 +60,7 @@ Mẫu: `src/app/[locale]/layout.tsx` (root), `(pc-manager)/layout.tsx` + `PcMana
 
 ### 4.1. Card & KPI
 Card `rounded-xl border border-line bg-card shadow-sm` (nội dung `p-6`, KPI `p-5`). KPI: nhãn `text-sm text-fg-muted`, số `text-2xl font-semibold`, ô icon `rounded-md bg-brand-tint p-3 text-brand`.
-Card bấm để chuyển trang (ô module, ô chọn mẫu đơn): thêm `group motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] hover:shadow-md`, ô icon `transition-transform duration-200 motion-safe:group-hover:scale-110`. Mẫu `(ot-manager)/ot/page.tsx`. Hiệu ứng luôn kèm `motion-safe:` để tôn trọng "giảm chuyển động" của hệ điều hành.
+Card bấm để chuyển trang (ô module, ô chọn mẫu đơn): thêm `group motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] hover:shadow-md`, ô icon `transition-transform duration-200 motion-safe:group-hover:scale-110`. Mẫu `(ot-manager)/ot/page.tsx`. Ô module ở trang chủ phân cấp bằng màu: ứng dụng nội bộ = ô icon `bg-fill text-brand` (chỉ icon đỏ, hover `bg-brand-tint`; không dùng ô đỏ đặc/đỏ nhạt — quá nhiều đỏ, nhất là nền tối) + dòng "Truy cập" `text-fg-muted`, hover `text-brand`; hệ thống liên kết = ô icon `border border-line bg-sunken text-fg-muted`, hover → `text-brand`; **không gán màu riêng cho từng module** (dải màu, nền icon nhiều màu trông rối). Hiệu ứng luôn kèm `motion-safe:` để tôn trọng "giảm chuyển động" của hệ điều hành.
 
 ### 4.2. Button — 4 biến thể
 Chung: `inline-flex items-center gap-2 rounded-lg text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed`.
