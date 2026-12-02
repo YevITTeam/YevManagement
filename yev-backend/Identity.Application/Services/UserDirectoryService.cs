@@ -173,6 +173,22 @@ namespace Identity.Application.Services
             return true;
         }
 
+        public async Task<IReadOnlyList<int>> GetRoleIdsAsync(int userId)
+        {
+            var user = await _unitOfWork.Users.FirstOrDefaultAsync(x => x.Id == userId, x => x.Roles);
+            return user?.Roles.Select(r => r.Id).ToList() ?? new List<int>();
+        }
+
+        public async Task<IReadOnlyDictionary<string, int>> GetUserIdsAsync(IReadOnlyCollection<string> userNames)
+        {
+            var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            if (userNames.Count == 0) return result;
+
+            var users = await _unitOfWork.Users.SelectAsync(x => userNames.Contains(x.UserName), x => new { x.Id, x.UserName });
+            foreach (var user in users) result[user.UserName] = user.Id;
+            return result;
+        }
+
         public async Task<IReadOnlyDictionary<string, string>> GetModuleEmailsAsync(IReadOnlyCollection<string> userNames, string moduleCode)
         {
             var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

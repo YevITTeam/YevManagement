@@ -23,6 +23,12 @@ namespace Shared.Application.Interfaces
         // becomes primary if the user had no address). Returns false when the UserName has no Identity user.
         Task<bool> SetModuleEmailAsync(string userName, string moduleCode, string email);
 
+        // Role ids of the user; empty for an unknown id.
+        Task<IReadOnlyList<int>> GetRoleIdsAsync(int userId);
+
+        // Identity user id per UserName (case-insensitive); unknown users are left out.
+        Task<IReadOnlyDictionary<string, int>> GetUserIdsAsync(IReadOnlyCollection<string> userNames);
+
         // Effective moduleCode recipient (routed address, else primary) per UserName; unknown users are left out.
         Task<IReadOnlyDictionary<string, string>> GetModuleEmailsAsync(IReadOnlyCollection<string> userNames, string moduleCode);
 

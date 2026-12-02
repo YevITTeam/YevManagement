@@ -30,10 +30,11 @@ const tierBg = (row: number) => TIER_BG[Math.min(row, TIER_BG.length - 1)];
 const rankOf = (member: OrgUnitTreeMemberDto) => member.jobTitleRankOrder ?? Number.MAX_SAFE_INTEGER;
 
 // Reporting line is inferred from the unit tree: inside a unit each rank reports to the first person of the next
-// higher rank, the unit's top person reports to the nearest ancestor unit's top person.
+// higher rank, the unit's top person reports to the nearest ancestor unit's top person. Members without a job
+// title are left out: they manage nobody, and synced units hold thousands of them.
 function buildPeople(units: OrgUnitTreeDto[], upper: PersonNode | null, roots: PersonNode[]) {
     for (const unit of units) {
-        const sorted = unit.members.slice().sort((a, b) => rankOf(a) - rankOf(b));
+        const sorted = unit.members.filter((m) => m.jobTitleId !== null).sort((a, b) => rankOf(a) - rankOf(b));
         let manager = upper;
         let tierRank: number | null = null;
         let tierHead: PersonNode | null = null;

@@ -5,12 +5,10 @@ import { Plus, Save, Route } from "lucide-react";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 import { FormDefinitionApi } from "@/modules/workflow/api/form-definition.api";
-import { EmployeeApi } from "@/modules/workflow/api/employee.api";
 import { JobTitleApi } from "@/modules/workflow/api/job-title.api";
 import { OrgUnitApi } from "@/modules/workflow/api/org-unit.api";
 import type { RouteConditionType } from "@/modules/workflow/types/form-definition.dto";
 import { ParticipantRole } from "@/modules/workflow/types/form-route.dto";
-import type { OrgUnitTreeDto } from "@/modules/workflow/types/org-unit.dto";
 import type { SelectOption } from "@/components/ui/SearchableSelect";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -24,62 +22,28 @@ interface FormApprovalRoutesPanelProps {
     routeConditionType: RouteConditionType;
 }
 
-// Parent units indented by tree depth.
-function flattenOrgUnits(nodes: OrgUnitTreeDto[], depth = 0): SelectOption[] {
-    const result: SelectOption[] = [];
-    for (const node of nodes) {
-        const label = `${"— ".repeat(depth)}${node.code} · ${node.nameVn}`;
-        result.push({ value: node.id, label, searchText: `${node.code} ${node.nameVn}`.toLowerCase() });
-        result.push(...flattenOrgUnits(node.children, depth + 1));
-    }
-    return result;
-}
-
-export interface OrgUnitAncestorInfo {
-    parentId: number | null;
-    orgLevelId: number;
-    nameVn: string;
-}
-
-// OrgUnitTreeDto has no ParentId, so build this map during traversal to let "fill approval chain" walk up the tree.
-function buildOrgUnitsById(nodes: OrgUnitTreeDto[], parentId: number | null, acc: Map<number, OrgUnitAncestorInfo>): void {
-    for (const node of nodes) {
-        acc.set(node.id, { parentId, orgLevelId: node.orgLevelId, nameVn: node.nameVn });
-        buildOrgUnitsById(node.children, node.id, acc);
-    }
-}
-
 // No autosave: one "Save changes" resends the entire route/step/participant tree.
 export default function FormApprovalRoutesPanel({ formDefinitionId, routeConditionType }: FormApprovalRoutesPanelProps) {
     const t = useTranslations("Workflow.FormDefinition");
     const [routes, setRoutes] = useState<EditableRoute[]>([]);
     const [orgUnitOptions, setOrgUnitOptions] = useState<SelectOption[]>([]);
-    const [orgUnitsById, setOrgUnitsById] = useState<Map<number, OrgUnitAncestorInfo>>(new Map());
-    const [employeeOptions, setEmployeeOptions] = useState<SelectOption[]>([]);
     const [jobTitleOptions, setJobTitleOptions] = useState<SelectOption[]>([]);
     const [isSaving, setIsSaving] = useState(false);
 
     const { isLoading, error } = useFetchEffect(
         async () => {
-            const [routeList, orgUnitTree, employees, jobTitles] = await Promise.all([
+            const [routeList, orgUnits, jobTitles] = await Promise.all([
                 FormDefinitionApi.getRoutes(formDefinitionId),
-                OrgUnitApi.getOrgUnitTree(),
-                EmployeeApi.getEmployeePageNation({ pageSize: 1000 }),
+                OrgUnitApi.getLookup(),
                 JobTitleApi.getAllJobTitles(),
             ]);
-            return { routeList, orgUnitTree, employees: employees.data, jobTitles };
+            return { routeList, orgUnits, jobTitles };
         },
         [formDefinitionId],
         (result) => {
             setRoutes(result.routeList.map(fromRouteDto));
-            setOrgUnitOptions(flattenOrgUnits(result.orgUnitTree));
-            const ancestorMap = new Map<number, OrgUnitAncestorInfo>();
-            buildOrgUnitsById(result.orgUnitTree, null, ancestorMap);
-            setOrgUnitsById(ancestorMap);
-            setEmployeeOptions(
-                result.employees
-                    .filter((x) => x.isActive)
-                    .map((x) => ({ value: x.id, label: `${x.fullName} (${x.employeeCode})`, searchText: `${x.employeeCode} ${x.fullName}`.toLowerCase() }))
+            setOrgUnitOptions(
+                result.orgUnits.map((u) => ({ value: u.id, label: `${"— ".repeat(u.depth)}${u.code} · ${u.nameVn}`, searchText: `${u.code} ${u.nameVn}`.toLowerCase() }))
             );
             setJobTitleOptions(result.jobTitles.map((x) => ({ value: x.id, label: x.nameVn, searchText: `${x.code} ${x.nameVn}`.toLowerCase() })));
         },
@@ -184,8 +148,6 @@ export default function FormApprovalRoutesPanel({ formDefinitionId, routeConditi
                             totalRoutes={routes.length}
                             routeConditionType={routeConditionType}
                             orgUnitOptions={orgUnitOptions}
-                            orgUnitsById={orgUnitsById}
-                            employeeOptions={employeeOptions}
                             jobTitleOptions={jobTitleOptions}
                             onChange={(patch) => updateRoute(route.clientId, patch)}
                             onMoveUp={() => moveRoute(index, index - 1)}

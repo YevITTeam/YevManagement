@@ -9,7 +9,7 @@ import { EmployeeApi } from "@/modules/workflow/api/employee.api";
 import { OrgUnitApi } from "@/modules/workflow/api/org-unit.api";
 import { JobTitleApi } from "@/modules/workflow/api/job-title.api";
 import type { EmployeeDto } from "@/modules/workflow/types/employee.dto";
-import type { OrgUnitTreeDto } from "@/modules/workflow/types/org-unit.dto";
+import type { OrgUnitLookupDto } from "@/modules/workflow/types/org-unit.dto";
 import type { JobTitleDto } from "@/modules/workflow/types/job-title.dto";
 import type { ReplaceEmployeeOrgUnitItemDto } from "@/modules/workflow/types/employee-org-unit.dto";
 import { getApiErrorMessage } from "@/lib/apiError";
@@ -30,13 +30,8 @@ interface FlatUnit {
     label: string;
 }
 
-function flattenUnits(nodes: OrgUnitTreeDto[], depth = 0): FlatUnit[] {
-    const result: FlatUnit[] = [];
-    for (const node of nodes) {
-        result.push({ id: node.id, label: `${"— ".repeat(depth)}${node.code} · ${node.nameVn}` });
-        result.push(...flattenUnits(node.children, depth + 1));
-    }
-    return result;
+function flattenUnits(units: OrgUnitLookupDto[]): FlatUnit[] {
+    return units.map((u) => ({ id: u.id, label: `${"— ".repeat(u.depth)}${u.code} · ${u.nameVn}` }));
 }
 
 // PUT replaces the whole list (rows have no ids), so Save resends the full array.
@@ -53,7 +48,7 @@ export default function EmployeeOrgUnitsDialog({ employee, onClose }: EmployeeOr
         async () => {
             const [assigned, tree, titles] = await Promise.all([
                 EmployeeApi.getEmployeeOrgUnits(employee.id),
-                OrgUnitApi.getOrgUnitTree(),
+                OrgUnitApi.getLookup(),
                 JobTitleApi.getAllJobTitles(),
             ]);
             return { assigned, flat: flattenUnits(tree), titles };

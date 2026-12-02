@@ -11,6 +11,7 @@ import {
 } from "@/modules/workflow/types/form-route.dto";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
 import { StyledSelect } from "@/components/ui/StyledSelect";
+import EmployeeLookupSelect from "@/modules/workflow/components/employees/EmployeeLookupSelect";
 import { createDefaultParticipant, type EditableStep } from "./editableRoute";
 
 interface StepCardProps {
@@ -18,7 +19,6 @@ interface StepCardProps {
     index: number;
     totalSteps: number;
     orgUnitOptions: SelectOption[];
-    employeeOptions: SelectOption[];
     jobTitleOptions: SelectOption[];
     onChange: (patch: Partial<EditableStep>) => void;
     onMoveUp: () => void;
@@ -39,7 +39,6 @@ export default function StepCard({
     index,
     totalSteps,
     orgUnitOptions,
-    employeeOptions,
     jobTitleOptions,
     onChange,
     onMoveUp,
@@ -200,10 +199,10 @@ export default function StepCard({
 
                                 <div className="order-last w-full min-w-0 sm:order-none sm:w-auto sm:max-w-md sm:flex-1">
                                     {participant.participantSource === ParticipantSource.Employee ? (
-                                        <SearchableSelect
-                                            options={employeeOptions}
+                                        <EmployeeLookupSelect
                                             value={participant.employeeId ?? ""}
                                             onChange={(v) => updateParticipant(participant.clientId, { employeeId: v === "" ? null : v })}
+                                            requireAccount={participant.participantRole === ParticipantRole.Approver}
                                             placeholder={t("accessTargetPlaceholderEmployee")}
                                             triggerClassName={`${fieldClassName} ${missingTarget ? "!border-danger !ring-2 !ring-[#f3b4b4] dark:!ring-brand-ring" : ""}`}
                                         />

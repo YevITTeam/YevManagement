@@ -1,13 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { X, Search } from "lucide-react";
+import { useState } from "react";
+import { X } from "lucide-react";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 
 import { FormCategoryApi } from "@/modules/workflow/api/form-category.api";
-import { EmployeeApi } from "@/modules/workflow/api/employee.api";
 import type { FormCategoryDto } from "@/modules/workflow/types/form-category.dto";
+import EmployeeLookupSelect from "@/modules/workflow/components/employees/EmployeeLookupSelect";
 import { getApiErrorMessage } from "@/lib/apiError";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 
@@ -27,52 +27,21 @@ export default function FormCategoryCoordinatorsDialog({ formCategory, onClose }
     const t = useTranslations("Workflow.FormCategory");
     const tCommon = useTranslations("Common");
 
-    const [allEmployees, setAllEmployees] = useState<EmployeeOption[]>([]);
-    const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
-    const [keyword, setKeyword] = useState("");
+    const [selected, setSelected] = useState<EmployeeOption[]>([]);
     const [isSaving, setIsSaving] = useState(false);
 
     const { isLoading, error } = useFetchEffect(
-        async () => {
-            const [coordinators, employees] = await Promise.all([
-                FormCategoryApi.getCoordinators(formCategory.id),
-                // Employee API has no flat "all" endpoint; one large page is enough for this admin picker.
-                EmployeeApi.getEmployeePageNation({ pageSize: 1000 }),
-            ]);
-            return { coordinators, employees: employees.data };
-        },
+        () => FormCategoryApi.getCoordinators(formCategory.id),
         [formCategory.id],
-        (result) => {
-            setSelectedIds(new Set(result.coordinators.map((x) => x.employeeId)));
-            setAllEmployees(
-                result.employees
-                    .filter((x) => x.isActive)
-                    .map((x) => ({ id: x.id, employeeCode: x.employeeCode, fullName: x.fullName }))
-            );
-        },
+        (coordinators) => setSelected(coordinators.map((x) => ({ id: x.employeeId, employeeCode: x.employeeCode, fullName: x.employeeFullName }))),
         t("coordinatorsLoadError"),
         (message) => toast.error(message)
     );
 
-    const filteredEmployees = useMemo(() => {
-        const q = keyword.trim().toLowerCase();
-        if (!q) return allEmployees;
-        return allEmployees.filter((x) => `${x.employeeCode} ${x.fullName}`.toLowerCase().includes(q));
-    }, [allEmployees, keyword]);
-
-    const toggle = (id: number) => {
-        setSelectedIds((current) => {
-            const next = new Set(current);
-            if (next.has(id)) next.delete(id);
-            else next.add(id);
-            return next;
-        });
-    };
-
     const handleSave = async () => {
         setIsSaving(true);
         try {
-            await FormCategoryApi.replaceCoordinators(formCategory.id, Array.from(selectedIds));
+            await FormCategoryApi.replaceCoordinators(formCategory.id, selected.map((x) => x.id));
             toast.success(t("coordinatorsSaveSuccess"));
             onClose();
         } catch (err) {
@@ -116,41 +85,39 @@ export default function FormCategoryCoordinatorsDialog({ formCategory, onClose }
                     <div className="rounded-lg border border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">{error}</div>
                 ) : (
                     <>
-                        <div className="relative mb-3">
-                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle" />
-                            <input
-                                value={keyword}
-                                onChange={(event) => setKeyword(event.target.value)}
+                        <div className="mb-3">
+                            <EmployeeLookupSelect
+                                value=""
+                                onChange={(_, employee) => employee && setSelected((current) => [...current, employee])}
+                                excludeIds={selected.map((x) => x.id)}
                                 placeholder={t("coordinatorsSearchPlaceholder")}
-                                className="h-10 w-full rounded-lg border border-line bg-card pl-9 pr-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
+                                disabled={isSaving}
                             />
                         </div>
 
-                        <div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-line">
-                            {filteredEmployees.length === 0 ? (
-                                <div className="px-4 py-6 text-center text-sm text-fg-muted">{t("coordinatorsNoData")}</div>
-                            ) : (
-                                filteredEmployees.map((employee) => (
-                                    <label
-                                        key={employee.id}
-                                        className="flex cursor-pointer items-center gap-3 border-b border-line-soft px-4 py-2.5 text-sm last:border-b-0 hover:bg-sunken"
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            checked={selectedIds.has(employee.id)}
-                                            onChange={() => toggle(employee.id)}
-                                            disabled={isSaving}
-                                            className="h-4 w-4 rounded border-line text-brand focus:ring-[#e3000f]"
-                                        />
+                        {selected.length > 0 && (
+                            <div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-line">
+                                {selected.map((employee) => (
+                                    <div key={employee.id} className="flex items-center gap-3 border-b border-line-soft px-4 py-2.5 text-sm last:border-b-0">
                                         <span className="text-fg">{employee.fullName}</span>
                                         <span className="text-xs text-fg-subtle">({employee.employeeCode})</span>
-                                    </label>
-                                ))
-                            )}
-                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => setSelected((current) => current.filter((x) => x.id !== employee.id))}
+                                            disabled={isSaving}
+                                            className="ml-auto cursor-pointer p-1 text-fg-muted transition hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
+                                            aria-label={tCommon("removeItem", { label: employee.fullName })}
+                                            title={tCommon("removeItem", { label: employee.fullName })}
+                                        >
+                                            <X className="h-4 w-4" />
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
 
                         <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
-                            <p className="mr-auto text-xs text-fg-muted">{t("coordinatorsSelectedCount", { count: selectedIds.size })}</p>
+                            <p className="mr-auto text-xs text-fg-muted">{t("coordinatorsSelectedCount", { count: selected.length })}</p>
                             <button
                                 type="button"
                                 onClick={onClose}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RefreshCw, Building2, Users, Search, Pencil, Trash2 } from "lucide-react";
+import { RefreshCw, Building2, Users, Search, Pencil, Trash2, DownloadCloud } from "lucide-react";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 
@@ -51,6 +51,33 @@ export default function EmployeeList() {
     const [isDeleting, setIsDeleting] = useState(false);
 
     const [orgUnitsFor, setOrgUnitsFor] = useState<EmployeeDto | null>(null);
+
+    const [syncConfirmOpen, setSyncConfirmOpen] = useState(false);
+    const [isSyncing, setIsSyncing] = useState(false);
+
+    const handleSync = async () => {
+        setIsSyncing(true);
+        try {
+            const r = await EmployeeApi.syncFromAttendance();
+            toast.success(
+                t("syncSuccess", {
+                    created: r.employeesCreated,
+                    updated: r.employeesUpdated,
+                    deactivated: r.employeesDeactivated,
+                    linked: r.employeesLinkedToAccount,
+                    units: r.orgUnitsCreated,
+                })
+            );
+            if (r.accountsMovedFrom.length > 0) toast.info(t("syncAccountsMoved", { list: r.accountsMovedFrom.join(", ") }));
+            setSyncConfirmOpen(false);
+            await fetchEmployees();
+        } catch (err) {
+            console.error(err);
+            toast.error(getApiErrorMessage(err, t("syncError")));
+        } finally {
+            setIsSyncing(false);
+        }
+    };
 
     const [identityUsers, setIdentityUsers] = useState<UserDto[]>([]);
     const { isLoading: isLoadingUsers } = useFetchEffect(
@@ -151,6 +178,15 @@ export default function EmployeeList() {
                     >
                         <RefreshCw className="h-3.5 w-3.5" /> {tCommon("refresh")}
                     </button>
+                    {canManage && (
+                        <button
+                            onClick={() => setSyncConfirmOpen(true)}
+                            disabled={isSyncing}
+                            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:opacity-50"
+                        >
+                            <DownloadCloud className="h-3.5 w-3.5" /> {t("syncButton")}
+                        </button>
+                    )}
                     {canManage && (
                         <button
                             onClick={openCreateForm}
@@ -296,6 +332,19 @@ export default function EmployeeList() {
             />
 
             {orgUnitsFor && <EmployeeOrgUnitsDialog employee={orgUnitsFor} onClose={() => setOrgUnitsFor(null)} />}
+
+            <ConfirmDialog
+                isOpen={syncConfirmOpen}
+                title={t("syncConfirmTitle")}
+                message={t("syncConfirmMessage")}
+                approveLabel={t("syncButton")}
+                deniedLabel={tCommon("cancel")}
+                loading={isSyncing}
+                onApprove={handleSync}
+                onDenied={() => {
+                    if (!isSyncing) setSyncConfirmOpen(false);
+                }}
+            />
 
             <ConfirmDialog
                 isOpen={deletingItem !== null}

@@ -7,6 +7,7 @@ namespace Workflow.Application.Interfaces.Service
     {
         Task<PagedResponse<OrgUnitDto>> GetPagedAsync(int pageIndex, int pageSize, string? keyword);
         Task<List<OrgUnitTreeDto>> GetTreeAsync();
+        Task<List<OrgUnitLookupDto>> GetLookupAsync();
         Task<OrgUnitDto> GetByIdAsync(int id);
         Task<OrgUnitDto> CreateAsync(CreateOrgUnitDto request);
         Task UpdateAsync(UpdateOrgUnitDto request);

@@ -11,6 +11,27 @@ export interface EmployeeDto {
     primaryJobTitleNameVn: string | null;
 }
 
+export interface EmployeeLookupDto {
+    id: number;
+    employeeCode: string;
+    fullName: string;
+    // False = cannot log in, so cannot approve or create requests.
+    hasAccount: boolean;
+}
+
+export interface AttendanceSyncResultDto {
+    orgUnitsCreated: number;
+    orgUnitsUpdated: number;
+    jobTitlesCreated: number;
+    employeesCreated: number;
+    employeesUpdated: number;
+    employeesDeactivated: number;
+    employeesLinkedToAccount: number;
+    assignmentsAdded: number;
+    assignmentsRemoved: number;
+    accountsMovedFrom: string[];
+}
+
 export interface CreateUpdateEmployeeDto {
     employeeCode: string;
     fullName: string;

@@ -7,10 +7,26 @@ import { toast } from "react-toastify";
 import { RouteConditionType } from "@/modules/workflow/types/form-definition.dto";
 import { OrgUnitScope, ParticipantRole, ParticipantSource } from "@/modules/workflow/types/form-route.dto";
 import { OrgLevelApi } from "@/modules/workflow/api/org-level.api";
+import { OrgUnitApi } from "@/modules/workflow/api/org-unit.api";
+import type { OrgUnitTreeDto } from "@/modules/workflow/types/org-unit.dto";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
-import type { OrgUnitAncestorInfo } from "./FormApprovalRoutesPanel";
+import { getApiErrorMessage } from "@/lib/apiError";
 import { createDefaultParticipant, createDefaultStep, type EditableRoute, type EditableStep } from "./editableRoute";
 import StepCard from "./StepCard";
+
+interface OrgUnitAncestorInfo {
+    parentId: number | null;
+    orgLevelId: number;
+    nameVn: string;
+}
+
+// OrgUnitTreeDto has no ParentId, so build this map during traversal to let "fill approval chain" walk up the tree.
+function buildOrgUnitsById(nodes: OrgUnitTreeDto[], parentId: number | null, acc: Map<number, OrgUnitAncestorInfo>): void {
+    for (const node of nodes) {
+        acc.set(node.id, { parentId, orgLevelId: node.orgLevelId, nameVn: node.nameVn });
+        buildOrgUnitsById(node.children, node.id, acc);
+    }
+}
 
 interface RouteCardProps {
     route: EditableRoute;
@@ -18,8 +34,6 @@ interface RouteCardProps {
     totalRoutes: number;
     routeConditionType: RouteConditionType;
     orgUnitOptions: SelectOption[];
-    orgUnitsById: Map<number, OrgUnitAncestorInfo>;
-    employeeOptions: SelectOption[];
     jobTitleOptions: SelectOption[];
     onChange: (patch: Partial<EditableRoute>) => void;
     onMoveUp: () => void;
@@ -37,8 +51,6 @@ export default function RouteCard({
     totalRoutes,
     routeConditionType,
     orgUnitOptions,
-    orgUnitsById,
-    employeeOptions,
     jobTitleOptions,
     onChange,
     onMoveUp,
@@ -60,25 +72,29 @@ export default function RouteCard({
     const autoFillChain = async () => {
         if (autoFillFromId === "" || autoFillToId === "") return;
 
-        const chain: number[] = [];
-        let cursor: number | null = autoFillFromId;
-        while (cursor !== null) {
-            chain.push(cursor);
-            cursor = orgUnitsById.get(cursor)?.parentId ?? null;
-        }
-        const toPos = chain.indexOf(autoFillToId);
-        if (toPos === -1) {
-            toast.error(t("autoFillNotAncestor"));
-            return;
-        }
-        const requiredChain = chain.slice(0, toPos + 1);
-
-        const existingOrgUnitIds = new Set(
-            route.steps.filter((s) => s.orgUnitScope === OrgUnitScope.Fixed && s.orgUnitId !== null).map((s) => s.orgUnitId)
-        );
-
         setIsAutoFilling(true);
         try {
+            // The lookup has no parent/level, so the tree (members included, Organization.View only) is fetched on demand.
+            const orgUnitsById = new Map<number, OrgUnitAncestorInfo>();
+            buildOrgUnitsById(await OrgUnitApi.getOrgUnitTree(), null, orgUnitsById);
+
+            const chain: number[] = [];
+            let cursor: number | null = autoFillFromId;
+            while (cursor !== null) {
+                chain.push(cursor);
+                cursor = orgUnitsById.get(cursor)?.parentId ?? null;
+            }
+            const toPos = chain.indexOf(autoFillToId);
+            if (toPos === -1) {
+                toast.error(t("autoFillNotAncestor"));
+                return;
+            }
+            const requiredChain = chain.slice(0, toPos + 1);
+
+            const existingOrgUnitIds = new Set(
+                route.steps.filter((s) => s.orgUnitScope === OrgUnitScope.Fixed && s.orgUnitId !== null).map((s) => s.orgUnitId)
+            );
+
             const newSteps: EditableStep[] = [];
             for (const unitId of requiredChain) {
                 if (existingOrgUnitIds.has(unitId)) continue;
@@ -106,6 +122,9 @@ export default function RouteCard({
                 onChange({ steps: [...route.steps, ...newSteps] });
                 toast.success(t("autoFillChainSuccess", { count: newSteps.length }));
             }
+        } catch (err) {
+            console.error(err);
+            toast.error(getApiErrorMessage(err, t("autoFillChainLoadError")));
         } finally {
             setIsAutoFilling(false);
         }
@@ -249,7 +268,6 @@ export default function RouteCard({
                                 index={stepIndex}
                                 totalSteps={route.steps.length}
                                 orgUnitOptions={orgUnitOptions}
-                                employeeOptions={employeeOptions}
                                 jobTitleOptions={jobTitleOptions}
                                 onChange={(patch) => updateStep(step.clientId, patch)}
                                 onMoveUp={() => moveStep(stepIndex, stepIndex - 1)}

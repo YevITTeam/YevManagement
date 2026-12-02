@@ -8,12 +8,12 @@ import { Link, useRouter } from "@/navigation";
 import { WorkflowRequestApi, type WorkflowRequestFormSchemaDto } from "@/modules/workflow/api/workflow-request.api";
 import { EmployeeSignatureApi } from "@/modules/workflow/api/employee-signature.api";
 import { ApprovalDelegationApi } from "@/modules/workflow/api/approval-delegation.api";
-import { EmployeeApi } from "@/modules/workflow/api/employee.api";
 import { OrgUnitApi } from "@/modules/workflow/api/org-unit.api";
 import type { WorkflowRequestDto, MyEmployeeDto, JsonValue, WorkflowAttachmentDto } from "@/modules/workflow/types/workflow-request.dto";
 import { RequestStatus, StepStatus, RequestAction } from "@/modules/workflow/types/workflow-request.dto";
 import type { ApprovalDelegationDto } from "@/modules/workflow/types/approval-delegation.dto";
-import type { OrgUnitTreeDto } from "@/modules/workflow/types/org-unit.dto";
+import type { OrgUnitLookupDto } from "@/modules/workflow/types/org-unit.dto";
+import EmployeeLookupSelect from "@/modules/workflow/components/employees/EmployeeLookupSelect";
 import { ParticipantRole } from "@/modules/workflow/types/form-route.dto";
 import DynamicFormRenderer from "./DynamicFormRenderer";
 import DocumentFormRenderer from "./DocumentFormRenderer";
@@ -72,20 +72,13 @@ function formatFileSize(bytes: number): string {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function flattenOrgUnits(nodes: OrgUnitTreeDto[], depth = 0): SelectOption[] {
-    const result: SelectOption[] = [];
-    for (const node of nodes) {
-        const label = `${"— ".repeat(depth)}${node.code} · ${node.nameVn}`;
-        result.push({ value: node.id, label, searchText: `${node.code} ${node.nameVn}`.toLowerCase() });
-        result.push(...flattenOrgUnits(node.children, depth + 1));
-    }
-    return result;
+function toOrgUnitOptions(units: OrgUnitLookupDto[]): SelectOption[] {
+    return units.map((u) => ({ value: u.id, label: `${"— ".repeat(u.depth)}${u.code} · ${u.nameVn}`, searchText: `${u.code} ${u.nameVn}`.toLowerCase() }));
 }
 
 interface LoadedData {
     req: WorkflowRequestDto;
     formSchema: WorkflowRequestFormSchemaDto | null;
-    employeeOptions: SelectOption[];
     orgUnitOptions: SelectOption[];
     myEmployee: MyEmployeeDto | null;
     delegations: ApprovalDelegationDto[];
@@ -99,7 +92,6 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
 
     const [request, setRequest] = useState<WorkflowRequestDto | null>(null);
     const [formSchema, setFormSchema] = useState<WorkflowRequestFormSchemaDto | null>(null);
-    const [employeeOptions, setEmployeeOptions] = useState<SelectOption[]>([]);
     const [orgUnitOptions, setOrgUnitOptions] = useState<SelectOption[]>([]);
     const [myEmployee, setMyEmployee] = useState<MyEmployeeDto | null>(null);
     const [delegations, setDelegations] = useState<ApprovalDelegationDto[]>([]);
@@ -140,14 +132,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
             if (id === null) {
                 if (!formDefinitionId) throw new Error(t("missingFormDefinition"));
 
-                const [schema, employees, orgUnitTree] = await Promise.all([
-                    WorkflowRequestApi.getFormSchema(formDefinitionId),
-                    EmployeeApi.getEmployeePageNation({ pageSize: 1000 }),
-                    OrgUnitApi.getOrgUnitTree(),
-                ]);
-                const employeeOptionsResult = employees.data
-                    .filter((x) => x.isActive)
-                    .map((x) => ({ value: x.id, label: `${x.fullName} (${x.employeeCode})`, searchText: `${x.employeeCode} ${x.fullName}`.toLowerCase() }));
+                const [schema, orgUnits] = await Promise.all([WorkflowRequestApi.getFormSchema(formDefinitionId), OrgUnitApi.getLookup()]);
 
                 // Placeholder with id=0, no DB row yet; actions stay hidden because status is an empty Draft.
                 const req: WorkflowRequestDto = {
@@ -174,46 +159,31 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                     attachments: [],
                 };
 
-                return { req, formSchema: schema, employeeOptions: employeeOptionsResult, orgUnitOptions: flattenOrgUnits(orgUnitTree), myEmployee: null, delegations: [] };
+                return { req, formSchema: schema, orgUnitOptions: toOrgUnitOptions(orgUnits), myEmployee: null, delegations: [] };
             }
 
             const req = await WorkflowRequestApi.getById(id);
-            let formSchemaResult: WorkflowRequestFormSchemaDto | null = null;
-            let employeeOptionsResult: SelectOption[] = [];
-            let orgUnitOptionsResult: SelectOption[] = [];
-            let myEmployeeResult: MyEmployeeDto | null = null;
-            let delegationsResult: ApprovalDelegationDto[] = [];
 
-            // SentBack needs both: the schema so the owner can edit the data, and myEmployee/delegations
-            // to check whether the current viewer is the owner (attachments block).
-            const needsEditableSchema = req.status === RequestStatus.Draft || req.status === RequestStatus.SentBack;
             const needsApprovalContext =
                 req.status === RequestStatus.Submitted || req.status === RequestStatus.InProgress || req.status === RequestStatus.SentBack;
+            const [me, myDelegations]: [MyEmployeeDto | null, ApprovalDelegationDto[]] = needsApprovalContext
+                ? await Promise.all([WorkflowRequestApi.getMyEmployee(), ApprovalDelegationApi.getMine()])
+                : [null, []];
 
-            if (needsEditableSchema || needsApprovalContext) {
-                const [employees, schema, orgUnitTree, me, myDelegations] = await Promise.all([
-                    EmployeeApi.getEmployeePageNation({ pageSize: 1000 }),
-                    needsEditableSchema ? WorkflowRequestApi.getFormSchema(req.formDefinitionId) : Promise.resolve(null),
-                    needsEditableSchema ? OrgUnitApi.getOrgUnitTree() : Promise.resolve<OrgUnitTreeDto[]>([]),
-                    needsApprovalContext ? WorkflowRequestApi.getMyEmployee() : Promise.resolve(null),
-                    needsApprovalContext ? ApprovalDelegationApi.getMine() : Promise.resolve<ApprovalDelegationDto[]>([]),
-                ]);
-                employeeOptionsResult = employees.data
-                    .filter((x) => x.isActive)
-                    .map((x) => ({ value: x.id, label: `${x.fullName} (${x.employeeCode})`, searchText: `${x.employeeCode} ${x.fullName}`.toLowerCase() }));
-                formSchemaResult = schema;
-                orgUnitOptionsResult = flattenOrgUnits(orgUnitTree);
-                myEmployeeResult = me;
-                delegationsResult = myDelegations;
-            }
+            // The live schema is only for the owner editing a draft or a sent-back request; getFormSchema also checks
+            // FormAccesses, which an approver opening a sent-back request usually lacks.
+            const needsEditableSchema =
+                req.status === RequestStatus.Draft || (req.status === RequestStatus.SentBack && me?.id === req.createdByEmployeeId);
+            const [schema, orgUnits]: [WorkflowRequestFormSchemaDto | null, OrgUnitLookupDto[]] = needsEditableSchema
+                ? await Promise.all([WorkflowRequestApi.getFormSchema(req.formDefinitionId), OrgUnitApi.getLookup()])
+                : [null, []];
 
-            return { req, formSchema: formSchemaResult, employeeOptions: employeeOptionsResult, orgUnitOptions: orgUnitOptionsResult, myEmployee: myEmployeeResult, delegations: delegationsResult };
+            return { req, formSchema: schema, orgUnitOptions: toOrgUnitOptions(orgUnits), myEmployee: me, delegations: myDelegations };
         },
         [id, formDefinitionId],
         (result) => {
             setRequest(result.req);
             setFormSchema(result.formSchema);
-            setEmployeeOptions(result.employeeOptions);
             setOrgUnitOptions(result.orgUnitOptions);
             setMyEmployee(result.myEmployee);
             setDelegations(result.delegations);
@@ -309,9 +279,13 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
         try {
             if (isNew) {
                 const created = await WorkflowRequestApi.createDraft({ formDefinitionId: formDefinitionId as number, dataJson: draftData });
-                await WorkflowRequestApi.submit(created.id);
-                toast.success(t("submitSuccess"));
-                router.replace({ pathname: "/workflow/requests/detail", query: { id: String(created.id) } });
+                // Move to the saved draft even if submit fails, so a retry reuses it and the attachments block appears.
+                try {
+                    await WorkflowRequestApi.submit(created.id);
+                    toast.success(t("submitSuccess"));
+                } finally {
+                    router.replace({ pathname: "/workflow/requests/detail", query: { id: String(created.id) } });
+                }
             } else {
                 await WorkflowRequestApi.updateDraft(request.id, { dataJson: draftData });
                 await WorkflowRequestApi.submit(request.id);
@@ -547,7 +521,6 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                 conditions={formSchema.conditions}
                                 value={draftData}
                                 onChange={setDraftData}
-                                employeeOptions={employeeOptions}
                                 orgUnitOptions={orgUnitOptions}
                             />
                         ) : (request.status === RequestStatus.Draft || (request.status === RequestStatus.SentBack && canEditAndResubmit)) && formSchema ? (
@@ -556,7 +529,6 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
                                 conditions={formSchema.conditions}
                                 value={draftData}
                                 onChange={setDraftData}
-                                employeeOptions={employeeOptions}
                                 orgUnitOptions={orgUnitOptions}
                             />
                         ) : request.formSchemaJson ? (
@@ -888,7 +860,7 @@ export default function WorkflowRequestDetail({ id, formDefinitionId }: Workflow
             >
                 <label className="block">
                     <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("addApproverEmployeeLabel")}</span>
-                    <SearchableSelect options={employeeOptions} value={addApproverEmployeeId} onChange={setAddApproverEmployeeId} placeholder={t("selectPlaceholder")} />
+                    <EmployeeLookupSelect value={addApproverEmployeeId} onChange={(v) => setAddApproverEmployeeId(v)} placeholder={t("selectPlaceholder")} requireAccount />
                 </label>
                 <label className="block">
                     <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("addApproverInsertAfterLabel")}</span>

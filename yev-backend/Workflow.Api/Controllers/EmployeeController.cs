@@ -10,10 +10,20 @@ namespace Workflow.Api.Controllers
     public class EmployeeController : WorkflowBaseController
     {
         private readonly IEmployeeService _employeeService;
+        private readonly IAttendanceSyncService _attendanceSyncService;
 
-        public EmployeeController(IEmployeeService employeeService)
+        public EmployeeController(IEmployeeService employeeService, IAttendanceSyncService attendanceSyncService)
         {
             _employeeService = employeeService;
+            _attendanceSyncService = attendanceSyncService;
+        }
+
+        [RequirePermission("Workflow.Organization.Manage")]
+        [HttpPost("sync-from-attendance")]
+        public async Task<ActionResult<ApiResponse<AttendanceSyncResultDto>>> SyncFromAttendance()
+        {
+            var result = await _attendanceSyncService.SyncFromAttendanceAsync();
+            return Success(result, "Đồng bộ nhân sự từ Attendance thành công.");
         }
 
         [RequirePermission("Workflow.Organization.View")]
@@ -22,6 +32,15 @@ namespace Workflow.Api.Controllers
             [FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 50, [FromQuery] string? keyword = null)
         {
             var result = await _employeeService.GetPagedAsync(pageIndex, pageSize, keyword);
+            return Success(result);
+        }
+
+        // Open to designers and requesters: every employee picker searches here instead of loading the whole list.
+        [RequirePermission("Workflow.Organization.View", "Workflow.FormDesign.View", "Workflow.Request.Create")]
+        [HttpGet("lookup")]
+        public async Task<ActionResult<ApiResponse<List<EmployeeLookupDto>>>> Lookup([FromQuery] string? keyword = null, [FromQuery] int[]? ids = null)
+        {
+            var result = await _employeeService.LookupAsync(keyword, ids ?? Array.Empty<int>());
             return Success(result);
         }
 

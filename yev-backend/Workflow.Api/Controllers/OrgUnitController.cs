@@ -24,6 +24,15 @@ namespace Workflow.Api.Controllers
             return Success(result);
         }
 
+        // Open to designers and requesters: OrgUnit fields and route/access pickers need it without Organization.View.
+        [RequirePermission("Workflow.Organization.View", "Workflow.FormDesign.View", "Workflow.Request.Create")]
+        [HttpGet("lookup")]
+        public async Task<ActionResult<ApiResponse<List<OrgUnitLookupDto>>>> GetLookup()
+        {
+            var result = await _orgUnitService.GetLookupAsync();
+            return Success(result);
+        }
+
         [RequirePermission("Workflow.Organization.View")]
         [HttpGet("tree")]
         public async Task<ActionResult<ApiResponse<List<OrgUnitTreeDto>>>> GetTree()

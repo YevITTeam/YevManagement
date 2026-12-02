@@ -4,7 +4,7 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { FormCategoryDto } from "@/modules/workflow/types/form-category.dto";
-import type { OrgUnitTreeDto } from "@/modules/workflow/types/org-unit.dto";
+import type { OrgUnitLookupDto } from "@/modules/workflow/types/org-unit.dto";
 import { useDialogReset } from "@/modules/common/hooks/useDialogReset";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
 
@@ -20,7 +20,7 @@ interface FormCategoryFormProps {
     isOpen: boolean;
     mode: "create" | "edit";
     initial?: FormCategoryDto | null;
-    orgUnitTree: OrgUnitTreeDto[];
+    orgUnitTree: OrgUnitLookupDto[];
     loading?: boolean;
     onClose: () => void;
     onSubmit: (values: FormCategoryFormValues) => void | Promise<void>;
@@ -32,15 +32,8 @@ const fieldLabelClassName = "mb-1.5 block text-xs font-semibold uppercase tracki
 const fieldClassName =
     "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
 
-// Parent options indented by tree depth, same as flattenTree() in OrgUnitList.tsx.
-function flattenOrgUnits(nodes: OrgUnitTreeDto[], depth = 0): SelectOption[] {
-    const result: SelectOption[] = [];
-    for (const node of nodes) {
-        const label = `${"— ".repeat(depth)}${node.code} · ${node.nameVn}`;
-        result.push({ value: node.id, label, searchText: `${node.code} ${node.nameVn}`.toLowerCase() });
-        result.push(...flattenOrgUnits(node.children, depth + 1));
-    }
-    return result;
+function flattenOrgUnits(units: OrgUnitLookupDto[]): SelectOption[] {
+    return units.map((u) => ({ value: u.id, label: `${"— ".repeat(u.depth)}${u.code} · ${u.nameVn}`, searchText: `${u.code} ${u.nameVn}`.toLowerCase() }));
 }
 
 export default function FormCategoryForm({ isOpen, mode, initial, orgUnitTree, loading = false, onClose, onSubmit }: FormCategoryFormProps) {

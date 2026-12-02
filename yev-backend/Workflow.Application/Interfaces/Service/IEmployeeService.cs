@@ -8,6 +8,7 @@ namespace Workflow.Application.Interfaces.Service
     {
         Task<PagedResponse<EmployeeDto>> GetPagedAsync(int pageIndex, int pageSize, string? keyword);
         Task<EmployeeDto> GetByIdAsync(int id);
+        Task<List<EmployeeLookupDto>> LookupAsync(string? keyword, IReadOnlyCollection<int> ids);
         Task<EmployeeDto> CreateAsync(CreateEmployeeDto request);
         Task UpdateAsync(UpdateEmployeeDto request);
         Task DeleteAsync(int id);

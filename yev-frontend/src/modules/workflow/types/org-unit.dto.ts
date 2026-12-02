@@ -12,6 +12,14 @@ export interface OrgUnitDto {
     validTo: string | null;
 }
 
+// Flat, in tree order; depth only drives indentation.
+export interface OrgUnitLookupDto {
+    id: number;
+    code: string;
+    nameVn: string;
+    depth: number;
+}
+
 // Active employees only.
 export interface OrgUnitTreeMemberDto {
     // EmployeeOrgUnits.Id, used to update/remove a single assignment.

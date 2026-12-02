@@ -1,10 +1,11 @@
 import { api } from "@/lib/client";
-import type { OrgUnitDto, OrgUnitTreeDto, CreateUpdateOrgUnitDto, ReorderOrgUnitItemDto } from "@/modules/workflow/types/org-unit.dto";
+import type { OrgUnitDto, OrgUnitTreeDto, OrgUnitLookupDto, CreateUpdateOrgUnitDto, ReorderOrgUnitItemDto } from "@/modules/workflow/types/org-unit.dto";
 import { ApiResponse } from "@/types/api";
 
 const ENDPOINTS = {
     ORG_UNIT: {
         getOrgUnitTree: "/Workflow/OrgUnit/tree",
+        getLookup: "/Workflow/OrgUnit/lookup",
         getOrgUnitById: (id: number) => `/Workflow/OrgUnit/${id}`,
         createOrgUnit: "/Workflow/OrgUnit",
         updateOrgUnit: (id: number) => `/Workflow/OrgUnit/${id}`,
@@ -14,6 +15,12 @@ const ENDPOINTS = {
 } as const;
 
 export const OrgUnitApi = {
+    // Flat list in tree order, without members; open to designers and requesters.
+    getLookup: async () => {
+        const response = await api.get<ApiResponse<OrgUnitLookupDto[]>>(ENDPOINTS.ORG_UNIT.getLookup);
+        return response.data;
+    },
+
     getOrgUnitTree: async () => {
         const response = await api.get<ApiResponse<OrgUnitTreeDto[]>>(ENDPOINTS.ORG_UNIT.getOrgUnitTree);
         return response.data;

@@ -90,7 +90,8 @@ export default function WorkflowRequestList() {
     const tabs: { key: TabKey; label: string }[] = [
         { key: "mine", label: t("tabMine") },
         { key: "pending", label: t("tabPending") },
-        ...(canViewAll ? [{ key: "all" as TabKey, label: t("tabAll") }] : []),
+        // Without ViewAll the server returns requests the viewer approved or follows, so approvers can find them again.
+        { key: "all", label: canViewAll ? t("tabAll") : t("tabInvolved") },
     ];
 
     const statusOptions = [

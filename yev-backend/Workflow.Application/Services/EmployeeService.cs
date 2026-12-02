@@ -12,6 +12,34 @@ namespace Workflow.Application.Services
     {
         public EmployeeService(IWorkflowUnitOfWork unitOfWork) : base(unitOfWork) { }
 
+        // Top matches by code/name plus the explicitly requested ids, so a picker can always label its current value.
+        public async Task<List<EmployeeLookupDto>> LookupAsync(string? keyword, IReadOnlyCollection<int> ids)
+        {
+            const int take = 30;
+            var term = keyword?.Trim();
+            var query = _unitOfWork.Employees.GetQueryable(false).Where(x => !x.IsDeleted && x.IsActive);
+            // ponytail: DB collation is accent-sensitive, so "nguyen" misses "Nguyễn"; collate CI_AI here if users ask for it.
+            if (!string.IsNullOrEmpty(term))
+                query = query.Where(x => x.EmployeeCode.Contains(term) || x.FullName.Contains(term));
+
+            var matches = await _unitOfWork.Employees.ToListAsync(query.OrderBy(x => x.UserId == null).ThenBy(x => x.FullName).Take(take), ToLookup);
+            if (ids.Count == 0) return matches;
+
+            var missing = ids.Except(matches.Select(x => x.Id)).ToList();
+            if (missing.Count == 0) return matches;
+            var pinned = await _unitOfWork.Employees.ToListAsync(
+                _unitOfWork.Employees.GetQueryable(false).Where(x => missing.Contains(x.Id)), ToLookup);
+            return pinned.Concat(matches).ToList();
+        }
+
+        private static readonly System.Linq.Expressions.Expression<Func<Employee, EmployeeLookupDto>> ToLookup = x => new EmployeeLookupDto
+        {
+            Id = x.Id,
+            EmployeeCode = x.EmployeeCode,
+            FullName = x.FullName,
+            HasAccount = x.UserId != null
+        };
+
         public async Task<PagedResponse<EmployeeDto>> GetPagedAsync(int pageIndex, int pageSize, string? keyword)
         {
             var query = _unitOfWork.Employees.GetQueryable(false).Where(x => !x.IsDeleted);

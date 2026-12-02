@@ -1737,7 +1737,14 @@
       "orgUnitsNoJobTitle": "— Không có chức danh —",
       "orgUnitsAddRow": "Thêm dòng",
       "orgUnitsSaveSuccess": "Cập nhật đơn vị/chức danh thành công",
-      "orgUnitsSaveError": "Cập nhật đơn vị/chức danh thất bại"
+      "orgUnitsSaveError": "Cập nhật đơn vị/chức danh thất bại",
+      "noAccount": "chưa có tài khoản",
+      "syncButton": "Đồng bộ từ Attendance",
+      "syncConfirmTitle": "Đồng bộ nhân sự từ Attendance",
+      "syncConfirmMessage": "Lấy Xưởng, Bộ phận, Nhóm, chức vụ và nhân sự bên Attendance về Workflow. Nhân sự đã nghỉ bên Attendance sẽ bị chuyển sang nghỉ việc ở đây; dữ liệu tự tạo trong Workflow được giữ nguyên.",
+      "syncSuccess": "Đã đồng bộ: thêm {created}, cập nhật {updated}, nghỉ việc {deactivated} nhân sự; liên kết {linked} tài khoản; thêm {units} đơn vị.",
+      "syncAccountsMoved": "Tài khoản đăng nhập đã chuyển khỏi: {list}",
+      "syncError": "Đồng bộ nhân sự thất bại"
     },
     "FormCategory": {
       "title": "Danh mục form",
@@ -2001,6 +2008,7 @@
       "autoFillNotAncestor": "Đơn vị \"Từ\" phải là đơn vị con (trực tiếp hoặc gián tiếp) của đơn vị \"Đến\" trong cây tổ chức.",
       "autoFillChainSuccess": "Đã điền thêm {count} bước duyệt theo cấp tổ chức — kiểm tra lại chức danh gợi ý trước khi lưu.",
       "autoFillChainNoneToAdd": "Các cấp trong khoảng đã chọn đều đã có bước duyệt sẵn.",
+      "autoFillChainLoadError": "Không thể tải cây tổ chức.",
       "requireSignature": "Bắt buộc chữ ký",
       "allowSendBack": "Cho phép trả về",
       "allowAddApprover": "Cho phép thêm người duyệt",
@@ -2201,7 +2209,8 @@
       "deleteDelegationSuccess": "Xóa ủy quyền thành công.",
       "deleteDelegationError": "Không thể xóa ủy quyền.",
       "deleteDelegationTitle": "Xóa ủy quyền",
-      "previewButton": "Xem trước"
+      "previewButton": "Xem trước",
+      "tabInvolved": "Đơn liên quan"
     },
     "EmployeeSignature": {
       "title": "Chữ ký của tôi",

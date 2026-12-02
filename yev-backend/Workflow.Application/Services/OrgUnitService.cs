@@ -11,6 +11,27 @@ namespace Workflow.Application.Services
     {
         public OrgUnitService(IWorkflowUnitOfWork unitOfWork) : base(unitOfWork) { }
 
+        public async Task<List<OrgUnitLookupDto>> GetLookupAsync()
+        {
+            var units = await _unitOfWork.OrgUnits.SelectAsync(x => !x.IsDeleted, x => new { x.Id, x.Code, x.NameVn, x.ParentId, x.SortOrder });
+            var ids = units.Select(x => x.Id).ToHashSet();
+            // A unit whose parent is deleted is shown as a root rather than dropped.
+            var children = units.ToLookup(x => x.ParentId is int p && ids.Contains(p) ? p : (int?)null);
+            var result = new List<OrgUnitLookupDto>();
+
+            void Walk(int? parentId, int depth)
+            {
+                foreach (var unit in children[parentId].OrderBy(x => x.SortOrder).ThenBy(x => x.Code))
+                {
+                    result.Add(new OrgUnitLookupDto { Id = unit.Id, Code = unit.Code, NameVn = unit.NameVn, Depth = depth });
+                    Walk(unit.Id, depth + 1);
+                }
+            }
+
+            Walk(null, 0);
+            return result;
+        }
+
         public async Task<PagedResponse<OrgUnitDto>> GetPagedAsync(int pageIndex, int pageSize, string? keyword)
         {
             var query = _unitOfWork.OrgUnits.GetQueryable(false, x => x.OrgLevel, x => x.Parent!).Where(x => !x.IsDeleted);

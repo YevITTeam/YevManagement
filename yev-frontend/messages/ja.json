@@ -1737,7 +1737,14 @@
       "orgUnitsNoJobTitle": "— 役職なし —",
       "orgUnitsAddRow": "行を追加",
       "orgUnitsSaveSuccess": "所属組織を更新しました",
-      "orgUnitsSaveError": "所属組織の更新に失敗しました"
+      "orgUnitsSaveError": "所属組織の更新に失敗しました",
+      "noAccount": "アカウント未登録",
+      "syncButton": "Attendanceから同期",
+      "syncConfirmTitle": "Attendanceから社員を同期",
+      "syncConfirmMessage": "Attendanceの工場・部署・グループ・役職・社員をWorkflowに取り込みます。Attendanceで退職した社員はここでも退職扱いになります。Workflowで手入力したデータはそのまま残ります。",
+      "syncSuccess": "同期完了：社員 追加{created}・更新{updated}・退職{deactivated}、アカウント連携{linked}、組織 追加{units}。",
+      "syncAccountsMoved": "ログインアカウントを移した社員：{list}",
+      "syncError": "社員の同期に失敗しました"
     },
     "FormCategory": {
       "title": "フォームカテゴリ",
@@ -2001,6 +2008,7 @@
       "autoFillNotAncestor": "「起点」は「終点」の組織階層上の子孫（直接・間接を問わず）である必要があります。",
       "autoFillChainSuccess": "組織階層に沿って{count}件の承認ステップを追加しました — 保存前に推奨役職を確認してください。",
       "autoFillChainNoneToAdd": "選択した範囲の階層にはすでにすべて承認ステップがあります。",
+      "autoFillChainLoadError": "組織ツリーを読み込めませんでした。",
       "requireSignature": "署名を必須にする",
       "allowSendBack": "差し戻しを許可",
       "allowAddApprover": "承認者の追加を許可",
@@ -2201,7 +2209,8 @@
       "deleteDelegationSuccess": "代理承認を削除しました。",
       "deleteDelegationError": "代理承認を削除できませんでした。",
       "deleteDelegationTitle": "代理承認の削除",
-      "previewButton": "プレビュー"
+      "previewButton": "プレビュー",
+      "tabInvolved": "関与した申請"
     },
     "EmployeeSignature": {
       "title": "自分の署名",

@@ -5,9 +5,9 @@ import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ApprovalDelegationDto } from "@/modules/workflow/types/approval-delegation.dto";
 import type { AvailableFormDto } from "@/modules/workflow/types/workflow-request.dto";
-import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
 import { useDialogReset } from "@/modules/common/hooks/useDialogReset";
 import { StyledSelect } from "@/components/ui/StyledSelect";
+import EmployeeLookupSelect from "@/modules/workflow/components/employees/EmployeeLookupSelect";
 
 export interface ApprovalDelegationFormValues {
     delegateEmployeeId: number | "";
@@ -21,7 +21,7 @@ interface ApprovalDelegationFormProps {
     isOpen: boolean;
     mode: "create" | "edit";
     initial?: ApprovalDelegationDto | null;
-    employeeOptions: SelectOption[];
+    excludeEmployeeIds?: number[];
     forms: AvailableFormDto[];
     loading?: boolean;
     onClose: () => void;
@@ -37,7 +37,7 @@ function toDateInputValue(iso: string): string {
 const fieldLabelClassName = "mb-1 block text-[11px] font-semibold uppercase text-fg-subtle";
 const fieldClassName = "h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
-export default function ApprovalDelegationForm({ isOpen, mode, initial, employeeOptions, forms, loading = false, onClose, onSubmit }: ApprovalDelegationFormProps) {
+export default function ApprovalDelegationForm({ isOpen, mode, initial, excludeEmployeeIds, forms, loading = false, onClose, onSubmit }: ApprovalDelegationFormProps) {
     const t = useTranslations("Workflow.WorkflowRequest");
     const tCommon = useTranslations("Common");
     const [values, setValues] = useState<ApprovalDelegationFormValues>(emptyValues);
@@ -80,10 +80,11 @@ export default function ApprovalDelegationForm({ isOpen, mode, initial, employee
                     <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:px-6">
                         <label className="block">
                             <span className={fieldLabelClassName}>{t("delegateEmployeeLabel")}</span>
-                            <SearchableSelect
-                                options={employeeOptions}
+                            <EmployeeLookupSelect
                                 value={values.delegateEmployeeId}
                                 onChange={(v) => setValues((c) => ({ ...c, delegateEmployeeId: v }))}
+                                requireAccount
+                                excludeIds={excludeEmployeeIds}
                                 placeholder={t("selectPlaceholder")}
                             />
                         </label>

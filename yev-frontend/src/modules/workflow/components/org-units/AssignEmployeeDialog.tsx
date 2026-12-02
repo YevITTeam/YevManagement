@@ -10,8 +10,8 @@ import { JobTitleApi } from "@/modules/workflow/api/job-title.api";
 import { OrgLevelApi } from "@/modules/workflow/api/org-level.api";
 import type { JobTitleDto } from "@/modules/workflow/types/job-title.dto";
 import type { OrgLevelJobTitleSuggestionDto } from "@/modules/workflow/types/org-level.dto";
-import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
 import { Tabs } from "@/components/ui/Tabs";
+import EmployeeLookupSelect from "@/modules/workflow/components/employees/EmployeeLookupSelect";
 import { getApiErrorMessage } from "@/lib/apiError";
 import { StyledSelect } from "@/components/ui/StyledSelect";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
@@ -32,7 +32,6 @@ export default function AssignEmployeeDialog({ orgUnit, onClose, onSaved }: Assi
     const t = useTranslations("Workflow.OrgUnit");
     const tCommon = useTranslations("Common");
 
-    const [employeeOptions, setEmployeeOptions] = useState<SelectOption[]>([]);
     const [jobTitles, setJobTitles] = useState<JobTitleDto[]>([]);
     const [suggestions, setSuggestions] = useState<OrgLevelJobTitleSuggestionDto[]>([]);
 
@@ -48,24 +47,14 @@ export default function AssignEmployeeDialog({ orgUnit, onClose, onSaved }: Assi
 
     const { isLoading, error } = useFetchEffect(
         async () => {
-            const [employees, titles, levelSuggestions] = await Promise.all([
-                EmployeeApi.getEmployeePageNation({ pageSize: 1000 }),
+            const [titles, levelSuggestions] = await Promise.all([
                 JobTitleApi.getAllJobTitles(),
                 OrgLevelApi.getJobTitleSuggestions(orgUnit.orgLevelId),
             ]);
-            return { employees, titles, levelSuggestions };
+            return { titles, levelSuggestions };
         },
         [orgUnit.orgLevelId],
         (result) => {
-            setEmployeeOptions(
-                result.employees.data
-                    .filter((x) => x.isActive)
-                    .map((x) => ({
-                        value: x.id,
-                        label: `${x.fullName} (${x.employeeCode})`,
-                        searchText: `${x.employeeCode} ${x.fullName}`.toLowerCase(),
-                    }))
-            );
             setJobTitles(result.titles);
             const sorted = [...result.levelSuggestions].sort((a, b) => a.sortOrder - b.sortOrder);
             setSuggestions(sorted);
@@ -179,8 +168,7 @@ export default function AssignEmployeeDialog({ orgUnit, onClose, onSaved }: Assi
                         {mode === "existing" ? (
                             <label className="block motion-safe:animate-page-in">
                                 <span className={fieldLabelClassName}>{t("assignMemberFieldEmployee")}</span>
-                                <SearchableSelect
-                                    options={employeeOptions}
+                                <EmployeeLookupSelect
                                     value={employeeId}
                                     onChange={(v) => setEmployeeId(v)}
                                     placeholder={t("assignMemberFieldEmployeePlaceholder")}

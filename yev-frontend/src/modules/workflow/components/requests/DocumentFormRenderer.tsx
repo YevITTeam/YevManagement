@@ -8,6 +8,7 @@ import { FieldDataType } from "@/modules/workflow/types/form-field.dto";
 import type { FormFieldConditionDto } from "@/modules/workflow/types/form-field-condition.dto";
 import type { JsonValue } from "@/modules/workflow/types/workflow-request.dto";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
+import EmployeeLookupSelect from "@/modules/workflow/components/employees/EmployeeLookupSelect";
 import { StyledSelect } from "@/components/ui/StyledSelect";
 import { parseOptions, inputClassName, evaluateFlags, toDateTimeLocalValue } from "./DynamicFormRenderer";
 
@@ -18,7 +19,6 @@ interface DocumentFormRendererProps {
     value: Record<string, JsonValue>;
     onChange: (next: Record<string, JsonValue>) => void;
     disabled?: boolean;
-    employeeOptions: SelectOption[];
     orgUnitOptions: SelectOption[];
 }
 
@@ -33,7 +33,6 @@ export default function DocumentFormRenderer({
     value,
     onChange,
     disabled,
-    employeeOptions,
     orgUnitOptions,
 }: DocumentFormRendererProps) {
     const t = useTranslations("Workflow.WorkflowRequest");
@@ -209,8 +208,7 @@ export default function DocumentFormRenderer({
             case FieldDataType.Employee:
                 return (
                     <span className={`${wrapperClassName} min-w-[14rem]`}>
-                        <SearchableSelect
-                            options={employeeOptions}
+                        <EmployeeLookupSelect
                             value={raw && typeof raw === "object" && "id" in raw ? (raw.id as number) : ""}
                             onChange={(v) => setValue(field.fieldKey, v === "" ? null : { id: v })}
                             placeholder={t("selectPlaceholder")}

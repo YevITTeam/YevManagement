@@ -8,6 +8,7 @@ import type { FormFieldConditionDto } from "@/modules/workflow/types/form-field-
 import { ConditionOperator, ConditionEffect } from "@/modules/workflow/types/form-field-condition.dto";
 import type { JsonValue } from "@/modules/workflow/types/workflow-request.dto";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
+import EmployeeLookupSelect from "@/modules/workflow/components/employees/EmployeeLookupSelect";
 import { StyledSelect } from "@/components/ui/StyledSelect";
 
 interface DynamicFormRendererProps {
@@ -16,7 +17,6 @@ interface DynamicFormRendererProps {
     value: Record<string, JsonValue>;
     onChange: (next: Record<string, JsonValue>) => void;
     disabled?: boolean;
-    employeeOptions: SelectOption[];
     orgUnitOptions: SelectOption[];
 }
 
@@ -148,7 +148,7 @@ export function evaluateFlags(fields: FormFieldDto[], conditions: FormFieldCondi
 }
 
 // Renders from live FormFields (Draft, before FormSchemaJson exists) for any form type.
-export default function DynamicFormRenderer({ fields, conditions, value, onChange, disabled, employeeOptions, orgUnitOptions }: DynamicFormRendererProps) {
+export default function DynamicFormRenderer({ fields, conditions, value, onChange, disabled, orgUnitOptions }: DynamicFormRendererProps) {
     const t = useTranslations("Workflow.WorkflowRequest");
     const sortedFields = useMemo(() => [...fields].sort((a, b) => a.sortOrder - b.sortOrder), [fields]);
     const flags = useMemo(() => evaluateFlags(fields, conditions, value), [fields, conditions, value]);
@@ -327,8 +327,7 @@ export default function DynamicFormRenderer({ fields, conditions, value, onChang
                         )}
 
                         {field.dataType === FieldDataType.Employee && (
-                            <SearchableSelect
-                                options={employeeOptions}
+                            <EmployeeLookupSelect
                                 value={raw && typeof raw === "object" && "id" in raw ? (raw.id as number) : ""}
                                 onChange={(v) => setValue(field.fieldKey, v === "" ? null : { id: v })}
                                 placeholder={t("selectPlaceholder")}

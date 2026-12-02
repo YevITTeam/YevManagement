@@ -1,11 +1,13 @@
 import { api } from "@/lib/client";
-import type { EmployeeDto, CreateUpdateEmployeeDto } from "@/modules/workflow/types/employee.dto";
+import type { EmployeeDto, CreateUpdateEmployeeDto, EmployeeLookupDto, AttendanceSyncResultDto } from "@/modules/workflow/types/employee.dto";
 import type { EmployeeOrgUnitDto, ReplaceEmployeeOrgUnitItemDto } from "@/modules/workflow/types/employee-org-unit.dto";
 import { ApiResponse, ApiResponseWithPageNation } from "@/types/api";
 
 const ENDPOINTS = {
     EMPLOYEE: {
         getEmployeePageNation: "/Workflow/Employee/grid-list",
+        lookup: "/Workflow/Employee/lookup",
+        syncFromAttendance: "/Workflow/Employee/sync-from-attendance",
         getEmployeeById: (id: number) => `/Workflow/Employee/${id}`,
         createEmployee: "/Workflow/Employee",
         updateEmployee: (id: number) => `/Workflow/Employee/${id}`,
@@ -36,6 +38,23 @@ export const EmployeeApi = {
             : ENDPOINTS.EMPLOYEE.getEmployeePageNation;
 
         const response = await api.get<ApiResponseWithPageNation<EmployeeDto>>(url);
+        return response.data;
+    },
+
+    // Top 30 active matches plus the given ids (so a picker can label its current value); open to requesters too.
+    lookup: async (keyword?: string, ids: number[] = []) => {
+        const query = new URLSearchParams();
+        if (keyword) query.set("keyword", keyword);
+        ids.forEach((id) => query.append("ids", String(id)));
+        const queryString = query.toString();
+        const response = await api.get<ApiResponse<EmployeeLookupDto[]>>(
+            queryString ? `${ENDPOINTS.EMPLOYEE.lookup}?${queryString}` : ENDPOINTS.EMPLOYEE.lookup
+        );
+        return response.data;
+    },
+
+    syncFromAttendance: async () => {
+        const response = await api.post<ApiResponse<AttendanceSyncResultDto>>(ENDPOINTS.EMPLOYEE.syncFromAttendance, {});
         return response.data;
     },
 

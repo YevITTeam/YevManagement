@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { FormCategoryApi } from "@/modules/workflow/api/form-category.api";
 import { OrgUnitApi } from "@/modules/workflow/api/org-unit.api";
 import type { FormCategoryDto } from "@/modules/workflow/types/form-category.dto";
-import type { OrgUnitTreeDto } from "@/modules/workflow/types/org-unit.dto";
+import type { OrgUnitLookupDto } from "@/modules/workflow/types/org-unit.dto";
 import FormCategoryForm, { type FormCategoryFormValues } from "./FormCategoryForm";
 import FormCategoryCoordinatorsDialog from "./FormCategoryCoordinatorsDialog";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
@@ -31,7 +31,7 @@ export default function FormCategoryList() {
     const canManage = hasPermission(user, "Workflow.FormDesign.Manage");
 
     const [formCategories, setFormCategories] = useState<FormCategoryDto[]>([]);
-    const [orgUnitTree, setOrgUnitTree] = useState<OrgUnitTreeDto[]>([]);
+    const [orgUnitTree, setOrgUnitTree] = useState<OrgUnitLookupDto[]>([]);
 
     const [keyword, setKeyword] = useState("");
     const [appliedKeyword, setAppliedKeyword] = useState("");
@@ -64,7 +64,7 @@ export default function FormCategoryList() {
     );
 
     useFetchEffect(
-        () => OrgUnitApi.getOrgUnitTree(),
+        () => OrgUnitApi.getLookup(),
         [],
         (result) => setOrgUnitTree(result),
         t("loadOrgUnitTreeError"),

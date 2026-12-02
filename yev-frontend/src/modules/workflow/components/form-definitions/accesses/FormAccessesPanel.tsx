@@ -5,15 +5,14 @@ import { Plus, Trash2, Save, ShieldCheck } from "lucide-react";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 import { FormDefinitionApi } from "@/modules/workflow/api/form-definition.api";
-import { EmployeeApi } from "@/modules/workflow/api/employee.api";
 import { OrgUnitApi } from "@/modules/workflow/api/org-unit.api";
 import { AuthApi } from "@/modules/auth/api/auth.api";
 import { AccessTargetType, type ReplaceFormAccessItemDto } from "@/modules/workflow/types/form-access.dto";
-import type { OrgUnitTreeDto } from "@/modules/workflow/types/org-unit.dto";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { StyledSelect } from "@/components/ui/StyledSelect";
 import { EmptyState } from "@/components/common/EmptyState";
+import EmployeeLookupSelect from "@/modules/workflow/components/employees/EmployeeLookupSelect";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 import { getApiErrorMessage } from "@/lib/apiError";
 
@@ -24,35 +23,23 @@ interface FormAccessesPanelProps {
 const selectClassName =
     "h-9 w-full rounded-lg border border-line bg-card px-2 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring";
 
-// Parent units indented by tree depth.
-function flattenOrgUnits(nodes: OrgUnitTreeDto[], depth = 0): SelectOption[] {
-    const result: SelectOption[] = [];
-    for (const node of nodes) {
-        const label = `${"— ".repeat(depth)}${node.code} · ${node.nameVn}`;
-        result.push({ value: node.id, label, searchText: `${node.code} ${node.nameVn}`.toLowerCase() });
-        result.push(...flattenOrgUnits(node.children, depth + 1));
-    }
-    return result;
-}
-
 // Who may SUBMIT this form (not who edits its config). No autosave: one Save replaces the whole list.
 export default function FormAccessesPanel({ formDefinitionId }: FormAccessesPanelProps) {
     const t = useTranslations("Workflow.FormDefinition");
     const [roleOptions, setRoleOptions] = useState<SelectOption[]>([]);
     const [orgUnitOptions, setOrgUnitOptions] = useState<SelectOption[]>([]);
-    const [employeeOptions, setEmployeeOptions] = useState<SelectOption[]>([]);
     const [items, setItems] = useState<ReplaceFormAccessItemDto[]>([]);
     const [isSaving, setIsSaving] = useState(false);
 
     const { isLoading, error } = useFetchEffect(
         async () => {
-            const [accesses, roles, orgUnitTree, employees] = await Promise.all([
+            const [accesses, roles, orgUnits] = await Promise.all([
                 FormDefinitionApi.getAccesses(formDefinitionId),
-                AuthApi.getAllRoles(),
-                OrgUnitApi.getOrgUnitTree(),
-                EmployeeApi.getEmployeePageNation({ pageSize: 1000 }),
+                // Roles need Identity.Role.View; without it only Role rows lose their picker, not the whole tab.
+                AuthApi.getAllRoles().catch(() => []),
+                OrgUnitApi.getLookup(),
             ]);
-            return { accesses, roles, orgUnitTree, employees: employees.data };
+            return { accesses, roles, orgUnits };
         },
         [formDefinitionId],
         (result) => {
@@ -65,11 +52,8 @@ export default function FormAccessesPanel({ formDefinitionId }: FormAccessesPane
                 }))
             );
             setRoleOptions(result.roles.map((r) => ({ value: r.id, label: r.roleName, searchText: r.roleName.toLowerCase() })));
-            setOrgUnitOptions(flattenOrgUnits(result.orgUnitTree));
-            setEmployeeOptions(
-                result.employees
-                    .filter((x) => x.isActive)
-                    .map((x) => ({ value: x.id, label: `${x.fullName} (${x.employeeCode})`, searchText: `${x.employeeCode} ${x.fullName}`.toLowerCase() }))
+            setOrgUnitOptions(
+                result.orgUnits.map((u) => ({ value: u.id, label: `${"— ".repeat(u.depth)}${u.code} · ${u.nameVn}`, searchText: `${u.code} ${u.nameVn}`.toLowerCase() }))
             );
         },
         t("loadAccessesError"),
@@ -162,8 +146,7 @@ export default function FormAccessesPanel({ formDefinitionId }: FormAccessesPane
                             <div className="order-last w-full min-w-0 sm:order-none sm:w-auto sm:max-w-md sm:flex-1">
                                 <span className="mb-1 block text-[11px] font-semibold uppercase text-fg-subtle">{t("accessTarget")}</span>
                                 {item.targetType === AccessTargetType.Employee && (
-                                    <SearchableSelect
-                                        options={employeeOptions}
+                                    <EmployeeLookupSelect
                                         value={item.employeeId ?? ""}
                                         onChange={(v) => updateRow(index, { employeeId: v === "" ? null : v })}
                                         placeholder={t("accessTargetPlaceholderEmployee")}

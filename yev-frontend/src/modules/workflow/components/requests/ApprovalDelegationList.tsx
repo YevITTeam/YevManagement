@@ -6,10 +6,8 @@ import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 import { ApprovalDelegationApi } from "@/modules/workflow/api/approval-delegation.api";
 import { WorkflowRequestApi } from "@/modules/workflow/api/workflow-request.api";
-import { EmployeeApi } from "@/modules/workflow/api/employee.api";
 import type { ApprovalDelegationDto, CreateUpdateApprovalDelegationDto } from "@/modules/workflow/types/approval-delegation.dto";
 import type { AvailableFormDto, MyEmployeeDto } from "@/modules/workflow/types/workflow-request.dto";
-import type { SelectOption } from "@/components/ui/SearchableSelect";
 import ApprovalDelegationForm, { type ApprovalDelegationFormValues } from "./ApprovalDelegationForm";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -28,7 +26,6 @@ export default function ApprovalDelegationList() {
 
     const [delegations, setDelegations] = useState<ApprovalDelegationDto[]>([]);
     const [myEmployee, setMyEmployee] = useState<MyEmployeeDto | null>(null);
-    const [employeeOptions, setEmployeeOptions] = useState<SelectOption[]>([]);
     const [forms, setForms] = useState<AvailableFormDto[]>([]);
 
     const [formOpen, setFormOpen] = useState(false);
@@ -40,23 +37,17 @@ export default function ApprovalDelegationList() {
 
     const { isLoading, error, refetch } = useFetchEffect(
         async () => {
-            const [mine, me, employees, availableForms] = await Promise.all([
+            const [mine, me, availableForms] = await Promise.all([
                 ApprovalDelegationApi.getMine(),
                 WorkflowRequestApi.getMyEmployee(),
-                EmployeeApi.getEmployeePageNation({ pageSize: 1000 }),
                 WorkflowRequestApi.getAvailableForms(),
             ]);
-            return { mine, me, employees: employees.data, availableForms };
+            return { mine, me, availableForms };
         },
         [],
         (result) => {
             setDelegations(result.mine);
             setMyEmployee(result.me);
-            setEmployeeOptions(
-                result.employees
-                    .filter((x) => x.isActive && x.id !== result.me.id)
-                    .map((x) => ({ value: x.id, label: `${x.fullName} (${x.employeeCode})`, searchText: `${x.employeeCode} ${x.fullName}`.toLowerCase() }))
-            );
             setForms(result.availableForms);
         },
         t("loadError"),
@@ -197,7 +188,7 @@ export default function ApprovalDelegationList() {
                 isOpen={formOpen}
                 mode={formMode}
                 initial={editingItem}
-                employeeOptions={employeeOptions}
+                excludeEmployeeIds={myEmployee ? [myEmployee.id] : undefined}
                 forms={forms}
                 loading={isSaving}
                 onClose={closeForm}
