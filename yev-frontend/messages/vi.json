@@ -2935,15 +2935,6 @@
       "removeMachineAria": "Xoá {machine} khỏi danh sách",
       "deleteTitle": "Xoá máy khỏi danh sách",
       "deleteMessage": "Xoá {machine} khỏi danh sách agent? Lịch sử USB vẫn giữ; máy còn chạy agent sẽ tự hiện lại.",
-      "purgeTitle": "Dọn danh sách agent",
-      "purgeUninstalled": "Máy đã gỡ agent",
-      "purgeOffline": "Mất kết nối quá",
-      "purgeOfflineDays": "ngày",
-      "offlineDaysAria": "Số ngày mất liên lạc",
-      "purgeNote": "Lịch sử USB và nhật ký agent vẫn giữ.",
-      "logTitle": "Nhật ký agent"
-    },
-    "settings": {
       "uninstallAria": "Gỡ agent từ xa",
       "uninstallUnsupported": "Agent {version} chưa hỗ trợ gỡ từ xa, cần cập nhật lên 1.7 trở lên",
       "uninstallTitle": "Gỡ agent từ xa",
@@ -2956,6 +2947,16 @@
       "uninstallCancelAria": "Huỷ lệnh gỡ",
       "uninstallCancelSuccess": "Đã huỷ lệnh gỡ",
       "uninstallCancelFailed": "Không huỷ được lệnh gỡ",
+      "purgeTitle": "Dọn danh sách agent",
+      "purgeUninstalled": "Máy đã gỡ agent",
+      "purgeOffline": "Mất kết nối quá",
+      "purgeOfflineDays": "ngày",
+      "offlineDaysAria": "Số ngày mất liên lạc",
+      "purgeNote": "Lịch sử USB và nhật ký agent vẫn giữ.",
+      "logTitle": "Nhật ký agent",
+      "shownEvents": "Hiển thị {shown} / {total} sự kiện"
+    },
+    "settings": {
       "loadError": "Không thể tải cài đặt agent.",
       "saveSuccess": "Đã lưu cài đặt agent.",
       "saveFailed": "Lưu cài đặt agent thất bại.",

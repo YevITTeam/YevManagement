@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 
 import ConfirmDialog from "@/components/common/ConfirmDialog";
 import { Badge } from "@/components/ui/Badge";
+import { Pagination } from "@/components/ui/Pagination";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getApiErrorMessage } from "@/lib/apiError";
 import { useAuth } from "@/modules/auth/context/AuthContext";
@@ -27,6 +28,9 @@ interface UsbMachineDetailProps {
     // Tab the machine was opened from (?tab=), so Back returns there.
     backTab?: string;
 }
+
+// The API already caps the log at 100 events, so paging stays client-side.
+const PAGE_SIZE = 10;
 
 const headerIconClassName = "flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-card text-fg-muted transition hover:bg-fill hover:text-fg";
 
@@ -72,6 +76,8 @@ function UsbAgentLog({ machineName, agentId }: { machineName: string; agentId?: 
     const [deleting, setDeleting] = useState(false);
     const [uninstalling, setUninstalling] = useState(false);
     const [busy, setBusy] = useState(false);
+    const [pageIndex, setPageIndex] = useState(1);
+    const [pageSize, setPageSize] = useState(PAGE_SIZE);
 
     useFetchEffect(
         () => UsbLogApi.getAgentEvents(machineName),
@@ -157,10 +163,10 @@ function UsbAgentLog({ machineName, agentId }: { machineName: string; agentId?: 
                     <p className="py-1 text-sm text-fg-subtle">{t("agents.noEvents")}</p>
                 ) : (
                     <ol className="divide-y divide-line-soft">
-                        {events.map((ev, index) => (
-                            <li key={index} className="flex flex-wrap items-center gap-x-3 gap-y-0.5 py-1.5 text-sm">
-                                <span className="w-32 shrink-0 whitespace-nowrap text-xs tabular-nums text-fg-muted">{formatDateTime(ev.occurredAt)}</span>
-                                <span className="w-36 shrink-0">
+                        {events.slice((pageIndex - 1) * pageSize, pageIndex * pageSize).map((ev, index) => (
+                            <li key={index} className="flex flex-wrap items-center gap-x-3 gap-y-0.5 py-1 text-sm">
+                                <span className="w-28 shrink-0 whitespace-nowrap text-xs tabular-nums text-fg-muted">{formatDateTime(ev.occurredAt)}</span>
+                                <span className="w-28 shrink-0">
                                     <Badge variant={AGENT_EVENT_META[ev.eventType]?.variant ?? "neutral"}>
                                         {AGENT_EVENT_META[ev.eventType] ? t(`agentEvent.${AGENT_EVENT_META[ev.eventType].key}`) : ev.eventType}
                                     </Badge>
@@ -172,6 +178,16 @@ function UsbAgentLog({ machineName, agentId }: { machineName: string; agentId?: 
                     </ol>
                 )}
             </div>
+            {events && events.length > PAGE_SIZE && (
+                <Pagination
+                    pageSize={pageSize}
+                    onPageSizeChange={setPageSize}
+                    pageIndex={pageIndex}
+                    totalPages={Math.ceil(events.length / pageSize)}
+                    onPageChange={setPageIndex}
+                    summary={t("agents.shownEvents", { shown: Math.min(pageSize, events.length - (pageIndex - 1) * pageSize), total: events.length })}
+                />
+            )}
 
             <ConfirmDialog
                 isOpen={deleting}

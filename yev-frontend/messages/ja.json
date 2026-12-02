@@ -2935,15 +2935,6 @@
       "removeMachineAria": "{machine} を一覧から削除",
       "deleteTitle": "PCを一覧から削除",
       "deleteMessage": "{machine} をエージェント一覧から削除しますか？USB履歴は残ります。エージェントが稼働中のPCは自動的に再表示されます。",
-      "purgeTitle": "エージェント一覧の整理",
-      "purgeUninstalled": "エージェントをアンインストールしたPC",
-      "purgeOffline": "通信なしが",
-      "purgeOfflineDays": "日を超えたPC",
-      "offlineDaysAria": "通信なしの日数",
-      "purgeNote": "USB履歴とエージェントログは残ります。",
-      "logTitle": "エージェントログ"
-    },
-    "settings": {
       "uninstallAria": "エージェントをリモートでアンインストール",
       "uninstallUnsupported": "エージェント {version} はリモートアンインストール非対応です。1.7以上に更新してください",
       "uninstallTitle": "リモートアンインストール",
@@ -2956,6 +2947,16 @@
       "uninstallCancelAria": "アンインストール指示を取り消す",
       "uninstallCancelSuccess": "アンインストール指示を取り消しました",
       "uninstallCancelFailed": "アンインストール指示を取り消せませんでした",
+      "purgeTitle": "エージェント一覧の整理",
+      "purgeUninstalled": "エージェントをアンインストールしたPC",
+      "purgeOffline": "通信なしが",
+      "purgeOfflineDays": "日を超えたPC",
+      "offlineDaysAria": "通信なしの日数",
+      "purgeNote": "USB履歴とエージェントログは残ります。",
+      "logTitle": "エージェントログ",
+      "shownEvents": "{total}件中{shown}件を表示"
+    },
+    "settings": {
       "loadError": "エージェント設定を読み込めませんでした。",
       "saveSuccess": "エージェント設定を保存しました。",
       "saveFailed": "エージェント設定の保存に失敗しました。",
