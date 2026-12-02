@@ -6,9 +6,7 @@ namespace Shared.Application.Helper
 {
     public static class TimeHelper
     {
-        public static DateTime GetCurrentUtcTime()
-        {
-            return DateTime.UtcNow.AddHours(7);
-        }
+        // Vietnam wall-clock time. Kind must stay Unspecified: a Utc kind serializes with "Z" and browsers add another 7 hours.
+        public static DateTime GetCurrentUtcTime() => DateTime.SpecifyKind(DateTime.UtcNow.AddHours(7), DateTimeKind.Unspecified);
     }
 }

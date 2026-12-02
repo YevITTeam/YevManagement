@@ -39,7 +39,7 @@ Host bật `FallbackPolicy` → mọi endpoint cần đăng nhập. Mỗi action
 Entity (`partial class` + `IsDeleted`) → `DbSet` + Fluent config (tên constraint tiếng Việt theo DB cũ) → `I<Entity>Repository` + impl + property vào UnitOfWork → DTO `Create/Update` → Service → Controller `[RequirePermission]` → migration (kèm seed permission) → cập nhật doc module.
 
 ## 8. Bẫy cần nhớ
-- **Giờ VN:** logic nghiệp vụ dùng `TimeHelper.GetCurrentUtcTime()` (= `UtcNow + 7h`), không `DateTime.UtcNow`. Ngoại lệ duy nhất: `TokenService.GenerateJwtToken` (`Expires`) giữ UTC thật.
+- **Giờ VN:** logic nghiệp vụ dùng `TimeHelper.GetCurrentUtcTime()` (= `UtcNow + 7h`, `Kind = Unspecified` để JSON không có hậu tố `Z`, trình duyệt hiểu là giờ địa phương), không `DateTime.UtcNow`. Ngoại lệ duy nhất: `TokenService.GenerateJwtToken` (`Expires`) giữ UTC thật.
 - DB scaffold từ hệ cũ: tên bảng/cột/constraint **tiếng Việt** (`Device` → `PK_ThietBis`); entity mới theo quy ước. Entity là `partial class`; namespace: Domain mới file-scoped, Application/Infrastructure phần lớn block-scoped — theo file lân cận.
 - **Typo cố ý giữ nguyên, đừng sửa:** thư mục `Indentity.Infrastructure/` (assembly vẫn là `Identity.Infrastructure`), interface `IUserReposiory`, folder `Asset.Application/Dtos/Suplliers/`.
 - DB Asset: production thật là `YevPCManagement_Production`; `PCManagementConnection` local trỏ `YevPCManagement` (dev) là **cố ý** — xác nhận trước khi migration/đọc số liệu "thật". DB là SQL Server dùng chung, dữ liệu thật: kiểm thử chỉ read-only.
