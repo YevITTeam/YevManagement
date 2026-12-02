@@ -302,14 +302,15 @@ namespace Asset.Application.Services
 
             return UsbExcel.Build("Thiết bị ngoại vi",
                 new[] { "Tên gợi nhớ", "Tên thiết bị", "Loại", "VID", "PID", "Serial", "Serial chung", "Dung lượng (GB)", "Cấp phép", "Quyền",
-                    "Xưởng", "Bộ phận", "Người cấp", "Ngày cấp", "Ghi chú", "Lần đầu", "Lần cuối", "Số lần cắm", "Máy cắm gần nhất" },
+                    "Xưởng", "Bộ phận", "Người cấp", "Ngày cấp", "Ghi chú", "Lần đầu", "Lần cuối", "Số lần cắm", "Máy cắm gần nhất", "Ngừng dùng lúc", "Người đánh dấu", "Lý do ngừng dùng" },
                 rows.Data.Select(u => new object?[]
                 {
                     u.Alias, u.FriendlyName, u.DeviceClass, u.VendorId, u.ProductId, u.SerialNumber, u.IsSharedSerial ? "Có" : null,
                     u.CapacityBytes == null ? null : Math.Round(u.CapacityBytes.Value / 1e9, 1),
                     u.IsApproved ? "Mọi máy" : u.ApprovedMachines.Count > 0 ? string.Join(", ", u.ApprovedMachines.Select(m => m.DeviceCode)) : "Chưa cấp",
                     u.IsApproved || u.ApprovedMachines.Count > 0 ? UsbExcel.AccessLevelText(u.AccessLevel) : null,
-                    u.BranchName, u.DepartmentName, u.ApprovedBy, u.ApprovedAt, u.ApprovalNote, u.FirstSeenAt, u.LastSeenAt, u.SessionCount, u.LastMachineName
+                    u.BranchName, u.DepartmentName, u.ApprovedBy, u.ApprovedAt, u.ApprovalNote, u.FirstSeenAt, u.LastSeenAt, u.SessionCount, u.LastMachineName,
+                    u.RetiredAt, u.RetiredBy, u.RetireReason
                 }),
                 rows.TotalCount);
         }
@@ -339,6 +340,9 @@ namespace Asset.Application.Services
 
             if (filter.DepartmentId.HasValue)
                 query = query.Where(u => u.DepartmentId == filter.DepartmentId.Value);
+
+            if (filter.Retired.HasValue)
+                query = query.Where(u => (u.RetiredAt != null) == filter.Retired.Value);
 
             return query;
         }
@@ -371,6 +375,9 @@ namespace Asset.Application.Services
                         .OrderByDescending(s => s.ConnectedAt).Select(s => s.MachineName).FirstOrDefault(),
                     LastWindowsUser = sessions.Where(s => s.UsbDeviceId == u.Id)
                         .OrderByDescending(s => s.ConnectedAt).Select(s => s.WindowsUser).FirstOrDefault(),
+                    RetiredAt = u.RetiredAt,
+                    RetiredBy = u.RetiredBy,
+                    RetireReason = u.RetireReason,
                     ApprovedMachines = u.Machines.OrderBy(m => m.Device.DeviceCode)
                         .Select(m => new UsbApprovedMachineDto { DeviceId = m.DeviceId, DeviceCode = m.Device.DeviceCode }).ToList()
                 };
@@ -427,6 +434,28 @@ namespace Asset.Application.Services
             var usb = (await _unitOfWork.UsbDevices.GetByIdAsync(usbDeviceId)).OrThrowNotFound("Thiết bị ngoại vi", usbDeviceId);
             _unitOfWork.UsbDeviceMachines.RemoveRange(await _unitOfWork.UsbDeviceMachines.FindAsync(m => m.UsbDeviceId == usbDeviceId));
             ClearApproval(usb);
+            await _unitOfWork.SaveChangesAsync();
+            _snapshot = null;
+        }
+
+        public async Task SetRetiredAsync(int usbDeviceId, bool retired, string? reason)
+        {
+            var usb = (await _unitOfWork.UsbDevices.GetByIdAsync(usbDeviceId)).OrThrowNotFound("Thiết bị ngoại vi", usbDeviceId);
+            if (retired)
+            {
+                _unitOfWork.UsbDeviceMachines.RemoveRange(await _unitOfWork.UsbDeviceMachines.FindAsync(m => m.UsbDeviceId == usbDeviceId));
+                ClearApproval(usb);
+                usb.RetiredAt = Now();
+                usb.RetiredBy = CurrentUser();
+                usb.RetireReason = Trunc(reason?.Trim(), 255);
+            }
+            else
+            {
+                usb.RetiredAt = null;
+                usb.RetiredBy = null;
+                usb.RetireReason = null;
+                _unitOfWork.UsbDevices.Update(usb);
+            }
             await _unitOfWork.SaveChangesAsync();
             _snapshot = null;
         }
@@ -488,6 +517,8 @@ namespace Asset.Application.Services
             var usb = (await _unitOfWork.UsbDevices.GetByIdAsync(usbDeviceId)).OrThrowNotFound("Thiết bị ngoại vi", usbDeviceId);
             if (!UsbDeviceClasses.IsApprovable(usb.DeviceClass))
                 throw new DomainException("Thiết bị này chỉ ghi nhật ký, không cần cấp phép.");
+            if (usb.RetiredAt != null)
+                throw new DomainException("Thiết bị đã ngừng dùng; khôi phục trước khi cấp phép.");
             // Serial-less sticks share one identity per model, so approving one would approve them all.
             if (usb.SerialNumber.Length == 0)
                 throw new DomainException("USB không có số serial nên không cấp phép riêng được.");
@@ -594,7 +625,7 @@ namespace Asset.Application.Services
             var staleBefore = now.AddHours(-StaleAgentHours);
             var agents = _unitOfWork.UsbAgents.GetQueryable(false);
             var sessions = _unitOfWork.UsbSessions.GetQueryable(false);
-            var disks = _unitOfWork.UsbDevices.GetQueryable(false).Where(u => u.DeviceClass == UsbDeviceClasses.DiskDrive);
+            var disks = _unitOfWork.UsbDevices.GetQueryable(false).Where(u => u.DeviceClass == UsbDeviceClasses.DiskDrive && u.RetiredAt == null);
             // An open session on a silent PC may have been unplugged long ago, so only live agents count as "now".
             var liveNames = agents.Where(a => a.LastSeenAt >= liveAfter).Select(a => a.MachineName);
             var openNow = sessions.Where(s => s.DisconnectedAt == null && liveNames.Contains(s.MachineName));

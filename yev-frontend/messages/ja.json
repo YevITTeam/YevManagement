@@ -2911,7 +2911,22 @@
       "revokeMessage": "ブロックモード中は、USB {usb} は再びブロックされます。",
       "allApproval": "全ステータス",
       "allClasses": "全種類",
-      "export": "USB一覧をExcel出力"
+      "export": "USB一覧をExcel出力",
+      "inUse": "使用中",
+      "retired": "使用停止",
+      "statusAria": "使用状況",
+      "retire": "使用停止",
+      "retireTitle": "使用停止にする",
+      "retireMessage": "{usb}の許可を取り消し、使用停止一覧に移します。接続履歴とファイル操作は残ります。",
+      "retireReason": "理由",
+      "retireReasonPlaceholder": "理由（例：故障、紛失）",
+      "retireSuccess": "使用停止にしました",
+      "retireFailed": "使用停止にできませんでした",
+      "restore": "使用中に戻す",
+      "restoreSuccess": "デバイスを戻しました",
+      "restoreFailed": "デバイスを戻せませんでした",
+      "retiredTitle": "{by}が使用停止、{at}",
+      "pluggedAgain": "使用停止後に再接続されました"
     },
     "policyBar": {
       "modes": {

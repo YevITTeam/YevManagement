@@ -12,6 +12,7 @@ namespace Asset.Application.Interfaces.Service
         Task ApproveAsync(int usbDeviceId, UsbApprovalRequest request);
 
         Task RevokeAsync(int usbDeviceId);
+        Task SetRetiredAsync(int usbDeviceId, bool retired, string? reason);
 
         Task SetAliasAsync(int usbDeviceId, string? alias);
 

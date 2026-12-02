@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Layers, Lock, Pencil, ShieldCheck, ShieldOff, Tag } from "lucide-react";
+import { Archive, ArchiveRestore, Layers, Lock, Pencil, PlugZap, ShieldCheck, ShieldOff, Tag } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
@@ -33,7 +33,7 @@ const dialogFieldClassName = `${fieldClassName} w-full`;
 
 type ApprovalFilter = "" | "approved" | "notApproved";
 
-const emptyFilters = { keyword: "", approval: "" as ApprovalFilter, deviceClass: "", branchId: 0, departmentId: 0 };
+const emptyFilters = { keyword: "", approval: "" as ApprovalFilter, deviceClass: "", branchId: 0, departmentId: 0, retired: false };
 
 const APPROVAL_OPTIONS: { value: ApprovalFilter; key: string }[] = [
     { value: "", key: "devices.allApproval" },
@@ -72,6 +72,8 @@ export default function UsbDeviceList() {
     const [revoking, setRevoking] = useState<UsbDeviceDto | null>(null);
     const [busy, setBusy] = useState(false);
     const [naming, setNaming] = useState<UsbDeviceDto | null>(null);
+    const [retiring, setRetiring] = useState<UsbDeviceDto | null>(null);
+    const [retireReason, setRetireReason] = useState("");
     const [alias, setAlias] = useState("");
     const [branchId, setBranchId] = useState(0);
     const [departmentId, setDepartmentId] = useState(0);
@@ -102,16 +104,21 @@ export default function UsbDeviceList() {
         }
     };
 
+    const exportFilter = () => ({
+        keyword: applied.keyword || undefined,
+        isApproved: applied.retired || applied.approval === "" ? undefined : applied.approval === "approved",
+        deviceClass: applied.deviceClass || undefined,
+        branchId: applied.branchId || undefined,
+        departmentId: applied.departmentId || undefined,
+        retired: applied.retired,
+    });
+
     const { isLoading, error, refetch } = useFetchEffect(
         () =>
             UsbLogApi.getDevices({
                 pageIndex,
                 pageSize,
-                keyword: applied.keyword || undefined,
-                isApproved: applied.approval === "" ? undefined : applied.approval === "approved",
-                deviceClass: applied.deviceClass || undefined,
-                branchId: applied.branchId || undefined,
-                departmentId: applied.departmentId || undefined,
+                ...exportFilter(),
                 ...sort,
             }),
         [pageIndex, pageSize, applied, sort],
@@ -141,13 +148,42 @@ export default function UsbDeviceList() {
         setApplied(emptyFilters);
     };
 
-    const exportFilter = () => ({
-        keyword: applied.keyword || undefined,
-        isApproved: applied.approval === "" ? undefined : applied.approval === "approved",
-        deviceClass: applied.deviceClass || undefined,
-        branchId: applied.branchId || undefined,
-        departmentId: applied.departmentId || undefined,
-    });
+    // Switching in-use/retired applies at once, like a tab, keeping the other filters as typed.
+    const showRetired = (retired: boolean) => {
+        setPageIndex(1);
+        setDraft({ ...draft, retired });
+        setApplied({ ...applied, retired });
+    };
+
+    const handleRetire = async () => {
+        if (!retiring) return;
+        setBusy(true);
+        try {
+            await UsbLogApi.retire(retiring.id, retireReason.trim());
+            toast.success(t("devices.retireSuccess"));
+            setRetiring(null);
+            refetch();
+        } catch (err) {
+            console.error(err);
+            toast.error(getApiErrorMessage(err, t("devices.retireFailed")));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const handleRestore = async (row: UsbDeviceDto) => {
+        setBusy(true);
+        try {
+            await UsbLogApi.restore(row.id);
+            toast.success(t("devices.restoreSuccess"));
+            refetch();
+        } catch (err) {
+            console.error(err);
+            toast.error(getApiErrorMessage(err, t("devices.restoreFailed")));
+        } finally {
+            setBusy(false);
+        }
+    };
 
     const openApprove = (row: UsbDeviceDto) => {
         // A new request is usually from the PC it was last plugged into; the admin adds the person's name.
@@ -227,16 +263,34 @@ export default function UsbDeviceList() {
                 <ListToolbar
                     actions={<UsbExportButton items={[{ label: t("devices.export"), fallbackFileName: "ThietBiNgoaiVi.xlsx", download: () => UsbLogApi.exportDevices(exportFilter()) }]} />}
                 >
-                    <SearchField value={draft.keyword} onChange={(keyword) => setDraft({ ...draft, keyword })} onEnter={handleSearch} placeholder={t("devices.searchPlaceholder")} />
-                    <div className="w-[calc(50%-0.25rem)] sm:w-40">
-                        <StyledSelect
-                            value={draft.approval}
-                            onChange={(approval) => setDraft({ ...draft, approval })}
-                            options={approvalOptions}
-                            ariaLabel={t("common.approve")}
-                            triggerClassName={`${dialogFieldClassName} pr-8`}
-                        />
+                    <div role="radiogroup" aria-label={t("devices.statusAria")} className="inline-flex rounded-lg border border-line bg-fill p-0.5">
+                        {[false, true].map((retired) => (
+                            <button
+                                key={String(retired)}
+                                type="button"
+                                role="radio"
+                                aria-checked={applied.retired === retired}
+                                onClick={() => showRetired(retired)}
+                                className={`cursor-pointer rounded-md px-3 py-1 text-sm font-semibold transition ${
+                                    applied.retired === retired ? "bg-card text-fg shadow-sm" : "text-fg-muted hover:text-fg"
+                                }`}
+                            >
+                                {t(retired ? "devices.retired" : "devices.inUse")}
+                            </button>
+                        ))}
                     </div>
+                    <SearchField value={draft.keyword} onChange={(keyword) => setDraft({ ...draft, keyword })} onEnter={handleSearch} placeholder={t("devices.searchPlaceholder")} />
+                    {!applied.retired && (
+                        <div className="w-[calc(50%-0.25rem)] sm:w-40">
+                            <StyledSelect
+                                value={draft.approval}
+                                onChange={(approval) => setDraft({ ...draft, approval })}
+                                options={approvalOptions}
+                                ariaLabel={t("common.approve")}
+                                triggerClassName={`${dialogFieldClassName} pr-8`}
+                            />
+                        </div>
+                    )}
                     <div className="w-[calc(50%-0.25rem)] sm:w-36">
                         <StyledSelect
                             value={draft.deviceClass}
@@ -297,7 +351,15 @@ export default function UsbDeviceList() {
                                             <UsbOwnerCell branchName={row.branchName} departmentName={row.departmentName} />
                                         </td>
                                         <td className="px-3 py-2">
-                                            {isApproved ? (
+                                            {row.retiredAt ? (
+                                                <div className="space-y-1" title={t("devices.retiredTitle", { by: row.retiredBy ?? "-", at: formatDateTime(row.retiredAt) })}>
+                                                    <div className="flex items-center gap-1">
+                                                        <Badge variant="neutral">{t("devices.retired")}</Badge>
+                                                        {new Date(row.lastSeenAt) > new Date(row.retiredAt) &&<IconFlag icon={PlugZap} tone="warning" label={t("devices.pluggedAgain")} />}
+                                                    </div>
+                                                    {row.retireReason && <div className="text-xs text-fg-muted">{row.retireReason}</div>}
+                                                </div>
+                                            ) : isApproved ? (
                                                 <div title={row.approvedBy ? `${row.approvedBy}, ${formatDateTime(row.approvedAt)}` : undefined} className="space-y-1">
                                                     <div className="flex flex-wrap items-center gap-1">
                                                         <Badge variant="success">{row.isApproved ? t("devices.allMachines") : t("devices.machineCount", { count: row.approvedMachines.length })}</Badge>
@@ -329,7 +391,9 @@ export default function UsbDeviceList() {
                                             <td className="px-2 py-1.5">
                                                 {/* Alias last: it exists on every row, so it stays in one column while the approval icons vary. */}
                                                 <div className="flex justify-end gap-0.5">
-                                                    {isApproved ? (
+                                                    {row.retiredAt ? (
+                                                        <IconButton icon={ArchiveRestore} label={t("devices.restore")} size="sm" variant="ghost" disabled={busy} onClick={() => handleRestore(row)} />
+                                                    ) : isApproved ? (
                                                         <>
                                                             <IconButton icon={Pencil} label={t("devices.edit")} size="sm" variant="ghost" onClick={() => openApprove(row)} />
                                                             <IconButton icon={ShieldOff} label={t("common.revoke")} size="sm" variant="danger" onClick={() => setRevoking(row)} />
@@ -337,6 +401,18 @@ export default function UsbDeviceList() {
                                                     ) : (
                                                         approvable &&
                                                         row.serialNumber && <IconButton icon={ShieldCheck} label={t("common.approve")} size="sm" variant="ghost" onClick={() => openApprove(row)} />
+                                                    )}
+                                                    {!row.retiredAt && (
+                                                        <IconButton
+                                                            icon={Archive}
+                                                            label={t("devices.retire")}
+                                                            size="sm"
+                                                            variant="ghost"
+                                                            onClick={() => {
+                                                                setRetireReason("");
+                                                                setRetiring(row);
+                                                            }}
+                                                        />
                                                     )}
                                                     <IconButton icon={Tag} label={t("devices.setAlias")} size="sm" variant="ghost" onClick={() => openAlias(row)} />
                                                 </div>
@@ -453,6 +529,28 @@ export default function UsbDeviceList() {
                 deniedLabel={t("common.cancel")}
                 loading={busy}
             />
+
+            <FormDialog
+                isOpen={retiring !== null}
+                title={t("devices.retireTitle")}
+                onClose={() => setRetiring(null)}
+                onSubmit={handleRetire}
+                loading={busy}
+                submitLabel={t("devices.retire")}
+                cancelLabel={t("common.cancel")}
+                danger
+            >
+                <p className="text-sm text-fg-muted">{t("devices.retireMessage", { usb: retiring ? usbLabel(retiring) : "" })}</p>
+                <input
+                    value={retireReason}
+                    onChange={(event) => setRetireReason(event.target.value)}
+                    maxLength={255}
+                    autoFocus
+                    aria-label={t("devices.retireReason")}
+                    placeholder={t("devices.retireReasonPlaceholder")}
+                    className={dialogFieldClassName}
+                />
+            </FormDialog>
         </div>
     );
 }

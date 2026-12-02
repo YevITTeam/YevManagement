@@ -2911,7 +2911,22 @@
       "revokeMessage": "USB {usb} sẽ bị chặn lại khi đang ở chế độ Chặn.",
       "allApproval": "Tất cả trạng thái",
       "allClasses": "Tất cả loại",
-      "export": "Xuất Excel danh sách USB"
+      "export": "Xuất Excel danh sách USB",
+      "inUse": "Đang dùng",
+      "retired": "Ngừng dùng",
+      "statusAria": "Trạng thái sử dụng",
+      "retire": "Ngừng dùng",
+      "retireTitle": "Chuyển sang ngừng dùng",
+      "retireMessage": "{usb} sẽ bị thu hồi cấp phép và chuyển sang danh sách ngừng dùng. Lịch sử cắm và thao tác file vẫn giữ.",
+      "retireReason": "Lý do",
+      "retireReasonPlaceholder": "Lý do (vd: hỏng, mất)",
+      "retireSuccess": "Đã chuyển sang ngừng dùng",
+      "retireFailed": "Không chuyển được sang ngừng dùng",
+      "restore": "Khôi phục về đang dùng",
+      "restoreSuccess": "Đã khôi phục thiết bị",
+      "restoreFailed": "Không khôi phục được thiết bị",
+      "retiredTitle": "Ngừng dùng bởi {by}, {at}",
+      "pluggedAgain": "Được cắm lại sau khi ngừng dùng"
     },
     "policyBar": {
       "modes": {

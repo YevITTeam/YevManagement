@@ -108,6 +108,9 @@ export interface UsbDeviceDto {
     sessionCount: number;
     lastMachineName: string | null;
     lastWindowsUser: string | null;
+    retiredAt: string | null;
+    retiredBy: string | null;
+    retireReason: string | null;
     // Per-machine approvals; empty when isApproved (every machine) or not approved.
     approvedMachines: { deviceId: number; deviceCode: string }[];
 }

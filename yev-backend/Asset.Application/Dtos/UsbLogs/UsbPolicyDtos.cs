@@ -11,6 +11,8 @@ namespace Asset.Application.Dtos.UsbLogs
         public string? DeviceClass { get; set; }
         public int? BranchId { get; set; }
         public int? DepartmentId { get; set; }
+        // Null = both; the list defaults to in-use devices.
+        public bool? Retired { get; set; }
         public string? SortBy { get; set; }
         public bool SortDesc { get; set; }
     }
@@ -40,6 +42,9 @@ namespace Asset.Application.Dtos.UsbLogs
         public int SessionCount { get; set; }
         public string? LastMachineName { get; set; }
         public string? LastWindowsUser { get; set; }
+        public DateTime? RetiredAt { get; set; }
+        public string? RetiredBy { get; set; }
+        public string? RetireReason { get; set; }
         // Per-machine approvals; empty when IsApproved (every machine) or not approved at all.
         public List<UsbApprovedMachineDto> ApprovedMachines { get; set; } = new();
     }
@@ -83,6 +88,12 @@ namespace Asset.Application.Dtos.UsbLogs
     {
         [StringLength(100, ErrorMessage = "Tên gợi nhớ tối đa 100 ký tự.")]
         public string? Alias { get; set; }
+    }
+
+    public class UsbRetireRequest
+    {
+        [StringLength(255, ErrorMessage = "Lý do tối đa 255 ký tự.")]
+        public string? Reason { get; set; }
     }
 
     // Asset devices with a PC computer name, for the per-machine approval picker.

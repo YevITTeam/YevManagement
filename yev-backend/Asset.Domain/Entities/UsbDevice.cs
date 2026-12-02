@@ -47,6 +47,14 @@ public partial class UsbDevice
 
     public int? DepartmentId { get; set; }
 
+    // Broken or lost: hidden from the active list and approvals revoked, but its sessions and files stay traceable.
+    // Plugging it in again does not clear this; it is just blocked as unapproved.
+    public DateTime? RetiredAt { get; set; }
+
+    public string? RetiredBy { get; set; }
+
+    public string? RetireReason { get; set; }
+
     public virtual Branch? Branch { get; set; }
 
     public virtual DeviceDepartment? Department { get; set; }

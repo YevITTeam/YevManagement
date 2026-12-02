@@ -31,6 +31,7 @@ const ENDPOINTS = {
         getDevices: "/UsbLog/devices",
         approve: (id: number) => `/UsbLog/devices/${id}/approve`,
         revoke: (id: number) => `/UsbLog/devices/${id}/revoke`,
+        retire: (id: number) => `/UsbLog/devices/${id}/retire`,
         machine: (id: number, deviceId: number) => `/UsbLog/devices/${id}/machines/${deviceId}`,
         alias: (id: number) => `/UsbLog/devices/${id}/alias`,
         machineOptions: "/UsbLog/machine-options",
@@ -60,6 +61,7 @@ export interface GetUsbDevicesParams {
     deviceClass?: string;
     branchId?: number;
     departmentId?: number;
+    retired?: boolean;
     sortBy?: string;
     sortDesc?: boolean;
 }
@@ -177,6 +179,14 @@ export const UsbLogApi = {
     },
     revoke: async (id: number) => {
         const response = await api.post<ApiResponse<boolean>>(ENDPOINTS.USB_LOG.revoke(id));
+        return response.data;
+    },
+    retire: async (id: number, reason: string) => {
+        const response = await api.post<ApiResponse<boolean>>(ENDPOINTS.USB_LOG.retire(id), { reason: reason || null });
+        return response.data;
+    },
+    restore: async (id: number) => {
+        const response = await api.delete<ApiResponse<boolean>>(ENDPOINTS.USB_LOG.retire(id));
         return response.data;
     },
     getPolicy: async () => {

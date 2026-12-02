@@ -391,6 +391,8 @@ public partial class AssetDbContext : DbContext
             entity.Property(e => e.ApprovedBy).HasMaxLength(150);
             entity.Property(e => e.ApprovalNote).HasMaxLength(255);
             entity.Property(e => e.AccessLevel).HasDefaultValue((int)UsbAccessLevel.ReadWrite);
+            entity.Property(e => e.RetiredBy).HasMaxLength(150);
+            entity.Property(e => e.RetireReason).HasMaxLength(255);
 
             entity.HasOne(d => d.Branch).WithMany()
                 .HasForeignKey(d => d.BranchId)

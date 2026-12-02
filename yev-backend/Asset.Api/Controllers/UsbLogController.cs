@@ -79,6 +79,22 @@ namespace Asset.Api.Controllers
         }
 
         [RequirePermission("Asset.UsbLog.Approve")]
+        [HttpPost("devices/{id:int}/retire")]
+        public async Task<ActionResult<ApiResponse<bool>>> Retire(int id, [FromBody] UsbRetireRequest request)
+        {
+            await _usbPolicyService.SetRetiredAsync(id, true, request.Reason);
+            return Success(true, "Đã chuyển thiết bị sang ngừng dùng.");
+        }
+
+        [RequirePermission("Asset.UsbLog.Approve")]
+        [HttpDelete("devices/{id:int}/retire")]
+        public async Task<ActionResult<ApiResponse<bool>>> Restore(int id)
+        {
+            await _usbPolicyService.SetRetiredAsync(id, false, null);
+            return Success(true, "Đã khôi phục thiết bị.");
+        }
+
+        [RequirePermission("Asset.UsbLog.Approve")]
         [HttpPut("devices/{id:int}/alias")]
         public async Task<ActionResult<ApiResponse<bool>>> SetAlias(int id, [FromBody] UsbAliasRequest request)
         {
