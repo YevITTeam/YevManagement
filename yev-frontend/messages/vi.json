@@ -129,7 +129,7 @@
     "softwares": "Quản lý phần mềm",
     "suppliers": "Quản lý nhà cung cấp",
     "auditTrail": "Lịch sử thao tác",
-    "usbLog": "Quản lý USB",
+    "usbLog": "Thiết bị ngoại vi",
     "serverCheck": "Kiểm tra Server",
     "inventory": "Kiểm kê thiết bị",
     "appReleases": "Bản cập nhật app",
@@ -2716,10 +2716,10 @@
     "openNewTab": "Mở tab mới"
   },
   "usbLog": {
-    "title": "Quản lý USB",
+    "title": "Thiết bị ngoại vi",
     "tabs": {
       "machines": "Máy tính",
-      "devices": "Thiết bị USB",
+      "devices": "Thiết bị",
       "files": "Tra cứu file"
     },
     "common": {
@@ -2730,7 +2730,8 @@
       "save": "Lưu",
       "close": "Đóng",
       "collapse": "Thu gọn",
-      "machine": "Máy",
+      "machine": "Máy tính",
+      "peripheral": "Thiết bị ngoại vi",
       "user": "Người dùng",
       "branch": "Xưởng",
       "department": "Bộ phận",
@@ -2833,7 +2834,7 @@
     },
     "machineDetail": {
       "back": "Quay lại",
-      "title": "Thiết bị USB của máy",
+      "title": "Thiết bị ngoại vi của máy",
       "viewDevice": "Xem trong Quản lý thiết bị"
     },
     "machineUsbs": {
@@ -3018,7 +3019,13 @@
       "deleted": "Xoá trên USB",
       "empty": "Không có thao tác file nào khớp.",
       "loadError": "Không thể tải kết quả tra cứu file.",
-      "shown": "Hiển thị {shown} / {total} thao tác"
+      "shown": "Hiển thị {shown} / {total} thao tác",
+      "detailTitle": "Chi tiết thao tác file",
+      "from": "Từ",
+      "to": "Đến",
+      "path": "Đường dẫn",
+      "sourceUnknown": "Không xác định (agent chỉ thấy file mới xuất hiện trên thiết bị)",
+      "openMachine": "Xem máy tính"
     }
   }
 }

@@ -39,6 +39,7 @@ namespace Asset.Application.Dtos.UsbLogs
         public DateTime LastSeenAt { get; set; }
         public int SessionCount { get; set; }
         public string? LastMachineName { get; set; }
+        public string? LastWindowsUser { get; set; }
         // Per-machine approvals; empty when IsApproved (every machine) or not approved at all.
         public List<UsbApprovedMachineDto> ApprovedMachines { get; set; } = new();
     }

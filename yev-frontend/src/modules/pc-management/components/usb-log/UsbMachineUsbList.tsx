@@ -91,7 +91,7 @@ export default function UsbMachineUsbList({ machineName, deviceId }: UsbMachineU
                             <th className="w-8 py-2 pl-2">
                                 <span className="sr-only">{t("machineUsbs.viewSessions")}</span>
                             </th>
-                            <SortableTh label="USB" sortKey="usb" sort={sort} onSort={setSort} className="px-3 py-2" />
+                            <SortableTh label={t("common.peripheral")} sortKey="usb" sort={sort} onSort={setSort} className="px-3 py-2" />
                             <SortableTh label={t("common.sessionCount")} sortKey="sessionCount" sort={sort} onSort={setSort} className="px-3 py-2 text-right" />
                             <SortableTh label={t("common.file")} sortKey="fileEventCount" sort={sort} onSort={setSort} className="hidden px-3 py-2 sm:table-cell" />
                             <SortableTh label={t("common.lastSeen")} sortKey="lastConnectedAt" sort={sort} onSort={setSort} className="hidden px-3 py-2 md:table-cell" />

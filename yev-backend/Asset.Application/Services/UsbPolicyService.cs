@@ -300,7 +300,7 @@ namespace Asset.Application.Services
             var rows = await _unitOfWork.UsbDevices.ToPagedResponseAsync(
                 DeviceQuery(filter).OrderByDescending(u => u.LastSeenAt).ThenBy(u => u.Id), 1, UsbExcel.MaxRows, ToDto(sessions));
 
-            return UsbExcel.Build("Thiết bị USB",
+            return UsbExcel.Build("Thiết bị ngoại vi",
                 new[] { "Tên gợi nhớ", "Tên thiết bị", "Loại", "VID", "PID", "Serial", "Serial chung", "Dung lượng (GB)", "Cấp phép", "Quyền",
                     "Xưởng", "Bộ phận", "Người cấp", "Ngày cấp", "Ghi chú", "Lần đầu", "Lần cuối", "Số lần cắm", "Máy cắm gần nhất" },
                 rows.Data.Select(u => new object?[]
@@ -369,6 +369,8 @@ namespace Asset.Application.Services
                     SessionCount = sessions.Count(s => s.UsbDeviceId == u.Id),
                     LastMachineName = sessions.Where(s => s.UsbDeviceId == u.Id)
                         .OrderByDescending(s => s.ConnectedAt).Select(s => s.MachineName).FirstOrDefault(),
+                    LastWindowsUser = sessions.Where(s => s.UsbDeviceId == u.Id)
+                        .OrderByDescending(s => s.ConnectedAt).Select(s => s.WindowsUser).FirstOrDefault(),
                     ApprovedMachines = u.Machines.OrderBy(m => m.Device.DeviceCode)
                         .Select(m => new UsbApprovedMachineDto { DeviceId = m.DeviceId, DeviceCode = m.Device.DeviceCode }).ToList()
                 };
@@ -414,7 +416,7 @@ namespace Asset.Application.Services
 
         public async Task SetAliasAsync(int usbDeviceId, string? alias)
         {
-            var usb = (await _unitOfWork.UsbDevices.GetByIdAsync(usbDeviceId)).OrThrowNotFound("Thiết bị USB", usbDeviceId);
+            var usb = (await _unitOfWork.UsbDevices.GetByIdAsync(usbDeviceId)).OrThrowNotFound("Thiết bị ngoại vi", usbDeviceId);
             usb.Alias = Trunc(alias?.Trim(), 100);
             _unitOfWork.UsbDevices.Update(usb);
             await _unitOfWork.SaveChangesAsync();
@@ -422,7 +424,7 @@ namespace Asset.Application.Services
 
         public async Task RevokeAsync(int usbDeviceId)
         {
-            var usb = (await _unitOfWork.UsbDevices.GetByIdAsync(usbDeviceId)).OrThrowNotFound("Thiết bị USB", usbDeviceId);
+            var usb = (await _unitOfWork.UsbDevices.GetByIdAsync(usbDeviceId)).OrThrowNotFound("Thiết bị ngoại vi", usbDeviceId);
             _unitOfWork.UsbDeviceMachines.RemoveRange(await _unitOfWork.UsbDeviceMachines.FindAsync(m => m.UsbDeviceId == usbDeviceId));
             ClearApproval(usb);
             await _unitOfWork.SaveChangesAsync();
@@ -444,7 +446,7 @@ namespace Asset.Application.Services
                 // Quick approval has no owner picker: a USB without an owner takes the machine's workshop and department.
                 usb.BranchId ??= device.BranchId;
                 usb.DepartmentId ??= device.DepartmentId
-                    ?? throw new DomainException("Máy chưa có bộ phận; cấp phép ở tab Thiết bị USB để chọn bộ phận.");
+                    ?? throw new DomainException("Máy chưa có bộ phận; cấp phép ở tab Thiết bị để chọn bộ phận.");
                 await _unitOfWork.UsbDeviceMachines.AddAsync(NewMachineApproval(usbDeviceId)(deviceId));
                 usb.ApprovedBy = CurrentUser();
                 usb.ApprovedAt = Now();
@@ -483,7 +485,7 @@ namespace Asset.Application.Services
 
         private async Task<UsbDevice> GetApprovableAsync(int usbDeviceId)
         {
-            var usb = (await _unitOfWork.UsbDevices.GetByIdAsync(usbDeviceId)).OrThrowNotFound("Thiết bị USB", usbDeviceId);
+            var usb = (await _unitOfWork.UsbDevices.GetByIdAsync(usbDeviceId)).OrThrowNotFound("Thiết bị ngoại vi", usbDeviceId);
             if (!UsbDeviceClasses.IsApprovable(usb.DeviceClass))
                 throw new DomainException("Thiết bị này chỉ ghi nhật ký, không cần cấp phép.");
             // Serial-less sticks share one identity per model, so approving one would approve them all.

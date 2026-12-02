@@ -150,7 +150,8 @@ export default function UsbDeviceList() {
     });
 
     const openApprove = (row: UsbDeviceDto) => {
-        setNote(row.approvalNote ?? "");
+        // A new request is usually from the PC it was last plugged into; the admin adds the person's name.
+        setNote(row.approvalNote ?? [row.lastMachineName, row.lastWindowsUser].filter(Boolean).join(" · "));
         setScope(row.approvedMachines.length > 0 ? "machines" : "all");
         setMachineIds(row.approvedMachines.map((m) => m.deviceId));
         setAccessLevel(row.accessLevel || USB_ACCESS_LEVEL.ReadWrite);
@@ -224,7 +225,7 @@ export default function UsbDeviceList() {
 
             <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
                 <ListToolbar
-                    actions={<UsbExportButton items={[{ label: t("devices.export"), fallbackFileName: "ThietBiUSB.xlsx", download: () => UsbLogApi.exportDevices(exportFilter()) }]} />}
+                    actions={<UsbExportButton items={[{ label: t("devices.export"), fallbackFileName: "ThietBiNgoaiVi.xlsx", download: () => UsbLogApi.exportDevices(exportFilter()) }]} />}
                 >
                     <SearchField value={draft.keyword} onChange={(keyword) => setDraft({ ...draft, keyword })} onEnter={handleSearch} placeholder={t("devices.searchPlaceholder")} />
                     <div className="w-[calc(50%-0.25rem)] sm:w-40">

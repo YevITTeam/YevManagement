@@ -60,7 +60,7 @@ namespace Asset.Api.Controllers
         [RequirePermission("Asset.UsbLog.View")]
         [HttpGet("devices/export")]
         public async Task<IActionResult> ExportDevices([FromQuery] UsbDeviceFilterRequest filter)
-            => File(await _usbPolicyService.ExportDevicesAsync(filter), XlsxType, $"ThietBiUSB_{Stamp()}.xlsx");
+            => File(await _usbPolicyService.ExportDevicesAsync(filter), XlsxType, $"ThietBiNgoaiVi_{Stamp()}.xlsx");
 
         [RequirePermission("Asset.UsbLog.Approve")]
         [HttpPost("devices/{id:int}/approve")]
@@ -267,7 +267,7 @@ namespace Asset.Api.Controllers
         [RequirePermission("Asset.UsbLog.View")]
         [HttpGet("machines/export")]
         public async Task<IActionResult> ExportMachines([FromQuery] UsbMachineFilterRequest filter)
-            => File(await _usbLogService.ExportMachinesAsync(filter), XlsxType, $"MayTinhUSB_{Stamp()}.xlsx");
+            => File(await _usbLogService.ExportMachinesAsync(filter), XlsxType, $"MayTinhNgoaiVi_{Stamp()}.xlsx");
 
         [RequirePermission("Asset.UsbLog.View")]
         [HttpGet("sessions")]
@@ -280,7 +280,7 @@ namespace Asset.Api.Controllers
         [RequirePermission("Asset.UsbLog.View")]
         [HttpGet("sessions/export")]
         public async Task<IActionResult> ExportSessions([FromQuery] UsbSessionFilterRequest filter)
-            => File(await _usbLogService.ExportSessionsAsync(filter), XlsxType, $"PhienCamUSB_{Stamp()}.xlsx");
+            => File(await _usbLogService.ExportSessionsAsync(filter), XlsxType, $"PhienCamNgoaiVi_{Stamp()}.xlsx");
 
         [RequirePermission("Asset.UsbLog.View")]
         [HttpGet("files")]
@@ -293,7 +293,7 @@ namespace Asset.Api.Controllers
         [RequirePermission("Asset.UsbLog.View")]
         [HttpGet("files/export")]
         public async Task<IActionResult> ExportFileEvents([FromQuery] UsbFileFilterRequest filter)
-            => File(await _usbLogService.ExportFileEventsAsync(filter), XlsxType, $"ThaoTacFileUSB_{Stamp()}.xlsx");
+            => File(await _usbLogService.ExportFileEventsAsync(filter), XlsxType, $"ThaoTacFileNgoaiVi_{Stamp()}.xlsx");
 
         [RequirePermission("Asset.UsbLog.View")]
         [HttpGet("machine-usbs")]

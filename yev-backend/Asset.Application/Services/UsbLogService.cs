@@ -214,7 +214,7 @@ namespace Asset.Application.Services
         {
             var machines = await LoadMachinesAsync(filter);
 
-            return UsbExcel.Build("Máy tính USB",
+            return UsbExcel.Build("Máy tính",
                 new[]
                 {
                     "Máy", "Mã thiết bị", "Xưởng", "Bộ phận", "Người dùng", "Phiên bản agent", "Kết nối cuối", "Mất kết nối",
@@ -377,7 +377,7 @@ namespace Asset.Application.Services
             var rows = await _unitOfWork.UsbSessions.ToPagedResponseAsync(
                 SessionQuery(filter).OrderByDescending(s => s.ConnectedAt).ThenBy(s => s.Id), 1, UsbExcel.MaxRows, ToSessionDto(new List<string>()));
 
-            return UsbExcel.Build("Phiên cắm USB",
+            return UsbExcel.Build("Phiên cắm thiết bị",
                 new[] { "Giờ cắm", "Giờ rút", "Máy", "Mã thiết bị", "Người dùng", "USB", "Tên thiết bị", "Serial", "Ổ", "Nhãn ổ", "Kết quả", "Số thao tác file", "File cần chú ý" },
                 rows.Data.Select(s => new object?[]
                 {
@@ -399,7 +399,7 @@ namespace Asset.Application.Services
             var rows = await _unitOfWork.UsbFileEvents.ToPagedResponseAsync(
                 FileQuery(filter).OrderByDescending(e => e.OccurredAt).ThenByDescending(e => e.Id), 1, UsbExcel.MaxRows, ToFileSearchDto);
 
-            return UsbExcel.Build("Thao tác file USB",
+            return UsbExcel.Build("Thao tác file",
                 new[]
                 {
                     "Thời gian", "Máy", "Mã thiết bị", "Xưởng", "Bộ phận", "Người dùng", "USB", "Serial", "Thao tác",

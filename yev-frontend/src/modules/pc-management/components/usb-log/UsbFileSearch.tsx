@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
@@ -15,13 +15,16 @@ import { useRouter } from "@/navigation";
 import UsbExportButton from "./UsbExportButton";
 import { DateRange, ErrorBar, FilterActions, ListToolbar, SearchField, TableStatusRows, ToggleChip, fieldClassName, rowClassName, theadRowClassName } from "@/components/ui/ListToolbar";
 import { UsbOwnerCell, UsbOwnerFilterFields, useUsbOwnerOptions } from "./UsbOwnerFilter";
-import { UsbFileAction, UsbFilePath } from "./UsbSessionFiles";
+import { UsbFileAction } from "./UsbSessionFiles";
+import FormDialog from "@/components/common/FormDialog";
 import { formatBytes, formatDateTime } from "./usb-log-format";
 import { readPersisted, usePersistOnChange, usePersistedState } from "@/modules/common/hooks/usePersistedState";
 import { TableScroll } from "@/components/ui/TableScroll";
 
 const PAGE_SIZE = 20;
 const COLUMNS = 8;
+// UsbFileAction.Created: a file written onto the device.
+const FILE_CREATED = 1;
 
 const emptyFilters = { keyword: "", extension: "", fromDate: "", toDate: "", direction: "", sizeBytes: "", sensitiveOnly: false, branchId: 0, departmentId: 0 };
 
@@ -31,6 +34,7 @@ export default function UsbFileSearch() {
     const router = useRouter();
     const owners = useUsbOwnerOptions();
     const [rows, setRows] = useState<UsbFileSearchDto[]>([]);
+    const [detail, setDetail] = useState<UsbFileSearchDto | null>(null);
 
     // Filters, page and sort survive opening a machine and coming back.
     const [saved] = useState(() => readPersisted<{ draft: typeof emptyFilters; applied: typeof emptyFilters; pageIndex: number; sort: SortState }>("list:pc/usb-log:files"));
@@ -102,7 +106,7 @@ export default function UsbFileSearch() {
     return (
         <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
             <ListToolbar
-                actions={<UsbExportButton items={[{ label: t("common.export"), fallbackFileName: "ThaoTacFileUSB.xlsx", download: () => UsbLogApi.exportFiles(filterParams()) }]} />}
+                actions={<UsbExportButton items={[{ label: t("common.export"), fallbackFileName: "ThaoTacFileNgoaiVi.xlsx", download: () => UsbLogApi.exportFiles(filterParams()) }]} />}
             >
                 <SearchField value={draft.keyword} onChange={(keyword) => setDraft({ ...draft, keyword })} onEnter={handleSearch} placeholder={t("fileSearch.searchPlaceholder")} wide />
                 <input
@@ -159,16 +163,17 @@ export default function UsbFileSearch() {
                             <SortableTh label={t("common.machine")} sortKey="machineName" sort={sort} onSort={handleSort} className="px-3 py-2" />
                             <th className="hidden px-3 py-2 2xl:table-cell">{t("common.owner")}</th>
                             <SortableTh label={t("common.user")} sortKey="windowsUser" sort={sort} onSort={handleSort} className="hidden px-3 py-2 md:table-cell" />
-                            <th className="hidden px-3 py-2 lg:table-cell">USB</th>
+                            <th className="hidden px-3 py-2 lg:table-cell">{t("common.peripheral")}</th>
                         </tr>
                     </thead>
                     <tbody>
                         <TableStatusRows loading={isLoading} empty={rows.length === 0} columns={COLUMNS} emptyText={t("fileSearch.empty")} />
                         {rows.map((row) => (
-                            <tr key={row.id} onClick={() => openMachine(row)} className={`${rowClassName} cursor-pointer`}>
+                            <tr key={row.id} onClick={() => setDetail(row)} className={`${rowClassName} cursor-pointer`}>
                                 <td className="whitespace-nowrap px-3 py-2 tabular-nums text-fg-muted">{formatDateTime(row.occurredAt)}</td>
-                                <td className="min-w-64 px-3 py-2 text-fg wrap-anywhere">
-                                    <UsbFilePath file={row} />
+                                <td className="max-w-80 truncate px-3 py-2 text-fg" title={row.filePath}>
+                                    {row.isSensitive && <TriangleAlert className="mr-1 inline h-3.5 w-3.5 align-[-2px] text-brand" aria-label={t("files.sensitive")} />}
+                                    {fileName(row.filePath)}
                                 </td>
                                 <td className="hidden whitespace-nowrap px-3 py-2 sm:table-cell">
                                     <UsbFileAction action={row.action} text={row.actionText} />
@@ -193,7 +198,55 @@ export default function UsbFileSearch() {
             </TableScroll>
 
             <Pagination pageSize={pageSize} onPageSizeChange={setPageSize} pageIndex={pageIndex} totalPages={totalPages} onPageChange={setPageIndex} disabled={isLoading} summary={summary} compactSummary={summary} />
+
+            <FormDialog
+                isOpen={detail !== null}
+                title={t("fileSearch.detailTitle")}
+                onClose={() => setDetail(null)}
+                onSubmit={() => detail && openMachine(detail)}
+                submitLabel={t("fileSearch.openMachine")}
+                cancelLabel={t("common.close")}
+                maxWidthClassName="max-w-xl"
+            >
+                {detail && <UsbFileDetail file={detail} />}
+            </FormDialog>
         </section>
+    );
+}
+
+const fileName = (path: string) => path.split(/[\\/]/).filter(Boolean).pop() ?? path;
+
+function UsbFileDetail({ file }: { file: UsbFileSearchDto }) {
+    const t = useTranslations("usbLog");
+    const rows: [string, ReactNode][] = [
+        [t("files.time"), formatDateTime(file.occurredAt)],
+        [t("common.actions"), <UsbFileAction key="action" action={file.action} text={file.actionText} />],
+        // Writes onto the device only expose the destination; the PC-side source is never observed.
+        [t("fileSearch.from"), file.oldFilePath ?? (file.action === FILE_CREATED ? <span className="text-fg-subtle">{t("fileSearch.sourceUnknown")}</span> : null)],
+        [file.oldFilePath || file.action === FILE_CREATED ? t("fileSearch.to") : t("fileSearch.path"), file.filePath],
+        [t("files.size"), formatBytes(file.sizeBytes)],
+        [t("common.machine"), [file.deviceCode, file.machineName].filter(Boolean).join(" · ")],
+        [t("common.owner"), [file.branchName, file.departmentName].filter(Boolean).join(" · ") || null],
+        [t("common.user"), file.windowsUser],
+        [t("common.peripheral"), [file.usbAlias ?? file.friendlyName, file.serialNumber].filter(Boolean).join(" · ")],
+    ];
+    return (
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+            {file.isSensitive && (
+                <p className="col-span-2 flex items-center gap-1.5 text-brand">
+                    <TriangleAlert className="h-3.5 w-3.5" />
+                    {t("files.sensitiveTitle")}
+                </p>
+            )}
+            {rows
+                .filter(([, value]) => value !== null && value !== "")
+                .map(([label, value]) => (
+                    <Fragment key={label}>
+                        <dt className="whitespace-nowrap text-fg-muted">{label}</dt>
+                        <dd className="text-fg wrap-anywhere">{value}</dd>
+                    </Fragment>
+                ))}
+        </dl>
     );
 }
 

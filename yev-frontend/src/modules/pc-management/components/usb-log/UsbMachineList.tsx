@@ -116,8 +116,8 @@ export default function UsbMachineList() {
                         <UsbAgentSettings canEdit={canEdit} onPurged={() => refetch()} />
                         <UsbExportButton
                             items={[
-                                { label: t("machines.exportMachines"), fallbackFileName: "MayTinhUSB.xlsx", download: () => UsbLogApi.exportMachines(filterParams()) },
-                                { label: t("machines.exportSessions"), fallbackFileName: "PhienCamUSB.xlsx", download: () => UsbLogApi.exportSessions(sessionFilter()) },
+                                { label: t("machines.exportMachines"), fallbackFileName: "MayTinhNgoaiVi.xlsx", download: () => UsbLogApi.exportMachines(filterParams()) },
+                                { label: t("machines.exportSessions"), fallbackFileName: "PhienCamNgoaiVi.xlsx", download: () => UsbLogApi.exportSessions(sessionFilter()) },
                             ]}
                         />
                     </>
@@ -157,7 +157,7 @@ export default function UsbMachineList() {
                             <th className="hidden px-3 py-2 md:table-cell">{t("common.owner")}</th>
                             <SortableTh label={t("common.user")} sortKey="lastWindowsUser" sort={sort} onSort={handleSort} className="hidden px-3 py-2 2xl:table-cell" />
                             <SortableTh label={t("agents.version")} sortKey="agentVersion" sort={sort} onSort={handleSort} className="hidden px-3 py-2 lg:table-cell" />
-                            <SortableTh label="USB" sortKey="usbDeviceCount" sort={sort} onSort={handleSort} className="hidden px-3 py-2 text-right 2xl:table-cell" />
+                            <SortableTh label={t("common.peripheral")} sortKey="usbDeviceCount" sort={sort} onSort={handleSort} className="hidden px-3 py-2 text-right 2xl:table-cell" />
                             <SortableTh label={t("common.sessionCount")} sortKey="sessionCount" sort={sort} onSort={handleSort} className="px-3 py-2 text-right" />
                             <SortableTh label={t("common.file")} sortKey="fileEventCount" sort={sort} onSort={handleSort} className="hidden px-3 py-2 lg:table-cell" />
                             <SortableTh label={t("machines.lastConnected")} sortKey="lastConnectedAt" sort={sort} onSort={handleSort} className="hidden px-3 py-2 sm:table-cell" />

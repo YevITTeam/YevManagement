@@ -129,7 +129,7 @@
     "softwares": "ソフトウェア管理",
     "suppliers": "仕入先管理",
     "auditTrail": "操作履歴",
-    "usbLog": "USB管理",
+    "usbLog": "周辺機器管理",
     "serverCheck": "サーバー点検",
     "inventory": "備品棚卸",
     "appReleases": "アプリ更新管理",
@@ -2716,10 +2716,10 @@
     "openNewTab": "新しいタブで開く"
   },
   "usbLog": {
-    "title": "USB管理",
+    "title": "周辺機器管理",
     "tabs": {
       "machines": "PC",
-      "devices": "USBデバイス",
+      "devices": "デバイス",
       "files": "ファイル検索"
     },
     "common": {
@@ -2731,6 +2731,7 @@
       "close": "閉じる",
       "collapse": "折りたたむ",
       "machine": "PC",
+      "peripheral": "周辺機器",
       "user": "ユーザー",
       "branch": "工場",
       "department": "部署",
@@ -2833,7 +2834,7 @@
     },
     "machineDetail": {
       "back": "戻る",
-      "title": "PCのUSBデバイス",
+      "title": "PCの周辺機器",
       "viewDevice": "機器管理で表示"
     },
     "machineUsbs": {
@@ -3018,7 +3019,13 @@
       "deleted": "USB上で削除",
       "empty": "該当するファイル操作はありません。",
       "loadError": "ファイル検索結果を読み込めません。",
-      "shown": "{total}件中{shown}件を表示"
+      "shown": "{total}件中{shown}件を表示",
+      "detailTitle": "ファイル操作の詳細",
+      "from": "コピー元",
+      "to": "コピー先",
+      "path": "パス",
+      "sourceUnknown": "不明（エージェントはデバイス上に現れたファイルしか検知できません）",
+      "openMachine": "PCを表示"
     }
   }
 }

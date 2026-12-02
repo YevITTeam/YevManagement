@@ -69,7 +69,7 @@ export default function UsbLogList({ deviceId, machineName, usbDeviceId }: UsbLo
                             <SortableTh label={t("sessions.disconnectedAt")} sortKey="disconnectedAt" sort={sort} onSort={handleSort} className="hidden px-3 py-2 lg:table-cell" />
                             <SortableTh label={t("common.user")} sortKey="windowsUser" sort={sort} onSort={handleSort} className="hidden px-3 py-2 lg:table-cell" />
                             {usbDeviceId === undefined ? (
-                                <SortableTh label="USB" sortKey="usb" sort={sort} onSort={handleSort} className="px-3 py-2" />
+                                <SortableTh label={t("common.peripheral")} sortKey="usb" sort={sort} onSort={handleSort} className="px-3 py-2" />
                             ) : (
                                 <th className="px-3 py-2">{t("sessions.drive")}</th>
                             )}

@@ -107,6 +107,7 @@ export interface UsbDeviceDto {
     lastSeenAt: string;
     sessionCount: number;
     lastMachineName: string | null;
+    lastWindowsUser: string | null;
     // Per-machine approvals; empty when isApproved (every machine) or not approved.
     approvedMachines: { deviceId: number; deviceCode: string }[];
 }
