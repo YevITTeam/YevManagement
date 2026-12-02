@@ -1,11 +1,12 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ArrowRight, CalendarClock, ClockPlus, ExternalLink, FilePen, FolderOpen, MessagesSquare, MonitorSmartphone, ShoppingCart, Workflow } from "lucide-react";
+import { ArrowRight, CalendarClock, ClockPlus, ExternalLink, FilePen, FolderLock, FolderOpen, MessagesSquare, MonitorSmartphone, ShoppingCart, Workflow } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { useAuth } from "@/modules/auth/context/AuthContext";
-import { hasModuleAccess } from "@/modules/auth/lib/permissions";
+import { hasModuleAccess, hasPermission } from "@/modules/auth/lib/permissions";
+import { FILE_ACCESS_PERMISSIONS } from "@/modules/file-access/lib/rights";
 
 interface ModuleCard {
   title: string;
@@ -22,6 +23,8 @@ export default function Home() {
   const canManagePc = !isLoading && hasModuleAccess(user, "Asset");
   const canManageOt = !isLoading && hasModuleAccess(user, "Attendance");
   const canManageWorkflow = !isLoading && hasModuleAccess(user, "Workflow");
+  // Every FileAccess screen needs View, so the other FileAccess codes alone would only lead to the guard's redirect.
+  const canViewFileAccess = !isLoading && hasPermission(user, FILE_ACCESS_PERMISSIONS.view);
 
   const menuItems: ModuleCard[] = [
     {
@@ -51,6 +54,13 @@ export default function Home() {
       link: "/workflow/requests",
       icon: <Workflow className="h-6 w-6" />,
       visible: canManageWorkflow,
+    },
+    {
+      title: t("fileAccessTitle"),
+      desc: t("fileAccessDesc"),
+      link: "/file-access",
+      icon: <FolderLock className="h-6 w-6" />,
+      visible: canViewFileAccess,
     },
     {
       title: t("contractsTitle"),

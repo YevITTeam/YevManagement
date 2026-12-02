@@ -30,6 +30,8 @@
     <ProjectReference Include="..\Shared.Infrastructure\Shared.Infrastructure.csproj" />
     <ProjectReference Include="..\Workflow.Api\Workflow.Api.csproj" />
     <ProjectReference Include="..\Workflow.Infrastructure\Workflow.Infrastructure.csproj" />
+    <ProjectReference Include="..\FileAccess.Api\FileAccess.Api.csproj" />
+    <ProjectReference Include="..\FileAccess.Infrastructure\FileAccess.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

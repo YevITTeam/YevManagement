@@ -12,6 +12,7 @@ Web nội bộ YEV, đăng nhập bằng tài khoản domain (AD). Trang chủ h
 | **Attendance** | Giấy tăng ca (OT Form): duyệt nhiều cấp theo Cây chức vụ, đơn theo chuyền, Đơn tổng, phiếu ăn, lũy kế/giới hạn giờ OT, chữ ký + mật khẩu cấp 2, duyệt qua email, báo cáo Excel/PDF, AI Chat lập đơn | Production | [attendance-module.md](docs-be/attendance-module.md) |
 | **Asset** | Quản lý PC/thiết bị: IP, phần mềm, chuyển máy, thanh lý, import Tanium, kiểm kê, ServerCheck, AppRelease, nhật ký USB, AI Chat | Đang phát triển | [asset-module.md](docs-be/asset-module.md) |
 | **Workflow** | Form builder kéo-thả + luồng duyệt tự cấu hình (theo mô hình POWER EGG); phòng ban tự thêm loại đơn không cần lập trình | Pha 1–4 xong | [workflow-module.md](docs-be/workflow-module.md) |
+| **FileAccess** | Quyền thư mục: quét NTFS các file server + AD, ai vào được thư mục nào, đổi quyền/group (hỏi lại mật khẩu), quản lý file server + agent | Mới, chưa lên production | [file-access-module.md](docs-be/file-access-module.md) |
 
 ## 2. Kiến trúc
 
@@ -22,13 +23,14 @@ Trình duyệt ──► IIS site FE (web tĩnh: yev-frontend/out)
                                    ├─ Identity   ─► DB YevIdentityManagement
                                    ├─ Attendance ─► DB YevOTManagement
                                    ├─ Asset      ─► DB YevPCManagement(_Production)
-                                   └─ Workflow   ─► DB YevWorkflowManagement
+                                   ├─ Workflow   ─► DB YevWorkflowManagement
+                                   └─ FileAccess ─► DB YevFileAccessManagement (+ agent trên file server)
                                    ngoài: Active Directory (YEV) · SMTP · Tanium (import) · LLM cho AI Chat
 ```
 
 - **Backend** — modular monolith, một tiến trình. Mỗi module 4 project `Domain → Application → Infrastructure → Api`, nền chung `Shared.*`, ráp ở `CompanySystem.HostApi`. Luật lõi: [architecture-core.md](docs-be/architecture-core.md).
 - **Mỗi module một DB riêng** (SQL Server dùng chung máy chủ, **dữ liệu thật**). Không có FK chéo DB; module khác định danh người dùng bằng `UserName` (Attendance) hoặc `UserId` (Workflow). Asset/Attendance cũ scaffold từ hệ cũ nên tên bảng/cột tiếng Việt.
-- **Frontend** — Next.js 16 static export, không SSR. Mỗi module ở `src/modules/<m>/`, mỗi khu quản trị là một route group có sidebar + guard quyền riêng: `(admin)` → `/admin`, `(ot-manager)` → `/ot`, `(pc-manager)` → `/pc`, `(workflow-manager)` → `/workflow`, `(pc-scan)` cho màn quét. Trang `xac-nhan-*` là trang mở từ link email (duyệt đơn, xác nhận chữ ký / mật khẩu cấp 2). Quy ước: [frontend-conventions.md](docs-fe/frontend-conventions.md), giao diện: [DESIGN_SYSTEM.md](docs-fe/DESIGN_SYSTEM.md).
+- **Frontend** — Next.js 16 static export, không SSR. Mỗi module ở `src/modules/<m>/`, mỗi khu quản trị là một route group có sidebar + guard quyền riêng: `(admin)` → `/admin`, `(ot-manager)` → `/ot`, `(pc-manager)` → `/pc`, `(workflow-manager)` → `/workflow`, `(file-access)` → `/file-access`, `(pc-scan)` cho màn quét. Trang `xac-nhan-*` là trang mở từ link email (duyệt đơn, xác nhận chữ ký / mật khẩu cấp 2). Quy ước: [frontend-conventions.md](docs-fe/frontend-conventions.md), giao diện: [DESIGN_SYSTEM.md](docs-fe/DESIGN_SYSTEM.md).
 
 ## 3. Một request đi thế nào
 

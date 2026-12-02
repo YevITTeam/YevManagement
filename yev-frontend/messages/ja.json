@@ -1514,7 +1514,9 @@
     "sectionExternal": "連携システム",
     "externalBadge": "外部システム",
     "open": "開く",
-    "openExternal": "新しいタブで開く"
+    "openExternal": "新しいタブで開く",
+    "fileAccessTitle": "フォルダー権限",
+    "fileAccessDesc": "ファイルサーバーのフォルダーに誰がアクセスできるか"
   },
   "Workflow": {
     "OrgSettings": {

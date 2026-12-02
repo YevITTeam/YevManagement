@@ -23,6 +23,7 @@ export default function Header() {
       !pathname.startsWith("/pc/inventory/scan")) ||
     pathname.startsWith("/ot") ||
     pathname.startsWith("/workflow") ||
+    pathname.startsWith("/file-access") ||
     pathname.startsWith("/admin");
   const { mobileOpen } = useSidebarCollapse();
   const { user, isLoading, refreshUser, logout } = useAuth();

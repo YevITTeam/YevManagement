@@ -22,6 +22,12 @@
     <Project Path="Workflow.Domain/Workflow.Domain.csproj" />
     <Project Path="Workflow.Infrastructure/Workflow.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/modules/FileAccess/">
+    <Project Path="FileAccess.Api/FileAccess.Api.csproj" />
+    <Project Path="FileAccess.Application/FileAccess.Application.csproj" />
+    <Project Path="FileAccess.Domain/FileAccess.Domain.csproj" />
+    <Project Path="FileAccess.Infrastructure/FileAccess.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/modules/Identity/">
     <Project Path="Identity.Api/Identity.Api.csproj" Id="9ec7d7fe-6ba5-427e-93ec-2117c9c24807" />
     <Project Path="Identity.Application/Identity.Application.csproj" Id="8f61bcbf-6abe-4f14-9f61-6867bcd92715" />

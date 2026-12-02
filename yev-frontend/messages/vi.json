@@ -1514,7 +1514,9 @@
     "sectionExternal": "Hệ thống liên kết",
     "externalBadge": "Hệ thống ngoài",
     "open": "Truy cập",
-    "openExternal": "Mở trong tab mới"
+    "openExternal": "Mở trong tab mới",
+    "fileAccessTitle": "Quyền thư mục",
+    "fileAccessDesc": "Ai vào được thư mục nào trên file server"
   },
   "Workflow": {
     "OrgSettings": {

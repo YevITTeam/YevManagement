@@ -36,6 +36,7 @@ npx tsc --noEmit    # chạy sau mỗi thay đổi .ts/.tsx, trước khi báo x
 | In PDF phiếu tăng ca | `docs/docs-be/attendance-otform-pdf-mapping.md` |
 | Quản lý tài sản / ServerCheck / Inventory / AppRelease / Nhật ký USB / AI Chat Asset | `docs/docs-be/asset-module.md` |
 | Workflow: form builder, quy trình duyệt, tổ chức/nhân sự | `docs/docs-be/workflow-module.md` |
+| Quyền thư mục (FileAccess): quét NTFS/AD, đổi quyền, file server + agent | `docs/docs-be/file-access-module.md` |
 | Gọi API từ FE, viết `*.api.ts`/`*.dto.ts`, pattern component, i18n | `docs/docs-fe/frontend-conventions.md` |
 | Giao diện / UI | `docs/docs-fe/DESIGN_SYSTEM.md`, làm UI bằng command `/yev-ui` |
 

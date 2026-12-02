@@ -13,7 +13,8 @@ builder.Services.AddControllers()
     .AddApplicationPart(typeof(Identity.Api.AssemblyReference).Assembly)
     .AddApplicationPart(typeof(Asset.Api.AssemblyReference).Assembly)
     .AddApplicationPart(typeof(Attendance.Api.AssemblyReference).Assembly)
-    .AddApplicationPart(typeof(Workflow.Api.AssemblyReference).Assembly);
+    .AddApplicationPart(typeof(Workflow.Api.AssemblyReference).Assembly)
+    .AddApplicationPart(typeof(FileAccess.Api.AssemblyReference).Assembly);
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi(options =>
@@ -86,6 +87,8 @@ builder.Services.AddHostedService<OtFormBatchBackgroundService>();
 builder.Services.AddHostedService<GeneralAffairsBackgroundService>();
 builder.Services.AddHostedService<QueuedHostedService>();
 builder.Services.AddHostedService<EmailOutboxBackgroundService>();
+builder.Services.AddHostedService<FileAccessScanBackgroundService>();
+builder.Services.AddHostedService<FileAccessAgentBackgroundService>();
 
 var app = builder.Build();
 

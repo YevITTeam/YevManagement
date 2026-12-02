@@ -31,7 +31,7 @@ Phụ thuộc: **Domain không phụ thuộc gì · Application không biết In
 Host bật `FallbackPolicy` → mọi endpoint cần đăng nhập. Mỗi action gắn `[RequirePermission("Module.Entity.Action")]` (`Shared.Application/Authorization/`); permission lấy từ DB qua `IAuthSnapshotCache` (TTL 60s), JWT không mang `Permission`. Mã permission mới phải thêm vào **migration seed** và gán cho role `Admin`. Danh sách mã: `identity-module.md`.
 
 ## 6. DI & Pipeline
-- Nguồn sự thật: `CompanySystem.HostApi/Configurations/DependencyInjection.cs` → `AddDIConfig` (các `AddAssetModule`/`AddIdentityModule` trong Infrastructure **không được gọi**). Scrutor quét assembly `Identity*|Attendance*|Asset*|Shared*`, class tên kết thúc `Repository|UnitOfWork|Service` → Scoped tự động. Tên khác quy ước (vd `OllamaChatClient`) phải đăng ký tay.
+- Nguồn sự thật: `CompanySystem.HostApi/Configurations/DependencyInjection.cs` → `AddDIConfig` (các `AddAssetModule`/`AddIdentityModule` trong Infrastructure **không được gọi**). Scrutor quét assembly `Identity*|Attendance*|Asset*|Workflow*|FileAccess*|Shared*`, class tên kết thúc `Repository|UnitOfWork|Service` → Scoped tự động. Tên khác quy ước (vd `OllamaChatClient`) phải đăng ký tay; singleton giữ trạng thái (engine quét của FileAccess) cố ý đặt tên không theo hậu tố đó để Scrutor không đăng ký Scoped đè.
 - Controller nạp qua `AddApplicationPart(typeof(Xxx.Api.AssemblyReference).Assembly)` — module Api mới thêm 1 dòng.
 - Pipeline `Program.cs`: `HandleExceptionMiddleware` → (Dev) OpenAPI + Scalar `/scalar/v1` → HttpsRedirection → `UseCors("AllowNextJs")` (whitelist origin trong Program.cs, `AllowCredentials`) → ForwardedHeaders → Authentication → Authorization → MapControllers.
 
