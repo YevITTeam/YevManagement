@@ -317,7 +317,14 @@ namespace Attendance.Application.Services
                         DepartmentNameVn = s.Department.DepartmentNameVn
                     }).ToList(),
                     CustomMonthlyOtHourLimit = x.CustomMonthlyOtHourLimit,
-                    CustomYearlyOtHourLimit = x.CustomYearlyOtHourLimit
+                    CustomYearlyOtHourLimit = x.CustomYearlyOtHourLimit,
+                    // Lets the OT form filter a group that spans several Line × Ca pairs.
+                    ProductionLineId = x.ProductionLineId,
+                    LineCode = x.ProductionLine != null ? x.ProductionLine.LineCode : null,
+                    TeamId = x.TeamId,
+                    TeamCode = x.Team != null ? x.Team.Code : null,
+                    ShiftTeamId = x.ShiftTeamId,
+                    ShiftTeamCode = x.ShiftTeam != null ? x.ShiftTeam.Code : null
                 }
             );
 

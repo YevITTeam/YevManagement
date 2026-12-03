@@ -9,7 +9,7 @@ import { AttendanceSettingApi } from "@/modules/attendance/api/attendance-settin
 import { OtFormBatchApi } from "@/modules/attendance/api/ot-form-batch.api";
 import { GeneralAffairsReportApi } from "@/modules/attendance/api/general-affairs-report.api";
 import { WorkCalendarApi } from "@/modules/attendance/api/work-calendar.api";
-import type { WorkCalendarDayDto } from "@/modules/attendance/types/work-calendar.dto";
+import type { WorkCalendarDayDto, WorkshopTh2WeekdaysDto } from "@/modules/attendance/types/work-calendar.dto";
 import WorkCalendarDialog from "./WorkCalendarDialog";
 import type { AttendanceSettingDto } from "@/modules/attendance/types/attendance-setting.dto";
 import { invalidateAttendanceSettingCache } from "@/modules/attendance/hooks/useAttendanceSetting";
@@ -393,6 +393,23 @@ function WorkCalendarPanel({ workshops }: { workshops: { workshopId: number; wor
         (message) => toast.error(message)
     );
 
+    const [th2Weekdays, setTh2Weekdays] = useState<WorkshopTh2WeekdaysDto[]>([]);
+    const { refetch: refetchTh2 } = useFetchEffect(WorkCalendarApi.getTh2Weekdays, [], setTh2Weekdays, t("calendarLoadError"), (message) => toast.error(message));
+    const pickedTh2 = th2Weekdays.find((w) => w.workshopId === workshopId)?.weekdays ?? [];
+    const weekdayNames = t("th2WeekdayNames").split(",");
+
+    // Saved per click, optimistic; a failed save reloads the stored days.
+    const toggleTh2Weekday = async (day: number) => {
+        const weekdays = pickedTh2.includes(day) ? pickedTh2.filter((d) => d !== day) : [...pickedTh2, day];
+        setTh2Weekdays((current) => [...current.filter((w) => w.workshopId !== workshopId), { workshopId, weekdays }]);
+        try {
+            await WorkCalendarApi.saveTh2Weekdays({ workshopId, weekdays });
+        } catch (err) {
+            toast.error(getApiErrorMessage(err, t("th2WeekdaysSaveError")));
+            refetchTh2();
+        }
+    };
+
     const handleDownload = async () => {
         setIsBusy(true);
         try {
@@ -477,6 +494,27 @@ function WorkCalendarPanel({ workshops }: { workshops: { workshopId: number; wor
                     {days.length ? <CalendarDays className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
                     {days.length ? t("calendarDayCount", { count: days.length }) : t("calendarEmptyShort")}
                 </button>
+            </Row>
+            <Row label={t("th2WeekdaysLabel")} hint={t("th2WeekdaysHint")}>
+                <div role="group" aria-label={t("th2WeekdaysLabel")} className="flex gap-1">
+                    {[1, 2, 3, 4, 5, 6, 0].map((day) => {
+                        const isOn = pickedTh2.includes(day);
+                        return (
+                            <button
+                                key={day}
+                                type="button"
+                                aria-pressed={isOn}
+                                onClick={() => toggleTh2Weekday(day)}
+                                disabled={!workshopId}
+                                className={`h-8 min-w-9 cursor-pointer rounded-md border px-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                                    isOn ? "border-brand bg-brand-tint text-brand" : "border-line bg-card text-fg-muted hover:bg-fill"
+                                }`}
+                            >
+                                {weekdayNames[day]}
+                            </button>
+                        );
+                    })}
+                </div>
             </Row>
             {isViewOpen && workshop && (
                 <WorkCalendarDialog

@@ -55,5 +55,20 @@ namespace Attendance.Api.Controllers
             await _workCalendarService.SaveDayAsync(request);
             return Success(true, "Đã lưu ngày.");
         }
+
+        [HttpGet("th2-weekdays")]
+        public async Task<ActionResult<ApiResponse<List<WorkshopTh2WeekdaysDto>>>> GetTh2Weekdays()
+        {
+            var result = await _workCalendarService.GetTh2WeekdaysAsync();
+            return Success(result);
+        }
+
+        [RequirePermission("Attendance.Setting.Update")]
+        [HttpPut("th2-weekdays")]
+        public async Task<ActionResult<ApiResponse<bool>>> SaveTh2Weekdays([FromBody] WorkshopTh2WeekdaysDto request)
+        {
+            await _workCalendarService.SaveTh2WeekdaysAsync(request);
+            return Success(true, "Đã lưu.");
+        }
     }
 }

@@ -135,6 +135,20 @@ namespace Attendance.Application.Services
             await _unitOfWork.SaveChangesAsync();
         }
 
+        public async Task<List<WorkshopTh2WeekdaysDto>> GetTh2WeekdaysAsync() =>
+            (await _unitOfWork.Workshops.SelectAsync(x => !x.IsDeleted, x => new { x.Id, x.Th2Weekdays }))
+                .Select(x => new WorkshopTh2WeekdaysDto { WorkshopId = x.Id, Weekdays = Enumerable.Range(0, 7).Where(d => (x.Th2Weekdays & (1 << d)) != 0).ToList() })
+                .ToList();
+
+        public async Task SaveTh2WeekdaysAsync(WorkshopTh2WeekdaysDto request)
+        {
+            var workshop = await GetWorkshopAsync(request.WorkshopId);
+            if (request.Weekdays.Any(d => d is < 0 or > 6)) throw new DomainException("Thứ trong tuần không hợp lệ.");
+            workshop.Th2Weekdays = request.Weekdays.Distinct().Sum(d => 1 << d);
+            _unitOfWork.Workshops.Update(workshop);
+            await _unitOfWork.SaveChangesAsync();
+        }
+
         public async Task<int> GetWorkshopIdByCodeAsync(string workshopCode) =>
             (await _unitOfWork.Workshops.FirstOrDefaultAsync(x => x.WorkshopCode == workshopCode && !x.IsDeleted))?.Id
                 ?? throw new DomainException("Xưởng không tồn tại.");

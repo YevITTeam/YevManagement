@@ -14,7 +14,7 @@ import { ReasonApi } from "@/modules/attendance/api/reason.api";
 import type { ReasonDto } from "@/modules/attendance/types/reason.dto";
 import { OtCaseApi } from "@/modules/attendance/api/ot-case.api";
 import { WorkCalendarApi } from "@/modules/attendance/api/work-calendar.api";
-import type { WorkCalendarDayDto } from "@/modules/attendance/types/work-calendar.dto";
+import type { WorkCalendarDayDto, WorkshopTh2WeekdaysDto } from "@/modules/attendance/types/work-calendar.dto";
 import type { OtCaseDto } from "@/modules/attendance/types/ot-case.dto";
 import { EmployeeApi } from "@/modules/attendance/api/employee.api";
 import type { EmployeeDto } from "@/modules/attendance/types/employee.dto";
@@ -33,6 +33,8 @@ import InfoTooltip from "@/components/ui/InfoTooltip";
 import TimePicker24h from "@/components/ui/TimePicker24h";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { IconButton, IconFlag, SearchField } from "@/components/ui/ListToolbar";
+import { StyledSelect } from "@/components/ui/StyledSelect";
+import { effectivePairFilter, employeeLineCodes, lineCodesOf, linePairKey, summarizeLinePairs, type LineCodes } from "./linePairs";
 import { EmptyState } from "@/components/common/EmptyState";
 import FormDialog from "@/components/common/FormDialog";
 import OtCaseBadge from "@/modules/attendance/components/OtCaseBadge";
@@ -307,7 +309,16 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
     // 22:00-00:00 ends exactly at midnight and has no hours on the next day.
     const touchesNonWorkingDayOf = (workshopId: number) =>
         isNonWorkingDate(date, workshopId) || (isOvernightForm && endTime !== "00:00" && isNonWorkingDate(nextDate, workshopId));
-    const baseOtCaseCodeOf = (formGroupId: number | null) => (date ? (touchesNonWorkingDayOf(workshopIdOfGroup(formGroupId)) ? "TH2" : "TH1") : null);
+    // Weekdays a workshop routes to its Workshop Manager: TH2 like a holiday, yet still a working day (limit, deadline).
+    const [th2Weekdays, setTh2Weekdays] = useState<WorkshopTh2WeekdaysDto[]>([]);
+    useFetchEffect(() => WorkCalendarApi.getTh2Weekdays(), [], setTh2Weekdays, t("workCalendarLoadError"));
+    const isTh2Weekday = (value: string, workshopId: number) =>
+        Boolean(value) && (th2Weekdays.find((w) => w.workshopId === workshopId)?.weekdays.includes(new Date(`${value}T00:00:00Z`).getUTCDay()) ?? false);
+    const requiresTh2Of = (workshopId: number) =>
+        touchesNonWorkingDayOf(workshopId) ||
+        isTh2Weekday(date, workshopId) ||
+        (isOvernightForm && endTime !== "00:00" && isTh2Weekday(nextDate, workshopId));
+    const baseOtCaseCodeOf = (formGroupId: number | null) => (date ? (requiresTh2Of(workshopIdOfGroup(formGroupId)) ? "TH2" : "TH1") : null);
     const isNonWorkingDay = Boolean(date) && isNonWorkingDate(date, workshopIdOfGroup(groupId));
     const touchesNonWorkingDay = Boolean(date) && touchesNonWorkingDayOf(workshopIdOfGroup(groupId));
     const baseOtCaseCode = baseOtCaseCodeOf(groupId);
@@ -414,8 +425,31 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
     // Group-mode create: narrows the table only; hidden rows keep their selection.
     const [employeeQuery, setEmployeeQuery] = useState("");
     const employeeKeyword = normalizeText(employeeQuery.trim());
+    const linePairs = useMemo(
+        () => summarizeLinePairs(isEditMode ? editEmployees.map(lineCodesOf) : groupEmployees.map(employeeLineCodes), t("allLinePairs")),
+        [isEditMode, editEmployees, groupEmployees, t]
+    );
+    const [pairFilterInput, setPairFilter] = useState("");
+    const pairFilter = effectivePairFilter(pairFilterInput, linePairs.filterOptions);
+    const lineColCount = Number(linePairs.showLine) + Number(linePairs.showTeam) + Number(linePairs.showShift);
+    const lineHeaders = (
+        <>
+            {linePairs.showLine && <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colBlockCode")}</th>}
+            {linePairs.showTeam && <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colTeamCode")}</th>}
+            {linePairs.showShift && <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colShiftTeam")}</th>}
+        </>
+    );
+    const lineCellClassName = "whitespace-nowrap px-3 py-2 align-top text-sm text-fg-muted";
+    const renderLineCells = (codes: LineCodes) => (
+        <>
+            {linePairs.showLine && <td className={lineCellClassName}>{codes.line ?? "—"}</td>}
+            {linePairs.showTeam && <td className={lineCellClassName}>{codes.team ?? "—"}</td>}
+            {linePairs.showShift && <td className={lineCellClassName}>{codes.shift ?? "—"}</td>}
+        </>
+    );
     const matchesEmployeeQuery = (employee: EmployeeDto) =>
-        !employeeKeyword || normalizeText(`${employee.code} ${employee.lastName} ${employee.firstName}`).includes(employeeKeyword);
+        (!pairFilter || linePairKey(employeeLineCodes(employee)) === pairFilter) &&
+        (!employeeKeyword || normalizeText(`${employee.code} ${employee.lastName} ${employee.firstName}`).includes(employeeKeyword));
 
     // Group-mode create: one form per selected group, each with its own OT case and support request.
     const isGroupCreate = !isEditMode;
@@ -1135,7 +1169,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                     {/* The case is derived (date, calendar, limits), so it is a read-only chip; several groups show theirs per group. */}
                                     {!isMultiGroup && otCase && (
                                         <span
-                                            title={`${t("fieldOtCase")} — ${t(isEditMode ? "otCaseAutoHintEdit" : exceedsTh3 ? "otCaseAutoHintTh3" : touchesNonWorkingDay ? "otCaseAutoHintNonWorking" : "otCaseAutoHintWorking")}`}
+                                            title={`${t("fieldOtCase")} — ${t(isEditMode ? "otCaseAutoHintEdit" : exceedsTh3 ? "otCaseAutoHintTh3" : touchesNonWorkingDay ? "otCaseAutoHintNonWorking" : baseOtCaseCode === "TH2" ? "otCaseAutoHintTh2Weekday" : "otCaseAutoHintWorking")}`}
                                             className={otCase.code === "TH3" ? th3PillClassName.replace("text-[10px]", "text-xs") : "inline-flex items-center rounded-full border border-line bg-card px-1.5 py-0.5 text-xs font-semibold text-fg-muted"}
                                         >
                                             <OtCaseBadge code={otCase.code} description={otCase.description} descriptionJp={otCase.descriptionJp} />
@@ -1307,6 +1341,17 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                     />
                                 </div>
                             )}
+                            {linePairs.filterOptions && (
+                                <div className="w-40">
+                                    <StyledSelect
+                                        options={linePairs.filterOptions}
+                                        value={pairFilter}
+                                        onChange={setPairFilter}
+                                        ariaLabel={t("allLinePairs")}
+                                        triggerClassName={`${fieldClassName} pr-8`}
+                                    />
+                                </div>
+                            )}
                             <span
                                 title={t("selectedCount", { count: selectedEmployeeIds.length })}
                                 className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-line bg-sunken px-3 py-1 text-xs font-semibold tabular-nums text-fg-muted"
@@ -1328,6 +1373,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                 <thead className="sticky top-0 z-10 bg-card">
                                     <tr className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("employeeListTitle")}</th>
+                                        {lineHeaders}
                                         <th colSpan={2} className="border-b border-line px-3 py-2 text-center">{t("colAccumulation")}</th>
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colTime")}</th>
                                         {showAteLaterColumn && ateLaterHeader}
@@ -1341,12 +1387,12 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {editEmployees.map((employee) => {
+                                    {editEmployees.filter((employee) => !pairFilter || linePairKey(lineCodesOf(employee)) === pairFilter).map((employee) => {
                                         const removalReason = pendingRemovals[employee.employeeId];
                                         if (removalReason !== undefined) {
                                             return (
                                                 <tr key={employee.employeeId} className="border-b border-line-soft bg-brand-tint opacity-70">
-                                                    <td className="px-3 py-2 align-top text-sm text-danger" colSpan={showAteLaterColumn ? 7 : 6}>
+                                                    <td className="px-3 py-2 align-top text-sm text-danger" colSpan={(showAteLaterColumn ? 7 : 6) + lineColCount}>
                                                         <span className="whitespace-nowrap line-through">
                                                             <span className="mr-1.5 font-semibold text-fg">{employee.employeeCode}</span>
                                                             {employee.fullName}
@@ -1380,6 +1426,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                     <span className="mr-1.5 font-semibold">{employee.employeeCode}</span>
                                                     {employee.fullName}
                                                 </td>
+                                                {renderLineCells(lineCodesOf(employee))}
                                                 <AccumulationCell t={t} code={employee.employeeCode} kind="Monthly" hours={employee.monthToDate} limit={employee.customMonthlyOtHourLimit ?? setting.monthlyOtHourLimit} sharedLimit={setting.monthlyOtHourLimit} />
                                                 <AccumulationCell t={t} code={employee.employeeCode} kind="Yearly" hours={employee.yearToDate} limit={employee.customYearlyOtHourLimit ?? setting.yearlyOtHourLimit} sharedLimit={setting.yearlyOtHourLimit} />
                                                 {renderTimeCell(employee.employeeId, currentStartTime, currentEndTime, isSubmitting)}
@@ -1442,6 +1489,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                             <IconFlag icon={UserPlus} label={t("newlyAddedBadge")} tone="success" />
                                                         </span>
                                                     </td>
+                                                    {renderLineCells({})}
                                                     <td className="px-3 py-2 text-center align-top text-sm text-fg-subtle">—</td>
                                                     <td className="px-3 py-2 text-center align-top text-sm text-fg-subtle">—</td>
                                                     {renderTimeCell(employeeId, currentStartTime, currentEndTime, isSubmitting)}
@@ -1541,6 +1589,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                             </label>
                                         </th>
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("employeeListTitle")}</th>
+                                        {lineHeaders}
                                         <th colSpan={3} className="border-b border-line px-3 py-2 text-center">{t("colAccumulation")}</th>
                                         <th rowSpan={2} className="px-3 py-2 align-bottom">{t("colTime")}</th>
                                         {showAteLaterColumn && ateLaterHeader}
@@ -1561,7 +1610,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                             section.visibleEmployees.every((employee) => selectedEmployeeIds.includes(employee.id));
                                         return (
                                     <Fragment key={section.groupId}>
-                                    {isMultiGroup && (!employeeKeyword || section.visibleEmployees.length > 0) && (
+                                    {isMultiGroup && ((!employeeKeyword && !pairFilter) || section.visibleEmployees.length > 0) && (
                                         <tr
                                             onClick={(event) => {
                                                 if (!isSubmitting && !isControlClick(event) && section.visibleEmployees.length > 0)
@@ -1579,7 +1628,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                     className="h-4 w-4 cursor-pointer accent-[#e3000f]"
                                                 />
                                             </td>
-                                            <td colSpan={showAteLaterColumn ? 8 : 7} className="px-3 py-2 text-sm">
+                                            <td colSpan={(showAteLaterColumn ? 8 : 7) + lineColCount} className="px-3 py-2 text-sm">
                                                 <span className="inline-flex items-center gap-2">
                                                     <span className="font-semibold text-fg">{groupLabel(section.groupId)}</span>
                                                     <span className="text-xs tabular-nums text-fg-muted">
@@ -1642,6 +1691,7 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                                     </span>
                                                     <OverLimitBadges t={t} overDay={overDay} overTh3={overTh3} overlap={overlappingEmployeeIds.includes(employee.id)} />
                                                 </td>
+                                                {renderLineCells(employeeLineCodes(employee))}
                                                 <AccumulationCell t={t} code={employee.code} kind="Daily" hours={employee.projectedDayToDate} limit={dailyOtHourLimit} extraHours={dayHours} />
                                                 <AccumulationCell t={t} code={employee.code} kind="Monthly" hours={employee.projectedMonthToDate} limit={monthLimit} sharedLimit={setting.monthlyOtHourLimit} extraHours={extraHours} />
                                                 <AccumulationCell t={t} code={employee.code} kind="Yearly" hours={employee.projectedYearToDate} limit={yearLimit} sharedLimit={setting.yearlyOtHourLimit} extraHours={extraHours} />
@@ -1672,9 +1722,9 @@ export default function CreateOtFormPage({ otFormId }: CreateOtFormPageProps) {
                                     </Fragment>
                                         );
                                     })}
-                                    {employeeKeyword && visibleGroupEmployees.length === 0 && (
+                                    {(employeeKeyword || pairFilter) && visibleGroupEmployees.length === 0 && (
                                         <tr>
-                                            <td colSpan={showAteLaterColumn ? 9 : 8}>
+                                            <td colSpan={(showAteLaterColumn ? 9 : 8) + lineColCount}>
                                                 <EmptyState icon={SearchX} title={t("employeeSearchNoResult")} />
                                             </td>
                                         </tr>

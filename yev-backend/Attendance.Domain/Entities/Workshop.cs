@@ -14,6 +14,9 @@ public partial class Workshop
 
     public string? WorkshopNameJp { get; set; }
 
+    // Bit (int)DayOfWeek set = OT touching that weekday is TH2 (up to the Workshop Manager), like a non-working day.
+    public int Th2Weekdays { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public virtual ICollection<Group> Groups { get; set; } = new List<Group>();

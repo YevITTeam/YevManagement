@@ -41,7 +41,7 @@ export interface EmployeeDto {
     customMonthlyOtHourLimit: number | null;
     customYearlyOtHourLimit: number | null;
 
-    // Filled by the grid list only; productionLineId is null for people not on the production roster.
+    // Filled by the grid list and getEmployeesByGroup; productionLineId is null for people not on the production roster.
     productionLineId?: number | null;
     lineCode?: string | null;
     teamId?: number | null;

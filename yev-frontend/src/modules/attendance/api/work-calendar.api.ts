@@ -1,5 +1,5 @@
 import { api, getForBlob } from "@/lib/client";
-import type { SaveWorkCalendarDayDto, WorkCalendarDayDto, WorkCalendarImportResultDto } from "@/modules/attendance/types/work-calendar.dto";
+import type { SaveWorkCalendarDayDto, WorkCalendarDayDto, WorkCalendarImportResultDto, WorkshopTh2WeekdaysDto } from "@/modules/attendance/types/work-calendar.dto";
 import { ApiResponse } from "@/types/api";
 
 const ENDPOINTS = {
@@ -8,6 +8,7 @@ const ENDPOINTS = {
         template: "/WorkCalendar/template",
         import: "/WorkCalendar/import",
         day: "/WorkCalendar/day",
+        th2Weekdays: "/WorkCalendar/th2-weekdays",
     },
 } as const;
 
@@ -33,5 +34,13 @@ export const WorkCalendarApi = {
     },
     saveDay: async (data: SaveWorkCalendarDayDto) => {
         await api.put<ApiResponse<boolean>>(ENDPOINTS.WORK_CALENDAR.day, data);
+    },
+    // Open read like the calendar, since the create-form screen picks TH2 from it.
+    getTh2Weekdays: async () => {
+        const response = await api.get<ApiResponse<WorkshopTh2WeekdaysDto[]>>(ENDPOINTS.WORK_CALENDAR.th2Weekdays);
+        return response.data;
+    },
+    saveTh2Weekdays: async (data: WorkshopTh2WeekdaysDto) => {
+        await api.put<ApiResponse<boolean>>(ENDPOINTS.WORK_CALENDAR.th2Weekdays, data);
     },
 };

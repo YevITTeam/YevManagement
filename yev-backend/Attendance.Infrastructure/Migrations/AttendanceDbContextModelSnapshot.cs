@@ -1855,6 +1855,9 @@ namespace Attendance.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<int>("Th2Weekdays")
+                        .HasColumnType("int");
+
                     b.Property<string>("WorkshopCode")
                         .IsRequired()
                         .HasMaxLength(50)

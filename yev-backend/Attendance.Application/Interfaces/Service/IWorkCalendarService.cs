@@ -15,5 +15,9 @@ namespace Attendance.Application.Interfaces.Service
         Task<WorkCalendarImportResultDto> ImportAsync(int workshopId, int year, Stream stream);
 
         Task SaveDayAsync(SaveWorkCalendarDayDto request);
+
+        Task<List<WorkshopTh2WeekdaysDto>> GetTh2WeekdaysAsync();
+
+        Task SaveTh2WeekdaysAsync(WorkshopTh2WeekdaysDto request);
     }
 }

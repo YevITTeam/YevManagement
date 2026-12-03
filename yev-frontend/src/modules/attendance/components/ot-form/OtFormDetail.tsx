@@ -19,7 +19,9 @@ import { formatHours } from "@/modules/attendance/lib/time";
 import { openPaperScan, PAPER_SCAN_BADGE, MAX_PAPER_SCAN_BYTES } from "@/modules/attendance/lib/paperScan";
 import { Badge } from "@/components/ui/Badge";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { IconButton, IconFlag } from "@/components/ui/ListToolbar";
+import { IconButton, IconFlag, fieldClassName } from "@/components/ui/ListToolbar";
+import { StyledSelect } from "@/components/ui/StyledSelect";
+import { effectivePairFilter, lineCodesOf, linePairKey, summarizeLinePairs } from "./linePairs";
 import FormDialog from "@/components/common/FormDialog";
 import { getApiErrorMessage } from "@/lib/apiError";
 import { useAuth } from "@/modules/auth/context/AuthContext";
@@ -190,7 +192,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
     // Admin only; blocked once Completed (status=1, accumulation already counted).
     const canDelete = !readOnly && hasPermission(user, "Attendance.OTForm.Delete") && form?.status !== 1;
 
-    // Distinct Line/Team/shift of active employees; a per-row column only appears when the form spans more than one.
+    // Distinct Line/Team/shift of active employees, summarized in the header of production forms.
     const productionSummary = useMemo(() => {
         if (!form?.isProductionForm) return null;
         const distinct = (values: (string | null)[]) => Array.from(new Set(values.filter((v): v is string => Boolean(v))));
@@ -201,6 +203,13 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
             shiftTeams: distinct(activeEmployees.map((e) => e.shiftTeamCodeSnapshot)),
         };
     }, [form]);
+    // Group forms snapshot Line/Team/Ca too, so a group spanning several pairs gets the same columns and filter.
+    const linePairs = useMemo(
+        () => summarizeLinePairs((form?.employees ?? []).filter((e) => !e.isRemoved).map(lineCodesOf), t("allLinePairs")),
+        [form, t]
+    );
+    const [pairFilterInput, setPairFilter] = useState("");
+    const pairFilter = effectivePairFilter(pairFilterInput, linePairs.filterOptions);
 
     const openAction = (type: "approve" | "reject") => {
         setComment("");
@@ -385,9 +394,8 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
     const totalWorkedHours = activeEmployees.reduce((sum, employee) => sum + employee.actualHours, 0);
     // Notes column only when at least one active employee has a note.
     const hasNotes = activeEmployees.some((employee) => Boolean(employee.noteVn || employee.noteJp));
-    const showLineCol = (productionSummary?.lines.length ?? 0) > 1;
-    const showTeamCol = (productionSummary?.teams.length ?? 0) > 1;
-    const showShiftCol = (productionSummary?.shiftTeams.length ?? 0) > 1;
+    const { showLine: showLineCol, showTeam: showTeamCol, showShift: showShiftCol } = linePairs;
+    const shownEmployees = pairFilter ? form.employees.filter((e) => linePairKey(lineCodesOf(e)) === pairFilter) : form.employees;
     // Columns after the employee cell (the "removed" row spans the rest).
     const removedColSpan =
         5 + Number(hasNotes) + Number(showLineCol) + Number(showTeamCol) + Number(showShiftCol) + Number(canRemoveEmployee);
@@ -733,6 +741,17 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                             <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted">
                                 {t("employeeListTitle", { count: form.numberOfEmployee })}
                             </h2>
+                            {linePairs.filterOptions && (
+                                <div className="ml-auto w-40">
+                                    <StyledSelect
+                                        options={linePairs.filterOptions}
+                                        value={pairFilter}
+                                        onChange={setPairFilter}
+                                        ariaLabel={t("allLinePairs")}
+                                        triggerClassName={`${fieldClassName} w-full pr-8`}
+                                    />
+                                </div>
+                            )}
                             <span
                                 title={t("totalWorkedHoursLabel")}
                                 className="inline-flex items-center gap-1 rounded-full border border-line bg-card px-3 py-0.5 text-xs font-semibold tabular-nums text-fg"
@@ -763,7 +782,7 @@ export default function OtFormDetail({ id, readOnly = false }: OtFormDetailProps
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {form.employees.map((employee) => {
+                                    {shownEmployees.map((employee) => {
                                         const employeeCell = (
                                             <>
                                                 <span className="mr-2 tabular-nums text-fg-muted">{employee.employeeCode}</span>

@@ -25,3 +25,9 @@ export interface SaveWorkCalendarDayDto {
     dayType: WorkCalendarDayType | null;
     note: string | null;
 }
+
+// Weekdays (0 = Sunday … 6 = Saturday) whose OT is TH2 for that workshop, though still working days.
+export interface WorkshopTh2WeekdaysDto {
+    workshopId: number;
+    weekdays: number[];
+}

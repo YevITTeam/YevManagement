@@ -1132,7 +1132,7 @@ namespace Attendance.Application.Services
             if (isOfficeForm)
             {
                 var exceedsTh3 = await ExceedsMonthYearLimitAsync(formDate, newHoursByDay, mealSettings, accumulated);
-                var expectedCode = exceedsTh3 ? "TH3" : (await TouchesNonWorkingDayAsync(otForm.WorkshopId, formDate, formStart, formEnd) ? "TH2" : "TH1");
+                var expectedCode = exceedsTh3 ? "TH3" : (await RequiresTh2Async(otForm.WorkshopId, formDate, formStart, formEnd) ? "TH2" : "TH1");
                 newOtCase = await _unitOfWork.OtCases.FirstOrDefaultAsync(x => x.Code == expectedCode && !x.IsDeleted);
                 if (newOtCase == null)
                     throw new DomainException($"Chưa cấu hình Trường hợp OT '{expectedCode}'.");
@@ -2328,6 +2328,15 @@ namespace Attendance.Application.Services
         private async Task<bool> TouchesNonWorkingDayAsync(int workshopId, DateOnly date, TimeOnly start, TimeOnly end) =>
             await IsNonWorkingDayAsync(workshopId, date) || (end < start && end != TimeOnly.MinValue && await IsNonWorkingDayAsync(workshopId, date.AddDays(1)));
 
+        // Weekdays the workshop routes to its Workshop Manager count as TH2 but stay working days (daily limit, deadline).
+        private async Task<bool> RequiresTh2Async(int workshopId, DateOnly date, TimeOnly start, TimeOnly end)
+        {
+            var weekdays = (await _unitOfWork.Workshops.FirstOrDefaultAsync(x => x.Id == workshopId))?.Th2Weekdays ?? 0;
+            bool isTh2Weekday(DateOnly day) => (weekdays & (1 << (int)day.DayOfWeek)) != 0;
+            return isTh2Weekday(date) || (end < start && end != TimeOnly.MinValue && isTh2Weekday(date.AddDays(1)))
+                || await TouchesNonWorkingDayAsync(workshopId, date, start, end);
+        }
+
         // A workshop year with no calendar rows yet falls back to Sundays only, mirroring CreateOtFormPage.
         private async Task<bool> IsNonWorkingDayAsync(int workshopId, DateOnly date)
         {
@@ -2376,12 +2385,12 @@ namespace Attendance.Application.Services
             var accumulated = await ComputeAccumulatedHoursBatchAsync(newHoursByDay.Keys, request.Date, settings);
             var exceedsTh3 = await ExceedsMonthYearLimitAsync(request.Date, newHoursByDay, settings, accumulated);
 
-            var expectedCode = exceedsTh3 ? "TH3" : (await TouchesNonWorkingDayAsync(workshopId, request.Date, request.StartTime, request.EndTime) ? "TH2" : "TH1");
+            var expectedCode = exceedsTh3 ? "TH3" : (await RequiresTh2Async(workshopId, request.Date, request.StartTime, request.EndTime) ? "TH2" : "TH1");
             if (!string.Equals(requestedCase.Code, expectedCode, StringComparison.OrdinalIgnoreCase))
             {
                 var reason = exceedsTh3
                     ? "có nhân viên vượt giới hạn OT tháng/năm"
-                    : $"ngày {request.Date:dd/MM/yyyy} là {(expectedCode == "TH2" ? "ngày nghỉ" : "ngày làm việc")}";
+                    : $"ngày {request.Date:dd/MM/yyyy} là {(expectedCode == "TH2" ? "ngày nghỉ hoặc ngày xưởng quy định duyệt lên Trưởng xưởng" : "ngày làm việc")}";
                 throw new DomainException($"Trường hợp OT phải là {expectedCode} vì {reason}.");
             }
         }
