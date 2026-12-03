@@ -33,6 +33,9 @@ public partial class AttendanceDbContext
 
     private static readonly HashSet<string> MaskedProperties = new() { nameof(SecondaryPassword.PasswordHash) };
 
+    // Run markers written by background jobs; auditing them adds a "System" row every day.
+    private static readonly HashSet<string> IgnoredProperties = new() { nameof(AttendanceSetting.LastLogCleanupDate) };
+
     private const int MaxNamesInGroupedEntry = 50;
 
     // Keeps Vietnamese readable in the stored JSON instead of \u escapes.
@@ -168,7 +171,7 @@ public partial class AttendanceDbContext
 
         foreach (var property in entry.Properties.Where(IsAuditable))
         {
-            if (Equals(property.OriginalValue, property.CurrentValue)) continue;
+            if (Equals(property.OriginalValue, property.CurrentValue) || IgnoredProperties.Contains(property.Metadata.Name)) continue;
             oldValues[property.Metadata.Name] = Mask(property, property.OriginalValue);
             newValues[property.Metadata.Name] = Mask(property, property.CurrentValue);
         }

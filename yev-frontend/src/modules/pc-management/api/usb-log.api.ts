@@ -100,8 +100,7 @@ export interface GetUsbMachinesParams {
     toDate?: string;
     connectedNowOnly?: boolean;
     sensitiveOnly?: boolean;
-    staleOnly?: boolean;
-    noAgentOnly?: boolean;
+    agentStatus?: string;
     branchId?: number;
     departmentId?: number;
     sortBy?: string;

@@ -24,6 +24,14 @@ namespace Asset.Api.Controllers
         }
 
         [RequirePermission("Asset.AuditTrail.View")]
+        [HttpGet("operations")]
+        public async Task<ActionResult<ApiResponse<PagedResponse<AuditOperationDto>>>> GetOperations([FromQuery] AuditOperationFilterRequest request)
+        {
+            var result = await _auditTrailService.GetOperationsPagedAsync(request);
+            return Success(result);
+        }
+
+        [RequirePermission("Asset.AuditTrail.View")]
         [HttpGet("record")]
         public async Task<ActionResult<ApiResponse<List<AuditTrailDto>>>> GetByRecord([FromQuery] string tableName, [FromQuery] int recordId)
         {

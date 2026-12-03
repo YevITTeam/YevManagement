@@ -166,6 +166,9 @@ namespace Attendance.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AuditTrailRetentionDays")
+                        .HasColumnType("int");
+
                     b.Property<int>("BackdateDays")
                         .HasColumnType("int");
 
@@ -192,6 +195,15 @@ namespace Attendance.Infrastructure.Migrations
 
                     b.Property<DateOnly?>("LastGeneralAffairsSendDate")
                         .HasColumnType("date");
+
+                    b.Property<DateOnly?>("LastLogCleanupDate")
+                        .HasColumnType("date");
+
+                    b.Property<TimeOnly>("LogCleanupTime")
+                        .HasColumnType("time");
+
+                    b.Property<int?>("MailLogRetentionDays")
+                        .HasColumnType("int");
 
                     b.Property<decimal>("MainMealTicketMinHours")
                         .HasColumnType("decimal(5, 2)");

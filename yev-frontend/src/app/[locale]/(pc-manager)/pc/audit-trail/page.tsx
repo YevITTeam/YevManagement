@@ -1,5 +1,5 @@
-import AuditTrailList from "@/modules/pc-management/components/audit-trail/AuditTrailList";
+import AuditOperationList from "@/modules/pc-management/components/audit-trail/AuditOperationList";
 
 export default function Page() {
-    return <AuditTrailList />;
+    return <AuditOperationList />;
 }

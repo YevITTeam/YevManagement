@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { MonitorX, Plug, PowerOff, ShieldAlert, ShieldX, TriangleAlert, Unplug } from "lucide-react";
+import { Plug, PowerOff, ShieldAlert, ShieldX, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
 import { Badge } from "@/components/ui/Badge";
 import { Pagination } from "@/components/ui/Pagination";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 import { NO_SORT, SortableTh, type SortState } from "@/components/ui/SortableTh";
 import { useAuth } from "@/modules/auth/context/AuthContext";
 import { hasPermission } from "@/modules/auth/lib/permissions";
@@ -16,7 +17,7 @@ import type { UsbMachineDto } from "@/modules/pc-management/types/usb-log.dto";
 import { useRouter } from "@/navigation";
 import UsbAgentSettings from "./UsbAgentSettings";
 import UsbExportButton from "./UsbExportButton";
-import { DateRange, ErrorBar, FilterActions, IconFlag, ListToolbar, SearchField, StatusDot, TableStatusRows, ToggleChip, rowClassName, theadRowClassName } from "@/components/ui/ListToolbar";
+import { DateRange, ErrorBar, FilterActions, fieldClassName, IconFlag, ListToolbar, SearchField, StatusDot, TableStatusRows, ToggleChip, rowClassName, theadRowClassName } from "@/components/ui/ListToolbar";
 import { UsbOwnerCell, UsbOwnerFilterFields, useUsbOwnerOptions } from "./UsbOwnerFilter";
 import { UsbFileCount } from "./UsbSessionFiles";
 import { AGENT_EVENT_META, formatDateTime } from "./usb-log-format";
@@ -26,7 +27,7 @@ import { TableScroll } from "@/components/ui/TableScroll";
 const PAGE_SIZE = 20;
 const COLUMNS = 10;
 
-const emptyFilters = { keyword: "", fromDate: "", toDate: "", connectedNowOnly: false, sensitiveOnly: false, staleOnly: false, noAgentOnly: false, branchId: 0, departmentId: 0 };
+const emptyFilters = { keyword: "", fromDate: "", toDate: "", connectedNowOnly: false, sensitiveOnly: false, agentStatus: "", branchId: 0, departmentId: 0 };
 
 // Every PC with an agent plus PCs that only have USB history: agent health and USB use on one row.
 export default function UsbMachineList() {
@@ -54,8 +55,7 @@ export default function UsbMachineList() {
         toDate: applied.toDate || undefined,
         connectedNowOnly: applied.connectedNowOnly,
         sensitiveOnly: applied.sensitiveOnly,
-        staleOnly: applied.staleOnly,
-        noAgentOnly: applied.noAgentOnly,
+        agentStatus: applied.agentStatus || undefined,
         branchId: applied.branchId || undefined,
         departmentId: applied.departmentId || undefined,
     });
@@ -135,15 +135,21 @@ export default function UsbMachineList() {
                     title={t("files.sensitiveTitle")}
                     compact
                 />
-                <ToggleChip checked={draft.staleOnly} onChange={(staleOnly) => setDraft({ ...draft, staleOnly })} icon={Unplug} label={t("common.stale")} title={t("agents.staleTitle")} compact />
-                <ToggleChip
-                    checked={draft.noAgentOnly}
-                    onChange={(noAgentOnly) => setDraft({ ...draft, noAgentOnly })}
-                    icon={MonitorX}
-                    label={t("machines.noAgent")}
-                    title={t("machines.noAgentTitle")}
-                    compact
-                />
+                <div className="w-[calc(50%-0.25rem)] sm:w-36">
+                    <StyledSelect
+                        value={draft.agentStatus}
+                        onChange={(agentStatus) => setDraft({ ...draft, agentStatus })}
+                        options={[
+                            { value: "", label: t("machines.allAgentStatus") },
+                            { value: "online", label: t("common.online") },
+                            { value: "away", label: t("common.away") },
+                            { value: "stale", label: t("common.stale") },
+                            { value: "none", label: t("machines.noAgent") },
+                        ]}
+                        ariaLabel={t("machines.agentStatus")}
+                        triggerClassName={`${fieldClassName} w-full pr-8`}
+                    />
+                </div>
                 <FilterActions onSearch={handleSearch} onReset={handleReset} onRefresh={() => refetch()} disabled={isLoading} />
             </ListToolbar>
 
@@ -169,8 +175,9 @@ export default function UsbMachineList() {
                         <TableStatusRows loading={isLoading} empty={rows.length === 0} columns={COLUMNS} emptyText={t("machines.empty")} />
                         {rows.map((row) => {
                             const lastEvent = row.lastEventType ? AGENT_EVENT_META[row.lastEventType] : undefined;
-                            const agentTone = row.agentId === null ? "idle" : row.isStale ? "offline" : "online";
-                            const agentLabel = row.agentId === null ? t("machines.noAgent") : row.isStale ? t("common.stale") : t("common.online");
+                            const agentTone = row.agentId === null ? "idle" : row.isStale ? "offline" : row.isOnline ? "online" : "away";
+                            const agentLabel =
+                                row.agentId === null ? t("machines.noAgent") : row.isStale ? t("agents.staleTitle") : row.isOnline ? t("common.online") : t("common.awayTitle");
                             return (
                                 <tr key={row.machineName} onClick={() => openMachine(row)} className={`${rowClassName} cursor-pointer`}>
                                     <td className="px-3 py-2">

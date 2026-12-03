@@ -66,7 +66,7 @@ export default function DeviceAuditHistoryPanel({ deviceId }: DeviceAuditHistory
                         <span className="text-xs text-fg-muted">{formatDateTime(row.changedAt)}</span>
                     </div>
                     <div className="mt-3">
-                        <AuditTrailDiffView oldValues={row.oldValues} newValues={row.newValues} affectedCount={row.affectedCount} />
+                        <AuditTrailDiffView oldValues={row.oldValues} newValues={row.newValues} affectedCount={row.affectedCount} tableName={row.tableName} />
                     </div>
                 </section>
             ))}

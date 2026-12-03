@@ -55,10 +55,8 @@ namespace Asset.Application.Dtos.UsbLogs
         public DateTime? ToDate { get; set; }
         public bool ConnectedNowOnly { get; set; }
         public bool SensitiveOnly { get; set; }
-        // Agents silent for 24h; PCs without an agent row never match.
-        public bool StaleOnly { get; set; }
-        // PCs without an agent, including in-use PCs from asset Devices that never had one.
-        public bool NoAgentOnly { get; set; }
+        // online | away (15 min-24 h) | stale (>24 h) | none (no agent, incl. in-use asset PCs that never had one).
+        public string? AgentStatus { get; set; }
         public int? BranchId { get; set; }
         public int? DepartmentId { get; set; }
         public string? SortBy { get; set; }
@@ -88,6 +86,8 @@ namespace Asset.Application.Dtos.UsbLogs
         public string? AgentVersion { get; set; }
         public DateTime? AgentFirstSeenAt { get; set; }
         public DateTime? AgentLastSeenAt { get; set; }
+        // Reported within AgentLiveWindow; neither this nor IsStale = off for a while (shutdown, no network).
+        public bool IsOnline { get; set; }
         public bool IsStale { get; set; }
         // Set while a remote uninstall waits for the agent's next sync.
         public DateTime? UninstallRequestedAt { get; set; }

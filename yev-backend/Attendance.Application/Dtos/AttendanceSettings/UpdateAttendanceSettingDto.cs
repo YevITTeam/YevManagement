@@ -50,6 +50,14 @@ namespace Attendance.Application.Dtos.AttendanceSettings
         [Required(ErrorMessage = "Giờ gửi Tổng vụ không được để trống")]
         public TimeOnly GeneralAffairsSendTime { get; set; }
 
+        [Range(30, 3650, ErrorMessage = "Số ngày lưu lịch sử thao tác phải từ 30 đến 3650")]
+        public int? AuditTrailRetentionDays { get; set; }
+
+        [Range(30, 3650, ErrorMessage = "Số ngày lưu nhật ký gửi mail phải từ 30 đến 3650")]
+        public int? MailLogRetentionDays { get; set; }
+
+        public TimeOnly LogCleanupTime { get; set; }
+
         // Names are ignored; unknown workshop/department pairs are skipped and blank emails remove the pair.
         public List<GeneralAffairsRecipientDto> GeneralAffairsRecipients { get; set; } = [];
     }

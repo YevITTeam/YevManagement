@@ -11,9 +11,20 @@ import type { AssetSettingDto } from "@/modules/pc-management/types/asset-settin
 import { getApiErrorMessage } from "@/lib/apiError";
 import { useFetchEffect } from "@/modules/common/hooks/useFetchEffect";
 import { SearchableSelect, type SelectOption } from "@/components/ui/SearchableSelect";
+import TimePicker24h from "@/components/ui/TimePicker24h";
 import PasswordGeneratorCard from "./PasswordGeneratorCard";
 
-type SettingValues = Pick<AssetSettingDto, "liquidationAfterMonths" | "serverCheckBranchId">;
+type SettingValues = Omit<AssetSettingDto, "serverCheckBranchName" | "lastLogCleanupDate">;
+type RetentionKey = "usbSessionRetentionDays" | "usbAgentEventRetentionDays" | "auditTrailRetentionDays";
+
+const pickValues = (dto: AssetSettingDto): SettingValues => ({
+    liquidationAfterMonths: dto.liquidationAfterMonths,
+    serverCheckBranchId: dto.serverCheckBranchId,
+    usbSessionRetentionDays: dto.usbSessionRetentionDays,
+    usbAgentEventRetentionDays: dto.usbAgentEventRetentionDays,
+    auditTrailRetentionDays: dto.auditTrailRetentionDays,
+    logCleanupTime: dto.logCleanupTime,
+});
 
 const fieldClassName =
     "h-9 rounded-md border border-line bg-card px-2.5 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring disabled:cursor-not-allowed disabled:bg-sunken";
@@ -27,13 +38,15 @@ export default function AssetSettingPanel() {
     const [values, setValues] = useState<SettingValues | null>(null);
     const [saved, setSaved] = useState<SettingValues | null>(null);
     const [branches, setBranches] = useState<BranchDto[]>([]);
+    const [lastCleanup, setLastCleanup] = useState<string | null>(null);
 
     const { isLoading } = useFetchEffect(
         () => Promise.all([AssetSettingApi.getAssetSetting(), BranchApi.getAllBranches()]),
         [],
         ([setting, branchList]) => {
-            const loaded = { liquidationAfterMonths: setting.liquidationAfterMonths, serverCheckBranchId: setting.serverCheckBranchId };
+            const loaded = pickValues(setting);
             setValues(loaded);
+            setLastCleanup(setting.lastLogCleanupDate);
             setSaved(loaded);
             setBranches(branchList);
         },
@@ -52,7 +65,7 @@ export default function AssetSettingPanel() {
         setIsSaving(true);
         try {
             const data = await AssetSettingApi.updateAssetSetting(values);
-            const next = { liquidationAfterMonths: data.liquidationAfterMonths, serverCheckBranchId: data.serverCheckBranchId };
+            const next = pickValues(data);
             setValues(next);
             setSaved(next);
             toast.success("Cập nhật cấu hình thành công");
@@ -119,6 +132,36 @@ export default function AssetSettingPanel() {
                                     />
                                 </div>
                             </SettingRow>
+                            {retentionRows.map(([key, title, desc, min]) => (
+                                <SettingRow key={key} title={title} desc={`${desc} Để trống = giữ mãi.`}>
+                                    <div className="flex items-center gap-1.5">
+                                        <input
+                                            type="number"
+                                            min={min}
+                                            max={3650}
+                                            step={1}
+                                            value={values[key] ?? ""}
+                                            onChange={(event) => setValues({ ...values, [key]: event.target.value === "" ? null : Number(event.target.value) })}
+                                            disabled={isSaving}
+                                            placeholder="∞"
+                                            aria-label={title}
+                                            className={`${fieldClassName} w-20`}
+                                        />
+                                        <span className="text-xs text-fg-subtle">ngày</span>
+                                    </div>
+                                </SettingRow>
+                            ))}
+                            <SettingRow
+                                title="Giờ xóa log quá hạn"
+                                desc={`Mỗi ngày một lần, sau giờ này. Lần gần nhất: ${lastCleanup ? new Date(lastCleanup).toLocaleDateString("vi-VN") : "chưa chạy"}.`}
+                            >
+                                <TimePicker24h
+                                    value={values.logCleanupTime.slice(0, 5)}
+                                    onChange={(time) => setValues({ ...values, logCleanupTime: time.length === 5 ? `${time}:00` : time })}
+                                    disabled={isSaving}
+                                    hourLabel="Giờ xóa log quá hạn"
+                                />
+                            </SettingRow>
                         </div>
                     )}
 
@@ -148,6 +191,12 @@ export default function AssetSettingPanel() {
         </div>
     );
 }
+
+const retentionRows: [RetentionKey, string, string, number][] = [
+    ["usbSessionRetentionDays", "Lưu nhật ký thiết bị ngoại vi", "Phiên cắm và thao tác file cũ hơn số ngày này bị xóa; phiên đang cắm được giữ lại.", 30],
+    ["usbAgentEventRetentionDays", "Lưu sự kiện agent", "Cài, gỡ, cập nhật, khởi động agent.", 7],
+    ["auditTrailRetentionDays", "Lưu lịch sử thao tác", "Nhật ký thêm/sửa/xóa dữ liệu (AuditTrail).", 30],
+];
 
 // Title left, control right; the long explanation rides the title as a tooltip (DESIGN_SYSTEM.md §4.10).
 function SettingRow({ title, desc, children }: { title: string; desc: string; children: React.ReactNode }) {

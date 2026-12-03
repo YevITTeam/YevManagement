@@ -39,5 +39,17 @@ public partial class AssetSetting
     // Agents whose last event is Uninstalled leave the agent list after this many days; null = keep them.
     public int? UsbAgentPurgeUninstalledDays { get; set; }
 
+    // Log retention in days; null = keep forever. Sessions still plugged in are never purged.
+    public int? UsbSessionRetentionDays { get; set; }
+
+    public int? UsbAgentEventRetentionDays { get; set; }
+
+    public int? AuditTrailRetentionDays { get; set; }
+
+    // Vietnam local time of the daily purge.
+    public TimeOnly LogCleanupTime { get; set; }
+
+    public DateOnly? LastLogCleanupDate { get; set; }
+
     public virtual Branch? ServerCheckBranch { get; set; }
 }

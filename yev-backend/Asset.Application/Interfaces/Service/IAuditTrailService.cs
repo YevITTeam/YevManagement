@@ -7,5 +7,6 @@ namespace Asset.Application.Interfaces.Service
     {
         Task<PagedResponse<AuditTrailDto>> GetPagedAsync(AuditTrailFilterRequest request);
         Task<List<AuditTrailDto>> GetByRecordAsync(string tableName, int recordId);
+        Task<PagedResponse<AuditOperationDto>> GetOperationsPagedAsync(AuditOperationFilterRequest request);
     }
 }

@@ -8,5 +8,16 @@ namespace Asset.Application.Dtos.AssetSettings
         public int LiquidationAfterMonths { get; set; }
 
         public int? ServerCheckBranchId { get; set; }
+
+        [Range(30, 3650, ErrorMessage = "Số ngày lưu nhật ký thiết bị ngoại vi phải từ 30 đến 3650.")]
+        public int? UsbSessionRetentionDays { get; set; }
+
+        [Range(7, 3650, ErrorMessage = "Số ngày lưu sự kiện agent phải từ 7 đến 3650.")]
+        public int? UsbAgentEventRetentionDays { get; set; }
+
+        [Range(30, 3650, ErrorMessage = "Số ngày lưu lịch sử thao tác phải từ 30 đến 3650.")]
+        public int? AuditTrailRetentionDays { get; set; }
+
+        public TimeOnly LogCleanupTime { get; set; }
     }
 }

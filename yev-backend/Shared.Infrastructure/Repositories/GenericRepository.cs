@@ -134,6 +134,17 @@ namespace Shared.Infrastructure.Repositories
 
         public async Task<int> CountAsync(IQueryable<T> query) => await query.CountAsync();
 
+        public async Task<int> DeleteWhereAsync(Expression<Func<T, bool>> predicate, int batchSize = 5000)
+        {
+            int total = 0, deleted;
+            do
+            {
+                deleted = await _dbSet.Where(predicate).Take(batchSize).ExecuteDeleteAsync();
+                total += deleted;
+            } while (deleted == batchSize);
+            return total;
+        }
+
         public async Task<int> CountAsync(IQueryable<T> query, Expression<Func<T, bool>> predicate) =>
             await query.CountAsync(predicate);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { AlertTriangle, CalendarDays, Download, FileSpreadsheet, Gauge, Layers, Loader2, MailCheck, Save, Send, Timer, Undo2, Upload, Utensils, type LucideIcon } from "lucide-react";
+import { AlertTriangle, CalendarDays, History, Download, FileSpreadsheet, Gauge, Layers, Loader2, MailCheck, Save, Send, Timer, Undo2, Upload, Utensils, type LucideIcon } from "lucide-react";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 
@@ -36,7 +36,7 @@ const buttonBaseClassName =
     "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-xs! font-semibold! transition disabled:cursor-not-allowed disabled:opacity-50";
 const secondaryButtonClassName = `${buttonBaseClassName} border-line bg-card text-fg hover:bg-sunken`;
 type NumberKey = "noMealTicketMaxHours" | "mainMealTicketMinHours" | "mealBreakDeductionHours" | "dailyOtHourLimit" | "monthlyOtHourLimit" | "yearlyOtHourLimit" | "dailyOtHourLimitHoliday" | "resubmitWindowDays" | "backdateDays";
-type TimeKey = "earlyMealWindowStartTime" | "earlyMealWindowEndTime" | "batchAutoSendTime" | "generalAffairsSendTime";
+type TimeKey = "earlyMealWindowStartTime" | "earlyMealWindowEndTime" | "batchAutoSendTime" | "generalAffairsSendTime" | "logCleanupTime";
 // Width is per-field, matched to the data it holds (DESIGN_SYSTEM.md §4.3) — never w-full in an
 // even-split grid, which stretches a 1-digit value across the whole column.
 const fieldClassName =
@@ -272,6 +272,33 @@ const AttendanceSettingPanel = forwardRef<ListHandle, ListToolbarProps>(function
                                 className={`${fieldClassName} w-56`}
                             />
                             <IconButton icon={isSendingTestEmail ? Loader2 : Send} label={t("testEmailButton")} onClick={handleSendTestEmail} disabled={isSendingTestEmail} />
+                        </Row>
+                    </Panel>
+
+                    <Panel
+                        icon={History}
+                        title={t("logRetentionSectionTitle")}
+                        hint={t("logRetentionSectionDesc", { last: values.lastLogCleanupDate ? new Date(values.lastLogCleanupDate).toLocaleDateString() : t("logRetentionNeverRun") })}
+                    >
+                        {(["auditTrailRetentionDays", "mailLogRetentionDays"] as const).map((key) => (
+                            <Row key={key} label={t(key)} hint={t(`${key}Hint`)}>
+                                <input
+                                    type="number"
+                                    min={30}
+                                    max={3650}
+                                    step={1}
+                                    value={values[key] ?? ""}
+                                    onChange={(event) => setValues({ ...values, [key]: event.target.value === "" ? null : Number(event.target.value) })}
+                                    disabled={isSaving}
+                                    placeholder="∞"
+                                    aria-label={t(key)}
+                                    className={`${fieldClassName} w-20`}
+                                />
+                                <span className={unitSuffixClassName}>{t("unitDay")}</span>
+                            </Row>
+                        ))}
+                        <Row label={t("logCleanupTime")}>
+                            <TimePicker24h value={toTimeInputValue(values.logCleanupTime)} onChange={setTime("logCleanupTime")} disabled={isSaving} />
                         </Row>
                     </Panel>
                 </div>

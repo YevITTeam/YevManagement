@@ -1,3 +1,4 @@
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using Asset.Domain.Entities;
 using Asset.Domain.Models;
@@ -38,6 +39,14 @@ public partial class AssetDbContext
     // touched, without dumping a few hundred names into a single column.
     private const int MaxNamesInGroupedEntry = 50;
 
+    // Keeps Vietnamese readable in the stored JSON instead of \u escapes.
+    private static readonly JsonSerializerOptions AuditJsonOptions = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+
+    private const string OperationIdItemKey = "AuditOperationId";
+
+    // Run markers written by background jobs; auditing them adds a "System" row every day.
+    private static readonly HashSet<string> IgnoredProperties = new() { nameof(AssetSetting.LastLogCleanupDate), nameof(AssetSetting.LastAutoDeleteRunAt) };
+
     public AssetDbContext(
         DbContextOptions<AssetDbContext> options,
         IHttpContextAccessor httpContextAccessor,
@@ -56,7 +65,7 @@ public partial class AssetDbContext
         public required object Entity { get; init; }
         public int? RecordId { get; set; }
         public Dictionary<string, object?>? OldValues { get; init; }
-        public Dictionary<string, object?>? NewValues { get; init; }
+        public Dictionary<string, object?>? NewValues { get; set; }
     }
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -75,14 +84,13 @@ public partial class AssetDbContext
             switch (entry.State)
             {
                 case EntityState.Added:
-                    // RecordId stays null here — it is filled from the entry after the main save.
+                    // RecordId and NewValues are read after the main save, once identity keys are real.
                     pendings.Add(new PendingAudit
                     {
                         Entry = entry,
                         TableName = entityType.Name,
                         Action = "Create",
-                        Entity = entry.Entity,
-                        NewValues = entry.Properties.ToDictionary(p => p.Metadata.Name, p => p.CurrentValue)
+                        Entity = entry.Entity
                     });
                     break;
 
@@ -122,13 +130,15 @@ public partial class AssetDbContext
 
         try
         {
-            foreach (var pending in pendings.Where(p => p.RecordId is null))
+            foreach (var pending in pendings.Where(p => p.Action == "Create"))
             {
                 pending.RecordId = ReadPrimaryKey(pending.Entry, useOriginalValue: false);
+                pending.NewValues = pending.Entry.Properties.Where(p => p.CurrentValue != null).ToDictionary(p => p.Metadata.Name, p => p.CurrentValue);
             }
 
             var deviceCodes = await LoadDeviceCodesAsync(pendings, cancellationToken);
-            var audits = BuildAuditTrails(pendings, deviceCodes);
+            var usbNames = await LoadUsbNamesAsync(pendings, cancellationToken);
+            var audits = BuildAuditTrails(pendings, deviceCodes, usbNames);
 
             if (audits.Count > 0)
             {
@@ -164,7 +174,7 @@ public partial class AssetDbContext
 
         foreach (var property in entry.Properties)
         {
-            if (Equals(property.OriginalValue, property.CurrentValue)) continue;
+            if (Equals(property.OriginalValue, property.CurrentValue) || IgnoredProperties.Contains(property.Metadata.Name)) continue;
             oldValues[property.Metadata.Name] = property.OriginalValue;
             newValues[property.Metadata.Name] = property.CurrentValue;
         }
@@ -222,15 +232,49 @@ public partial class AssetDbContext
                 yield return transfer.OldDeviceId;
                 yield return transfer.NewDeviceId;
                 break;
+            case InventorySessionItem item:
+                yield return item.DeviceId;
+                break;
+            case UsbDeviceMachine machine:
+                yield return machine.DeviceId;
+                break;
         }
+    }
+
+    private async Task<Dictionary<int, string>> LoadUsbNamesAsync(List<PendingAudit> pendings, CancellationToken cancellationToken)
+    {
+        var ids = pendings.Select(p => p.Entity).OfType<UsbDeviceMachine>().Select(m => m.UsbDeviceId).Distinct().ToList();
+        if (ids.Count == 0) return new Dictionary<int, string>();
+
+        return await UsbDevices.AsNoTracking()
+            .Where(u => ids.Contains(u.Id))
+            .Select(u => new { u.Id, Name = u.Alias ?? u.FriendlyName ?? u.SerialNumber })
+            .ToDictionaryAsync(u => u.Id, u => u.Name, cancellationToken);
+    }
+
+    // One id per request so several SaveChanges in one action still read as one operation; background work gets one per save.
+    private (Guid Id, string? Name) ResolveOperation()
+    {
+        var http = _auditHttpContextAccessor?.HttpContext;
+        if (http == null) return (Guid.NewGuid(), null);
+
+        if (http.Items[OperationIdItemKey] is not Guid id)
+        {
+            id = Guid.NewGuid();
+            http.Items[OperationIdItemKey] = id;
+        }
+        var values = http.Request.RouteValues;
+        var name = values.TryGetValue("controller", out var controller) && values.TryGetValue("action", out var action) ? $"{controller}.{action}" : null;
+        return (id, name);
     }
 
     // Builds the final rows: entries sharing the same table + action inside one SaveChanges are
     // collapsed into a single summarised row.
-    private List<AuditTrail> BuildAuditTrails(List<PendingAudit> pendings, Dictionary<int, string> deviceCodes)
+    private List<AuditTrail> BuildAuditTrails(List<PendingAudit> pendings, Dictionary<int, string> deviceCodes, Dictionary<int, string> usbNames)
     {
         var changedBy = _auditHttpContextAccessor?.HttpContext?.User?.Identity?.Name ?? "System";
         var changedAt = TimeHelper.GetCurrentUtcTime();
+        var (operationId, operation) = ResolveOperation();
         var audits = new List<AuditTrail>();
 
         foreach (var group in pendings.GroupBy(p => new { p.TableName, p.Action }))
@@ -242,9 +286,11 @@ public partial class AssetDbContext
                 var single = items[0];
                 audits.Add(new AuditTrail
                 {
+                    OperationId = operationId,
+                    Operation = operation,
                     TableName = single.TableName,
                     RecordId = single.RecordId ?? 0,
-                    RecordName = ResolveRecordName(single.Entity, deviceCodes),
+                    RecordName = ResolveRecordName(single.Entity, deviceCodes, usbNames),
                     AffectedCount = 1,
                     Action = single.Action,
                     OldValues = Serialize(single.OldValues),
@@ -258,11 +304,13 @@ public partial class AssetDbContext
             // Bulk operation: keep the list of affected names only — dumping every column of every
             // row is what used to flood the table (255 rows per IP prefix).
             var names = items
-                .Select(item => ResolveRecordName(item.Entity, deviceCodes) ?? $"#{item.RecordId}")
+                .Select(item => ResolveRecordName(item.Entity, deviceCodes, usbNames) ?? $"#{item.RecordId}")
                 .ToList();
 
             audits.Add(new AuditTrail
             {
+                OperationId = operationId,
+                Operation = operation,
                 TableName = group.Key.TableName,
                 RecordId = items[0].RecordId ?? 0,
                 RecordName = BuildGroupSummary(names),
@@ -275,7 +323,7 @@ public partial class AssetDbContext
                     RecordIds = items.Take(MaxNamesInGroupedEntry).Select(i => i.RecordId).ToList(),
                     RecordNames = names.Take(MaxNamesInGroupedEntry).ToList(),
                     Truncated = items.Count > MaxNamesInGroupedEntry
-                }),
+                }, AuditJsonOptions),
                 ChangedBy = changedBy,
                 ChangedAt = changedAt
             });
@@ -294,10 +342,10 @@ public partial class AssetDbContext
     }
 
     private static string? Serialize(Dictionary<string, object?>? values)
-        => values is { Count: > 0 } ? JsonSerializer.Serialize(values) : null;
+        => values is { Count: > 0 } ? JsonSerializer.Serialize(values, AuditJsonOptions) : null;
 
     // Friendly label so the log reads "PC-001 - <name>" rather than "Device #12".
-    private static string? ResolveRecordName(object entity, Dictionary<int, string> deviceCodes)
+    private static string? ResolveRecordName(object entity, Dictionary<int, string> deviceCodes, Dictionary<int, string> usbNames)
     {
         var name = entity switch
         {
@@ -320,6 +368,12 @@ public partial class AssetDbContext
             AssetSetting => "Cấu hình hệ thống",
             ServerCheckManualItem manualItem => manualItem.Name,
             ServerCheckAssignment assignment => $"{assignment.UserName} → xưởng #{assignment.BranchId}",
+            InventoryAssignment assignment => $"{assignment.UserName} → xưởng #{assignment.BranchId}",
+            InventorySession session => $"Phiên kiểm kê #{session.Id}",
+            InventorySessionItem item => DeviceLabel(item.DeviceId, deviceCodes),
+            UsbDeviceMachine machine => $"{(usbNames.TryGetValue(machine.UsbDeviceId, out var usb) ? usb : $"#{machine.UsbDeviceId}")} ({DeviceLabel(machine.DeviceId, deviceCodes)})",
+            UsbAgentRelease release => $"Agent {release.Version}",
+            AppRelease release => $"{release.VersionName} ({release.VersionCode})",
             _ => null
         };
 

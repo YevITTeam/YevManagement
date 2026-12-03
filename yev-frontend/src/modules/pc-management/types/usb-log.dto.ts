@@ -20,6 +20,7 @@ export interface UsbMachineDto {
     agentVersion: string | null;
     agentFirstSeenAt: string | null;
     agentLastSeenAt: string | null;
+    isOnline: boolean;
     isStale: boolean;
     // Set while a remote uninstall waits for the agent's next sync.
     uninstallRequestedAt: string | null;

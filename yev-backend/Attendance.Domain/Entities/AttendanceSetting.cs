@@ -48,4 +48,14 @@ public partial class AttendanceSetting
     public TimeOnly GeneralAffairsSendTime { get; set; }
 
     public DateOnly? LastGeneralAffairsSendDate { get; set; }
+
+    // Log retention in days; null = keep forever. Queued mails are never purged.
+    public int? AuditTrailRetentionDays { get; set; }
+
+    public int? MailLogRetentionDays { get; set; }
+
+    // Vietnam local time of the daily purge.
+    public TimeOnly LogCleanupTime { get; set; }
+
+    public DateOnly? LastLogCleanupDate { get; set; }
 }

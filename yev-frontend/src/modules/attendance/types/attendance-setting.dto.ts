@@ -26,6 +26,12 @@ export interface AttendanceSettingDto {
     generalAffairsSendTime: string;
     // One row per active workshop x department; each pair gets its own mail.
     generalAffairsRecipients: GeneralAffairsRecipientDto[];
+    // Retention days; null = keep forever.
+    auditTrailRetentionDays: number | null;
+    mailLogRetentionDays: number | null;
+    // TimeOnly "HH:mm:ss" of the daily purge.
+    logCleanupTime: string;
+    lastLogCleanupDate: string | null;
 }
 
 export interface GeneralAffairsRecipientDto {

@@ -1,5 +1,5 @@
 import { api } from "@/lib/client";
-import type { AuditTrailDto } from "@/modules/pc-management/types/audit-trail.dto";
+import type { AuditOperationDto, AuditTrailDto } from "@/modules/pc-management/types/audit-trail.dto";
 import { ApiResponse, ApiResponseWithPageNation } from "@/types/api";
 
 // Read-only; BE writes entries on every Asset entity create/update/delete/restore. Needs Asset.AuditTrail.View.
@@ -7,6 +7,7 @@ const ENDPOINTS = {
     AUDIT_TRAIL: {
         getAuditTrailPageNation: "/AuditTrail/grid-list",
         getAuditTrailByRecord: "/AuditTrail/record",
+        getOperations: "/AuditTrail/operations",
     },
 } as const;
 
@@ -23,7 +24,24 @@ export interface GetAuditTrailPageNationParams {
     toDate?: string;
 }
 
+export interface GetAuditOperationsParams {
+    pageIndex: number;
+    pageSize: number;
+    // Contains-match on any affected record name.
+    keyword?: string;
+    changedBy?: string;
+    fromDate?: string;
+    // Inclusive day.
+    toDate?: string;
+}
+
 export const AuditTrailApi = {
+    getOperations: async (params: GetAuditOperationsParams) => {
+        const query = new URLSearchParams();
+        for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== "") query.set(key, String(value));
+        const response = await api.get<ApiResponseWithPageNation<AuditOperationDto>>(`${ENDPOINTS.AUDIT_TRAIL.getOperations}?${query}`);
+        return response.data;
+    },
     getAuditTrailPageNation: async (params?: GetAuditTrailPageNationParams) => {
         const query = new URLSearchParams();
         if (params?.pageIndex) query.set("pageIndex", String(params.pageIndex));

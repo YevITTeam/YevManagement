@@ -48,6 +48,9 @@ namespace Shared.Application.Abstractions
 
         Task<int> CountAsync(IQueryable<T> query);
 
+        // Set-based delete in small batches so a large purge never holds a long table lock; bypasses change tracking and audit.
+        Task<int> DeleteWhereAsync(Expression<Func<T, bool>> predicate, int batchSize = 5000);
+
         Task<int> CountAsync(IQueryable<T> query, Expression<Func<T, bool>> predicate);
 
         // resultSelector takes IGrouping so g.Count() translates into a single SQL GROUP BY.

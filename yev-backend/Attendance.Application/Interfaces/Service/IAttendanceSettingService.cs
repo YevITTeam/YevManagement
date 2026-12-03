@@ -13,6 +13,9 @@ namespace Attendance.Application.Interfaces.Service
 
         Task<(TimeOnly RunAt, DateOnly? LastRunDate)> GetGeneralAffairsScheduleAsync();
 
+        // Once a day after LogCleanupTime; returns a summary when it ran, null when not due.
+        Task<string?> CleanupLogsIfDueAsync();
+
         // Returns false instead of throwing, matching IEmailService.SendAsync, so the controller picks the message.
         Task<bool> SendTestEmailAsync(SendTestEmailDto request, string senderDisplayName);
     }

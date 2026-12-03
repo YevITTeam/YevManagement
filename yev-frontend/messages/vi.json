@@ -812,7 +812,15 @@
       "th2WeekdaysHint": "Đơn tăng ca vào các thứ này (kể cả đơn qua đêm chạm sang) tự thành TH2, duyệt đến Trưởng xưởng; vẫn tính là ngày làm việc.",
       "th2WeekdayNames": "CN,T2,T3,T4,T5,T6,T7",
       "th2WeekdaysSaveError": "Lưu thứ duyệt lên Trưởng xưởng thất bại",
-      "calendarEmptyShort": "Chưa có lịch"
+      "calendarEmptyShort": "Chưa có lịch",
+      "logRetentionSectionTitle": "Lưu giữ log",
+      "logRetentionSectionDesc": "Mỗi ngày xóa log cũ hơn số ngày cấu hình, sau giờ đã chọn; để trống = giữ mãi. Lần gần nhất: {last}",
+      "logRetentionNeverRun": "chưa chạy",
+      "auditTrailRetentionDays": "Lịch sử thao tác",
+      "auditTrailRetentionDaysHint": "Nhật ký thêm/sửa/xóa dữ liệu",
+      "mailLogRetentionDays": "Nhật ký gửi mail",
+      "mailLogRetentionDaysHint": "Mail đang chờ gửi không bị xóa",
+      "logCleanupTime": "Giờ xóa"
     },
     "UserSignature": {
       "title": "Chữ ký của tôi",
@@ -2690,7 +2698,247 @@
       "actionRestore": "Khôi phục",
       "historyLoadError": "Không thể tải lịch sử thao tác.",
       "historyLoading": "Đang tải lịch sử...",
-      "historyEmpty": "Chưa có lịch sử thao tác nào."
+      "historyEmpty": "Chưa có lịch sử thao tác nào.",
+      "colOperation": "Thao tác",
+      "colChanges": "Thay đổi",
+      "keywordPlaceholder": "Mã máy, IP, tên...",
+      "system": "Hệ thống",
+      "genericOperation": "{action} {table}",
+      "moreTables": "+{count} mục khác",
+      "moreFields": "+{count}",
+      "yes": "Có",
+      "no": "Không",
+      "masked": "(đã ẩn)",
+      "detailCreated": "Giá trị",
+      "tables": {
+        "Device": "thiết bị",
+        "DeviceConfiguration": "cấu hình máy",
+        "DeviceEmail": "email thiết bị",
+        "DeviceSoftware": "phần mềm của thiết bị",
+        "IpAddress": "địa chỉ IP",
+        "IpPrefix": "dải IP",
+        "Branch": "chi nhánh",
+        "Supplier": "nhà cung cấp",
+        "DeviceType": "loại thiết bị",
+        "DeviceGroup": "nhóm",
+        "DeviceDepartment": "bộ phận",
+        "Software": "phần mềm",
+        "SoftwareGroup": "nhóm phần mềm",
+        "TransferHistory": "lịch sử chuyển máy",
+        "AssetSetting": "cài đặt hệ thống",
+        "AppRelease": "phiên bản app",
+        "UsbAgentRelease": "bản agent USB",
+        "UsbDeviceMachine": "cấp phép ngoại vi theo máy",
+        "InventorySession": "phiên kiểm kê",
+        "InventorySessionItem": "mục kiểm kê",
+        "InventoryAssignment": "phân công kiểm kê",
+        "ServerCheckAssignment": "phân công kiểm tra phòng máy",
+        "ServerCheckManualItem": "mục kiểm tra thủ công"
+      },
+      "operations": {
+        "AssetSetting": {
+          "Update": "Đổi cài đặt hệ thống"
+        },
+        "Device": {
+          "BulkDelete": "Xóa nhiều thiết bị"
+        },
+        "DeviceImport": {
+          "Confirm": "Nhập thiết bị từ Excel"
+        },
+        "DeviceConfigurationImport": {
+          "Confirm": "Nhập cấu hình máy từ Excel"
+        },
+        "DeviceLiquidationImport": {
+          "Confirm": "Nhập thanh lý từ Excel"
+        },
+        "DeviceConfiguration": {
+          "DeleteInitial": "Xóa cấu hình ban đầu"
+        },
+        "DeviceSoftware": {
+          "Sync": "Đồng bộ phần mềm"
+        },
+        "IpAddress": {
+          "BulkUpdateStatus": "Đổi trạng thái nhiều IP",
+          "Assign": "Gán IP",
+          "Unassign": "Gỡ IP"
+        },
+        "TransferHistory": {
+          "Transfer": "Chuyển thiết bị"
+        },
+        "Inventory": {
+          "Start": "Bắt đầu kiểm kê",
+          "Scan": "Quét kiểm kê",
+          "End": "Kết thúc kiểm kê"
+        },
+        "InventoryAssignment": {
+          "Save": "Phân công kiểm kê",
+          "Delete": "Xóa phân công kiểm kê"
+        },
+        "ServerCheck": {
+          "Start": "Bắt đầu kiểm tra phòng máy",
+          "Scan": "Quét kiểm tra phòng máy",
+          "End": "Kết thúc kiểm tra phòng máy"
+        },
+        "ServerCheckAssignment": {
+          "Save": "Phân công kiểm tra phòng máy",
+          "Delete": "Xóa phân công kiểm tra phòng máy"
+        },
+        "AppRelease": {
+          "UploadApk": "Tải lên APK"
+        },
+        "UsbLog": {
+          "Ingest": "Agent gửi nhật ký",
+          "AgentSync": "Agent đồng bộ",
+          "Approve": "Cấp phép thiết bị ngoại vi",
+          "Revoke": "Thu hồi cấp phép",
+          "Retire": "Ngừng dùng thiết bị ngoại vi",
+          "Restore": "Khôi phục thiết bị ngoại vi",
+          "SetAlias": "Đặt tên thiết bị ngoại vi",
+          "ApproveMachine": "Cấp phép thiết bị ngoại vi cho máy",
+          "RevokeMachine": "Thu hồi cấp phép trên máy",
+          "UpdatePolicy": "Đổi chế độ chặn",
+          "DeleteAgent": "Xóa agent",
+          "RequestUninstall": "Yêu cầu gỡ agent",
+          "CancelUninstall": "Hủy gỡ agent",
+          "PurgeAgents": "Dọn danh sách agent",
+          "UpdateAgentSetting": "Đổi cài đặt agent",
+          "SetUninstallPassword": "Đổi mật khẩu gỡ agent",
+          "UploadRelease": "Tải lên bản agent",
+          "DeleteRelease": "Xóa bản agent"
+        }
+      },
+      "fields": {
+        "DeviceCode": "Mã thiết bị",
+        "DeviceName": "Tên thiết bị",
+        "SerialNumber": "Số serial",
+        "Manager": "Người quản lý",
+        "ManagerDomainAccount": "Tài khoản người dùng",
+        "Status": "Trạng thái",
+        "GroupId": "Nhóm",
+        "DepartmentId": "Bộ phận",
+        "BranchId": "Chi nhánh",
+        "DeviceTypeId": "Loại thiết bị",
+        "SupplierId": "Nhà cung cấp",
+        "Note": "Ghi chú",
+        "SuggestedNewDeviceId": "Máy thay thế",
+        "PurchaseDate": "Ngày mua",
+        "ExpirationDate": "Hết hạn",
+        "DepreciationMonths": "Khấu hao (tháng)",
+        "IsUseUsb": "Đã dùng USB",
+        "IsOutsourced": "Thuê ngoài",
+        "IsDeleted": "Đã xóa",
+        "RequiresDailyCheck": "Kiểm tra hằng ngày (QR)",
+        "Cpu": "CPU",
+        "Ram": "RAM",
+        "Model": "Model",
+        "Maker": "Hãng",
+        "HardDrive": "Ổ cứng",
+        "Mainboard": "Mainboard",
+        "Keyboard": "Bàn phím",
+        "Headphone": "Tai nghe",
+        "Nic": "Card mạng",
+        "Monitor": "Màn hình",
+        "Mouse": "Chuột",
+        "Os": "Hệ điều hành",
+        "Other": "Khác",
+        "PowerAdapter": "Sạc",
+        "Psu": "Nguồn",
+        "Speaker": "Loa",
+        "Vga": "VGA",
+        "WirelessCard": "Card wifi",
+        "Ups": "UPS",
+        "DeviceId": "Thiết bị",
+        "Email": "Email",
+        "DepartmentCode": "Mã bộ phận",
+        "DepartmentName": "Tên bộ phận",
+        "GroupCode": "Mã nhóm",
+        "GroupName": "Tên nhóm",
+        "InstallDate": "Ngày cài",
+        "LicenseKey": "License key",
+        "SoftwareId": "Phần mềm",
+        "TypeCode": "Mã loại",
+        "TypeName": "Tên loại",
+        "ServerCheckCategory": "Nhóm kiểm tra phòng máy",
+        "RequiresQrScan": "Cần quét QR",
+        "UserName": "Tài khoản",
+        "FullName": "Họ tên",
+        "StartedAt": "Bắt đầu lúc",
+        "StartedBy": "Người bắt đầu",
+        "EndedAt": "Kết thúc lúc",
+        "EndedBy": "Người kết thúc",
+        "ScannedAt": "Quét lúc",
+        "ScannedBy": "Người quét",
+        "Prefix": "Dải IP",
+        "SubnetMask": "Subnet mask",
+        "Gateway": "Gateway",
+        "PreferredDns": "DNS chính",
+        "AlternateDns": "DNS phụ",
+        "Description": "Mô tả",
+        "SoftwareCode": "Mã phần mềm",
+        "SoftwareName": "Tên phần mềm",
+        "SoftwareGroupId": "Nhóm phần mềm",
+        "SoftwareType": "Loại phần mềm",
+        "SoftwarePriority": "Mức ưu tiên",
+        "SoftwareQuantity": "Số lượng",
+        "Publisher": "Nhà phát hành",
+        "SupplierCode": "Mã nhà cung cấp",
+        "SupplierName": "Tên nhà cung cấp",
+        "BranchName": "Tên chi nhánh",
+        "TransferDate": "Ngày chuyển",
+        "OldDeviceId": "Máy cũ",
+        "NewDeviceId": "Máy mới",
+        "Version": "Phiên bản",
+        "SizeBytes": "Dung lượng",
+        "UploadedAt": "Tải lên lúc",
+        "UploadedBy": "Người tải lên",
+        "UsbDeviceId": "Thiết bị ngoại vi",
+        "ApprovedAt": "Cấp phép lúc",
+        "ApprovedBy": "Người cấp phép",
+        "VersionCode": "Mã phiên bản",
+        "VersionName": "Tên phiên bản",
+        "MinVersionCode": "Phiên bản tối thiểu",
+        "ApkUrl": "Đường dẫn APK",
+        "Changelog": "Nội dung thay đổi",
+        "LiquidationAfterMonths": "Chu kỳ xóa thiết bị thanh lý (tháng)",
+        "ServerCheckBranchId": "Chi nhánh kiểm tra network",
+        "UsbBlockMode": "Chế độ chặn",
+        "UsbEnforceMachines": "Máy áp dụng chặn",
+        "UsbTrackCopyIn": "Ghi nhận chép vào máy",
+        "UsbUninstallPasswordHash": "Mật khẩu gỡ agent",
+        "UsbAgentTargetVersion": "Phiên bản agent đích",
+        "UsbAgentUpdateMachines": "Máy cập nhật agent trước",
+        "UsbAgentSyncSeconds": "Chu kỳ đồng bộ agent (giây)",
+        "UsbAgentPurgeUninstalledDays": "Xóa agent đã gỡ sau (ngày)",
+        "UsbSessionRetentionDays": "Lưu nhật ký thiết bị ngoại vi (ngày)",
+        "UsbAgentEventRetentionDays": "Lưu sự kiện agent (ngày)",
+        "AuditTrailRetentionDays": "Lưu lịch sử thao tác (ngày)",
+        "LogCleanupTime": "Giờ xóa log"
+      },
+      "values": {
+        "Device": {
+          "Status": {
+            "0": "Chưa sử dụng",
+            "1": "Đang sử dụng",
+            "2": "Chờ thanh lý",
+            "3": "Đã thanh lý",
+            "4": "Đang sửa chữa"
+          }
+        },
+        "IpAddress": {
+          "Status": {
+            "0": "Trống",
+            "1": "Dùng ngoài hệ thống",
+            "2": "Đã gán"
+          }
+        },
+        "AssetSetting": {
+          "UsbBlockMode": {
+            "0": "Tắt",
+            "1": "Chỉ ghi nhật ký",
+            "2": "Chặn"
+          }
+        }
+      }
     },
     "AiChat": {
       "title": "Trợ lý AI",
@@ -2762,6 +3010,7 @@
       "actions": "Thao tác",
       "connectedNow": "Đang cắm",
       "stale": "Mất kết nối",
+      "awayTitle": "Ngoại tuyến: không báo về trong 15 phút (máy tắt, ngủ hoặc mất mạng)",
       "approve": "Cấp phép",
       "notApproved": "Chưa cấp phép",
       "revoke": "Thu hồi",
@@ -2779,7 +3028,8 @@
       "dateRange": "Khoảng ngày cắm USB",
       "export": "Xuất Excel",
       "notConnected": "Không cắm",
-      "online": "Trực tuyến"
+      "online": "Trực tuyến",
+      "away": "Ngoại tuyến"
     },
     "policy": {
       "approved": {
@@ -2849,7 +3099,9 @@
       "exportMachines": "Danh sách máy",
       "lastConnected": "Cắm gần nhất",
       "noAgent": "Chưa có agent",
-      "noAgentTitle": "Máy tính đang sử dụng (theo Quản lý thiết bị) chưa cài agent: không ghi log, không chặn USB"
+      "noAgentTitle": "Máy tính đang sử dụng (theo Quản lý thiết bị) chưa cài agent: không ghi log, không chặn USB",
+      "agentStatus": "Trạng thái agent",
+      "allAgentStatus": "Mọi trạng thái"
     },
     "machineDetail": {
       "back": "Quay lại",

@@ -69,13 +69,25 @@ namespace Asset.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AuditTrailRetentionDays")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("LastAutoDeleteRunAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<DateOnly?>("LastLogCleanupDate")
+                        .HasColumnType("date");
 
                     b.Property<int>("LiquidationAfterMonths")
                         .HasColumnType("int");
 
+                    b.Property<TimeOnly>("LogCleanupTime")
+                        .HasColumnType("time");
+
                     b.Property<int?>("ServerCheckBranchId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UsbAgentEventRetentionDays")
                         .HasColumnType("int");
 
                     b.Property<int?>("UsbAgentPurgeUninstalledDays")
@@ -100,6 +112,9 @@ namespace Asset.Infrastructure.Migrations
                     b.Property<string>("UsbEnforceMachines")
                         .HasMaxLength(4000)
                         .HasColumnType("nvarchar(4000)");
+
+                    b.Property<int?>("UsbSessionRetentionDays")
+                        .HasColumnType("int");
 
                     b.Property<bool>("UsbTrackCopyIn")
                         .HasColumnType("bit");
@@ -1694,6 +1709,15 @@ namespace Asset.Infrastructure.Migrations
                     b.Property<string>("OldValues")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Operation")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("OperationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("NEWID()");
+
                     b.Property<int>("RecordId")
                         .HasColumnType("int");
 
@@ -1709,6 +1733,8 @@ namespace Asset.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex(new[] { "ChangedAt" }, "IX_AuditTrails_ChangedAt");
+
+                    b.HasIndex(new[] { "OperationId" }, "IX_AuditTrails_OperationId");
 
                     b.HasIndex(new[] { "TableName", "RecordId" }, "IX_AuditTrails_TableName_RecordId");
 

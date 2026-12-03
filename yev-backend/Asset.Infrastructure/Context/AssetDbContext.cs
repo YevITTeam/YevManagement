@@ -63,6 +63,10 @@ public partial class AssetDbContext : DbContext
             entity.Property(e => e.AffectedCount).HasDefaultValue(1);
             entity.HasIndex(e => new { e.TableName, e.RecordId }, "IX_AuditTrails_TableName_RecordId");
             entity.HasIndex(e => e.ChangedAt, "IX_AuditTrails_ChangedAt");
+            entity.HasIndex(e => e.OperationId, "IX_AuditTrails_OperationId");
+            // Code that predates the column still inserts rows; each must stay its own operation, not share Guid.Empty.
+            entity.Property(e => e.OperationId).HasDefaultValueSql("NEWID()");
+            entity.Property(e => e.Operation).HasMaxLength(100);
         });
 
         modelBuilder.Entity<AssetSetting>(entity =>

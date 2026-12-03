@@ -271,6 +271,7 @@ namespace Asset.Application.Services
             // A USB-only filter (dates, sensitive, plugged in) means "PCs with matching USB use", so agent-only PCs stay out.
             var usbFilter = filter.FromDate.HasValue || filter.ToDate.HasValue || filter.SensitiveOnly || filter.ConnectedNowOnly;
             var staleBefore = DateTime.UtcNow.AddHours(7 - UsbPolicyService.StaleAgentHours);
+            var liveAfter = DateTime.UtcNow.AddHours(7) - AgentLiveWindow;
             var agentQuery = _unitOfWork.UsbAgents.GetQueryable(false);
             if (filter.BranchId.HasValue) agentQuery = agentQuery.Where(a => a.Device != null && a.Device.BranchId == filter.BranchId.Value);
             if (filter.DepartmentId.HasValue) agentQuery = agentQuery.Where(a => a.Device != null && a.Device.DepartmentId == filter.DepartmentId.Value);
@@ -288,6 +289,7 @@ namespace Asset.Application.Services
                 machine.AgentFirstSeenAt = agent.FirstSeenAt;
                 machine.AgentLastSeenAt = agent.LastSeenAt;
                 machine.IsStale = agent.LastSeenAt < staleBefore;
+                machine.IsOnline = agent.LastSeenAt >= liveAfter;
                 machine.UninstallRequestedAt = agent.UninstallRequestedAt;
                 machine.DeviceId ??= agent.DeviceId;
                 machine.LastWindowsUser ??= agent.WindowsUser;
@@ -303,7 +305,7 @@ namespace Asset.Application.Services
                     }))
                 .ToDictionary(e => e.MachineName, StringComparer.OrdinalIgnoreCase);
 
-            if (filter.NoAgentOnly && !usbFilter)
+            if (filter.AgentStatus == "none" && !usbFilter)
             {
                 var linkedIds = byName.Values.Where(m => m.DeviceId != null).Select(m => m.DeviceId!.Value).ToHashSet();
                 foreach (var pc in await LoadUncoveredPcsAsync(_unitOfWork, filter.BranchId, filter.DepartmentId))
@@ -336,8 +338,14 @@ namespace Asset.Application.Services
                 rows = rows.Where(m => Has(m.MachineName) || Has(m.DeviceCode) || Has(m.LastWindowsUser) || Has(m.AgentVersion));
             }
             if (filter.ConnectedNowOnly) rows = rows.Where(m => m.IsConnectedNow);
-            if (filter.StaleOnly) rows = rows.Where(m => m.IsStale);
-            if (filter.NoAgentOnly) rows = rows.Where(m => m.AgentId == null);
+            rows = filter.AgentStatus switch
+            {
+                "online" => rows.Where(m => m.IsOnline),
+                "away" => rows.Where(m => m.AgentId != null && !m.IsOnline && !m.IsStale),
+                "stale" => rows.Where(m => m.IsStale),
+                "none" => rows.Where(m => m.AgentId == null),
+                _ => rows
+            };
 
             return SortMachines(rows, filter.SortBy, filter.SortDesc);
         }

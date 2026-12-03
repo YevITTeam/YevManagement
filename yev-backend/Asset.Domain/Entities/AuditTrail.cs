@@ -7,6 +7,12 @@ public partial class AuditTrail
 {
     public long Id { get; set; }
 
+    // Shared by every row one request (or one background SaveChanges) wrote, so the UI shows one user action as one entry.
+    public Guid OperationId { get; set; }
+
+    // "Controller.Action" of the request, e.g. "Device.Update"; null for background jobs.
+    public string? Operation { get; set; }
+
     public string TableName { get; set; } = null!;
 
     public int RecordId { get; set; }

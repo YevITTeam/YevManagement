@@ -812,7 +812,15 @@
       "th2WeekdaysHint": "この曜日の残業（日付をまたいで掛かる申請を含む）は自動でTH2となり、工場長まで承認します。勤務日として扱います。",
       "th2WeekdayNames": "日,月,火,水,木,金,土",
       "th2WeekdaysSaveError": "工場長承認の曜日を保存できませんでした",
-      "calendarEmptyShort": "未登録"
+      "calendarEmptyShort": "未登録",
+      "logRetentionSectionTitle": "ログ保存期間",
+      "logRetentionSectionDesc": "毎日指定時刻以降に、設定日数より古いログを削除します。空欄＝無期限。前回：{last}",
+      "logRetentionNeverRun": "未実行",
+      "auditTrailRetentionDays": "操作履歴",
+      "auditTrailRetentionDaysHint": "データの追加・更新・削除の記録",
+      "mailLogRetentionDays": "メール送信ログ",
+      "mailLogRetentionDaysHint": "送信待ちのメールは削除されません",
+      "logCleanupTime": "削除時刻"
     },
     "UserSignature": {
       "title": "自分の署名",
@@ -2690,7 +2698,247 @@
       "actionRestore": "復元",
       "historyLoadError": "操作履歴を読み込めませんでした。",
       "historyLoading": "履歴を読み込み中...",
-      "historyEmpty": "操作履歴はありません。"
+      "historyEmpty": "操作履歴はありません。",
+      "colOperation": "操作",
+      "colChanges": "変更内容",
+      "keywordPlaceholder": "PCコード、IP、名前...",
+      "system": "システム",
+      "genericOperation": "{table}の{action}",
+      "moreTables": "他{count}件",
+      "moreFields": "+{count}",
+      "yes": "はい",
+      "no": "いいえ",
+      "masked": "（非表示）",
+      "detailCreated": "値",
+      "tables": {
+        "Device": "デバイス",
+        "DeviceConfiguration": "PC構成",
+        "DeviceEmail": "デバイスのメール",
+        "DeviceSoftware": "デバイスのソフトウェア",
+        "IpAddress": "IPアドレス",
+        "IpPrefix": "IP範囲",
+        "Branch": "拠点",
+        "Supplier": "仕入先",
+        "DeviceType": "デバイス種別",
+        "DeviceGroup": "グループ",
+        "DeviceDepartment": "部署",
+        "Software": "ソフトウェア",
+        "SoftwareGroup": "ソフトウェアグループ",
+        "TransferHistory": "移管履歴",
+        "AssetSetting": "システム設定",
+        "AppRelease": "アプリバージョン",
+        "UsbAgentRelease": "USBエージェント版",
+        "UsbDeviceMachine": "PC別の周辺機器許可",
+        "InventorySession": "棚卸セッション",
+        "InventorySessionItem": "棚卸項目",
+        "InventoryAssignment": "棚卸担当",
+        "ServerCheckAssignment": "サーバールーム点検担当",
+        "ServerCheckManualItem": "手動点検項目"
+      },
+      "operations": {
+        "AssetSetting": {
+          "Update": "システム設定の変更"
+        },
+        "Device": {
+          "BulkDelete": "デバイス一括削除"
+        },
+        "DeviceImport": {
+          "Confirm": "Excelからデバイス取込"
+        },
+        "DeviceConfigurationImport": {
+          "Confirm": "ExcelからPC構成取込"
+        },
+        "DeviceLiquidationImport": {
+          "Confirm": "Excelから廃棄取込"
+        },
+        "DeviceConfiguration": {
+          "DeleteInitial": "初期構成の削除"
+        },
+        "DeviceSoftware": {
+          "Sync": "ソフトウェア同期"
+        },
+        "IpAddress": {
+          "BulkUpdateStatus": "IP状態の一括変更",
+          "Assign": "IP割当",
+          "Unassign": "IP割当解除"
+        },
+        "TransferHistory": {
+          "Transfer": "デバイス移管"
+        },
+        "Inventory": {
+          "Start": "棚卸開始",
+          "Scan": "棚卸スキャン",
+          "End": "棚卸終了"
+        },
+        "InventoryAssignment": {
+          "Save": "棚卸担当の割当",
+          "Delete": "棚卸担当の削除"
+        },
+        "ServerCheck": {
+          "Start": "サーバールーム点検開始",
+          "Scan": "サーバールーム点検スキャン",
+          "End": "サーバールーム点検終了"
+        },
+        "ServerCheckAssignment": {
+          "Save": "点検担当の割当",
+          "Delete": "点検担当の削除"
+        },
+        "AppRelease": {
+          "UploadApk": "APKアップロード"
+        },
+        "UsbLog": {
+          "Ingest": "エージェントのログ送信",
+          "AgentSync": "エージェント同期",
+          "Approve": "周辺機器の許可",
+          "Revoke": "許可の取消",
+          "Retire": "周辺機器の使用停止",
+          "Restore": "周辺機器の復元",
+          "SetAlias": "周辺機器の名前設定",
+          "ApproveMachine": "PCへの周辺機器許可",
+          "RevokeMachine": "PCでの許可取消",
+          "UpdatePolicy": "ブロックモード変更",
+          "DeleteAgent": "エージェント削除",
+          "RequestUninstall": "エージェントのアンインストール要求",
+          "CancelUninstall": "アンインストールの取消",
+          "PurgeAgents": "エージェント一覧の整理",
+          "UpdateAgentSetting": "エージェント設定の変更",
+          "SetUninstallPassword": "アンインストールパスワード変更",
+          "UploadRelease": "エージェント版アップロード",
+          "DeleteRelease": "エージェント版削除"
+        }
+      },
+      "fields": {
+        "DeviceCode": "デバイスコード",
+        "DeviceName": "デバイス名",
+        "SerialNumber": "シリアル番号",
+        "Manager": "管理者",
+        "ManagerDomainAccount": "ユーザーアカウント",
+        "Status": "状態",
+        "GroupId": "グループ",
+        "DepartmentId": "部署",
+        "BranchId": "拠点",
+        "DeviceTypeId": "デバイス種別",
+        "SupplierId": "仕入先",
+        "Note": "備考",
+        "SuggestedNewDeviceId": "代替機",
+        "PurchaseDate": "購入日",
+        "ExpirationDate": "期限",
+        "DepreciationMonths": "償却（月）",
+        "IsUseUsb": "USB使用あり",
+        "IsOutsourced": "外部委託",
+        "IsDeleted": "削除済み",
+        "RequiresDailyCheck": "毎日点検（QR）",
+        "Cpu": "CPU",
+        "Ram": "RAM",
+        "Model": "モデル",
+        "Maker": "メーカー",
+        "HardDrive": "ストレージ",
+        "Mainboard": "マザーボード",
+        "Keyboard": "キーボード",
+        "Headphone": "ヘッドホン",
+        "Nic": "LANカード",
+        "Monitor": "モニター",
+        "Mouse": "マウス",
+        "Os": "OS",
+        "Other": "その他",
+        "PowerAdapter": "ACアダプター",
+        "Psu": "電源",
+        "Speaker": "スピーカー",
+        "Vga": "VGA",
+        "WirelessCard": "無線LANカード",
+        "Ups": "UPS",
+        "DeviceId": "デバイス",
+        "Email": "メール",
+        "DepartmentCode": "部署コード",
+        "DepartmentName": "部署名",
+        "GroupCode": "グループコード",
+        "GroupName": "グループ名",
+        "InstallDate": "インストール日",
+        "LicenseKey": "ライセンスキー",
+        "SoftwareId": "ソフトウェア",
+        "TypeCode": "種別コード",
+        "TypeName": "種別名",
+        "ServerCheckCategory": "サーバールーム点検区分",
+        "RequiresQrScan": "QRスキャン必須",
+        "UserName": "アカウント",
+        "FullName": "氏名",
+        "StartedAt": "開始日時",
+        "StartedBy": "開始者",
+        "EndedAt": "終了日時",
+        "EndedBy": "終了者",
+        "ScannedAt": "スキャン日時",
+        "ScannedBy": "スキャン者",
+        "Prefix": "IP範囲",
+        "SubnetMask": "サブネットマスク",
+        "Gateway": "ゲートウェイ",
+        "PreferredDns": "優先DNS",
+        "AlternateDns": "代替DNS",
+        "Description": "説明",
+        "SoftwareCode": "ソフトウェアコード",
+        "SoftwareName": "ソフトウェア名",
+        "SoftwareGroupId": "ソフトウェアグループ",
+        "SoftwareType": "ソフトウェア種別",
+        "SoftwarePriority": "優先度",
+        "SoftwareQuantity": "数量",
+        "Publisher": "発行元",
+        "SupplierCode": "仕入先コード",
+        "SupplierName": "仕入先名",
+        "BranchName": "拠点名",
+        "TransferDate": "移管日",
+        "OldDeviceId": "旧PC",
+        "NewDeviceId": "新PC",
+        "Version": "バージョン",
+        "SizeBytes": "サイズ",
+        "UploadedAt": "アップロード日時",
+        "UploadedBy": "アップロード者",
+        "UsbDeviceId": "周辺機器",
+        "ApprovedAt": "許可日時",
+        "ApprovedBy": "許可者",
+        "VersionCode": "バージョンコード",
+        "VersionName": "バージョン名",
+        "MinVersionCode": "最低バージョン",
+        "ApkUrl": "APKのURL",
+        "Changelog": "変更内容",
+        "LiquidationAfterMonths": "廃棄済みデバイスの削除周期（月）",
+        "ServerCheckBranchId": "ネットワーク点検の拠点",
+        "UsbBlockMode": "ブロックモード",
+        "UsbEnforceMachines": "ブロック対象PC",
+        "UsbTrackCopyIn": "PCへのコピーを記録",
+        "UsbUninstallPasswordHash": "アンインストールパスワード",
+        "UsbAgentTargetVersion": "対象エージェント版",
+        "UsbAgentUpdateMachines": "先行更新PC",
+        "UsbAgentSyncSeconds": "エージェント同期間隔（秒）",
+        "UsbAgentPurgeUninstalledDays": "アンインストール済みエージェントの削除（日）",
+        "UsbSessionRetentionDays": "周辺機器ログの保存（日）",
+        "UsbAgentEventRetentionDays": "エージェントイベントの保存（日）",
+        "AuditTrailRetentionDays": "操作履歴の保存（日）",
+        "LogCleanupTime": "ログ削除時刻"
+      },
+      "values": {
+        "Device": {
+          "Status": {
+            "0": "未使用",
+            "1": "使用中",
+            "2": "廃棄待ち",
+            "3": "廃棄済み",
+            "4": "修理中"
+          }
+        },
+        "IpAddress": {
+          "Status": {
+            "0": "空き",
+            "1": "システム外で使用",
+            "2": "割当済み"
+          }
+        },
+        "AssetSetting": {
+          "UsbBlockMode": {
+            "0": "オフ",
+            "1": "ログのみ",
+            "2": "ブロック"
+          }
+        }
+      }
     },
     "AiChat": {
       "title": "AIアシスタント",
@@ -2762,6 +3010,7 @@
       "actions": "操作",
       "connectedNow": "接続中",
       "stale": "通信途絶",
+      "awayTitle": "オフライン：15分以上応答なし（電源オフ、スリープ、またはネットワーク切断）",
       "approve": "許可",
       "notApproved": "未許可",
       "revoke": "取消",
@@ -2779,7 +3028,8 @@
       "dateRange": "USB接続期間",
       "export": "Excel出力",
       "notConnected": "未接続",
-      "online": "オンライン"
+      "online": "オンライン",
+      "away": "オフライン"
     },
     "policy": {
       "approved": {
@@ -2849,7 +3099,9 @@
       "exportMachines": "PC一覧",
       "lastConnected": "最終USB接続",
       "noAgent": "エージェントなし",
-      "noAgentTitle": "使用中のPC（デバイス管理）でエージェント未導入：ログもUSBブロックもなし"
+      "noAgentTitle": "使用中のPC（デバイス管理）でエージェント未導入：ログもUSBブロックもなし",
+      "agentStatus": "エージェント状態",
+      "allAgentStatus": "すべての状態"
     },
     "machineDetail": {
       "back": "戻る",

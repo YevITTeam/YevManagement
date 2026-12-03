@@ -22,6 +22,10 @@ export const DEFAULT_ATTENDANCE_SETTING: AttendanceSettingDto = {
     backdateDays: 7,
     generalAffairsSendTime: "17:00:00",
     generalAffairsRecipients: [],
+    auditTrailRetentionDays: 730,
+    mailLogRetentionDays: 365,
+    logCleanupTime: "02:00:00",
+    lastLogCleanupDate: null,
 };
 
 // Module-level promise cache: needed by many screens, so concurrent mounts share one request.

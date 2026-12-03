@@ -1,10 +1,15 @@
-import { formatAuditValue, parseAuditValues, parseBulkAuditValues } from "./audit-trail-format";
+import { useTranslations } from "next-intl";
+
+import { auditFieldLabel, auditFieldValue, isHiddenAuditField, parseAuditValues, parseBulkAuditValues, type AuditRefs } from "./audit-trail-format";
 
 interface AuditTrailDiffViewProps {
     oldValues: string | null;
     newValues: string | null;
     // >1 = one log row for several merged records; newValues is then AuditTrailBulkValuesDto (recordNames), not a field diff.
     affectedCount?: number;
+    // Enables per-table value labels (enums); unknown tables fall back to raw values.
+    tableName?: string;
+    refs?: AuditRefs;
 }
 
 // BE builds recordName as "Label (CODE)", e.g. "192.168.1.5 (PC-001)"; unmatched names stay whole.
@@ -15,7 +20,8 @@ function splitRecordName(name: string): { label: string; code: string | null } {
 }
 
 // old/new values hold only changed fields; merge them by field name into before -> after rows.
-export default function AuditTrailDiffView({ oldValues, newValues, affectedCount = 1 }: AuditTrailDiffViewProps) {
+export default function AuditTrailDiffView({ oldValues, newValues, affectedCount = 1, tableName = "", refs }: AuditTrailDiffViewProps) {
+    const t = useTranslations("Asset.AuditTrail");
     if (affectedCount > 1) {
         // Only bulk Create/Update use the recordNames shape (Pascal or camelCase keys); bulk Delete still logs a normal diff.
         const bulk = parseBulkAuditValues(newValues);
@@ -73,7 +79,11 @@ export default function AuditTrailDiffView({ oldValues, newValues, affectedCount
         return <p className="text-xs text-fg-muted">Không có dữ liệu thay đổi chi tiết.</p>;
     }
 
-    const fields = Array.from(new Set([...Object.keys(oldData ?? {}), ...Object.keys(newData ?? {})])).sort();
+    // A created or deleted row lists every column; empty ones add nothing.
+    const isEmpty = (value: unknown) => value === null || value === undefined || value === "";
+    const fields = Array.from(new Set([...Object.keys(oldData ?? {}), ...Object.keys(newData ?? {})]))
+        .filter((field) => !isHiddenAuditField(field))
+        .filter((field) => (oldData && newData) || !isEmpty((newData ?? oldData)?.[field]));
 
     if (fields.length === 0) {
         return <p className="text-xs text-fg-muted">Không có dữ liệu thay đổi chi tiết.</p>;
@@ -92,12 +102,12 @@ export default function AuditTrailDiffView({ oldValues, newValues, affectedCount
                 <tbody>
                     {fields.map((field) => (
                         <tr key={field} className="border-b border-line-soft">
-                            <td className="px-3 py-1.5 font-semibold text-fg">{field}</td>
+                            <td className="whitespace-nowrap px-3 py-1.5 font-semibold text-fg" title={field}>{auditFieldLabel(t, field)}</td>
                             {oldData && (
-                                <td className="px-3 py-1.5 text-danger">{formatAuditValue(oldData[field])}</td>
+                                <td className="px-3 py-1.5 text-danger">{auditFieldValue(t, tableName, field, oldData[field], refs)}</td>
                             )}
                             {newData && (
-                                <td className="px-3 py-1.5 text-emerald-700">{formatAuditValue(newData[field])}</td>
+                                <td className="px-3 py-1.5 text-emerald-700">{auditFieldValue(t, tableName, field, newData[field], refs)}</td>
                             )}
                         </tr>
                     ))}

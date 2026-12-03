@@ -187,7 +187,7 @@ export function IconFlag({ icon: Icon, label, tone }: { icon: LucideIcon; label:
     );
 }
 
-const dotTones = { online: "bg-emerald-500", offline: "bg-[#e3000f]", idle: "bg-[#c4c9cd] dark:bg-fg-faint" };
+const dotTones = { online: "bg-emerald-500", away: "bg-warn", offline: "bg-[#e3000f]", idle: "bg-[#c4c9cd] dark:bg-fg-faint" };
 
 export function StatusDot({ tone, label }: { tone: keyof typeof dotTones; label: string }) {
     return (

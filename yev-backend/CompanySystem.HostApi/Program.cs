@@ -85,6 +85,7 @@ builder.Services.AddDIConfig(builder.Configuration);
 builder.Services.AddHostedService<DeviceLiquidationBackgroundService>();
 builder.Services.AddHostedService<OtFormBatchBackgroundService>();
 builder.Services.AddHostedService<GeneralAffairsBackgroundService>();
+builder.Services.AddHostedService<LogRetentionBackgroundService>();
 builder.Services.AddHostedService<QueuedHostedService>();
 builder.Services.AddHostedService<EmailOutboxBackgroundService>();
 builder.Services.AddHostedService<FileAccessScanBackgroundService>();

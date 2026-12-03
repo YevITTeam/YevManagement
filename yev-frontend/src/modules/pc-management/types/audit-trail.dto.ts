@@ -15,6 +15,17 @@ export interface AuditTrailDto {
     changedAt: string;
 }
 
+// One user action (one request) with every row it wrote; refs maps foreign-key fields to names, e.g. refs.SupplierId["12"].
+export interface AuditOperationDto {
+    operationId: string;
+    // "Controller.Action", e.g. "Device.Update"; null = background job or logged before operations existed.
+    operation: string | null;
+    changedBy: string;
+    changedAt: string;
+    entries: AuditTrailDto[];
+    refs: Record<string, Record<string, string>>;
+}
+
 // newValues shape when affectedCount > 1; recordNames is capped at 50, truncated=true means more exist.
 export interface AuditTrailBulkValuesDto {
     affectedCount: number;

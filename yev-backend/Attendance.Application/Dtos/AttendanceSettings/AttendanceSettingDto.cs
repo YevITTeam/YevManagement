@@ -36,6 +36,15 @@ namespace Attendance.Application.Dtos.AttendanceSettings
         // Daily OT data mail to General Affairs (Vietnam time).
         public TimeOnly GeneralAffairsSendTime { get; set; }
 
+        // Retention days; null = keep forever.
+        public int? AuditTrailRetentionDays { get; set; }
+
+        public int? MailLogRetentionDays { get; set; }
+
+        public TimeOnly LogCleanupTime { get; set; }
+
+        public DateOnly? LastLogCleanupDate { get; set; }
+
         // One row per active workshop x department.
         public List<GeneralAffairsRecipientDto> GeneralAffairsRecipients { get; set; } = [];
     }

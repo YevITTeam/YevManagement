@@ -284,6 +284,7 @@ export default function AuditTrailList({
                                                     oldValues={row.oldValues}
                                                     newValues={row.newValues}
                                                     affectedCount={row.affectedCount}
+                                                    tableName={row.tableName}
                                                 />
                                             </td>
                                         </tr>

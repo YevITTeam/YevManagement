@@ -1,6 +1,7 @@
 using Attendance.Application.Dtos.AttendanceSettings;
 using Attendance.Application.Interfaces.Service;
 using Attendance.Domain.Entities;
+using Attendance.Domain.Enums;
 using Shared.Application.Helper;
 using Shared.Application.Interfaces;
 using Shared.Application.Services;
@@ -60,6 +61,9 @@ namespace Attendance.Application.Services
             setting.ResubmitWindowDays = request.ResubmitWindowDays;
             setting.BackdateDays = request.BackdateDays;
             setting.GeneralAffairsSendTime = request.GeneralAffairsSendTime;
+            setting.AuditTrailRetentionDays = request.AuditTrailRetentionDays;
+            setting.MailLogRetentionDays = request.MailLogRetentionDays;
+            setting.LogCleanupTime = request.LogCleanupTime;
 
             var existing = (await _unitOfWork.GeneralAffairsRecipients.GetAllAsync()).ToDictionary(x => (x.WorkshopId, x.DepartmentId));
             var validPairs = (await GetRecipientsAsync()).Select(x => (x.WorkshopId, x.DepartmentId)).ToHashSet();
@@ -96,6 +100,31 @@ namespace Attendance.Application.Services
         {
             var setting = await GetOrCreateSettingEntityAsync();
             return (setting.GeneralAffairsSendTime, setting.LastGeneralAffairsSendDate);
+        }
+
+        public async Task<string?> CleanupLogsIfDueAsync()
+        {
+            var setting = await GetOrCreateSettingEntityAsync();
+            var now = TimeHelper.GetCurrentUtcTime();
+            var today = DateOnly.FromDateTime(now);
+            if (setting.LastLogCleanupDate >= today || TimeOnly.FromDateTime(now) < setting.LogCleanupTime) return null;
+
+            int audits = 0, mails = 0;
+            if (setting.AuditTrailRetentionDays is { } auditDays)
+            {
+                var cutoff = now.AddDays(-auditDays);
+                audits = await _unitOfWork.AttendanceAuditTrails.DeleteWhereAsync(a => a.ChangedAt < cutoff);
+            }
+            if (setting.MailLogRetentionDays is { } mailDays)
+            {
+                var cutoff = now.AddDays(-mailDays);
+                mails = await _unitOfWork.AttendanceMailLogs.DeleteWhereAsync(m => m.Status != (int)MailLogStatus.Queued && m.CreatedAt < cutoff);
+            }
+
+            setting.LastLogCleanupDate = today;
+            _unitOfWork.AttendanceSettings.Update(setting);
+            await _unitOfWork.SaveChangesAsync();
+            return $"lịch sử thao tác {audits}, nhật ký gửi mail {mails}";
         }
 
         // Accepts any mix of ';', ',', spaces and new lines; stores "a@x; b@y" or null.
@@ -154,6 +183,10 @@ namespace Attendance.Application.Services
             BackdateDays = setting.BackdateDays,
             GeneralAffairsSendTime = setting.GeneralAffairsSendTime,
             GeneralAffairsRecipients = recipients,
+            AuditTrailRetentionDays = setting.AuditTrailRetentionDays,
+            MailLogRetentionDays = setting.MailLogRetentionDays,
+            LogCleanupTime = setting.LogCleanupTime,
+            LastLogCleanupDate = setting.LastLogCleanupDate,
         };
 
         // Recreates the default row if it was deleted by hand, so missing config can't break the API.
@@ -178,6 +211,9 @@ namespace Attendance.Application.Services
                 ResubmitWindowDays = DefaultResubmitWindowDays,
                 BackdateDays = DefaultBackdateDays,
                 GeneralAffairsSendTime = DefaultGeneralAffairsSendTime,
+                AuditTrailRetentionDays = 730,
+                MailLogRetentionDays = 365,
+                LogCleanupTime = new TimeOnly(2, 0),
             };
             await _unitOfWork.AttendanceSettings.AddAsync(setting);
             await _unitOfWork.SaveChangesAsync();
