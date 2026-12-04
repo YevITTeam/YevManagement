@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ArrowRight, CalendarClock, ClockPlus, ExternalLink, FilePen, FolderLock, FolderOpen, MessagesSquare, MonitorSmartphone, ShoppingCart, Workflow } from "lucide-react";
+import { ArrowRight, CalendarClock, ClockPlus, ExternalLink, FilePen, FolderLock, FolderOpen, Gavel, MessagesSquare, MonitorSmartphone, ShoppingCart, Workflow } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { useAuth } from "@/modules/auth/context/AuthContext";
@@ -75,6 +75,14 @@ export default function Home() {
       desc: t("purchaseOrderDesc"),
       link: "https://ypms.yev.vn",
       icon: <ShoppingCart className="h-6 w-6" />,
+      visible: true,
+      isExternal: true,
+    },
+    {
+      title: t("disciplineTitle"),
+      desc: t("disciplineDesc"),
+      link: "https://ydms.yev.vn",
+      icon: <Gavel className="h-6 w-6" />,
       visible: true,
       isExternal: true,
     },

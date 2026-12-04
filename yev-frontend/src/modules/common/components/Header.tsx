@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Link, useRouter, usePathname } from "@/navigation";
 import { useTranslations } from "next-intl";
-import { ChevronDown, ChevronUp, KeyRound, LogOut, Menu, RefreshCw, Settings } from "lucide-react";
+import { ChevronDown, ChevronUp, KeyRound, LogIn, LogOut, Menu, RefreshCw, Settings } from "lucide-react";
 import { toast } from "react-toastify";
 import { useAuth } from "@/modules/auth/context/AuthContext";
 import { hasAnyPermission, IDENTITY_ADMIN_PERMISSIONS } from "@/modules/auth/lib/permissions";
@@ -179,7 +179,16 @@ export default function Header() {
               </div>
             </>
           ) : (
-            <span className="text-sm font-medium text-fg-muted">{t("notLoggedIn")}</span>
+            !pathname.startsWith("/login") && (
+              <Link
+                href="/login"
+                prefetch={false}
+                className="flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-semibold text-fg transition hover:border-brand/30 hover:text-brand"
+              >
+                <LogIn className="h-4 w-4" />
+                <span className="whitespace-nowrap">{t("login")}</span>
+              </Link>
+            )
           )}
         </div>
       </div>

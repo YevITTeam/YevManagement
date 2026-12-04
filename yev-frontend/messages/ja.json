@@ -57,7 +57,8 @@
     "ssoNote": "シングルサインオン(SSO)が設定されたPCでのみ使用できます。",
     "failed": "ログインに失敗しました。もう一度お試しください。",
     "windowsFailed": "Windowsアカウントでのログインに失敗しました。もう一度お試しください。",
-    "guide": "ログイン情報の確認・利用ガイド"
+    "guide": "ログイン情報の確認・利用ガイド",
+    "passwordPlaceholder": "パスワードを入力"
   },
   "LocalAccount": {
     "prefixes": "プレフィックス",
@@ -184,7 +185,7 @@
     "refreshPermissions": "権限を更新",
     "refreshPermissionsTitle": "新しく付与された権限を反映するには再ログインしてください",
     "admin": "管理者",
-    "notLoggedIn": "未ログイン",
+    "login": "ログイン",
     "language": "言語",
     "logout": "ログアウト",
     "changePassword": "パスワード変更",
@@ -1518,6 +1519,8 @@
     "contractsDesc": "書類の作成・保管",
     "purchaseOrderTitle": "発注管理 Y-PMS",
     "purchaseOrderDesc": "発注状況の追跡",
+    "disciplineTitle": "懲戒処理システム Y-DMS",
+    "disciplineDesc": "懲戒の追跡・処理",
     "overtimeTitle": "残業管理",
     "overtimeDesc": "残業の申請・承認",
     "reportsTitle": "統計レポート",

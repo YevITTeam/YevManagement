@@ -57,7 +57,8 @@
     "ssoNote": "Chỉ dùng được trên máy đã cấu hình đăng nhập một chạm (SSO).",
     "failed": "Đăng nhập thất bại. Vui lòng thử lại.",
     "windowsFailed": "Đăng nhập bằng tài khoản Windows thất bại. Vui lòng thử lại.",
-    "guide": "Hướng dẫn lấy thông tin đăng nhập"
+    "guide": "Hướng dẫn lấy thông tin đăng nhập",
+    "passwordPlaceholder": "Nhập mật khẩu"
   },
   "LocalAccount": {
     "prefixes": "Tiền tố",
@@ -184,7 +185,7 @@
     "refreshPermissions": "Làm mới quyền",
     "refreshPermissionsTitle": "Đăng nhập lại để cập nhật quyền mới được cấp",
     "admin": "Admin",
-    "notLoggedIn": "Chưa đăng nhập",
+    "login": "Đăng nhập",
     "language": "Ngôn ngữ",
     "logout": "Đăng xuất",
     "changePassword": "Đổi mật khẩu",
@@ -1518,6 +1519,8 @@
     "contractsDesc": "Soạn thảo và lưu trữ hồ sơ",
     "purchaseOrderTitle": "Quản lý đặt hàng Y-PMS",
     "purchaseOrderDesc": "Theo dõi đơn đặt hàng",
+    "disciplineTitle": "Hệ thống xử lý kỷ luật Y-DMS",
+    "disciplineDesc": "Theo dõi và xử lý kỷ luật",
     "overtimeTitle": "Quản lý tăng ca",
     "overtimeDesc": "Đăng ký hoặc phê duyệt tăng ca",
     "reportsTitle": "Báo cáo thống kê",

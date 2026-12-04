@@ -107,7 +107,7 @@ export default function LoginForm() {
                             <input
                                 type={showPassword ? "text" : "password"}
                                 value={password}
-                                placeholder="Nhập mật khẩu"
+                                placeholder={t("passwordPlaceholder")}
                                 onChange={(event) => setPassword(event.target.value)}
                                 disabled={isBusy}
                                 required

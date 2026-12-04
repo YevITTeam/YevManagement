@@ -4,7 +4,7 @@
 
 ## 1. Hệ thống làm gì
 
-Web nội bộ YEV, đăng nhập bằng tài khoản domain (AD). Trang chủ hiện thẻ module theo quyền của người dùng.
+Web nội bộ YEV, đăng nhập bằng tài khoản domain (AD). Trang chủ mở cả khi chưa đăng nhập (chỉ hiện hệ thống liên kết, Header có nút Đăng nhập); đã đăng nhập thì thêm thẻ ứng dụng nội bộ theo quyền. Mọi trang khác qua `AuthGuard` bắt đăng nhập.
 
 | Module | Việc chính | Trạng thái | Doc |
 |---|---|---|---|

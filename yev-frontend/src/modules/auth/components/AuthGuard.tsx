@@ -30,6 +30,8 @@ export default function AuthGuard({ children }: { children: ReactNode }) {
     const { user, isLoading } = useAuth();
     const onLoginPage = isLoginPath(pathname);
     const onPublicConfirmPage = isPublicConfirmPath(pathname);
+    // Home is open to guests (external links only); internal cards are filtered by the user's permissions.
+    const onHomePage = pathname === "/";
     // ponytail: UI-only gate, a hand-made API call can skip it; enforce in BE if the admin-set password becomes a real risk.
     const mustChangePassword =
         !!user?.mustChangePassword && pathname !== CHANGE_PASSWORD_PATH && !pathname.startsWith(`${CHANGE_PASSWORD_PATH}/`);
@@ -37,7 +39,7 @@ export default function AuthGuard({ children }: { children: ReactNode }) {
     useEffect(() => {
         if (onPublicConfirmPage) return;
         if (isLoading) return;
-        if (!user && !onLoginPage) {
+        if (!user && !onLoginPage && !onHomePage) {
             const redirectTarget = pathname || "/";
             router.replace(`/login?redirect=${encodeURIComponent(redirectTarget)}`);
         } else if (user && onLoginPage) {
@@ -45,14 +47,14 @@ export default function AuthGuard({ children }: { children: ReactNode }) {
         } else if (mustChangePassword) {
             router.replace(CHANGE_PASSWORD_PATH);
         }
-    }, [isLoading, user, onLoginPage, onPublicConfirmPage, mustChangePassword, pathname, router]);
+    }, [isLoading, user, onLoginPage, onPublicConfirmPage, onHomePage, mustChangePassword, pathname, router]);
 
     // Don't wait for auth: these pages must work in any session state.
     if (onPublicConfirmPage) {
         return <>{children}</>;
     }
 
-    if (isLoading || (!user && !onLoginPage) || (user && onLoginPage) || mustChangePassword) {
+    if (isLoading || (!user && !onLoginPage && !onHomePage) || (user && onLoginPage) || mustChangePassword) {
         return (
             <div className="flex min-h-full items-center justify-center bg-sunken text-sm text-fg-muted">
                 Đang tải...
