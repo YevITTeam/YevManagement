@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useRouter, usePathname } from "@/navigation";
 import { useTranslations } from "next-intl";
-import { ChevronDown, ChevronUp, KeyRound, LogIn, LogOut, Menu, RefreshCw, Settings } from "lucide-react";
-import { toast } from "react-toastify";
+import { ChevronDown, ChevronUp, KeyRound, LogIn, LogOut, Menu, Settings } from "lucide-react";
 import { useAuth } from "@/modules/auth/context/AuthContext";
 import { hasAnyPermission, IDENTITY_ADMIN_PERMISSIONS } from "@/modules/auth/lib/permissions";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -26,9 +25,8 @@ export default function Header() {
     pathname.startsWith("/file-access") ||
     pathname.startsWith("/admin");
   const { mobileOpen } = useSidebarCollapse();
-  const { user, isLoading, refreshUser, logout } = useAuth();
+  const { user, isLoading, logout } = useAuth();
   const { collapsed, toggle } = useHeaderCollapse();
-  const [isRefreshing, setIsRefreshing] = useState(false);
   const router = useRouter();
 
   const canSeeAdmin = hasAnyPermission(user, IDENTITY_ADMIN_PERMISSIONS);
@@ -41,19 +39,6 @@ export default function Header() {
   const handleLogout = () => {
     logout();
     router.push("/login");
-  };
-
-  // Lets an admin see newly granted role permissions immediately without reopening the tab.
-  const handleRefreshPermissions = async () => {
-    setIsRefreshing(true);
-    try {
-      await refreshUser();
-      toast.success("Đã làm mới quyền — vui lòng thử lại thao tác vừa rồi.");
-    } catch {
-      toast.error("Không thể làm mới quyền. Vui lòng thử lại.");
-    } finally {
-      setIsRefreshing(false);
-    }
   };
 
   return (
@@ -112,17 +97,6 @@ export default function Header() {
             <div className="h-9 w-40 animate-pulse rounded-md bg-fill-strong" />
           ) : user ? (
             <>
-              <button
-                type="button"
-                onClick={handleRefreshPermissions}
-                disabled={isRefreshing}
-                title={t("refreshPermissionsTitle")}
-                className="cursor-pointer flex items-center gap-2 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-semibold text-fg-muted transition hover:border-brand/30 hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
-                <span className="hidden whitespace-nowrap xl:inline">{t("refreshPermissions")}</span>
-              </button>
-
               {canSeeAdmin && (
                 <Link
                   href="/admin"

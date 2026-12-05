@@ -22,6 +22,29 @@ const persistToken = (token: string | null) => {
   }
 
   window.localStorage.removeItem(AUTH_TOKEN_KEY);
+  lastAuthStamp = null;
+};
+
+// BE stamps each response with a hash of the caller's roles/permissions; a new value means an admin changed
+// them, so AuthProvider refetches /Auth/me and menus/guards follow without F5.
+let lastAuthStamp: string | null = null;
+
+const trackAuthStamp = (stamp: string | null) => {
+  if (!stamp || stamp === lastAuthStamp) return;
+  const changed = lastAuthStamp !== null;
+  lastAuthStamp = stamp;
+  if (changed && typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("auth:stale"));
+  }
+};
+
+// BE's 403 has an empty body; give getApiErrorMessage a real reason instead of each screen's generic fallback.
+const buildErrorMessage = (status: number, payload: unknown): string => {
+  if (status === 403 && !payload) {
+    return JSON.stringify({ message: "Bạn không có quyền thực hiện thao tác này." });
+  }
+  const errorBody = typeof payload === "string" ? payload : JSON.stringify(payload ?? {});
+  return errorBody || `API Error: ${status}`;
 };
 
 type UnauthorizedHandler = () => void;
@@ -104,8 +127,7 @@ const requestPasswordLogin = async (userName: string, password: string): Promise
   }
 
   if (!response.ok) {
-    const errorBody = typeof payload === "string" ? payload : JSON.stringify(payload ?? {});
-    throw new Error(errorBody || `API Error: ${response.status}`);
+    throw new Error(buildErrorMessage(response.status, payload));
   }
 
   const token = extractTokenFromPayload(payload);
@@ -168,6 +190,7 @@ const fetchWithAuth = async (
   };
 
   const response = await fetch(url, defaultOptions);
+  trackAuthStamp(response.headers.get("X-Auth-Stamp"));
 
   if (response.status === 401 && !endpoint.includes("windows-login")) {
     handleUnauthorized();
@@ -198,8 +221,7 @@ const fetchClient = async <T>(
     if (response.status === 401) {
       handleUnauthorized();
     }
-    const errorBody = typeof payload === "string" ? payload : JSON.stringify(payload ?? {});
-    throw new Error(errorBody || `API Error: ${response.status}`);
+    throw new Error(buildErrorMessage(response.status, payload));
   }
 
   const authToken = extractTokenFromPayload(payload);
@@ -233,8 +255,7 @@ export const postStream = async (
     const payload = contentType.includes("application/json")
       ? await response.json().catch(() => null)
       : await response.text().catch(() => "");
-    const errorBody = typeof payload === "string" ? payload : JSON.stringify(payload ?? {});
-    throw new Error(errorBody || `API Error: ${response.status}`);
+    throw new Error(buildErrorMessage(response.status, payload));
   }
 
   return response;
@@ -276,8 +297,7 @@ export const postFormForBlob = async (
     const payload = contentType.includes("application/json")
       ? await response.json().catch(() => null)
       : await response.text().catch(() => "");
-    const errorBody = typeof payload === "string" ? payload : JSON.stringify(payload ?? {});
-    throw new Error(errorBody || `API Error: ${response.status}`);
+    throw new Error(buildErrorMessage(response.status, payload));
   }
 
   const blob = await response.blob();
@@ -298,8 +318,7 @@ export const getForBlob = async (url: string, options?: RequestInit): Promise<Bl
     const payload = contentType.includes("application/json")
       ? await response.json().catch(() => null)
       : await response.text().catch(() => "");
-    const errorBody = typeof payload === "string" ? payload : JSON.stringify(payload ?? {});
-    throw new Error(errorBody || `API Error: ${response.status}`);
+    throw new Error(buildErrorMessage(response.status, payload));
   }
 
   const blob = await response.blob();

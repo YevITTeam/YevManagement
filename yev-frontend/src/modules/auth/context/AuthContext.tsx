@@ -49,11 +49,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             clearAuthToken();
             setUser(null);
         };
+        // Fired by client.ts when a response's X-Auth-Stamp differs, i.e. an admin changed this user's permissions.
+        const handleStale = () => {
+            if (getAuthToken()) AuthApi.me().then(setUser).catch(() => undefined);
+        };
         setOnUnauthorized(handleUnauthorized);
         window.addEventListener("auth:unauthorized", handleUnauthorized);
+        window.addEventListener("auth:stale", handleStale);
         return () => {
             setOnUnauthorized(null);
             window.removeEventListener("auth:unauthorized", handleUnauthorized);
+            window.removeEventListener("auth:stale", handleStale);
         };
     }, []);
 
@@ -82,11 +88,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         };
     }, []);
 
-    // Only the JWT is swapped; failures are ignored since the next 401 is handled by client.ts.
+    // Also refreshes the profile so menus follow permission changes; failures are ignored since the next 401 is handled by client.ts.
     useEffect(() => {
         const timer = setInterval(() => {
             if (!getAuthToken()) return;
-            AuthApi.me().catch(() => undefined);
+            AuthApi.me().then(setUser).catch(() => undefined);
         }, TOKEN_RENEW_INTERVAL_MS);
         return () => clearInterval(timer);
     }, []);

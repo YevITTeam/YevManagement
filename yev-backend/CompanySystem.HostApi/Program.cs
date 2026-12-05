@@ -74,7 +74,7 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials()
-              .WithExposedHeaders("Content-Disposition", "X-Missing-Device-Count")
+              .WithExposedHeaders("Content-Disposition", "X-Missing-Device-Count", Identity.Application.Authentication.IdentityClaimTypes.AuthStampHeader)
               .SetPreflightMaxAge(TimeSpan.FromHours(24)); ;
     });
 });

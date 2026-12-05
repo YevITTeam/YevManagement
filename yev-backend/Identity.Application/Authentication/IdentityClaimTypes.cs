@@ -31,5 +31,8 @@ namespace Identity.Application.Authentication
         // current request. Must NEVER be written into the JWT: if it were, the next Bearer request
         // would short-circuit MyClaimsTransformation and keep running on the stale snapshot.
         public const string RolesLoaded = "RolesLoaded";
+
+        // Response header, not a claim; lives here so MyClaimsTransformation and the CORS policy agree on it.
+        public const string AuthStampHeader = "X-Auth-Stamp";
     }
 }

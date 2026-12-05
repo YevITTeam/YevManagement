@@ -182,8 +182,6 @@
     "hideHeader": "ヘッダーを隠す",
     "showHeader": "ヘッダーを表示",
     "openMenu": "メニューを開く",
-    "refreshPermissions": "権限を更新",
-    "refreshPermissionsTitle": "新しく付与された権限を反映するには再ログインしてください",
     "admin": "管理者",
     "login": "ログイン",
     "language": "言語",

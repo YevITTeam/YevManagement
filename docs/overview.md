@@ -36,7 +36,7 @@ Trình duyệt ──► IIS site FE (web tĩnh: yev-frontend/out)
 
 1. **Đăng nhập** — `POST /api/Auth/windows-login` (SSO Windows, máy trong domain) hoặc `/login` (gõ tài khoản AD) hoặc `/qr-login` (app YEV Scan) → BE trả JWT (120 phút). Người lần đầu đăng nhập được tạo User role `Basic`. Chi tiết: `identity-module.md §3`.
 2. **Gọi API** — FE gắn Bearer qua `src/lib/client.ts`; gặp 401 tự đăng nhập Windows lại rồi gọi lại.
-3. **Phân quyền** — mọi endpoint cần đăng nhập; action gắn `[RequirePermission("Module.Entity.Action")]`. Quyền **không nằm trong JWT**, BE đọc từ DB (cache 60s) nên thu hồi có hiệu lực ngay. FE chỉ dùng quyền để ẩn/hiện.
+3. **Phân quyền** — mọi endpoint cần đăng nhập; action gắn `[RequirePermission("Module.Entity.Action")]`. Quyền **không nằm trong JWT**, BE đọc từ DB (cache 10 phút, xoá ngay khi đổi quyền) nên thu hồi có hiệu lực ngay. FE chỉ dùng quyền để ẩn/hiện, và tự tải lại quyền khi header `X-Auth-Stamp` đổi.
 4. **Trả về** — luôn `ApiResponse<T>`; lỗi nghiệp vụ là exception → middleware đổi thành message tiếng Việt, FE hiện thẳng bằng toast.
 
 ## 4. Môi trường & triển khai

@@ -12,6 +12,8 @@ using System.DirectoryServices.AccountManagement;
 using System.Net;
 using System.Net.Sockets;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Identity.Infrastructure.Authentication
 {
@@ -58,6 +60,7 @@ namespace Identity.Infrastructure.Authentication
             if (!IsAuthEndpoint() && _authSnapshotCache.TryGet(windowsUsername, out var cachedSnapshot))
             {
                 AddSnapshotClaims(dbIdentity, cachedSnapshot);
+                SetAuthStampHeader(cachedSnapshot);
                 dbIdentity.AddClaim(new Claim(IdentityClaimTypes.RolesLoaded, "true"));
                 clone.AddIdentity(dbIdentity);
                 return clone;
@@ -203,6 +206,7 @@ namespace Identity.Infrastructure.Authentication
                     user.LocalLoginAccount?.MustChangePassword == true);
 
                 AddSnapshotClaims(dbIdentity, snapshot);
+                SetAuthStampHeader(snapshot);
                 _authSnapshotCache.Set(windowsUsername, snapshot);
             }
 
@@ -253,6 +257,18 @@ namespace Identity.Infrastructure.Authentication
             {
                 dbIdentity.AddClaim(new Claim(IdentityClaimTypes.MustChangePassword, "true"));
             }
+        }
+
+        // A hash of what the FE gates UI on; when it changes the FE refetches /Auth/me. Must stay in CORS WithExposedHeaders.
+        private void SetAuthStampHeader(AuthSnapshot snapshot)
+        {
+            var response = _httpContextAccessor.HttpContext?.Response;
+            if (response == null || response.HasStarted) return;
+
+            var source = string.Join('|', snapshot.Roles.Order(StringComparer.Ordinal))
+                + '#' + string.Join('|', snapshot.Permissions.Order(StringComparer.Ordinal))
+                + '#' + snapshot.MustChangePassword;
+            response.Headers[IdentityClaimTypes.AuthStampHeader] = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source)))[..16];
         }
 
         private bool IsAuthEndpoint()

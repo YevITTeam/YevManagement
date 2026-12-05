@@ -5,10 +5,10 @@ using Microsoft.Extensions.Primitives;
 namespace Identity.Infrastructure.Authentication
 {
     // In-process cache (single API instance). Entries expire after Ttl; InvalidateAll cancels the shared
-    // change token so every entry is evicted at once.
+    // change token so every entry is evicted at once; Ttl only bounds edits made straight in the DB.
     public class AuthSnapshotCache : IAuthSnapshotCache
     {
-        private static readonly TimeSpan Ttl = TimeSpan.FromSeconds(60);
+        private static readonly TimeSpan Ttl = TimeSpan.FromMinutes(10);
         private const string KeyPrefix = "AuthSnapshot:";
 
         private readonly IMemoryCache _memoryCache;

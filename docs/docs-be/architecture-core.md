@@ -28,7 +28,7 @@ Phụ thuộc: **Domain không phụ thuộc gì · Application không biết In
 - `DbUpdateException` trong middleware (→ 500) gần như luôn là service quên check trùng/FK.
 
 ## 5. Phân quyền
-Host bật `FallbackPolicy` → mọi endpoint cần đăng nhập. Mỗi action gắn `[RequirePermission("Module.Entity.Action")]` (`Shared.Application/Authorization/`); permission lấy từ DB qua `IAuthSnapshotCache` (TTL 60s), JWT không mang `Permission`. Mã permission mới phải thêm vào **migration seed** và gán cho role `Admin`. Danh sách mã: `identity-module.md`.
+Host bật `FallbackPolicy` → mọi endpoint cần đăng nhập. Mỗi action gắn `[RequirePermission("Module.Entity.Action")]` (`Shared.Application/Authorization/`); permission lấy từ DB qua `IAuthSnapshotCache` (TTL 10 phút, xoá ngay khi lưu thay đổi Identity), JWT không mang `Permission`. Mã permission mới phải thêm vào **migration seed** và gán cho role `Admin`. Danh sách mã: `identity-module.md`.
 
 ## 6. DI & Pipeline
 - Nguồn sự thật: `CompanySystem.HostApi/Configurations/DependencyInjection.cs` → `AddDIConfig` (các `AddAssetModule`/`AddIdentityModule` trong Infrastructure **không được gọi**). Scrutor quét assembly `Identity*|Attendance*|Asset*|Workflow*|FileAccess*|Shared*`, class tên kết thúc `Repository|UnitOfWork|Service` → Scoped tự động. Tên khác quy ước (vd `OllamaChatClient`) phải đăng ký tay; singleton giữ trạng thái (engine quét của FileAccess) cố ý đặt tên không theo hậu tố đó để Scrutor không đăng ký Scoped đè.
