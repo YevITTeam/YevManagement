@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, CircleHelp, Pencil, Plus, Save, Search, Trash2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, CircleHelp, Pencil, Plus, Save, Search, Trash2, Undo2, X } from "lucide-react";
 import { toast } from "react-toastify";
+import { useTranslations } from "next-intl";
 import { AuthApi } from "@/modules/auth/api/auth.api";
 import { PermissionApi } from "@/modules/auth/api/permission.api";
 import { useAuth } from "@/modules/auth/context/AuthContext";
@@ -28,6 +29,7 @@ const roleActionClassName =
 // the right tree edits the permissions of the selected role.
 export default function RolePermissionManager() {
     const { user } = useAuth();
+    const tNav = useTranslations("Navigation");
     const canCreateRole = hasPermission(user, "Identity.Role.Create");
     const canUpdateRole = hasPermission(user, "Identity.Role.Update");
     const canDeleteRole = hasPermission(user, "Identity.Role.Delete");
@@ -47,6 +49,8 @@ export default function RolePermissionManager() {
     const [rolePage, setRolePage] = useState(1);
     // A just-created role to bring into view once it shows up in the refreshed list.
     const [pendingRevealId, setPendingRevealId] = useState<number | null>(null);
+    // Role clicked while ticks are unsaved; switching would silently drop them.
+    const [pendingRoleId, setPendingRoleId] = useState<number | null>(null);
 
     const { isLoading: isLoadingRoles, refetch: refetchRoles } = useFetchEffect(
         () => AuthApi.getAllRoles(),
@@ -193,7 +197,7 @@ export default function RolePermissionManager() {
 
     return (
         <div className="space-y-4">
-            <h1 className="text-2xl font-semibold text-fg">Phân quyền theo vai trò</h1>
+            <h1 className="text-lg font-semibold text-fg">{tNav("adminRolePermissions")}</h1>
 
             {isLoadingBase ? (
                 <div className="flex min-h-40 items-center justify-center rounded-xl border border-line bg-card text-sm text-fg-muted">
@@ -258,7 +262,11 @@ export default function RolePermissionManager() {
                                         >
                                             <button
                                                 type="button"
-                                                onClick={() => setSelectedRoleId(role.id)}
+                                                onClick={() => {
+                                                    if (role.id === selectedRoleId) return;
+                                                    if (isDirty) setPendingRoleId(role.id);
+                                                    else setSelectedRoleId(role.id);
+                                                }}
                                                 aria-current={isSelected ? "true" : undefined}
                                                 className={`min-w-0 flex-1 cursor-pointer truncate px-3 py-2 text-left text-sm ${
                                                     isSelected ? "font-semibold text-brand" : "text-fg"
@@ -363,20 +371,32 @@ export default function RolePermissionManager() {
                                     </span>
                                 )}
                                 {isDirty && (
-                                    <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
+                                    <span className="rounded-full border border-warn-line bg-warn-tint px-2 py-0.5 text-xs font-semibold text-warn">
                                         Chưa lưu
                                     </span>
                                 )}
                             </div>
-                            <button
-                                type="button"
-                                onClick={handleSave}
-                                disabled={isSaving || isLoadingRolePermissions || selectedRoleId === null || !isDirty}
-                                className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-[#e3000f] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#b40009] disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                <Save className="h-4 w-4" />
-                                {isSaving ? "Đang lưu..." : "Lưu"}
-                            </button>
+                            <div className="flex shrink-0 items-center gap-2">
+                                {isDirty && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedPermissionIds(new Set(savedPermissionIds))}
+                                        disabled={isSaving}
+                                        className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
+                                    >
+                                        <Undo2 className="h-3.5 w-3.5" /> Hoàn tác
+                                    </button>
+                                )}
+                                <button
+                                    type="button"
+                                    onClick={handleSave}
+                                    disabled={isSaving || isLoadingRolePermissions || selectedRoleId === null || !isDirty}
+                                    className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#e3000f] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#b40009] disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <Save className="h-3.5 w-3.5" />
+                                    {isSaving ? "Đang lưu..." : "Lưu"}
+                                </button>
+                            </div>
                         </div>
 
                         {selectedRole === null ? (
@@ -427,6 +447,19 @@ export default function RolePermissionManager() {
                     </div>
                 </div>
             )}
+
+            <ConfirmDialog
+                isOpen={pendingRoleId !== null}
+                title="Bỏ thay đổi chưa lưu"
+                message={`Quyền của "${selectedRole?.roleName ?? ""}" có thay đổi chưa lưu. Chuyển vai trò sẽ bỏ các thay đổi này.`}
+                approveLabel="Bỏ thay đổi"
+                deniedLabel="Ở lại"
+                onApprove={() => {
+                    setSelectedRoleId(pendingRoleId);
+                    setPendingRoleId(null);
+                }}
+                onDenied={() => setPendingRoleId(null)}
+            />
 
             <ConfirmDialog
                 isOpen={deletingRole !== null}

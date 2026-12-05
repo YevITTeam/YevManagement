@@ -76,31 +76,20 @@ export default function AdminSidebar() {
         {items.map((item) => {
           const isActive = item.href === "/admin" ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/");
           return (
-            <Link key={item.key} href={item.href} prefetch={false} title={t(item.key)} className={linkClassName(isActive)}>
+            <Link
+              key={item.key}
+              href={item.href}
+              prefetch={false}
+              title={t(item.key)}
+              aria-current={isActive ? "page" : undefined}
+              className={linkClassName(isActive)}
+            >
               <item.icon size={18} className={`shrink-0 transition-transform duration-200 motion-safe:group-hover:scale-110 ${isActive ? "text-brand" : "text-fg-subtle"}`} />
               {!collapsed && <span className="truncate">{t(item.key)}</span>}
             </Link>
           );
         })}
       </nav>
-
-      <div className={`mt-auto border-t border-line pt-3 ${collapsed ? "px-2" : "px-5"}`}>
-        {collapsed ? (
-          <div className="flex justify-center">
-            <div className="flex h-9 w-9 items-center justify-center bg-[#e3000f] text-sm font-semibold text-white" title="Quản trị viên">
-              QT
-            </div>
-          </div>
-        ) : (
-          <div className="flex items-center gap-3 rounded-none bg-card p-3">
-            <div className="flex h-9 w-9 items-center justify-center bg-[#e3000f] text-sm font-semibold text-white">QT</div>
-            <div>
-              <div className="text-sm font-semibold text-fg">Quản trị viên</div>
-              <div className="text-xs text-fg-muted">Phòng IT</div>
-            </div>
-          </div>
-        )}
-      </div>
     </aside>
   );
 }

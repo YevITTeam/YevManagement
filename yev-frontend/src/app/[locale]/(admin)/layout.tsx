@@ -18,7 +18,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           className="min-h-full transition-[margin-left] duration-200 print:ml-0!"
           style={{ marginLeft: "var(--sidebar-w, 13.75rem)" }}
         >
-          <div className="min-h-full bg-sunken px-4 pb-4 pt-3 md:px-5 md:pb-5 md:pt-3 lg:px-6 lg:pb-6 lg:pt-4">
+          <div className="min-h-full bg-sunken px-3 pb-4 pt-3 md:px-4 lg:px-5">
             <PageFade>{children}</PageFade>
           </div>
         </div>

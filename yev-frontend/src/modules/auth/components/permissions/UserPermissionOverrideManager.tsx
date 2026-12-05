@@ -1,8 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Save, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Save, Search, Undo2 } from "lucide-react";
 import { toast } from "react-toastify";
+import { useTranslations } from "next-intl";
+import ConfirmDialog from "@/components/common/ConfirmDialog";
+import InfoTooltip from "@/components/ui/InfoTooltip";
 import { AuthApi } from "@/modules/auth/api/auth.api";
 import { PermissionApi } from "@/modules/auth/api/permission.api";
 import type { UserDto } from "@/modules/auth/types/auth.dto";
@@ -21,6 +24,7 @@ const USERS_PAGE_SIZE = 10;
 
 export default function UserPermissionOverrideManager() {
     const { user: currentUser } = useAuth();
+    const tNav = useTranslations("Navigation");
     const canUpdateUserPermissions = hasPermission(currentUser, "Identity.User.UpdatePermissions");
 
     const [users, setUsers] = useState<UserDto[]>([]);
@@ -35,6 +39,10 @@ export default function UserPermissionOverrideManager() {
     const [autoGrantedIds, setAutoGrantedIds] = useState<Set<number>>(new Set());
     // Pending manual overrides only.
     const [choices, setChoices] = useState<Map<number, OverrideChoice>>(new Map());
+    // Overrides as last loaded, to detect and undo unsaved ticks.
+    const [savedChoices, setSavedChoices] = useState<Map<number, OverrideChoice>>(new Map());
+    // User clicked while ticks are unsaved; switching would silently drop them.
+    const [pendingUserId, setPendingUserId] = useState<number | null>(null);
 
     const [isSaving, setIsSaving] = useState(false);
 
@@ -93,6 +101,7 @@ export default function UserPermissionOverrideManager() {
             setRoleBaselineIds(result.baseline);
             setAutoGrantedIds(result.autoGranted);
             setChoices(result.nextChoices);
+            setSavedChoices(result.nextChoices);
         },
         "Không thể tải quyền của người dùng này.",
         undefined,
@@ -173,24 +182,28 @@ export default function UserPermissionOverrideManager() {
         (String(selectedUser.id) === String(currentUser.id) ||
             selectedUser.userName.trim().toLowerCase() === currentUser.userName.trim().toLowerCase());
     const canEditSelectedUser = canUpdateUserPermissions && !isEditingSelf;
+    const isDirty =
+        choices.size !== savedChoices.size || Array.from(choices).some(([id, choice]) => savedChoices.get(id) !== choice);
+
+    const selectUser = (userId: number) => {
+        if (userId === selectedUserId) return;
+        if (isDirty) setPendingUserId(userId);
+        else setSelectedUserId(userId);
+    };
 
     return (
-        <div className="space-y-8">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <div>
-                    <h1 className="text-2xl font-semibold text-fg">Phân quyền riêng theo người dùng</h1>
-                    <p className="mt-1 text-[15px] text-fg-muted">
-                        Tick để cấp thêm, bỏ tick để thu hồi so với quyền theo vai trò của người này.
-                    </p>
-                </div>
-            </div>
+        <div className="space-y-4">
+            <h1 className="flex items-center gap-2 text-lg font-semibold text-fg">
+                {tNav("adminUserPermissions")}
+                <InfoTooltip text="Tick để cấp thêm, bỏ tick để thu hồi so với quyền theo vai trò của người này." />
+            </h1>
 
             {isLoadingBase ? (
-                <div className="flex min-h-40 items-center justify-center border border-line bg-card text-sm text-fg-muted">
+                <div className="flex min-h-40 items-center justify-center rounded-xl border border-line bg-card text-sm text-fg-muted">
                     Đang tải dữ liệu...
                 </div>
             ) : users.length === 0 ? (
-                <div className="flex min-h-40 items-center justify-center border border-line bg-card text-sm text-fg-muted">
+                <div className="flex min-h-40 items-center justify-center rounded-xl border border-line bg-card text-sm text-fg-muted">
                     Chưa có người dùng nào.
                 </div>
             ) : (
@@ -202,7 +215,8 @@ export default function UserPermissionOverrideManager() {
                                 <input
                                     value={userSearchTerm}
                                     onChange={(event) => setUserSearchTerm(event.target.value)}
-                                    placeholder="Tìm người dùng..."
+                                    placeholder="Tài khoản hoặc tên"
+                                    aria-label="Tìm người dùng"
                                     className="h-9 w-full rounded-lg border border-line bg-card pl-9 pr-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
                                 />
                             </div>
@@ -215,19 +229,21 @@ export default function UserPermissionOverrideManager() {
                                     <button
                                         key={user.id}
                                         type="button"
-                                        onClick={() => setSelectedUserId(user.id)}
-                                        className={`block w-full cursor-pointer px-4 py-3 text-left text-sm transition ${
-                                            user.id === selectedUserId
-                                                ? "bg-brand-tint font-semibold text-brand"
-                                                : "text-fg hover:bg-sunken"
+                                        onClick={() => selectUser(user.id)}
+                                        aria-current={user.id === selectedUserId ? "true" : undefined}
+                                        className={`block w-full cursor-pointer px-4 py-2 text-left text-sm transition ${
+                                            user.id === selectedUserId ? "bg-brand-tint" : "hover:bg-sunken"
                                         }`}
                                     >
-                                        {user.fullName || user.userName}
+                                        <span className={`block ${user.id === selectedUserId ? "font-semibold text-brand" : "text-fg"}`}>
+                                            {user.fullName || user.userName}
+                                        </span>
+                                        <span className="block text-xs text-fg-subtle">{user.userName}</span>
                                     </button>
                                 ))
                             )}
                         </div>
-                        <div className="flex items-center justify-between border-t border-line px-3 py-2">
+                        {userTotalPages > 1 && <div className="flex items-center justify-between border-t border-line px-3 py-2">
                             <button
                                 type="button"
                                 className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-xs font-semibold text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40"
@@ -247,31 +263,49 @@ export default function UserPermissionOverrideManager() {
                             >
                                 <ChevronRight className="h-3.5 w-3.5" />
                             </button>
-                        </div>
+                        </div>}
                     </section>
 
                     <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
-                        <div className="flex items-center justify-between border-b border-line bg-sunken px-4 py-3">
-                            <div className="text-sm font-semibold text-fg">
-                                {selectedUser ? `Quyền riêng của "${selectedUser.fullName || selectedUser.userName}"` : "Chọn 1 người dùng"}
+                        <div className="flex items-center justify-between gap-3 border-b border-line bg-sunken px-4 py-2.5">
+                            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                                <div className="text-sm font-semibold text-fg">
+                                    {selectedUser ? `Quyền riêng của "${selectedUser.fullName || selectedUser.userName}"` : "Chọn 1 người dùng"}
+                                </div>
+                                {isDirty && (
+                                    <span className="rounded-full border border-warn-line bg-warn-tint px-2 py-0.5 text-xs font-semibold text-warn">
+                                        Chưa lưu
+                                    </span>
+                                )}
                             </div>
                             {canUpdateUserPermissions && (
-                                <button
-                                    type="button"
-                                    onClick={handleSave}
-                                    disabled={isSaving || isLoadingUserPermissions || selectedUserId === null || isEditingSelf}
-                                    title={isEditingSelf ? "Không thể tự chỉnh sửa quyền của chính tài khoản đang đăng nhập." : undefined}
-                                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#e3000f] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#b40009] disabled:cursor-not-allowed disabled:opacity-50"
-                                >
-                                    <Save className="h-4 w-4" />
-                                    {isSaving ? "Đang lưu..." : "Lưu"}
-                                </button>
+                                <div className="flex shrink-0 items-center gap-2">
+                                    {isDirty && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setChoices(new Map(savedChoices))}
+                                            disabled={isSaving}
+                                            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-50"
+                                        >
+                                            <Undo2 className="h-3.5 w-3.5" /> Hoàn tác
+                                        </button>
+                                    )}
+                                    <button
+                                        type="button"
+                                        onClick={handleSave}
+                                        disabled={isSaving || isLoadingUserPermissions || selectedUserId === null || isEditingSelf || !isDirty}
+                                        className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#e3000f] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#b40009] disabled:cursor-not-allowed disabled:opacity-50"
+                                    >
+                                        <Save className="h-3.5 w-3.5" />
+                                        {isSaving ? "Đang lưu..." : "Lưu"}
+                                    </button>
+                                </div>
                             )}
                         </div>
 
                         {isEditingSelf && (
-                            <div className="border-b border-brand-line bg-brand-tint px-4 py-3 text-sm text-danger">
-                                Bạn đang xem tài khoản của chính mình — không thể tự chỉnh sửa quyền riêng cho tài khoản đang đăng nhập.
+                            <div className="border-b border-warn-line bg-warn-tint px-4 py-2.5 text-sm text-warn">
+                                Không thể tự sửa quyền riêng của chính mình.
                             </div>
                         )}
 
@@ -313,6 +347,19 @@ export default function UserPermissionOverrideManager() {
                     </section>
                 </div>
             )}
+
+            <ConfirmDialog
+                isOpen={pendingUserId !== null}
+                title="Bỏ thay đổi chưa lưu"
+                message={`Quyền riêng của "${selectedUser?.fullName || selectedUser?.userName || ""}" có thay đổi chưa lưu. Chuyển người dùng sẽ bỏ các thay đổi này.`}
+                approveLabel="Bỏ thay đổi"
+                deniedLabel="Ở lại"
+                onApprove={() => {
+                    setSelectedUserId(pendingUserId);
+                    setPendingUserId(null);
+                }}
+                onDenied={() => setPendingUserId(null)}
+            />
         </div>
     );
 }

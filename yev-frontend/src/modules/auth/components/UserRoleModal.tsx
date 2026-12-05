@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, KeyRound, Mail, Pencil, Plus, Printer, QrCode, Search, SquarePen, Tags, Trash2, UserPlus } from "lucide-react";
+import { KeyRound, Mail, Pencil, Plus, Printer, QrCode, RefreshCw, SquarePen, Tags, Trash2, UserPlus } from "lucide-react";
 import { AuthApi } from "@/modules/auth/api/auth.api";
 import { LoginQrApi } from "@/modules/auth/api/login-qr.api";
 import { openLabelWindow, printLoginQrLabels } from "@/modules/auth/lib/loginQrLabelPrint";
@@ -21,6 +21,10 @@ import { getApiErrorMessage } from "@/lib/apiError";
 import { hasPermission } from "@/modules/auth/lib/permissions";
 import { useAuth } from "@/modules/auth/context/AuthContext";
 import { SearchableSelect } from "@/components/ui/SearchableSelect";
+import { Pagination } from "@/components/ui/Pagination";
+import { TableScroll } from "@/components/ui/TableScroll";
+import { IconButton, ListToolbar, SearchField, TableStatusRows, theadRowClassName } from "@/components/ui/ListToolbar";
+import { usePersistedState } from "@/modules/common/hooks/usePersistedState";
 
 interface Props {
     isOpen: boolean;
@@ -28,11 +32,17 @@ interface Props {
 }
 
 // The endpoint returns all users and is shared by other pickers, so paging stays client-side.
-const PAGE_SIZE = 15;
+const PAGE_SIZE = 20;
+
+const headerButtonClassName =
+    "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-semibold text-fg transition hover:bg-fill";
+const rowIconClassName =
+    "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
 
 export default function UserRoleModal({ isOpen, onClose }: Props) {
     const { user: currentUser } = useAuth();
     const tLocal = useTranslations("LocalAccount");
+    const tNav = useTranslations("Navigation");
     const [users, setUsers] = useState<UserDto[]>([]);
     const [roles, setRoles] = useState<RoleDto[]>([]);
     const [selectedRolesMap, setSelectedRolesMap] = useState<Record<number, number[]>>({});
@@ -123,6 +133,7 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
     }, [users, searchTerm]);
 
     const [pageIndex, setPageIndex] = useState(1);
+    const [pageSize, setPageSize] = usePersistedState("page-size:admin/user-roles", PAGE_SIZE);
     // Reset to page 1 on filter change; snapshot compared during render instead of an effect.
     const filtersKey = `${searchTerm}|${roleFilter}`;
     const [prevFiltersKey, setPrevFiltersKey] = useState(filtersKey);
@@ -131,14 +142,13 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
         setPageIndex(1);
     }
 
-    const totalPages = Math.max(1, Math.ceil(filteredUsers.length / PAGE_SIZE));
+    const totalPages = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
     const safePageIndex = Math.min(pageIndex, totalPages);
-    const paginatedUsers = filteredUsers.slice((safePageIndex - 1) * PAGE_SIZE, safePageIndex * PAGE_SIZE);
+    const pageStart = (safePageIndex - 1) * pageSize;
+    const paginatedUsers = filteredUsers.slice(pageStart, pageStart + pageSize);
 
     const allPageSelected = paginatedUsers.length > 0 && paginatedUsers.every((user) => selectedIds.has(user.id));
-    const selectCols = canManageLoginQr
-        ? "md:grid-cols-[1.5rem_minmax(0,1.2fr)_minmax(0,1.8fr)_11rem]"
-        : "md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.8fr)_11rem]";
+    const columnCount = canManageLoginQr ? 4 : 3;
 
     const handleCheckboxChange = (userId: number, roleId: number, isChecked: boolean) => {
         setSelectedRolesMap((prev) => {
@@ -235,290 +245,268 @@ export default function UserRoleModal({ isOpen, onClose }: Props) {
 
     return (
         <div className="space-y-4">
-            {/* Header Section */}
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <h1 className="text-2xl font-semibold text-fg">Phân quyền người dùng</h1>
-                <div className="flex flex-wrap items-center gap-3">
-                    <div className="rounded-full border border-line bg-card px-3 py-1 text-xs font-semibold text-fg-muted">
-                        <span className="text-fg">{users.length}</span> người dùng
-                    </div>
-                    <div className="rounded-full border border-line bg-card px-3 py-1 text-xs font-semibold text-fg-muted">
-                        <span className="text-fg">{roles.length}</span> vai trò
-                    </div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <h1 className="text-lg font-semibold text-fg">{tNav("adminUsers")}</h1>
+                <div className="flex flex-wrap items-center gap-2">
+                    <IconButton icon={RefreshCw} label="Làm mới" onClick={() => void fetchData()} disabled={isLoading} />
                     {canManageLoginQr && selectedIds.size > 0 && (
                         <button
+                            type="button"
                             onClick={() => setIsPrintConfirmOpen(true)}
-                            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-brand bg-card px-4 py-2 text-sm font-semibold text-brand transition hover:bg-brand-tint"
+                            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-brand-line bg-card px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand-tint"
                         >
-                            <Printer className="h-4 w-4" /> In QR ({selectedIds.size})
+                            <Printer className="h-3.5 w-3.5" /> In QR ({selectedIds.size})
                         </button>
                     )}
                     {canManageLocalAccount && (
                         <>
                             <button
+                                type="button"
                                 onClick={() => setIsPrefixDialogOpen(true)}
-                                className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
+                                title={tLocal("prefixes")}
+                                aria-label={tLocal("prefixes")}
+                                className={headerButtonClassName}
                             >
-                                <Tags className="h-4 w-4" /> {tLocal("prefixes")}
+                                <Tags className="h-3.5 w-3.5" />
+                                <span className="hidden sm:inline">{tLocal("prefixes")}</span>
                             </button>
                             <button
+                                type="button"
                                 onClick={() => setIsCreateLocalOpen(true)}
-                                className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
+                                title={tLocal("createButton")}
+                                aria-label={tLocal("createButton")}
+                                className={headerButtonClassName}
                             >
-                                <UserPlus className="h-4 w-4" /> {tLocal("createButton")}
+                                <UserPlus className="h-3.5 w-3.5" />
+                                <span className="hidden sm:inline">{tLocal("createButton")}</span>
                             </button>
                         </>
                     )}
                     {canCreateUser && (
                         <button
+                            type="button"
                             onClick={() => setIsCreateUserOpen(true)}
-                            className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#e3000f] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#b40009]"
+                            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#e3000f] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#b40009]"
                         >
-                            <Plus className="h-4 w-4" /> Tạo user
+                            <Plus className="h-3.5 w-3.5" /> Tạo user
                         </button>
                     )}
                     {onClose && (
-                        <button
-                            onClick={onClose}
-                            className="rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-fg transition hover:bg-fill"
-                        >
+                        <button type="button" onClick={onClose} className={headerButtonClassName}>
                             Đóng
                         </button>
                     )}
                 </div>
             </div>
 
-            {/* Table Section */}
-            {isLoading ? (
-                <div className="flex min-h-40 items-center justify-center border border-line bg-card text-sm text-fg-muted">
-                    Đang tải dữ liệu...
-                </div>
-            ) : (
-                <section className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
-                    {/* Search / Filter Bar */}
-                    <div className="flex flex-col gap-3 border-b border-line bg-sunken p-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                            <div className="relative w-full sm:max-w-sm">
-                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
-                                <input
-                                    value={searchTerm}
-                                    onChange={(event) => setSearchTerm(event.target.value)}
-                                    placeholder="Tìm tài khoản hoặc tên..."
-                                    className="h-10 w-full rounded-lg border border-line bg-card pl-9 pr-3 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-ring"
-                                />
-                            </div>
-                            <div className="w-full sm:w-52">
-                                <SearchableSelect
-                                    value={roleFilter}
-                                    onChange={setRoleFilter}
-                                    placeholder="Tất cả vai trò"
-                                    options={roles.map((role) => ({
-                                        value: role.id,
-                                        label: role.roleName,
-                                        searchText: role.roleName.toLowerCase(),
-                                    }))}
-                                />
-                            </div>
-                        </div>
-                        <div className="text-sm font-medium text-fg-muted">
-                            {filteredUsers.length} người dùng
-                        </div>
+            <section className="rounded-xl border border-line bg-card shadow-sm">
+                <ListToolbar>
+                    <SearchField value={searchTerm} onChange={setSearchTerm} onEnter={() => {}} placeholder="Tài khoản hoặc tên" wide />
+                    <div className="w-full sm:w-48">
+                        <SearchableSelect
+                            value={roleFilter}
+                            onChange={setRoleFilter}
+                            placeholder="Tất cả vai trò"
+                            ariaLabel="Vai trò"
+                            triggerClassName="h-9"
+                            options={roles.map((role) => ({
+                                value: role.id,
+                                label: role.roleName,
+                                searchText: role.roleName.toLowerCase(),
+                            }))}
+                        />
                     </div>
+                </ListToolbar>
 
-                    <div>
-                        {/* Table Header */}
-                        <div className={`hidden border-b border-line bg-card px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-fg-subtle md:grid ${selectCols}`}>
-                            {canManageLoginQr && (
-                                <input
-                                    type="checkbox"
-                                    checked={allPageSelected}
-                                    onChange={(event) => togglePageSelected(event.target.checked)}
-                                    aria-label="Chọn tất cả trên trang"
-                                    className="h-4 w-4 cursor-pointer accent-[#e3000f]"
-                                />
-                            )}
-                            <div>Người dùng</div>
-                            <div>Vai trò</div>
-                            <div className="text-right">Thao tác</div>
-                        </div>
-
-                        {/* Table Body */}
-                        <div className="divide-y divide-line-soft">
-                            {paginatedUsers.length === 0 ? (
-                                <div className="px-4 py-10 text-center text-sm text-fg-muted">
-                                    Không tìm thấy người dùng phù hợp.
-                                </div>
-                            ) : (
-                                paginatedUsers.map((user) => {
+                <TableScroll className="relative">
+                    <table className="min-w-full text-left text-sm">
+                        <thead>
+                            <tr className={theadRowClassName}>
+                                {canManageLoginQr && (
+                                    <th className="h-px w-10 p-0">
+                                        <label className="flex h-full cursor-pointer items-center justify-center px-3 py-2.5">
+                                            <input
+                                                type="checkbox"
+                                                checked={allPageSelected}
+                                                onChange={(event) => togglePageSelected(event.target.checked)}
+                                                aria-label="Chọn tất cả trên trang"
+                                                className="h-4 w-4 cursor-pointer accent-[#e3000f]"
+                                            />
+                                        </label>
+                                    </th>
+                                )}
+                                <th className="px-4 py-2.5">Người dùng</th>
+                                <th className="px-4 py-2.5">Vai trò</th>
+                                <th className="px-4 py-2.5 text-right">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <TableStatusRows
+                                loading={isLoading}
+                                empty={paginatedUsers.length === 0}
+                                columns={columnCount}
+                                emptyText="Không tìm thấy người dùng phù hợp"
+                            />
+                            {paginatedUsers.map((user) => {
                                 const isSelf = currentUser?.userName === user.userName;
                                 const isDisabled = isSelf || !canUpdateUserRoles;
                                 const currentSelectedIds = selectedRolesMap[user.id] || [];
 
                                 return (
-                                    <div
-                                        key={user.id}
-                                        className={`grid items-center gap-3 px-4 py-3 transition hover:bg-sunken ${selectCols} ${
-                                            isSelf ? "bg-brand-tint/40" : "bg-card"
-                                        }`}
-                                    >
+                                    <tr key={user.id} className="border-b border-line-soft bg-card even:bg-fill-alt hover:bg-hover">
                                         {canManageLoginQr && (
-                                            <input
-                                                type="checkbox"
-                                                checked={selectedIds.has(user.id)}
-                                                onChange={() => toggleSelected(user.id)}
-                                                aria-label="Chọn để in QR"
-                                                className="h-4 w-4 cursor-pointer accent-[#e3000f]"
-                                            />
+                                            <td className="h-px p-0">
+                                                <label className="flex h-full cursor-pointer items-center justify-center px-3 py-2.5">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={selectedIds.has(user.id)}
+                                                        onChange={() => toggleSelected(user.id)}
+                                                        aria-label="Chọn để in QR"
+                                                        className="h-4 w-4 cursor-pointer accent-[#e3000f]"
+                                                    />
+                                                </label>
+                                            </td>
                                         )}
-                                        <div className="flex min-w-0 items-center gap-3">
-                                            <div
-                                                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
-                                                    isSelf ? "bg-[#e3000f] text-white" : "bg-fill text-fg-muted"
+                                        <td className="px-4 py-2.5">
+                                            <div className="flex items-center gap-3">
+                                                <div
+                                                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                                                        isSelf ? "bg-[#e3000f] text-white" : "bg-fill-strong text-fg-muted"
+                                                    }`}
+                                                >
+                                                    {(user.fullName || user.userName).charAt(0).toUpperCase()}
+                                                </div>
+                                                <div className="min-w-0">
+                                                    <div className="flex items-center gap-2 whitespace-nowrap">
+                                                        <span className="font-semibold text-fg">{user.fullName || user.userName}</span>
+                                                        {isSelf && (
+                                                            <span className="rounded-full border border-brand-line bg-brand-tint px-1.5 py-px text-[10px] font-semibold text-danger">
+                                                                Bạn
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <div className="whitespace-nowrap text-xs text-fg-subtle">
+                                                        {user.userName}
+                                                        {user.email ? ` · ${user.email}` : ""}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td className="px-4 py-2.5">
+                                            <button
+                                                type="button"
+                                                onClick={() => setOpenRoleModalUserId(user.id)}
+                                                disabled={isDisabled}
+                                                title={isDisabled ? undefined : "Đổi vai trò"}
+                                                className={`group -mx-2 flex min-w-40 items-center gap-2 rounded-lg px-2 py-1 text-left transition ${
+                                                    isDisabled ? "cursor-default" : "cursor-pointer hover:bg-brand-tint"
                                                 }`}
                                             >
-                                                {(user.fullName || user.userName).charAt(0).toUpperCase()}
-                                            </div>
-                                            <div className="min-w-0">
-                                                <div className="flex flex-wrap items-center gap-2">
-                                                    <span className="truncate text-sm font-semibold text-fg">
-                                                        {user.fullName || user.userName}
-                                                    </span>
-                                                    {isSelf && (
-                                                        <span className="rounded-full border border-brand-line bg-brand-tint px-2 py-0.5 text-[10px] font-semibold tracking-wider text-danger">
-                                                            BẠN
-                                                        </span>
+                                                <span className="flex flex-1 flex-wrap gap-1.5">
+                                                    {currentSelectedIds.length > 0 ? (
+                                                        currentSelectedIds.map((roleId) => {
+                                                            const role = roles.find((item) => item.id === roleId);
+                                                            return role ? (
+                                                                <span
+                                                                    key={role.id}
+                                                                    className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${
+                                                                        role.roleName === "Admin"
+                                                                            ? "border-brand-line bg-brand-tint text-danger"
+                                                                            : "border-line bg-card text-fg"
+                                                                    }`}
+                                                                >
+                                                                    {role.roleName}
+                                                                </span>
+                                                            ) : null;
+                                                        })
+                                                    ) : (
+                                                        <span className="text-xs text-fg-subtle">Chưa có vai trò</span>
                                                     )}
-                                                </div>
-                                                <p className="truncate text-xs text-fg-subtle" title={user.email ?? "Chưa có email"}>
-                                                    {user.userName}
-                                                    {user.email ? ` · ${user.email}` : ""}
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        <button
-                                            onClick={() => setOpenRoleModalUserId(user.id)}
-                                            disabled={isDisabled}
-                                            title={isDisabled ? undefined : "Đổi vai trò"}
-                                            className={`group flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left transition ${
-                                                isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:bg-brand-tint"
-                                            }`}
-                                        >
-                                            <span className="flex min-w-0 flex-1 flex-wrap gap-1.5">
-                                                {currentSelectedIds.length > 0 ? (
-                                                    currentSelectedIds.map((roleId) => {
-                                                        const role = roles.find((item) => item.id === roleId);
-                                                        return role ? (
-                                                            <span
-                                                                key={role.id}
-                                                                className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                                                                    role.roleName === "Admin"
-                                                                        ? "border-brand-line bg-brand-tint text-danger"
-                                                                        : "border-line bg-fill text-fg"
-                                                                }`}
-                                                            >
-                                                                {role.roleName}
-                                                            </span>
-                                                        ) : null;
-                                                    })
-                                                ) : (
-                                                    <span className="text-xs text-fg-subtle">Chưa có vai trò</span>
+                                                </span>
+                                                {!isDisabled && (
+                                                    <SquarePen className="h-3.5 w-3.5 shrink-0 text-fg-subtle opacity-0 transition group-hover:text-brand group-hover:opacity-100 [@media(hover:none)]:opacity-100" />
                                                 )}
-                                            </span>
-                                            {!isDisabled && (
-                                                <SquarePen className="h-4 w-4 shrink-0 text-fg-subtle transition group-hover:text-brand" />
-                                            )}
-                                        </button>
-
-                                        <div className="flex items-center justify-end gap-1">
-                                            {canManageLocalAccount && user.isLocalAccount && (
-                                                <button
-                                                    onClick={() => setResetPasswordUser(user)}
-                                                    title={tLocal("resetTitle")}
-                                                    aria-label={tLocal("resetTitle")}
-                                                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill hover:text-fg"
-                                                >
-                                                    <KeyRound className="h-4 w-4" />
-                                                </button>
-                                            )}
-                                            {canManageUserEmail && (
-                                                <button
-                                                    onClick={() => setEmailUser(user)}
-                                                    title={user.email ? "Quản lý email" : "Quản lý email (chưa có email)"}
-                                                    aria-label="Quản lý email"
-                                                    className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition hover:bg-fill ${
-                                                        user.email ? "text-fg-muted hover:text-fg" : "text-[#b45309] dark:text-warn"
-                                                    }`}
-                                                >
-                                                    <Mail className="h-4 w-4" />
-                                                </button>
-                                            )}
-                                            {canManageLoginQr && (
-                                                <button
-                                                    onClick={() => setQrUser(user)}
-                                                    title={qrStatusByUser[user.id] ? "Quản lý mã QR đăng nhập (đang có mã)" : "Tạo mã QR đăng nhập"}
-                                                    aria-label="Mã QR đăng nhập"
-                                                    className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition hover:bg-fill ${
-                                                        qrStatusByUser[user.id] ? "text-brand" : "text-fg-muted hover:text-fg"
-                                                    }`}
-                                                >
-                                                    <QrCode className="h-4 w-4" />
-                                                </button>
-                                            )}
-                                            <button
-                                                onClick={() => setEditingUser(user)}
-                                                disabled={!canUpdateFullName}
-                                                title="Sửa họ tên hiển thị"
-                                                aria-label="Sửa họ tên hiển thị"
-                                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-fill hover:text-fg disabled:cursor-not-allowed disabled:opacity-40"
-                                            >
-                                                <Pencil className="h-4 w-4" />
                                             </button>
-                                            <button
-                                                onClick={() => setDeletingUser(user)}
-                                                disabled={isSelf || !canDeleteUser}
-                                                title={isSelf ? "Không thể tự xoá chính mình" : "Xoá người dùng"}
-                                                aria-label="Xoá người dùng"
-                                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-danger transition hover:bg-brand-tint disabled:cursor-not-allowed disabled:text-fg-muted disabled:opacity-40 disabled:hover:bg-transparent"
-                                            >
-                                                <Trash2 className="h-4 w-4" />
-                                            </button>
-                                        </div>
-                                    </div>
+                                        </td>
+                                        <td className="px-4 py-2.5">
+                                            <div className="flex items-center justify-end gap-0.5">
+                                                {canManageLocalAccount && user.isLocalAccount && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setResetPasswordUser(user)}
+                                                        title={tLocal("resetTitle")}
+                                                        aria-label={tLocal("resetTitle")}
+                                                        className={`${rowIconClassName} text-fg-muted hover:text-fg`}
+                                                    >
+                                                        <KeyRound className="h-4 w-4" />
+                                                    </button>
+                                                )}
+                                                {canManageUserEmail && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setEmailUser(user)}
+                                                        title={user.email ? "Quản lý email" : "Quản lý email (chưa có email)"}
+                                                        aria-label="Quản lý email"
+                                                        className={`${rowIconClassName} ${user.email ? "text-fg-muted hover:text-fg" : "text-warn"}`}
+                                                    >
+                                                        <Mail className="h-4 w-4" />
+                                                    </button>
+                                                )}
+                                                {canManageLoginQr && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setQrUser(user)}
+                                                        title={qrStatusByUser[user.id] ? "Quản lý mã QR đăng nhập (đang có mã)" : "Tạo mã QR đăng nhập"}
+                                                        aria-label="Mã QR đăng nhập"
+                                                        className={`${rowIconClassName} ${qrStatusByUser[user.id] ? "text-brand" : "text-fg-muted hover:text-fg"}`}
+                                                    >
+                                                        <QrCode className="h-4 w-4" />
+                                                    </button>
+                                                )}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setEditingUser(user)}
+                                                    disabled={!canUpdateFullName}
+                                                    title="Sửa họ tên hiển thị"
+                                                    aria-label="Sửa họ tên hiển thị"
+                                                    className={`${rowIconClassName} text-fg-muted hover:text-fg`}
+                                                >
+                                                    <Pencil className="h-4 w-4" />
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setDeletingUser(user)}
+                                                    disabled={isSelf || !canDeleteUser}
+                                                    title={isSelf ? "Không thể tự xoá chính mình" : "Xoá người dùng"}
+                                                    aria-label="Xoá người dùng"
+                                                    className={`${rowIconClassName} text-danger hover:bg-brand-tint`}
+                                                >
+                                                    <Trash2 className="h-4 w-4" />
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
                                 );
-                            })
-                            )}
-                        </div>
-                    </div>
+                            })}
+                        </tbody>
+                    </table>
+                </TableScroll>
 
-                    <div className="flex items-center justify-between border-t border-line px-4 py-2.5">
-                        <button
-                            type="button"
-                            className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-semibold text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40"
-                            disabled={safePageIndex <= 1}
-                            onClick={() => setPageIndex(Math.max(1, safePageIndex - 1))}
-                        >
-                            <ChevronLeft className="h-3.5 w-3.5" /> Trang trước
-                        </button>
-                        <div className="text-xs text-fg-muted">
-                            {filteredUsers.length === 0
-                                ? "0 người dùng"
-                                : `${(safePageIndex - 1) * PAGE_SIZE + 1}–${(safePageIndex - 1) * PAGE_SIZE + paginatedUsers.length} / ${filteredUsers.length}`}
-                            <span className="ml-2 font-semibold text-fg">
-                                Trang {safePageIndex}/{totalPages}
-                            </span>
-                        </div>
-                        <button
-                            type="button"
-                            className="flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-semibold text-fg-muted transition hover:bg-fill disabled:cursor-not-allowed disabled:opacity-40"
-                            disabled={safePageIndex >= totalPages}
-                            onClick={() => setPageIndex(Math.min(totalPages, safePageIndex + 1))}
-                        >
-                            Trang sau <ChevronRight className="h-3.5 w-3.5" />
-                        </button>
-                    </div>
-                </section>
-            )}
+                {filteredUsers.length > Math.min(PAGE_SIZE, pageSize) && (
+                    <Pagination
+                        pageIndex={safePageIndex}
+                        totalPages={totalPages}
+                        onPageChange={setPageIndex}
+                        pageSize={pageSize}
+                        onPageSizeChange={(size) => {
+                            setPageSize(size);
+                            setPageIndex(1);
+                        }}
+                        summary={`Hiển thị ${pageStart + 1}–${pageStart + paginatedUsers.length} / ${filteredUsers.length} người dùng`}
+                        compactSummary={`${filteredUsers.length} người dùng`}
+                    />
+                )}
+            </section>
 
             {/* Role Select Modal */}
             {openRoleModalUserId !== null && (
